@@ -314,7 +314,10 @@ function FriendsSee({
   const photoOn = identity.showPhoto && identity.photo !== null;
   const shownName = useName && identity.realName ? identity.realName : handle;
 
+  // The controls stay enabled while a save runs: disabling the one the
+  // keyboard is on drops its focus. A second change waits for the first.
   const change = async (which: 'name' | 'photo', patch: { showRealName?: boolean; showPhoto?: boolean }) => {
+    if (busy !== null) return;
     const before = identity;
     setBusy(which);
     setError(null);
@@ -335,7 +338,6 @@ function FriendsSee({
         label={t('sharkname.friendsSee')}
         description={t('sharkname.seeHelp')}
         value={useName ? 'name' : 'sharkname'}
-        isDisabled={busy !== null}
         onChange={(value) => void change('name', { showRealName: value === 'name' })}
       >
         {/* The field above shows the sharkname; the option does not repeat it. */}
@@ -351,7 +353,7 @@ function FriendsSee({
         label={t('sharkname.photo')}
         description={identity.photo ? t('sharkname.photoHelp') : t('sharkname.noPhoto')}
         value={photoOn}
-        isDisabled={identity.photo === null || busy !== null}
+        isDisabled={identity.photo === null}
         isLoading={busy === 'photo'}
         onChange={(checked) => void change('photo', { showPhoto: checked })}
       />
