@@ -678,7 +678,7 @@ function CodingTrackList({ track }: { track: CodingTrack }) {
   const filtersOn = Boolean(group) || needle !== '' || difficulty !== 'all' || duration !== 'all'
     || format !== 'all' || savedOnly || statusFilter !== 'all';
   const groupsHere = useMemo(() => GROUPS.filter((g) => tasks.some((task) => task.focus.some((tag) => (CODING_TECHNIQUE_GROUPS[g] as readonly string[]).includes(tag)))), [tasks]);
-  const ordered = useMemo(() => [...filtered].sort((a, b) => CODING_DIFFICULTIES.indexOf(a.difficulty) - CODING_DIFFICULTIES.indexOf(b.difficulty) || a.tier - b.tier), [filtered]);
+  const ordered = useMemo(() => filtered.toSorted((a, b) => CODING_DIFFICULTIES.indexOf(a.difficulty) - CODING_DIFFICULTIES.indexOf(b.difficulty) || a.tier - b.tier), [filtered]);
   const pageCount = Math.max(1, Math.ceil(ordered.length / TASK_PAGE_SIZE));
   const requestedPage = Number(params.get('page') ?? 1);
   const page = Math.min(pageCount, Math.max(1, Number.isSafeInteger(requestedPage) ? requestedPage : 1));
