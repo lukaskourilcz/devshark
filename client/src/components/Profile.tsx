@@ -655,7 +655,7 @@ function CareerCard({ totals }: { totals: { quizzes: number; questions: number; 
             style={{
               width: 52,
               height: 52,
-              fontSize: '1.75rem',
+              fontSize: 'var(--ss-type-page-title)',
               background: 'var(--brand-accent-soft, rgba(0,0,0,0.05))',
               boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--brand-accent) 35%, transparent)',
             }}

@@ -77,8 +77,8 @@ export interface StatSpec { value: string; label: string; }
 export function StatItem({ value, label }: StatSpec) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column' }}>
-      <span style={{ fontFamily: 'var(--font-family-heading)', fontWeight: 800, fontSize: '1.5rem', letterSpacing: '-0.015em' }}>{value}</span>
-      <span style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--color-text-secondary)' }}>{label}</span>
+      <span style={{ fontFamily: 'var(--font-family-heading)', fontWeight: 800, fontSize: 'var(--ss-type-heading)', letterSpacing: '-0.015em' }}>{value}</span>
+      <span style={{ fontSize: 'var(--ss-type-meta)', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--color-text-secondary)' }}>{label}</span>
     </div>
   );
 }
@@ -115,7 +115,7 @@ export function FadeFinCta({
         color: primary ? 'var(--brand-on-accent)' : 'var(--color-text-primary)',
         border: primary ? 'none' : '1px solid var(--ss-card-edge)',
         borderRadius: 'var(--radius-element)', padding: '12px 22px', minHeight: 44,
-        fontFamily: 'var(--font-family-body)', fontWeight: 600, fontSize: '1rem', cursor: disabled ? 'wait' : 'pointer', opacity: disabled ? 0.62 : 1,
+        fontFamily: 'var(--font-family-body)', fontWeight: 600, fontSize: 'var(--ss-type-body)', cursor: disabled ? 'wait' : 'pointer', opacity: disabled ? 0.62 : 1,
         filter: hover && primary ? 'brightness(0.92)' : 'none',
         transition: reduce ? 'none' : 'filter 0.2s ease, background-color 0.2s ease',
       }}
@@ -162,7 +162,7 @@ export function SwimCta({ label, onClick, href, state, type = 'button', dir, dis
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
         background: 'var(--brand-accent)', color: 'var(--brand-on-accent)', border: 'none',
         borderRadius: 'var(--radius-element)', padding: size === 'lg' ? '13px 26px' : size === 'sm' ? '5px 8px' : '10px 18px', minHeight: 'var(--swim-cta-height, 44px)',
-        fontFamily: 'var(--font-family-body)', fontWeight: 600, fontSize: size === 'lg' ? '1rem' : size === 'sm' ? '0.78rem' : '0.95rem',
+        fontFamily: 'var(--font-family-body)', fontWeight: 600, fontSize: size === 'sm' ? 'var(--ss-type-meta)' : 'var(--ss-type-body)',
         cursor: off ? 'not-allowed' : 'pointer', opacity: off ? 0.5 : 1,
       }}>
       <FinHover animation={animation} /><span className="ss-fin-button__label">{label}</span>
@@ -196,16 +196,16 @@ export function SampleCard({ chip, question, onAnswered, showTeaser = true }: { 
   return (
     <div className="ss-panel" style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 14, borderRadius: 'var(--radius-container)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <span style={{ borderRadius: 999, padding: '3px 10px', background: 'var(--brand-accent-soft)', color: 'var(--brand-accent-on-soft)', fontSize: '0.75rem', fontWeight: 600 }}>{chip}</span>
-        {showTeaser && <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-secondary)', marginLeft: 'auto' }}>{t('home.tryOne')}</span>}
+        <span style={{ borderRadius: 999, padding: '3px 10px', background: 'var(--brand-accent-soft)', color: 'var(--brand-accent-on-soft)', fontSize: 'var(--ss-type-meta)', fontWeight: 600 }}>{chip}</span>
+        {showTeaser && <span style={{ fontSize: 'var(--ss-type-meta)', fontWeight: 600, color: 'var(--color-text-secondary)', marginLeft: 'auto' }}>{t('home.tryOne')}</span>}
       </div>
       <fieldset style={{ margin: 0, padding: 0, border: 0, display: 'flex', flexDirection: 'column', gap: 14 }}>
         {/* A <legend> is laid out by the fieldset itself, not as a flex item, so
             the fieldset's `gap` never applies beneath it — the question text sat
             flush against the first answer. Space it explicitly. */}
-        <legend style={{ margin: '0 0 14px', padding: 0, fontFamily: 'var(--font-family-heading)', fontWeight: 700, fontSize: '1.15rem', letterSpacing: '-0.01em', lineHeight: 1.35 }}>{question.text}</legend>
+        <legend style={{ margin: '0 0 14px', padding: 0, fontFamily: 'var(--font-family-heading)', fontWeight: 700, fontSize: 'var(--ss-type-large)', letterSpacing: '-0.01em', lineHeight: 1.35 }}>{question.text}</legend>
         {question.code && (
-          <pre aria-label={t('home.codeSample')} style={{ margin: 0, background: 'var(--color-background-muted)', border: '1px solid var(--ss-card-line)', borderRadius: 'var(--radius-inner)', padding: '10px 14px', fontFamily: 'ui-monospace,SFMono-Regular,Menlo,monospace', fontSize: '0.9rem', color: 'var(--color-text-primary)', overflowX: 'auto' }}>{question.code}</pre>
+          <pre aria-label={t('home.codeSample')} style={{ margin: 0, background: 'var(--color-background-muted)', border: '1px solid var(--ss-card-line)', borderRadius: 'var(--radius-inner)', padding: '10px 14px', fontFamily: 'ui-monospace,SFMono-Regular,Menlo,monospace', fontSize: 'var(--ss-type-compact)', color: 'var(--color-text-primary)', overflowX: 'auto' }}>{question.code}</pre>
         )}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         {question.opts.map((label, i) => {
@@ -218,16 +218,16 @@ export function SampleCard({ chip, question, onAnswered, showTeaser = true }: { 
               onClick={() => { if (pickedRef.current) return; pickedRef.current = true; setPicked(i); onAnswered?.(); }}
               className="ss-radio-card" data-tone={isCorrect ? 'success' : undefined}
               style={{
-                display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', fontSize: '0.95rem', opacity: dim ? 0.6 : 1,
+                display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', fontSize: 'var(--ss-type-body)', opacity: dim ? 0.6 : 1,
                 borderColor: isWrong ? 'var(--ss-error)' : undefined,
                 boxShadow: isWrong ? 'inset 0 0 0 1px var(--ss-error)' : undefined,
                 background: isWrong ? 'var(--ss-error-soft)' : undefined,
               }}
             >
-              <span style={{ display: 'grid', placeItems: 'center', width: 22, height: 22, borderRadius: 6, background: 'var(--color-background-muted)', fontSize: '0.7rem', fontWeight: 700, color: 'var(--color-text-secondary)', flexShrink: 0 }}>{String.fromCharCode(65 + i)}</span>
+              <span style={{ display: 'grid', placeItems: 'center', width: 22, height: 22, borderRadius: 6, background: 'var(--color-background-muted)', fontSize: 'var(--ss-type-label)', fontWeight: 700, color: 'var(--color-text-secondary)', flexShrink: 0 }}>{String.fromCharCode(65 + i)}</span>
               <span>{label}</span>
               {(isCorrect || isWrong) && (
-                <span style={{ marginLeft: 'auto', fontSize: '0.8rem', fontWeight: 700, color: isCorrect ? 'var(--ss-success)' : 'var(--ss-error)' }}>{isCorrect ? '✓' : '✕'}</span>
+                <span style={{ marginLeft: 'auto', fontSize: 'var(--ss-type-meta)', fontWeight: 700, color: isCorrect ? 'var(--ss-success)' : 'var(--ss-error)' }}>{isCorrect ? '✓' : '✕'}</span>
               )}
             </button>
           );
@@ -242,10 +242,10 @@ export function SampleCard({ chip, question, onAnswered, showTeaser = true }: { 
           display: 'flex', flexDirection: 'column', gap: 6,
         } : undefined}>
         {answered && <>
-          <span style={{ fontSize: '0.85rem', fontWeight: 700, color: right ? 'var(--ss-success-strong)' : 'var(--ss-error-text)' }}>
+          <span style={{ fontSize: 'var(--ss-type-compact)', fontWeight: 700, color: right ? 'var(--ss-success-strong)' : 'var(--ss-error-text)' }}>
             {right ? t('home.answerCorrect') : t('home.answerWrong', { answer: question.opts[correct] })}
           </span>
-          <span style={{ fontSize: '0.85rem', color: 'var(--color-text-secondary)' }}>{question.e}</span>
+          <span style={{ fontSize: 'var(--ss-type-compact)', color: 'var(--color-text-secondary)' }}>{question.e}</span>
         </>}
       </div>
     </div>

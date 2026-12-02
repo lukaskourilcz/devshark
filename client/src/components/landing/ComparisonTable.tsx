@@ -127,7 +127,7 @@ export default function ComparisonTable({ startHref = '/learn', onStart, showCta
           {t('landing.compare.title')}
         </h2>
         {!embedded && (
-          <p style={{ margin: 0, fontSize: '1rem', color: 'var(--color-text-secondary)', maxWidth: '70ch' }}>
+          <p style={{ margin: 0, fontSize: 'var(--ss-type-body)', color: 'var(--color-text-secondary)', maxWidth: '70ch' }}>
             {t('landing.compare.subtitle', vars)}
           </p>
         )}
@@ -171,7 +171,7 @@ export default function ComparisonTable({ startHref = '/learn', onStart, showCta
 
       {offer && showOfferNote && <LaunchOfferNote offer={offer} compact />}
 
-      <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--color-text-secondary)', maxWidth: '70ch' }}>
+      <p style={{ margin: 0, fontSize: 'var(--ss-type-compact)', color: 'var(--color-text-secondary)', maxWidth: '70ch' }}>
         {t('landing.compare.footnote')}
       </p>
 

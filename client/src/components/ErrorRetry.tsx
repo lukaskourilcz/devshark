@@ -42,7 +42,7 @@ export default function ErrorRetry({ message, onRetry, sx, busy }: Props) {
         border: '1px solid color-mix(in srgb, var(--ss-error) 26%, transparent)',
         background: 'var(--ss-error-soft)',
         color: 'var(--ss-error-text)',
-        fontSize: '0.875rem',
+        fontSize: 'var(--ss-type-compact)',
         lineHeight: 1.5,
         ...sxToStyle(sx),
       }}

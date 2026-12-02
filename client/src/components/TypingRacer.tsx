@@ -225,7 +225,7 @@ export default function TypingRacer() {
       <h1 style={{ margin: 0, fontFamily: 'var(--font-family-heading)', fontWeight: 800, fontSize: 'var(--ss-type-page-title)', letterSpacing: '-0.02em' }}>
         {t('typing.title')}
       </h1>
-      <p style={{ margin: 0, fontSize: '1rem', color: 'var(--color-text-secondary)', maxWidth: '60ch' }}>{t('typing.subtitle')}</p>
+      <p style={{ margin: 0, fontSize: 'var(--ss-type-body)', color: 'var(--color-text-secondary)', maxWidth: '60ch' }}>{t('typing.subtitle')}</p>
     </header>
   );
 
@@ -261,7 +261,7 @@ export default function TypingRacer() {
       {/* Snippet with live per-character state. Readable by assistive tech, so
           it doubles as the input's description. */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--color-text-secondary)' }}>
+        <span style={{ fontSize: 'var(--ss-type-label)', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--color-text-secondary)' }}>
           {t('typing.snippetLabel')}
         </span>
         <div className="ss-typing__guide" id={guideId}>
@@ -313,10 +313,10 @@ export default function TypingRacer() {
       {/* The race track: a waterline the shark fin swims along. */}
       <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-          <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--color-text-secondary)' }}>
+          <span style={{ fontSize: 'var(--ss-type-label)', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--color-text-secondary)' }}>
             {t('typing.race')}
           </span>
-          <span style={{ fontSize: '0.8rem', color: 'var(--color-text-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+          <span style={{ fontSize: 'var(--ss-type-meta)', color: 'var(--color-text-secondary)', fontVariantNumeric: 'tabular-nums' }}>
             {t('typing.progress', { done: typed.length, total })}
           </span>
         </div>
@@ -331,8 +331,8 @@ export default function TypingRacer() {
       {/* Ready helper. */}
       {phase === 'ready' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          <span style={{ fontFamily: 'var(--font-family-heading)', fontWeight: 700, fontSize: '1.05rem' }}>{t('typing.ready')}</span>
-          <span style={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)' }}>{t('typing.readyBody')}</span>
+          <span style={{ fontFamily: 'var(--font-family-heading)', fontWeight: 700, fontSize: 'var(--ss-type-body)' }}>{t('typing.ready')}</span>
+          <span style={{ fontSize: 'var(--ss-type-compact)', color: 'var(--color-text-secondary)' }}>{t('typing.readyBody')}</span>
           {best.bestWpm > 0 && <span className="ss-typing__best">{t('typing.best', { wpm: best.bestWpm })}</span>}
         </div>
       )}
@@ -353,7 +353,7 @@ export default function TypingRacer() {
 
       {phase === 'finished' && result && (
         <div className="ss-typing__result ss-pop">
-          <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--color-text-secondary)' }}>
+          <span style={{ fontSize: 'var(--ss-type-label)', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--color-text-secondary)' }}>
             {t('typing.finished')}
           </span>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
