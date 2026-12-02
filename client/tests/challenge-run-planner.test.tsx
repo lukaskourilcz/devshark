@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, renderHook, screen, waitFor, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { http, HttpResponse } from 'msw';
@@ -38,14 +38,14 @@ const mount = (collapsible = true, resumeInPrimary = false) => render(
 );
 
 // UX audit coding-08: the collapsed planner is a hairline row, not a card,
-// that says what a run is and ends in a "Plan a run" button.
+// that says what a run is and ends in a "Start a run" button.
 it('starts collapsed to one row and opens the form on click', () => {
   const { container } = mount();
   const section = container.querySelector('section')!;
   expect(section).not.toHaveClass('cd-pane');
   expect(screen.getByRole('heading', { level: 2, name: 'Challenge run' })).toBeInTheDocument();
-  expect(section).toHaveTextContent('Pick a track and a time, and we line up the tasks.');
-  const toggle = screen.getByRole('button', { name: 'Plan a run' });
+  expect(section).toHaveTextContent('Pick a track, a size and the difficulties, and we line up the challenges.');
+  const toggle = screen.getByRole('button', { name: 'Start a run' });
   expect(toggle).toHaveAttribute('aria-expanded', 'false');
   expect(screen.queryByRole('group', { name: 'Track' })).toBeNull();
   fireEvent.click(toggle);
@@ -71,6 +71,25 @@ it('Start the run sends the chosen options and opens the first task', async () =
   expect(mutate).toHaveBeenCalledTimes(1);
   expect(mutate.mock.calls[0][0]).toEqual({ count: 5, order: 'random', topic: 'javascript' });
   expect(await screen.findByRole('heading', { level: 1, name: 'Task page' })).toBeInTheDocument();
+});
+
+// Owner, 2 December 2026: a run always starts now, can be limited to chosen
+// difficulties, and the order says what it means.
+it('asks for difficulties, explains the order and offers no planning', () => {
+  mount(false);
+  expect(screen.queryByText('Plan it')).toBeNull();
+  expect(screen.queryByRole('group', { name: 'When' })).toBeNull();
+  expect(screen.getByText('Challenges on one topic, one after another.')).toBeInTheDocument();
+  expect(screen.getByText('A mix of topics, in random order.')).toBeInTheDocument();
+  const group = screen.getByRole('group', { name: 'Difficulty' });
+  for (const name of ['Easy', 'Medium', 'Hard']) expect(within(group).getByRole('button', { name, pressed: true })).toBeInTheDocument();
+  fireEvent.click(within(group).getByRole('button', { name: 'Hard' }));
+  fireEvent.click(within(group).getByRole('button', { name: 'Medium' }));
+  // The last chosen difficulty stays chosen.
+  fireEvent.click(within(group).getByRole('button', { name: 'Easy' }));
+  expect(within(group).getByRole('button', { name: 'Easy' })).toHaveAttribute('aria-pressed', 'true');
+  fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+  expect(mutate.mock.calls[0][0]).toEqual({ count: 3, order: 'sequential', difficulties: ['easy'] });
 });
 
 // A second press before the button turned busy started a second run, which
