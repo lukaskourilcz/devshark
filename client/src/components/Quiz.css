@@ -51,7 +51,7 @@
   min-width: 0;
   font-family: var(--font-family-heading);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: var(--ss-type-body);
   line-height: 1.45;
 }
 .quiz-review-card pre {
@@ -70,7 +70,7 @@
    The button keeps its own size — 44px under a coarse pointer, from the shared
    touch-target floor in app-shell.css — and tucks into the popover's corner. */
 .quiz-hint { display: flex; align-items: flex-start; gap: 8px; }
-.quiz-hint__text { flex: 1; min-width: 0; padding-block-start: 5px; font-size: 0.82rem; line-height: 1.6; overflow-wrap: anywhere; }
+.quiz-hint__text { flex: 1; min-width: 0; padding-block-start: 5px; font-size: var(--ss-type-meta); line-height: 1.6; overflow-wrap: anywhere; }
 .quiz-hint > .astryx-button { flex: none; margin-block-start: -4px; margin-inline-end: -6px; }
 
 /* Setup: the task column and operational header above divided settings.

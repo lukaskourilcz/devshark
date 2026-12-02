@@ -16,7 +16,7 @@
 .ss-typing__guide {
   margin: 0;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 1.05rem;
+  font-size: var(--ss-type-body);
   line-height: 1.9;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -49,7 +49,7 @@
   box-sizing: border-box;
   min-height: 52px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 1.05rem;
+  font-size: var(--ss-type-body);
   color: var(--color-text-primary);
   background: var(--color-background-surface);
   border: 1px solid var(--color-border-strong);
@@ -81,13 +81,13 @@
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
-  font-size: 0.85rem;
+  font-size: var(--ss-type-compact);
   color: var(--color-text-secondary);
 }
 .ss-typing__stat b {
   font-family: var(--font-family-heading);
   font-weight: 800;
-  font-size: 1rem;
+  font-size: var(--ss-type-body);
   color: var(--color-text-primary);
   font-variant-numeric: tabular-nums;
 }
@@ -97,7 +97,7 @@
   gap: 6px;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: var(--ss-type-meta);
   font-weight: 700;
   color: var(--color-text-secondary);
   background: var(--color-background-muted);
@@ -139,7 +139,7 @@
   border-radius: var(--radius-element);
   font-family: var(--font-family-body);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: var(--ss-type-body);
   cursor: pointer;
   background: var(--brand-accent);
   color: var(--brand-on-accent);
@@ -192,13 +192,13 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.95rem;
+  font-size: var(--ss-type-body);
   font-weight: 700;
 }
 .ss-typing__resultline--pass { color: var(--ss-success); }
 .ss-typing__resultline--fail { color: var(--ss-warning); }
 .ss-typing__best {
-  font-size: 0.85rem;
+  font-size: var(--ss-type-compact);
   color: var(--color-text-secondary);
 }
 .ss-typing__newbest {
@@ -208,7 +208,7 @@
   align-self: flex-start;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: var(--ss-type-meta);
   font-weight: 800;
   color: var(--brand-accent-on-soft, var(--brand-accent));
   background: var(--brand-accent-soft, color-mix(in srgb, var(--brand-accent) 12%, transparent));
