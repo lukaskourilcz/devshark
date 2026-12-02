@@ -698,6 +698,7 @@ function App() {
               {/* Practice, then You, each under a small label (UX audit
                   shell-public-15). Both always hold links: Learn and Quiz,
                   Career and Premium are shown to everyone. */}
+              <nav className="ss-drawer-nav" aria-label={t('nav.primary')}>
               {[0, 1].map((you) => {
                 const label = t(you ? 'nav.groupYou' : 'nav.groupPractice');
                 return (
@@ -718,6 +719,7 @@ function App() {
                 </div>
                 );
               })}
+              </nav>
               {/* The appearance and sound toggles, pinned to the drawer's
                   bottom: below the nav breakpoint the footer's pair hides,
                   so they are not buried under a long page behind the open
