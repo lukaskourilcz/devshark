@@ -382,8 +382,10 @@ export interface PracticeSessionStartRequest {
   count?: number;
   /** Restrict the queue to one topic, or leave it out for the whole plan. */
   topic?: string;
-  /** Catalogue order (the default) or shuffled. */
+  /** One topic in catalogue order (the default), or mixed topics shuffled. */
   order?: PracticeOrder;
+  /** Only these difficulties; absent or empty means every difficulty. */
+  difficulties?: Array<'easy' | 'medium' | 'hard'>;
   /** ISO timestamp to plan the run for. In the past or absent means now. */
   scheduledFor?: string;
 }
