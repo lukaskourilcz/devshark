@@ -108,6 +108,16 @@ it('pages through every task without repeating rows and resets the page when a f
   expect(screen.getByRole('button', { name: 'Previous' })).toBeDisabled();
 });
 
+// Paging scrolls back to the top of the list; focus must follow, or it stays
+// on Next, off-screen, and is lost when Next disables on the last page.
+it('moves focus to the list of rows after the learner pages', () => {
+  const { container } = mount();
+  const list = container.querySelector('.cd-catalogue') as HTMLElement;
+  expect(document.activeElement).not.toBe(list);
+  fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+  expect(document.activeElement).toBe(container.querySelector('.cd-catalogue'));
+});
+
 it('clamps an oversized page to the final partial page without losing the total', () => {
   const { container } = mount('/coding/javascript?page=999');
   const total = CODING_INDEX.filter(task => task.track === 'javascript' && !evolvingStage(task.id)).length;
