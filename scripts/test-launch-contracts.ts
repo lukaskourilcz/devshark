@@ -6566,6 +6566,18 @@ async function main() {
     assert.deepEqual([...shuffled].sort(), [...buildQueue({ ...base, count: 20, order: 'random', shuffle: reversed })].sort());
     assert.ok(shuffled.every((id) => codingTaskById(id)), 'a shuffled run holds only issuable tasks');
     assert.notDeepEqual(shuffled, pool, 'the shuffle is applied');
+    // Owner, 2 December 2026: in order stays on one topic, shuffled mixes
+    // topics, and a run can be limited to chosen difficulties.
+    const topicOf = (id: string) => { const task = codingTaskById(id)!; return task.track + ':' + (task.focus[0] ?? ''); };
+    const inOrder = buildQueue({ ...base, plan: 'premium', count: 3, topic: 'javascript', order: 'sequential' });
+    const anchor = new Set(codingTaskById(inOrder[0]!)!.focus);
+    assert.ok(inOrder.every((id) => codingTaskById(id)!.focus.some((one) => anchor.has(one))), `an in-order run stays on its first topic: ${inOrder.join(', ')}`);
+    const mixed = buildQueue({ ...base, count: 5, order: 'random', shuffle: reversed });
+    assert.ok(new Set(mixed.map(topicOf)).size >= 4, `a shuffled run covers several topics: ${mixed.join(', ')}`);
+    for (const difficulty of ['easy', 'medium', 'hard'] as const) {
+      const only = buildQueue({ ...base, plan: 'premium', count: 5, order: 'random', difficulties: [difficulty] });
+      assert.ok(only.length > 0 && only.every((id) => CODING_SUMMARIES.find((task) => task.id === id)?.difficulty === difficulty), `a ${difficulty} run holds only ${difficulty} challenges: ${only.join(', ')}`);
+    }
     const react = buildQueue({ ...base, count: 3, topic: 'react', order: 'sequential' });
     assert.ok(react.length === 3 && react.every((id) => codingTaskById(id)?.track === 'react'), 'three from React means three React challenges');
     assert.ok(buildQueue({ ...base, count: 3, topic: 'react', order: 'random' }).every((id) => codingTaskById(id)?.track === 'react'), 'a shuffled track run stays inside the track');
