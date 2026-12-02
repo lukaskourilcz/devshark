@@ -82,7 +82,7 @@ function AuthButton() {
     // Mirror the signed-in footprint (48px avatar + text column on wide
     // screens) so the toolbar doesn't reflow when auth resolves.
     return (
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 4 }} aria-label={t('auth.loadingAccount')}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 4 }} role="progressbar" aria-label={t('auth.loadingAccount')}>
         <Skeleton width={48} height={48} radius="rounded" />
         <div className="ss-show-wide" style={{ flexDirection: 'column', gap: 4 }}>
           <Skeleton width={96} height={12} radius={2} />
