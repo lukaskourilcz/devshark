@@ -551,7 +551,7 @@ export default defineConfig(({ mode }) => {
   },
   build: {
     manifest: true,
-    target: 'es2020',
+    target: 'es2022',
     // 'hidden' still emits .map files (for Sentry/source-map tooling) but
     // strips the //# sourceMappingURL comment so browsers don't fetch them
     // for end users.
