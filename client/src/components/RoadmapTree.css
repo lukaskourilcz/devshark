@@ -31,7 +31,7 @@
   font-size: 0.72rem;
   font-weight: 800;
 }
-.rm-stage__title { font-size: 0.875rem; font-weight: 800; line-height: 22px; letter-spacing: 0.3px; }
+.rm-stage__title { font-size: 0.875rem; font-weight: 800; line-height: 1.57; letter-spacing: 0.3px; }
 /* The connector: from under the dot to the next stage's dot, through the gap. */
 .rm-stage:not(:last-child) > .rm-stage__label::after {
   content: '';
