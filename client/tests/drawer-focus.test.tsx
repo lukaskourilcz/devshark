@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { render, screen } from '@testing-library/react';
-import { it, onTestFinished, vi } from 'vitest';
+import { expect, it, onTestFinished, vi } from 'vitest';
 import { LanguageProvider } from '../src/i18n/LanguageContext';
 import MobileNavigation from '../src/components/MobileNavigation';
 import { MobileNavigationStatus } from '../src/components/MobileNavigationStatus';
@@ -27,4 +27,24 @@ it.each(['ready', 'loading', 'retry'] as const)('returns to the mobile menu open
   }
   render(<LanguageProvider><Entry /></LanguageProvider>);
   await checkEscapeReturn(screen.getByRole('button', { name: 'Open navigation' }), 'dialog', /^Dismiss$/);
+});
+
+// The page behind the open drawer is inert, so a screen reader's cursor
+// cannot wander out of it; the backdrop stays live so a tap outside closes it.
+it('makes the page behind the open drawer inert, and only while it is open', () => {
+  const rect = new DOMRect(0, 0, 44, 44);
+  const layout = vi.spyOn(HTMLElement.prototype, 'getClientRects').mockReturnValue(
+    Object.assign([rect], { item: (index: number) => index === 0 ? rect : null }),
+  );
+  onTestFinished(() => layout.mockRestore());
+  const view = (open: boolean) => <LanguageProvider>
+    <main data-testid="page"><p>Page</p></main>
+    <MobileNavigation open={open} opener={null} onClose={() => {}}><a href="/learn">Learn</a></MobileNavigation>
+  </LanguageProvider>;
+  const { rerender, container } = render(view(true));
+  expect(screen.getByTestId('page')).toHaveAttribute('inert');
+  expect(container.querySelector('.ss-drawer-backdrop')).not.toHaveAttribute('inert');
+  expect(container.querySelector('.ss-drawer-panel')).not.toHaveAttribute('inert');
+  rerender(view(false));
+  expect(screen.getByTestId('page')).not.toHaveAttribute('inert');
 });
