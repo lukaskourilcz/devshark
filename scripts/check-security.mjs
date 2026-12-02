@@ -183,7 +183,7 @@ const APP_POLICY = {
   'frame-src': STRIPE_FRAMES,
   'child-src': STRIPE_FRAMES,
   'frame-ancestors': ["'none'"],
-  'base-uri': ["'self'"],
+  'base-uri': ["'none'"],
   'form-action': ["'self'"],
   'worker-src': ["'self'"],
   'upgrade-insecure-requests': [],
