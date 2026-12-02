@@ -40,7 +40,10 @@ function describedBy(...ids: (string | false | null | undefined)[]): string | un
   return list || undefined;
 }
 
-export function EmailField({ label, value, onChange, onBlur, error, hint, disabled, inputRef }: FieldProps) {
+/** `account` marks the email as the account's username, which is what a
+ * password manager pairs with the password beside it (sign in, sign up).
+ * Alone (forgot password, resend) it stays a plain email. */
+export function EmailField({ label, value, onChange, onBlur, error, hint, disabled, inputRef, account = false }: FieldProps & { account?: boolean }) {
   const id = useId();
   return (
     <div className="ss-auth-field">
@@ -51,7 +54,7 @@ export function EmailField({ label, value, onChange, onBlur, error, hint, disabl
         className="ss-input"
         type="email"
         name="email"
-        autoComplete="email"
+        autoComplete={account ? 'username' : 'email'}
         inputMode="email"
         autoCapitalize="none"
         autoCorrect="off"

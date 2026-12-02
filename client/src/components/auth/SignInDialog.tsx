@@ -324,6 +324,7 @@ export default function SignInDialog({ request }: { request: SignInRequest }) {
                 onBlur={() => setBlurred((now) => ({ ...now, email: true }))}
                 error={fieldMessage(showEmailIssue)}
                 inputRef={emailInput}
+                account={view !== 'forgot'}
               />
               {/* The password and one reserved 44px row under it, in both
                   modes: 'Forgot password?' in Sign in, the length rule in
