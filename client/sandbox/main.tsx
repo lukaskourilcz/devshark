@@ -141,7 +141,7 @@ function unmountPreview() {
     previewRoot = null;
   }
   const root = document.getElementById('root');
-  root?.replaceChildren();
+  if (root) root.innerHTML = '';
 }
 
 async function run(message: RunMessage) {
