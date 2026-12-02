@@ -798,6 +798,22 @@
    only their focus inset. Auto margins become zero when content is taller. */
 :root[data-design='apple'] .ss-app-root:has(.ss-question, .ss-focus-page, .cd-workbench:not(.cd-workbench--landing), [data-activity='active']) #main-content { padding-top: var(--ss-focus-inset) !important; }
 
+/* Forced colours (Windows contrast themes) drop backgrounds, shadows and
+   author border colours, which is how these controls show "selected" and how
+   progress bars show their fill. Say it with system colours instead.
+   :where() keeps specificity at zero so focus rings still win. */
+@media (forced-colors: active) {
+  :where(.ss-radio-card[data-selected='true'], .ss-topic-pill[aria-pressed='true'], .cd-chip[aria-pressed='true'],
+         .rm-part-pill[data-selected='true'], .de-track-card:is([aria-pressed='true'], [aria-checked='true'])) {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+  }
+  .cd-tab[aria-selected='true'] { border-bottom: 2px solid Highlight; }
+  .ss-typing__ch--current { border-bottom: 2px solid Highlight; }
+  .today-progress__fill, .rm-overview-progress > div, .cd-stage-meter span[data-complete='true'] { background: Highlight !important; forced-color-adjust: none; }
+  .today-progress__track, .rm-overview-progress { outline: 1px solid CanvasText; }
+}
+
 /* Print. On screen the app is one viewport with <main> as the only scroller,
    which would print the first screenful and nothing else. On paper the page
    flows, the chrome goes, and the light tokens apply whatever mode is on
