@@ -41,11 +41,11 @@ const verdict = (repeatXp: CodingRepeatXp | null, extra: Partial<CodingVerdictRe
   firstPass: false, xpAwarded: 0, xpForfeited: false, repeatXp, applied: true, github: null, solutions: null, ...extra,
 });
 
-function mount(signedIn = true, progress: CodingTaskProgress | null = passed) {
+function mount(signedIn = true, progress: CodingTaskProgress | null = passed, initialCode: string | null = 'const one = () => 1;\n') {
   render(
     <MemoryRouter>
       <LanguageProvider>
-        <CodingWorkbench task={task} session="test-session" locked={null} initialCode={null} signedIn={signedIn} mode="section" progress={progress} />
+        <CodingWorkbench task={task} session="test-session" locked={null} initialCode={initialCode} signedIn={signedIn} mode="section" progress={progress} />
       </LanguageProvider>
     </MemoryRouter>,
   );
@@ -120,4 +120,37 @@ it('keeps a Reset in the browser signed out, and the plain confirmation', () => 
   expect(dialog).not.toHaveTextContent('earns its XP again');
   fireEvent.click(within(dialog).getByRole('button', { name: 'Reset' }));
   expect(resetCoding).not.toHaveBeenCalled();
+});
+
+// Owner, 2 December 2026: code written from an empty editor earns the XP
+// again without pressing Reset first.
+it('records a reset before submitting code that started from an empty editor', async () => {
+  mount(true, passed, '');
+  fireEvent.change(screen.getByLabelText('Test editor'), { target: { value: 'const one = () => 1;' } });
+  await submitWith(verdict(null, { xpAwarded: 25 }));
+  expect(resetCoding).toHaveBeenCalledTimes(1);
+  expect(resetCoding).toHaveBeenCalledWith({ session: 'test-session' });
+  expect(vi.mocked(resetCoding).mock.invocationCallOrder[0]).toBeLessThan(vi.mocked(submitCoding).mock.invocationCallOrder[0]!);
+});
+
+it('records a reset before submitting code that started from the starter', async () => {
+  mount(true, passed, null);
+  fireEvent.change(screen.getByLabelText('Test editor'), { target: { value: 'const one = () => 1;' } });
+  await submitWith(verdict(null, { xpAwarded: 25 }));
+  expect(resetCoding).toHaveBeenCalledTimes(1);
+});
+
+it('records no reset for a draft carried over from an earlier attempt', async () => {
+  mount();
+  await submitWith(verdict({ availableAt: at, needsReset: true, withheld: 'reset' }));
+  expect(resetCoding).not.toHaveBeenCalled();
+});
+
+it('records a Reset once, not again on the Submit after it', async () => {
+  mount();
+  fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
+  fireEvent.click(within(screen.getByRole('alertdialog', { name: 'Reset' })).getByRole('button', { name: 'Reset' }));
+  fireEvent.change(screen.getByLabelText('Test editor'), { target: { value: 'const one = () => 1;' } });
+  await submitWith(verdict(null, { xpAwarded: 25 }));
+  expect(resetCoding).toHaveBeenCalledTimes(1);
 });
