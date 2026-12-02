@@ -179,7 +179,7 @@ function Wallet({ signedIn, restoring = false }: { signedIn: boolean; restoring?
       {signedIn && entries.length > 0 && (
         <>
           <h3 className="rw-label rw-ledger-title">{t('rewards.ledgerTitle')}</h3>
-          <ul className="ss-ledger rw-ledger" id="rw-ledger">
+          <ul role="list" className="ss-ledger rw-ledger" id="rw-ledger">
             {visible.map((entry) => (
               <li key={entry.eventId}>
                 <span>{ledgerLabel(entry, t)}</span>
@@ -293,7 +293,7 @@ function HowToEarn({ earn, welcomeReceived, premium }: { earn: EarnSummary; welc
   return (
     <section className="rw-section" aria-labelledby="rw-earn-title">
       <Kicker as="h2" id="rw-earn-title">{t('rewards.earnTitle')}</Kicker>
-      <ul className="rw-earn">
+      <ul role="list" className="rw-earn">
         {rows.map((row) => (
           <li key={row.key} className={row.done ? 'rw-earn__row is-done' : 'rw-earn__row'}>
             <div className="rw-earn__main">
@@ -665,7 +665,7 @@ function Shop() {
       {(shop.data?.crown.available || shop.data?.protection?.available) && (
         <section className="rw-section" aria-labelledby="rw-spend-title">
           <Kicker as="h2" id="rw-spend-title">{t('shop.crownSection')}</Kicker>
-          <ul className="rw-spend">
+          <ul role="list" className="rw-spend">
             {shop.data?.crown.available && (
               <SpendRow
                 icon={<Crown size={44} />}
@@ -824,7 +824,7 @@ function Shop() {
       {MERCH_ENABLED && isAuthenticated && (orders.data?.orders.length ?? 0) > 0 && (
         <section className="rw-section" aria-labelledby="rw-orders-title">
           <Kicker as="h2" id="rw-orders-title">{t('shop.ordersSection')}</Kicker>
-          <ul className="ss-orders">
+          <ul role="list" className="ss-orders">
             {orders.data!.orders.map((one) => (
               <li key={one.orderId}>
                 <span className="ss-orders__items">

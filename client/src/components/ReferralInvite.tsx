@@ -120,7 +120,7 @@ export function ReferralInvite({ signedIn, restoring = false }: { signedIn: bool
               {!spoken ? '' : copy === 'copied' ? t('rewards.invite.copied') : copy === 'failed' ? t('rewards.invite.copyFailed') : ''}
             </p>
           </div>
-          <ul className="rw-invite__counts">
+          <ul role="list" className="rw-invite__counts">
             <li>
               <span>{t('rewards.invite.count')}</span>
               <strong>{t('rewards.invite.countValue', { n: Math.min(credited, cap), cap })}</strong>

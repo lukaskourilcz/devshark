@@ -41,7 +41,7 @@ export default function AdminUsers() {
               <div><dt>{t('admin.users.joined')}</dt><dd>{adminDate(user.createdAt)}</dd></div>
               <div><dt>{t('admin.users.signInWith')}</dt><dd>{user.providers.join(', ') || '—'}</dd></div>
               <div><dt>{t('admin.users.id')}</dt><dd className="admin-user-id">{user.id}</dd></div>
-              <div><dt>{t('admin.users.vouchers')}</dt><dd>{user.vouchers.length ? <ul className="admin-user-vouchers">{user.vouchers.map(voucher => <li key={voucher.voucherId}><strong>{voucher.hint}…</strong> {voucher.note}<span className="admin-muted">{t('admin.users.redeemed')}: {adminDate(voucher.redeemedAt)} · {t('admin.users.validUntil')}: {voucher.validUntil ? adminDate(voucher.validUntil) : t('admin.users.noEnd')}{voucher.status !== 'active' ? ' · ' + t('admin.users.revoked') : ''}</span></li>)}</ul> : t('admin.users.noVoucher')}</dd></div>
+              <div><dt>{t('admin.users.vouchers')}</dt><dd>{user.vouchers.length ? <ul role="list" className="admin-user-vouchers">{user.vouchers.map(voucher => <li key={voucher.voucherId}><strong>{voucher.hint}…</strong> {voucher.note}<span className="admin-muted">{t('admin.users.redeemed')}: {adminDate(voucher.redeemedAt)} · {t('admin.users.validUntil')}: {voucher.validUntil ? adminDate(voucher.validUntil) : t('admin.users.noEnd')}{voucher.status !== 'active' ? ' · ' + t('admin.users.revoked') : ''}</span></li>)}</ul> : t('admin.users.noVoucher')}</dd></div>
             </dl>
           </AdminDisclosure>
         </th>
