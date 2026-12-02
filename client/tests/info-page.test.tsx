@@ -67,7 +67,7 @@ describe('the classroom page', () => {
     const { container } = renderIn(<ClassroomPage />);
     expect(container.querySelector('.ss-info-card')).toBeNull();
     const actions = container.querySelector('.ss-info-page > .ss-info-actions');
-    expect(actions?.querySelectorAll('button')).toHaveLength(2);
+    expect(actions?.querySelectorAll('a')).toHaveLength(2);
     expect(screen.getByText(/the host controls question progress/)).toBe(container.querySelector('.ss-info-page__header p'));
   });
 });

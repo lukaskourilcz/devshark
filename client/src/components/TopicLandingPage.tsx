@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '@astryxdesign/core/Button';
 import { Heading } from '@astryxdesign/core/Heading';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -14,7 +14,7 @@ export default function TopicLandingPage() {
   const navigate = useNavigate();
   const resolved = topicFromPath(pathname);
   const topic = resolved?.topic;
-  if (!topic) return <div className="ss-info-page"><Heading level={1}>{t('topicLanding.notFound')}</Heading><Button variant="primary" label={t('topicLanding.goHome')} onClick={() => navigate('/')} /></div>;
+  if (!topic) return <div className="ss-info-page"><Heading level={1}>{t('topicLanding.notFound')}</Heading><Button variant="primary" label={t('topicLanding.goHome')} as={Link} href="/" /></div>;
   // The guide's links are plain anchors so the build-time HTML works without
   // the app. Here a plain left click stays in the app instead of reloading
   // it; a modified click still opens a tab or window as usual.

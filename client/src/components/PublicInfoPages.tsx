@@ -4,7 +4,7 @@
 // redirects to /premium.
 import { useEffect, type Ref } from 'react';
 import { Button } from '@astryxdesign/core/Button';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useT } from '../i18n/LanguageContext';
 import { SwimmingFin } from './SharkFin';
 
@@ -29,10 +29,10 @@ export function Page({ kicker, title, lead, children, titleRef }: {
 }
 
 export function ClassroomPage() {
-  const t = useT(); const navigate = useNavigate();
+  const t = useT();
   // One sentence and the two actions straight under it: a card around one
   // row of buttons was 920px of mostly empty surface (social-account-23).
-  return <Page title={t('classroomPage.title')} lead={t('classroomPage.lead')}><div className="ss-info-actions"><Button variant="primary" label={t('classroomPage.create')} onClick={() => navigate('/play?mode=classroom')} /><Button variant="secondary" label={t('classroomPage.join')} onClick={() => navigate('/play')} /></div></Page>;
+  return <Page title={t('classroomPage.title')} lead={t('classroomPage.lead')}><div className="ss-info-actions"><Button variant="primary" label={t('classroomPage.create')} as={Link} href="/play?mode=classroom" /><Button variant="secondary" label={t('classroomPage.join')} as={Link} href="/play" /></div></Page>;
 }
 
 export function NotFoundPage() {
@@ -52,5 +52,5 @@ export function NotFoundPage() {
     document.head.append(robots);
     return () => robots.remove();
   }, []);
-  return <Page kicker={t('notFoundPage.kicker')} title={t('notFoundPage.title')} lead={t('notFoundPage.lead')}><div className="ss-info-actions"><Button variant="primary" label={t('notFoundPage.home')} onClick={() => navigate('/')} /><Button variant="secondary" label={t('notFoundPage.back')} onClick={back} /></div></Page>;
+  return <Page kicker={t('notFoundPage.kicker')} title={t('notFoundPage.title')} lead={t('notFoundPage.lead')}><div className="ss-info-actions"><Button variant="primary" label={t('notFoundPage.home')} as={Link} href="/" /><Button variant="secondary" label={t('notFoundPage.back')} onClick={back} /></div></Page>;
 }
