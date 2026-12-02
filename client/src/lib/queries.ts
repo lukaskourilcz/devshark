@@ -102,8 +102,8 @@ export function leaderboardQuery(request: LeaderboardRequest, activeViewer?: str
 /** A leaderboard board. The screen's hold reads the board it opens on, so a
  * failure there draws the screen's error at once (HELD_READ); a board picked
  * later loads as before. */
-export function useLeaderboard(request: LeaderboardRequest, activeViewer: string | null) {
-  return useQuery({ ...leaderboardQuery(request, activeViewer), ...HELD_READ });
+export function useLeaderboard(request: LeaderboardRequest, activeViewer: string | null, enabled = true) {
+  return useQuery({ ...leaderboardQuery(request, activeViewer), ...HELD_READ, enabled });
 }
 
 export const profileStatsQueryKey = (userId: string | undefined) =>
