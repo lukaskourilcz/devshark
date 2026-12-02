@@ -231,11 +231,14 @@
 }
 .cd-row:hover { background: var(--color-background-muted); }
 .cd-row:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: -3px; }
-.cd-row[data-gated] { opacity: 0.6; cursor: pointer; }
+/* A gated row is quieter by colour, not opacity: fading the whole row took
+   its small text under 4.5:1. Its title takes the secondary ink; the meta
+   line already has it. */
+.cd-row[data-gated] { cursor: pointer; }
+.cd-row[data-gated] .cd-row__title { color: var(--color-text-secondary); }
 /* A Premium row is a button: it stays in the tab order and opens the upgrade
    sheet, so it reads as available to press, with the "Premium" status saying why. */
 .cd-row--premium { font: inherit; text-align: start; width: 100%; cursor: pointer; }
-.cd-row--premium[data-gated] { opacity: 0.85; }
 .cd-row__main { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
 .cd-row__title { font-weight: 600; overflow-wrap: anywhere; }
 .cd-row__meta { display: inline-flex; align-items: center; gap: 6px; font-size: var(--ss-type-meta); color: var(--color-text-secondary); white-space: nowrap; }
