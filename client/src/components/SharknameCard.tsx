@@ -211,7 +211,7 @@ function SharknameEditor({
 
   const submit = async () => {
     if (rolling || savingRef.current || unchanged || locked) return;
-    if (!isAllowedSharkBase(clean)) { setError(t('sharkname.invalidBase')); setTaken(null); return; }
+    if (!isAllowedSharkBase(clean)) { setError(t('sharkname.invalidBase')); setTaken(null); input.current?.focus(); return; }
     savingRef.current = true;
     setSaving(true); setError(null); setTaken(null); setSaved(null);
     try {
