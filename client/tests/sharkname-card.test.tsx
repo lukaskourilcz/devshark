@@ -145,6 +145,20 @@ describe('your sharkname', () => {
     expect(handlePuts).toEqual([{ base: 'finDeFiesta' }]);
   });
 
+  it('does not save on the Enter that confirms an IME composition', async () => {
+    const { handlePuts } = serve();
+    renderCard();
+    const input = await field();
+    fireEvent.change(input, { target: { value: 'finDeFiesta' } });
+    fireEvent.keyDown(input, { key: 'Enter', isComposing: true });
+    fireEvent.keyDown(input, { key: 'Enter', keyCode: 229 });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(handlePuts).toEqual([]);
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(await screen.findByText('Saved. Your sharkname is finDeFiesta.')).toBeInTheDocument();
+    expect(handlePuts).toEqual([{ base: 'finDeFiesta' }]);
+  });
+
   it('flips through names in the field before it lands when motion is allowed, and Generate waits for it', async () => {
     serve();
     renderCard();

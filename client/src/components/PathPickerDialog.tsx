@@ -196,6 +196,7 @@ export default function PathPickerDialog({
       }}
       purpose="form"
       width="min(560px, 94vw)"
+      aria-label={pickerCopy(TITLE[step])}
     >
       <DialogHeader
         ref={headerFocus}

@@ -24,7 +24,7 @@ export function localDayChangeTime(
   now: number = Date.now(),
   options: { locale?: string; timeZone?: string } = {},
 ): string {
-  return new Intl.DateTimeFormat(options.locale, { timeStyle: 'short', timeZone: options.timeZone })
+  return new Intl.DateTimeFormat(options.locale, { timeStyle: 'short', timeZone: options.timeZone, numberingSystem: 'latn' })
     .format(nextUtcDayStart(now));
 }
 

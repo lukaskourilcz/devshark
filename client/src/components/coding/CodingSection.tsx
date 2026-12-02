@@ -199,7 +199,7 @@ function StatusText({ status }: { status: Status }) {
 }
 
 /** Save is offered only after both access and progression are known to open a challenge. */
-function SaveButton({ taskId, saved, onToggle, busy, toolbar = false }: { taskId: string; saved: boolean; onToggle: (next: boolean) => void; busy: boolean; toolbar?: boolean }) {
+function SaveButton({ taskId, title, saved, onToggle, busy, toolbar = false }: { taskId: string; title?: string; saved: boolean; onToggle: (next: boolean) => void; busy: boolean; toolbar?: boolean }) {
   const { t } = useLanguage(codingEn);
   return (
     <button
@@ -208,11 +208,11 @@ function SaveButton({ taskId, saved, onToggle, busy, toolbar = false }: { taskId
       aria-pressed={saved}
       aria-disabled={busy || undefined}
       aria-busy={busy || undefined}
-      title={t(saved ? 'coding.saved.remove' : 'coding.saved.add')}
       onClick={(event) => { event.preventDefault(); event.stopPropagation(); if (!busy) onToggle(!saved); }}
     >
       <span aria-hidden>{saved ? '★' : '☆'}</span>
-      <span className="cd-visually-hidden">{t(saved ? 'coding.saved.remove' : 'coding.saved.add', { id: taskId })}</span>
+      {/* In a list every row has one: the task's title tells them apart. */}
+      <span className="cd-visually-hidden">{t(saved ? 'coding.saved.remove' : 'coding.saved.add', { id: taskId })}{title ? `: ${title}` : ''}</span>
     </button>
   );
 }
@@ -256,7 +256,7 @@ const TaskRow = memo(function TaskRow({ task, status, premium = 'open', saved, o
     </>
   );
   const save = onSave && !locked && status !== 'premium' && premium === 'open'
-    ? <SaveButton taskId={task.id} saved={saved === true} busy={saving === true} onToggle={(next) => onSave(task.id, next)} />
+    ? <SaveButton taskId={task.id} title={task.title} saved={saved === true} busy={saving === true} onToggle={(next) => onSave(task.id, next)} />
     : null;
   return (
     <li className="cd-row-item">
@@ -607,7 +607,9 @@ function CodingTrackList({ track }: { track: CodingTrack }) {
   useWarmWorkbench();
   const { t } = useLanguage(codingEn);
   const location = useLocation();
-  const catalogue = useRef<HTMLDivElement>(null);
+  const catalogue = useRef<HTMLElement>(null);
+  const listRef = useRef<HTMLElement>(null);
+  const pagedByUser = useRef(false);
   const [params, setParams] = useSearchParams();
   const { isAuthenticated, isLoading: authLoading } = useAuth();
   const progress = useCodingProgress(isAuthenticated);
@@ -678,11 +680,17 @@ function CodingTrackList({ track }: { track: CodingTrack }) {
   const filtersOn = Boolean(group) || needle !== '' || difficulty !== 'all' || duration !== 'all'
     || format !== 'all' || savedOnly || statusFilter !== 'all';
   const groupsHere = useMemo(() => GROUPS.filter((g) => tasks.some((task) => task.focus.some((tag) => (CODING_TECHNIQUE_GROUPS[g] as readonly string[]).includes(tag)))), [tasks]);
-  const ordered = useMemo(() => [...filtered].sort((a, b) => CODING_DIFFICULTIES.indexOf(a.difficulty) - CODING_DIFFICULTIES.indexOf(b.difficulty) || a.tier - b.tier), [filtered]);
+  const ordered = useMemo(() => filtered.toSorted((a, b) => CODING_DIFFICULTIES.indexOf(a.difficulty) - CODING_DIFFICULTIES.indexOf(b.difficulty) || a.tier - b.tier), [filtered]);
   const pageCount = Math.max(1, Math.ceil(ordered.length / TASK_PAGE_SIZE));
   const requestedPage = Number(params.get('page') ?? 1);
   const page = Math.min(pageCount, Math.max(1, Number.isSafeInteger(requestedPage) ? requestedPage : 1));
   const pageRows = ordered.slice((page - 1) * TASK_PAGE_SIZE, page * TASK_PAGE_SIZE);
+  // After the learner pages (changePage below), focus goes to the new rows.
+  useEffect(() => {
+    if (!pagedByUser.current) return;
+    pagedByUser.current = false;
+    listRef.current?.focus({ preventScroll: true });
+  }, [page]);
   // The plan decides which rows carry the Premium mark, so the list waits for
   // it, as the Coding home does; a plan that cannot load says so.
   if (planLoading || (isAuthenticated && progress.isLoading && !progress.data)) return <LoadingScreen label={t('coding.loading')} />;
@@ -719,6 +727,9 @@ function CodingTrackList({ track }: { track: CodingTrack }) {
     if (nextPage === 1) next.delete('page'); else next.set('page', String(nextPage));
     setParams(next, { preventScrollReset: true });
     catalogue.current?.scrollIntoView?.({ block: 'start' });
+    // Focus follows the scroll to the new page of rows: left on Next it sits
+    // off-screen at the bottom, and on the last page Next disables under it.
+    pagedByUser.current = true;
   };
 
   return (
@@ -739,13 +750,19 @@ function CodingTrackList({ track }: { track: CodingTrack }) {
       {/* One filter row (UX audit coding-16): the search and one select per
           filter, the technique one at every width, and status with Saved for
           a signed-in learner. Under 760px it folds to a 2-column grid. */}
-      <div className="cd-search" ref={catalogue}>
+      <search className="cd-search" ref={catalogue}>
         <label className="cd-visually-hidden" htmlFor={`${track}-search`}>{t('coding.filter.searchLabel')}</label>
         <input
           key={track}
           ref={searchBox}
           id={`${track}-search`}
           type="search"
+          name="q"
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          enterKeyHint="search"
           defaultValue={query}
           placeholder={t('coding.filter.searchPlaceholder')}
           onChange={(event) => setFilter('q', event.target.value || null)}
@@ -802,7 +819,7 @@ function CodingTrackList({ track }: { track: CodingTrack }) {
         {filtersOn && (
           <Button variant="ghost" onClick={() => { if (searchBox.current) searchBox.current.value = ''; setParams(new URLSearchParams(), { replace: true }); }} label={t('coding.filter.reset')} />
         )}
-      </div>
+      </search>
       {isAuthenticated && bookmarks.isError && <p className="cd-note cd-note--error" role="alert">{bookmarks.data ? codingListCopy('coding.saved.stale') : t('coding.saved.loadFailed')} <Button variant="secondary" onClick={() => void bookmarks.refetch()} label={t('coding.retry')} /></p>}
       {/* The total is the header's; the count speaks only once a filter
           narrows the list. The live region stays in place, empty, so the
@@ -811,7 +828,7 @@ function CodingTrackList({ track }: { track: CodingTrack }) {
 
       {filtered.length === 0 && !(savedOnly && !bookmarks.data) && <p className="cd-note">{filtersOn ? t('coding.filter.empty') : t('coding.empty')}</p>}
       {pageRows.length > 0 && <>
-        <section className="cd-catalogue" aria-label={t('coding.title')}>
+        <section className="cd-catalogue" aria-label={t('coding.title')} ref={listRef} tabIndex={-1}>
           {[pageRows.slice(0, 10), pageRows.slice(10)].filter(column => column.length > 0).map((column, index) => <ul className="cd-rows" key={index}>
             {column.map(task => {
               const status = statusOf(task);

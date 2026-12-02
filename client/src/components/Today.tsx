@@ -270,7 +270,7 @@ export default function Today() {
             return (
               <section key={kind} className="today-section" aria-label={t(SECTION_TITLE[kind])}>
                 <h2 className="today-section__title">{t(SECTION_TITLE[kind])}</h2>
-                <ul className="today-list">
+                <ul role="list" className="today-list">
                   {group.map((item) => (
                     <li key={item.id}>
                       <TodayCard item={item} lessonTitle={structure?.structure[item.topic]?.levels.find(level => level.level === item.level)?.title} isStartHere={item.id === startHereId} showReason={showReason} t={t} />

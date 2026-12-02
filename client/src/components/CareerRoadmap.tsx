@@ -349,7 +349,7 @@ export default function CareerRoadmap() {
               <Text type="supporting" size="xsm" color="secondary">
                 {reachedSenior
                   ? t('careerRoadmap.seniorReached')
-                  : t('careerRoadmap.xpToSenior', { xp: xpToSenior.toLocaleString() })}
+                  : t('careerRoadmap.xpToSenior', { xp: xpToSenior.toLocaleString('en-GB') })}
               </Text>
             </HStack>
           </VStack>

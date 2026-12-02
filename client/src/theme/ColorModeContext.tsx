@@ -29,8 +29,23 @@ const resolveInitial = (): ColorMode => {
 export function ColorModeProvider({ children }: { children: ReactNode }) {
   const [mode, setMode] = useState<ColorMode>(resolveInitial);
 
+  // Until the learner picks a mode, follow the system one, live: nothing is
+  // stored, so a later change of the OS setting (or a scheduled dark mode)
+  // still reaches the page. Only the toggle stores a choice.
   useEffect(() => {
-    writeString(STORAGE_KEY, mode);
+    const stored = readString(STORAGE_KEY);
+    if (stored === 'light' || stored === 'dark') return;
+    const query = window.matchMedia?.('(prefers-color-scheme: dark)');
+    if (!query) return;
+    const follow = (event: MediaQueryListEvent) => {
+      const chosen = readString(STORAGE_KEY);
+      if (chosen !== 'light' && chosen !== 'dark') setMode(event.matches ? 'dark' : 'light');
+    };
+    query.addEventListener?.('change', follow);
+    return () => query.removeEventListener?.('change', follow);
+  }, []);
+
+  useEffect(() => {
     document.documentElement.dataset.colorMode = mode;
     // Astryx reads light/dark from html[data-theme]; keep it in lock-step with
     // the colour mode so the design system recolours correctly.
@@ -40,7 +55,14 @@ export function ColorModeProvider({ children }: { children: ReactNode }) {
   }, [mode]);
 
   const value = useMemo(
-    () => ({ mode, toggle: () => setMode((m) => (m === 'light' ? 'dark' : 'light')) }),
+    () => ({
+      mode,
+      toggle: () => {
+        const next: ColorMode = mode === 'light' ? 'dark' : 'light';
+        writeString(STORAGE_KEY, next);
+        setMode(next);
+      },
+    }),
     [mode],
   );
 

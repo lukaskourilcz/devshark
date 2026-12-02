@@ -41,6 +41,7 @@ export default function UpgradeSheet({ request }: { request: UpgradeRequest }) {
       purpose="info"
       width="min(480px, calc(100vw - 32px))"
       className="ss-upgrade-sheet"
+      aria-label={t('premium.sheet.title')}
     >
       {/* The title alone in the header, which starts at the body's 24px
           rhythm (UpgradeSheet.css). The sentence that frames the list is body

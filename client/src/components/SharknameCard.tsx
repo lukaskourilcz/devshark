@@ -33,6 +33,7 @@ import { InitialsAvatar } from './ui/InitialsAvatar';
 import LeaderboardVisibilitySwitch from './LeaderboardVisibilitySwitch';
 import { useT } from '../i18n/LanguageContext';
 import { ApiError, friendlyError } from '../lib/api';
+import { isImeComposing } from '../lib/ime';
 import {
   getHandle, getIdentity, setHandle as saveHandle, setIdentity as saveIdentity,
   type HandleState, type Identity,
@@ -146,6 +147,8 @@ function SharknameEditor({
   const inputId = useId();
   const noteId = useId();
   const numberId = useId();
+  const errorId = useId();
+  const takenId = useId();
   const input = useRef<HTMLInputElement>(null);
   const current = state.base ?? state.handle ?? '';
   const preview = (base: string) => base === current && state.handle ? state.handle : numberedSharkname(base, state.ordinal);
@@ -208,7 +211,7 @@ function SharknameEditor({
 
   const submit = async () => {
     if (rolling || savingRef.current || unchanged || locked) return;
-    if (!isAllowedSharkBase(clean)) { setError(t('sharkname.invalidBase')); setTaken(null); return; }
+    if (!isAllowedSharkBase(clean)) { setError(t('sharkname.invalidBase')); setTaken(null); input.current?.focus(); return; }
     savingRef.current = true;
     setSaving(true); setError(null); setTaken(null); setSaved(null);
     try {
@@ -248,12 +251,15 @@ function SharknameEditor({
             maxLength={HANDLE_MAX_LENGTH - 1}
             autoComplete="off"
             autoCapitalize="none"
+            autoCorrect="off"
+            enterKeyHint="done"
             spellCheck={false}
             readOnly={rolling || until !== null}
-            aria-describedby={[state.ordinal ? numberId : null, until ? noteId : null].filter(Boolean).join(' ') || undefined}
+            aria-invalid={error || taken ? true : undefined}
+            aria-describedby={[state.ordinal ? numberId : null, until ? noteId : null, error ? errorId : null, taken ? takenId : null].filter(Boolean).join(' ') || undefined}
             placeholder={t('sharkname.placeholder')}
             onChange={(event) => { setDraft(event.target.value); setSaved(null); setTaken(null); setError(null); }}
-            onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); void submit(); } }}
+            onKeyDown={(event) => { if (event.key === 'Enter' && !isImeComposing(event)) { event.preventDefault(); void submit(); } }}
           />
           {state.ordinal && <span id={numberId} className="sn-field__number">{state.ordinal}</span>}
         </div>
@@ -274,10 +280,10 @@ function SharknameEditor({
       {state.ordinal && <p className="fr-note">{t('sharkname.numberStable')}</p>}
       {until && <p id={noteId} className="fr-note">{t('sharkname.cooldown', { date: dateLabel })}</p>}
       {saved && <p className="fr-note fr-note--ok" role="status">{t('sharkname.saved', { name: saved })}</p>}
-      {error && <p className="fr-note fr-note--error" role="alert">{error}</p>}
+      {error && <p id={errorId} className="fr-note fr-note--error" role="alert">{error}</p>}
       {taken && (
         <div className="sn-taken" role="alert">
-          <p className="fr-note fr-note--error">{t('sharkname.taken', { name: taken.name })}</p>
+          <p id={takenId} className="fr-note fr-note--error">{t('sharkname.taken', { name: taken.name })}</p>
           <Button
             variant="secondary"
             onClick={() => { setDraft(taken.suggestion); setTaken(null); input.current?.focus(); }}
@@ -308,7 +314,10 @@ function FriendsSee({
   const photoOn = identity.showPhoto && identity.photo !== null;
   const shownName = useName && identity.realName ? identity.realName : handle;
 
+  // The controls stay enabled while a save runs: disabling the one the
+  // keyboard is on drops its focus. A second change waits for the first.
   const change = async (which: 'name' | 'photo', patch: { showRealName?: boolean; showPhoto?: boolean }) => {
+    if (busy !== null) return;
     const before = identity;
     setBusy(which);
     setError(null);
@@ -329,7 +338,6 @@ function FriendsSee({
         label={t('sharkname.friendsSee')}
         description={t('sharkname.seeHelp')}
         value={useName ? 'name' : 'sharkname'}
-        isDisabled={busy !== null}
         onChange={(value) => void change('name', { showRealName: value === 'name' })}
       >
         {/* The field above shows the sharkname; the option does not repeat it. */}
@@ -345,7 +353,7 @@ function FriendsSee({
         label={t('sharkname.photo')}
         description={identity.photo ? t('sharkname.photoHelp') : t('sharkname.noPhoto')}
         value={photoOn}
-        isDisabled={identity.photo === null || busy !== null}
+        isDisabled={identity.photo === null}
         isLoading={busy === 'photo'}
         onChange={(checked) => void change('photo', { showPhoto: checked })}
       />

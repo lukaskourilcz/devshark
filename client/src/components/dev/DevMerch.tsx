@@ -146,7 +146,7 @@ const cardStyle: CSSProperties = {
   padding: 14,
   border: '1px solid var(--color-border)',
   borderRadius: 'var(--radius-inner)',
-  background: 'var(--color-background-default)',
+  background: 'var(--color-background-body)',
 };
 
 export default function DevMerch() {

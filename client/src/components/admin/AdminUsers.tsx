@@ -29,7 +29,7 @@ export default function AdminUsers() {
     {query.isPending ? <p role="status">{t('admin.users.loading')}</p> : query.isError ? <StatePanel level={2} title={t('admin.unavailable')} body={friendlyError(query.error)}><Button variant="secondary" label={t('admin.retry')} onClick={() => void query.refetch()} /></StatePanel> : <>
       <p className="admin-muted" role="status">{t('admin.users.count', { shown: users.length, total: query.data.total })}</p>
       {query.data.voucherHistoryPartial && <Banner status="warning" title={t('admin.users.partial')} />}
-      {users.length === 0 ? <StatePanel level={2} title={t('admin.users.empty')} body={search ? t('admin.users.noMatch') : t('admin.users.emptyBody')} /> : <div className="admin-table-scroll" role="region" aria-label={t('admin.users.table')} tabIndex={0}><table className="admin-table"><thead><tr>
+      {users.length === 0 ? <StatePanel level={2} title={t('admin.users.empty')} body={search ? t('admin.users.noMatch') : t('admin.users.emptyBody')} /> : <div className="admin-table-scroll" role="region" aria-label={t('admin.users.table')} tabIndex={0}><table className="admin-table"><caption className="ss-sr-only">{t('admin.users.table')}</caption><thead><tr>
         <th scope="col">{t('admin.users.account')}</th><th scope="col">{t('admin.users.premium')}</th><th scope="col">{t('admin.users.lastSignIn')}</th>
       </tr></thead><tbody>{users.map(user => <tr key={user.id}>
         <th scope="row">
@@ -41,7 +41,7 @@ export default function AdminUsers() {
               <div><dt>{t('admin.users.joined')}</dt><dd>{adminDate(user.createdAt)}</dd></div>
               <div><dt>{t('admin.users.signInWith')}</dt><dd>{user.providers.join(', ') || '—'}</dd></div>
               <div><dt>{t('admin.users.id')}</dt><dd className="admin-user-id">{user.id}</dd></div>
-              <div><dt>{t('admin.users.vouchers')}</dt><dd>{user.vouchers.length ? <ul className="admin-user-vouchers">{user.vouchers.map(voucher => <li key={voucher.voucherId}><strong>{voucher.hint}…</strong> {voucher.note}<span className="admin-muted">{t('admin.users.redeemed')}: {adminDate(voucher.redeemedAt)} · {t('admin.users.validUntil')}: {voucher.validUntil ? adminDate(voucher.validUntil) : t('admin.users.noEnd')}{voucher.status !== 'active' ? ' · ' + t('admin.users.revoked') : ''}</span></li>)}</ul> : t('admin.users.noVoucher')}</dd></div>
+              <div><dt>{t('admin.users.vouchers')}</dt><dd>{user.vouchers.length ? <ul role="list" className="admin-user-vouchers">{user.vouchers.map(voucher => <li key={voucher.voucherId}><strong>{voucher.hint}…</strong> {voucher.note}<span className="admin-muted">{t('admin.users.redeemed')}: {adminDate(voucher.redeemedAt)} · {t('admin.users.validUntil')}: {voucher.validUntil ? adminDate(voucher.validUntil) : t('admin.users.noEnd')}{voucher.status !== 'active' ? ' · ' + t('admin.users.revoked') : ''}</span></li>)}</ul> : t('admin.users.noVoucher')}</dd></div>
             </dl>
           </AdminDisclosure>
         </th>

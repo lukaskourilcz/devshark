@@ -266,7 +266,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
 .lp-split { display: flex; flex-direction: column; gap: 16px; }
 @media (min-width: 60rem) {
   .lp-split { display: grid; grid-template-columns: minmax(280px, 5fr) minmax(320px, 7fr); align-items: start; gap: 20px; }
-  .lp-split__brief { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+  .lp-split__brief { position: sticky; top: 16px; max-height: calc(100dvh - 32px); overflow: auto; }
 }
 
 .lp-brief { display: flex; flex-direction: column; gap: 12px; }
@@ -442,7 +442,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
   line-height: 1.55;
 }
 .lp-option:hover { border-color: var(--color-border-strong); }
-.lp-option:focus-within { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
+.lp-option:has(input:focus-visible) { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
 /* Same radio as the profile picker's checkbox: 20px, brand accent. */
 .lp-option input {
   width: 20px;
@@ -451,7 +451,6 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
   min-height: 1rem;
   margin-top: 0.15em;
   flex: none;
-  accent-color: var(--brand-accent);
 }
 .lp-option--chosen { border-color: var(--brand-accent); background: var(--brand-accent-soft); }
 .lp-option--correct { border-color: var(--ss-success); background: var(--ss-success-soft); }
@@ -609,7 +608,6 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
   width: 20px;
   height: 20px;
   margin-top: 2px;
-  accent-color: var(--brand-accent);
   flex: none;
 }
 .lp-toggle:hover { background: var(--color-background-muted); }
@@ -746,7 +744,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
 .lp-evidence__row::-webkit-details-marker { display: none; }
 .lp-disclosure__summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 8px 0; }
 .lp-disclosure__meta { color: var(--color-text-secondary); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
-.lp-disclosure__meta::before { content: '· '; }
+.lp-disclosure__meta::before { content: '· '; content: '· ' / ''; }
 .lp-disclosure__chevron {
   flex: none;
   width: 8px;

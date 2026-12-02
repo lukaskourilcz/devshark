@@ -10,6 +10,7 @@ import { Tooltip } from '@astryxdesign/core/Tooltip';
 import { AlertDialog } from '@astryxdesign/core/AlertDialog';
 import { AppToast } from './ui/AppToast';
 import { ApiError, apiFetch, friendlyError } from '../lib/api';
+import { isImeComposing } from '../lib/ime';
 import {
   fetchChallengeBatch,
   completeChallengeRun,
@@ -794,7 +795,7 @@ function Challenge({ onActiveChange }: { onActiveChange?: (active: boolean) => v
   useEffect(() => {
     if (phase !== 'playing' || !current || dialogOpen) return;
     const handler = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || isImeComposing(e)) return;
       const target = e.target instanceof Element ? e.target : null;
       if (target?.closest('input, textarea, select, button, a, [contenteditable="true"], [role="textbox"], [role="radio"], [role="checkbox"], [role="dialog"], [role="alertdialog"]')) return;
       if (lastResult) {
@@ -938,6 +939,7 @@ function Challenge({ onActiveChange }: { onActiveChange?: (active: boolean) => v
                 </span>
               </Text>
               {/* The big number IS the score — no repeated caption underneath. */}
+              <span style={visuallyHidden}>{t('challenge.score')}:</span>
               <MotionPop>
                 <div style={{ fontSize: 'clamp(3rem, 12vw, 4.5rem)', fontWeight: 800, lineHeight: 1, color: 'var(--brand-accent)' }}>
                   {score}
@@ -959,7 +961,7 @@ function Challenge({ onActiveChange }: { onActiveChange?: (active: boolean) => v
               <section className="sc-missed" aria-labelledby="challenge-missed">
                 <Heading level={2} id="challenge-missed">{t('sharkCards.missedTitle')}</Heading>
                 <Text type="supporting" color="secondary">{t('sharkCards.missedBody')}</Text>
-                <ol className="sc-missed__list">
+                <ol role="list" className="sc-missed__list">
                   {missed.map((one) => (
                     <li key={one.questionId} className="sc-missed__item">
                       <div className="sc-missed__question">{renderQuestion(one.question.question)}</div>

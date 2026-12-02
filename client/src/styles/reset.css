@@ -16,6 +16,12 @@ body {
   padding: 0;
 }
 
+/* Native checkboxes, radios and ranges take the subject accent everywhere. */
+:root { accent-color: var(--brand-accent); }
+
+/* Body copy avoids a lone last word on its own line. */
+p { text-wrap: pretty; }
+
 /* Fieldsets are used for semantics only — never draw the UA's boxed chrome. */
 fieldset {
   border: 0;

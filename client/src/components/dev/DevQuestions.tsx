@@ -321,7 +321,7 @@ export default function DevQuestions() {
           return summarize(a.question).localeCompare(summarize(b.question));
       }
     };
-    return [...filtered].sort((a, b) => cmp(a, b) * dir);
+    return filtered.toSorted((a, b) => cmp(a, b) * dir);
   }, [filtered, sortBy, sortDir]);
 
   // Keep the current page in range as filters change.
@@ -752,14 +752,18 @@ export default function DevQuestions() {
           <Button
             variant="ghost"
             size="sm"
-            label="‹"
+            label="Previous page"
+            isIconOnly
+            icon={<span aria-hidden="true">‹</span>}
             onClick={() => setPage(currentPage - 1)}
             isDisabled={currentPage <= 0}
           />
           <Button
             variant="ghost"
             size="sm"
-            label="›"
+            label="Next page"
+            isIconOnly
+            icon={<span aria-hidden="true">›</span>}
             onClick={() => setPage(currentPage + 1)}
             isDisabled={atLastPage}
           />

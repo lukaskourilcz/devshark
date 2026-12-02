@@ -18,6 +18,15 @@ import { useT } from '../../i18n/LanguageContext';
 import { apiFetch, friendlyError } from '../../lib/api';
 import { Button } from '@astryxdesign/core/Button';
 
+/** What each address field holds, so the browser can fill a saved address. */
+const ADDRESS_AUTOCOMPLETE: Record<string, string> = {
+  name: 'name',
+  line1: 'address-line1',
+  line2: 'address-line2',
+  city: 'address-level2',
+  postal: 'postal-code',
+};
+
 const SIZES = ['S', 'M', 'L', 'XL', 'XXL'] as const;
 
 interface RewardState {
@@ -110,7 +119,8 @@ export function PathRewardClaim({ pathId }: { pathId: string }) {
         value={form[key]}
         maxLength={max}
         required={required}
-        autoComplete={key === 'name' ? 'name' : key === 'postal' ? 'postal-code' : 'off'}
+        name={key}
+        autoComplete={ADDRESS_AUTOCOMPLETE[key]}
         onChange={(event) => setForm((prev) => ({ ...prev, [key]: event.target.value }))}
       />
     </label>

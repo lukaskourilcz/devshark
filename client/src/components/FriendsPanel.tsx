@@ -29,6 +29,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useT } from '../i18n/LanguageContext';
 import { friendlyError } from '../lib/api';
+import { isImeComposing } from '../lib/ime';
 import { CrownBadge } from './ui/Crown';
 import { CountryFlag, countryOptions } from './ui/CountryFlag';
 import { InitialsAvatar } from './ui/InitialsAvatar';
@@ -206,7 +207,7 @@ function HandleCard({
 
   return (
     <section className="fr-card ss-panel" aria-labelledby={`${inputId}-title`}>
-      <h3 id={`${inputId}-title`} className="fr-card__title">{t('friends.handleTitle')}</h3>
+      <h2 id={`${inputId}-title`} className="fr-card__title">{t('friends.handleTitle')}</h2>
       <div className="fr-row fr-row--sharkname">
         <p className="fr-note">
           {state?.handle
@@ -242,17 +243,20 @@ function HandleCard({
             </span>
           </div>
           <p className="fr-note">{t('friends.countryHelp')}</p>
-          <label className="fr-check">
+          {/* The help is the checkbox's description, not part of its name. */}
+          <div className="fr-check">
             <input
+              id={`${inputId}-discoverable`}
               type="checkbox"
               checked={shownDiscoverable}
+              aria-describedby={`${inputId}-discoverable-help`}
               onChange={(event) => save({ discoverable: event.target.checked })}
             />
             <span>
-              {t('friends.discoverable')}
-              <span className="fr-note">{t('friends.discoverableHelp')}</span>
+              <label htmlFor={`${inputId}-discoverable`}>{t('friends.discoverable')}</label>
+              <span id={`${inputId}-discoverable-help`} className="fr-note">{t('friends.discoverableHelp')}</span>
             </span>
-          </label>
+          </div>
         </>
       )}
     </section>
@@ -304,7 +308,7 @@ function FindFriend({ ownHandle, onChanged }: { ownHandle: string; onChanged: ()
 
   return (
     <section className="fr-card ss-panel" aria-labelledby={`${inputId}-title`}>
-      <h3 id={`${inputId}-title`} className="fr-card__title">{t('friends.findTitle')}</h3>
+      <h2 id={`${inputId}-title`} className="fr-card__title">{t('friends.findTitle')}</h2>
       <p className="fr-note">{t('friends.findHelp', { handle: ownHandle })}</p>
       <div className="fr-row">
         <label className="ss-sr-only" htmlFor={inputId}>{t('friends.findTitle')}</label>
@@ -315,7 +319,9 @@ function FindFriend({ ownHandle, onChanged }: { ownHandle: string; onChanged: ()
           maxLength={HANDLE_MAX_LENGTH}
           autoComplete="off"
           autoCapitalize="none"
+          autoCorrect="off"
           spellCheck={false}
+          enterKeyHint="search"
           placeholder={t('friends.findPlaceholder')}
           onChange={(event) => {
             // A lookup still on its way answers a handle the box no longer
@@ -326,7 +332,7 @@ function FindFriend({ ownHandle, onChanged }: { ownHandle: string; onChanged: ()
             setQuery(event.target.value);
             setResult(null);
           }}
-          onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); void look(); } }}
+          onKeyDown={(event) => { if (event.key === 'Enter' && !isImeComposing(event)) { event.preventDefault(); void look(); } }}
         />
         <Button variant="secondary" isDisabled={busy} onClick={() => void look()} label={busy ? t('friends.searching') : t('friends.find')} />
       </div>
@@ -380,8 +386,8 @@ function Requests({ requests, onChanged }: { requests: FriendRequest[]; onChange
 
   return (
     <section className="fr-card ss-panel" aria-labelledby={titleId}>
-      <h3 id={titleId} className="fr-card__title">{t('friends.requestsTitle')}</h3>
-      <ul className="fr-list">
+      <h2 id={titleId} className="fr-card__title">{t('friends.requestsTitle')}</h2>
+      <ul role="list" className="fr-list">
         {incoming.map((one) => (
           <li key={one.handle} className="fr-item">
             <span className="fr-item__handle">
@@ -440,11 +446,11 @@ function FriendList({ friends, hasHandle, onChanged }: { friends: Friend[]; hasH
 
   return (
     <section className="fr-card ss-panel" aria-labelledby={titleId}>
-      <h3 id={titleId} ref={headingRef} tabIndex={-1} className="fr-card__title">{t('friends.listTitle', { n: friends.length })}</h3>
+      <h2 id={titleId} ref={headingRef} tabIndex={-1} className="fr-card__title">{t('friends.listTitle', { n: friends.length })}</h2>
       {friends.length === 0 ? (
         <p className="fr-note">{hasHandle ? t('friends.empty') : t('friends.emptyNoHandle')}</p>
       ) : (
-        <ul className="fr-list">
+        <ul role="list" className="fr-list">
           {friends.map((friend) => (
             <li key={friend.handle} className="fr-friend">
               {/* The name is written beside it, so the avatar is decoration. */}

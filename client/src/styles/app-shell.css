@@ -87,6 +87,9 @@
   transition: color 0.15s ease, background 0.15s ease;
 }
 .ss-navlink:hover { background: var(--color-background-muted); color: var(--color-text-primary); }
+/* Inside the link's box: the nav clips its overflow, so an outer ring loses
+   its top and bottom. */
+.ss-navlink:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: -2px; }
 .ss-navlink[data-active='true'] {
   /* Accent text on the accent's own tint: --brand-accent-on-soft, never the
      plain accent. See client/src/lib/contrast.ts. */
@@ -100,7 +103,7 @@
   position: fixed;
   inset: 0;
   z-index: 1200;
-  background: rgba(10, 16, 24, 0.4);
+  background: color-mix(in srgb, var(--brand-ink) 40%, transparent);
   -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
 }
@@ -595,7 +598,9 @@
 .ss-topic-article summary:focus-visible, .ss-topic-article a:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 4px; }
 .ss-topic-article .topic-practice p { margin-top: 1rem; }
 .ss-topic-cta { display: inline-flex; align-items: center; min-height: var(--ss-control-height); padding: 0 20px; border-radius: 999px; background: var(--brand-accent); color: var(--brand-on-accent); font-size: 1rem; font-weight: 600; text-decoration: none; }
-.ss-topic-cta:hover { background: var(--brand-accent-hover); }
+/* Toward the ink, as SharkCards.css does: --brand-accent-hover is the light
+   accent in dark mode too, which drops the dark label to 3.5:1. */
+.ss-topic-cta:hover { background: color-mix(in srgb, var(--brand-accent) 85%, var(--ss-ink)); }
 .ss-topic-cta:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 3px; }
 
 /* Keep scrollbar geometry stable; only the thumb's paint follows activity. */
@@ -609,6 +614,10 @@
 }
 @supports selector(::-webkit-scrollbar) {
   * { scrollbar-width: auto; scrollbar-color: auto; }
+}
+/* A learner who asks for more contrast always sees the thumb. */
+@media (prefers-contrast: more) {
+  * { --ss-scrollbar-thumb: var(--color-text-primary); }
 }
 @media (forced-colors: active) {
   * { scrollbar-color: auto; }
@@ -656,17 +665,6 @@
   margin: 0;
   font-size: var(--ss-type-meta);
   color: var(--color-text-secondary);
-}
-
-/* Text for screen readers only. */
-.ss-sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 /* The launch price (components/LaunchOffer.tsx): the regular price struck
@@ -799,3 +797,36 @@
 /* Same specificity as the Apple chrome offset; mounted activities reserve
    only their focus inset. Auto margins become zero when content is taller. */
 :root[data-design='apple'] .ss-app-root:has(.ss-question, .ss-focus-page, .cd-workbench:not(.cd-workbench--landing), [data-activity='active']) #main-content { padding-top: var(--ss-focus-inset) !important; }
+
+/* A question's code block scrolls and takes keyboard focus (CodeBlock.tsx). */
+.ss-code-block:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 2px; }
+
+/* Forced colours (Windows contrast themes) drop backgrounds, shadows and
+   author border colours, which is how these controls show "selected" and how
+   progress bars show their fill. Say it with system colours instead.
+   :where() keeps specificity at zero so focus rings still win. */
+@media (forced-colors: active) {
+  :where(.ss-radio-card[data-selected='true'], .ss-topic-pill[aria-pressed='true'], .cd-chip[aria-pressed='true'],
+         .rm-part-pill[data-selected='true'], .de-track-card:is([aria-pressed='true'], [aria-checked='true'])) {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+  }
+  .cd-tab[aria-selected='true'] { border-bottom: 2px solid Highlight; }
+  .ss-typing__ch--current { border-bottom: 2px solid Highlight; }
+  .today-progress__fill, .rm-overview-progress > div, .cd-stage-meter span[data-complete='true'] { background: Highlight !important; forced-color-adjust: none; }
+  .today-progress__track, .rm-overview-progress { outline: 1px solid CanvasText; }
+}
+
+/* Print. On screen the app is one viewport with <main> as the only scroller,
+   which would print the first screenful and nothing else. On paper the page
+   flows, the chrome goes, and the light tokens apply whatever mode is on
+   (dark-mode text tokens are near-white). The Play invite keeps its own
+   one-page rule (DeepEndScreens.css). */
+@media print {
+  :root { color-scheme: light !important; }
+  html, body, #root { max-width: none; overflow: visible; }
+  .ss-app-root { height: auto; max-width: none; overflow: visible; background: none; }
+  #main-content { overflow: visible !important; }
+  :root[data-design='apple'] .ss-app-root #main-content { padding-top: 0 !important; }
+  .ss-header, .ss-brand-footer, .ss-consent, .ss-skip-link, .ss-drawer-backdrop, .ss-drawer-panel { display: none !important; }
+}

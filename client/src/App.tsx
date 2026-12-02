@@ -1,6 +1,6 @@
 import { FDE_SECTION_VISIBLE } from '../../shared/learn-section-ids';
 import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Routes, Route, Link, Navigate, useLocation, useNavigate, useNavigationType, useParams } from 'react-router-dom';
+import { Routes, Route, Link, Navigate, useLocation, useNavigationType, useParams } from 'react-router-dom';
 import { Button } from '@astryxdesign/core/Button';
 import { IconButton as AxIconButton } from '@astryxdesign/core/IconButton';
 import { AppToast } from './components/ui/AppToast';
@@ -293,7 +293,6 @@ function AccountRetry({ retry, busy }: { retry: () => void; busy: boolean }) {
 function App() {
   const location = useLocation();
   const startupGuidePath = useRef(/^\/topics\//.test(location.pathname) ? location.pathname : null);
-  const navigate = useNavigate();
   const { t } = useLanguage();
   const config = useGameConfig();
   const membership = useEntitlement();
@@ -601,7 +600,7 @@ function App() {
 
             {/* Centre slot: primary nav links, perfectly centred between logo
                 and auth widget from 1024px up. Below that, the drawer. */}
-            <nav className="ss-nav-center">
+            <nav className="ss-nav-center" aria-label={t('nav.primary')}>
               {primaryNavItems.map((item) => (
                 <Link
                   key={item.to}
@@ -633,8 +632,8 @@ function App() {
                       size="lg"
                       label={t('nav.leaderboard')}
                       tooltip={t('nav.leaderboard')}
-                      onClick={() => navigate('/leaderboard')}
-                      data-route="/leaderboard"
+                      as={Link}
+                      href="/leaderboard"
                       icon={<TrophyIcon size={20} />}
                     />
                   )}
@@ -643,8 +642,8 @@ function App() {
                     size="lg"
                     label={t(membership.tier === 'premium' ? 'nav.premiumMember' : 'nav.premium')}
                     tooltip={t('nav.premium')}
-                    onClick={() => navigate('/premium')}
-                    data-route="/premium"
+                    as={Link}
+                    href="/premium"
                     icon={<PremiumNavIcon member={membership.tier === 'premium'} />}
                   />
                   <AxIconButton
@@ -652,8 +651,8 @@ function App() {
                     size="lg"
                     label={t('nav.shop')}
                     tooltip={t('nav.shop')}
-                    onClick={() => navigate('/shop')}
-                    data-route="/shop"
+                    as={Link}
+                    href="/shop"
                     icon={<CoinsIcon />}
                   />
                 </span>
@@ -699,6 +698,7 @@ function App() {
               {/* Practice, then You, each under a small label (UX audit
                   shell-public-15). Both always hold links: Learn and Quiz,
                   Career and Premium are shown to everyone. */}
+              <nav className="ss-drawer-nav" aria-label={t('nav.primary')}>
               {[0, 1].map((you) => {
                 const label = t(you ? 'nav.groupYou' : 'nav.groupPractice');
                 return (
@@ -719,6 +719,7 @@ function App() {
                 </div>
                 );
               })}
+              </nav>
               {/* The appearance and sound toggles, pinned to the drawer's
                   bottom: below the nav breakpoint the footer's pair hides,
                   so they are not buried under a long page behind the open

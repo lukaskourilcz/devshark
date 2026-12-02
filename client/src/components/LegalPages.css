@@ -24,8 +24,8 @@
   list-style: none;
 }
 .ss-legal-index summary::-webkit-details-marker { display: none; }
-.ss-legal-index summary::after { content: '+'; font: 700 1.1rem/1 var(--font-family-heading); color: var(--color-text-secondary); }
-.ss-legal-index[open] summary::after { content: '−'; }
+.ss-legal-index summary::after { content: '+'; content: '+' / ''; font: 700 1.1rem/1 var(--font-family-heading); color: var(--color-text-secondary); }
+.ss-legal-index[open] summary::after { content: '−'; content: '−' / ''; }
 .ss-legal-index summary:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 2px; border-radius: var(--radius-inner); }
 .ss-legal-index ol { margin: 0.25rem 0 0; padding-left: 1.5rem; line-height: 1.5; color: var(--color-text-secondary); }
 .ss-legal-index li { break-inside: avoid; }

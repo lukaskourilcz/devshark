@@ -11,9 +11,11 @@ export function installScrollbarActivity() {
   };
   const reveal = (element: Element | null) => {
     clearTimeout(timer);
-    if (active !== element) hide();
-    active = element;
-    active?.setAttribute('data-scroll-active', 'true');
+    if (active !== element) {
+      hide();
+      active = element;
+      active?.setAttribute('data-scroll-active', 'true');
+    }
     if (!dragging) timer = setTimeout(hide, 1100);
   };
   const findScroller = (start: EventTarget | null): Element | null => {
@@ -27,14 +29,17 @@ export function installScrollbarActivity() {
     }
     return null;
   };
-  const move = (event: PointerEvent) => {
+  // Pointer moves and scrolls fire many times a frame; finding the scroller
+  // reads layout, so do it at most once per frame for the latest target.
+  const schedule = (event: Event) => {
     target = event.target;
     if (!frame) frame = requestAnimationFrame(() => {
       frame = 0;
       reveal(findScroller(target));
     });
   };
-  const scroll = (event: Event) => reveal(findScroller(event.target));
+  const move = schedule;
+  const scroll = schedule;
   const key = (event: KeyboardEvent) => {
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) reveal(findScroller(event.target));
   };

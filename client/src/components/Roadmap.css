@@ -340,6 +340,9 @@
 .rm-test-btn:active { transform: translateY(3px) scale(0.98); }
 .rm-unavailable-btn:hover,
 .rm-unavailable-btn:active { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rm-level-btn:is(:hover, :active), .rm-test-btn:is(:hover, :active) { transform: none; }
+}
 
 /* RoadmapTree: gentle re-animate of the path when the track changes. */
 @keyframes rmTrackIn {

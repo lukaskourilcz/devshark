@@ -48,6 +48,7 @@ export const shellEn = {
   'nav.home': '{brand} home',
   'nav.menu': 'Open navigation menu',
   'nav.menuTitle': 'Navigation',
+  'nav.primary': 'Primary',
   'nav.menuError': 'Navigation did not load.',
   'page.onThisPage': 'On this page',
   'page.legalKicker': 'Legal',

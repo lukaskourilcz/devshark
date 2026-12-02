@@ -102,6 +102,8 @@ export function PasswordField({
           autoCorrect="off"
           spellCheck={false}
           required
+          // Tells a password manager the rule its generated password must meet.
+          minLength={autoComplete === 'new-password' ? PASSWORD_MIN_LENGTH : undefined}
           value={value}
           disabled={disabled}
           aria-invalid={error ? true : undefined}

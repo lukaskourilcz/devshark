@@ -193,6 +193,8 @@
 .cd-track-paths { margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--ss-card-line); }
 .cd-rows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--ss-card-line); align-content: start; }
 .cd-catalogue { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+/* Takes focus after paging (CodingSection changePage); not a control. */
+.cd-catalogue:focus { outline: none; }
 .cd-catalogue .cd-row__title { font-size: var(--ss-type-compact); }
 .cd-catalogue .cd-row__meta { font-size: var(--ss-type-label); }
 .cd-pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--color-text-secondary); font-size: var(--ss-type-meta); }
@@ -454,6 +456,9 @@
 
 .cd-editor { border-radius: var(--radius-element); overflow: hidden; border: 1px solid var(--ss-card-edge); }
 .cd-editor:focus-within { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
+/* In the workbench the editor sits flush in a clipping pane: draw the ring
+   inside it, or its sides are cut off. */
+.cd-workbench:not(.cd-workbench--landing) .cd-editor:focus-within { outline-offset: -3px; }
 /* The pane takes focus when "Use the editor here" replaces the
    waiting note, and shows it the way the verdict card does. */
 .cd-pane--editor:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 3px; }
@@ -629,7 +634,7 @@
 /* Keep this after the workbench's compact typography. An editable field
    under 16px makes mobile Safari zoom on focus; desktop keeps its 14px type. */
 @media (max-width: 1023px) and (pointer: coarse) {
-  .cd-pane--editor .cd-editor .cm-editor { font-size: 16px; }
+  .cd-pane--editor .cd-editor .cm-editor { font-size: max(16px, 1rem); }
 }
 
 /* The React preview while a suite runs under another tab: laid out, so focus
@@ -700,7 +705,7 @@
 
 .cd-checklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .cd-checklist label { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 8px 10px; border-radius: var(--radius-inner); border: 1px solid var(--ss-card-line); cursor: pointer; }
-.cd-checklist input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--brand-accent); }
+.cd-checklist input { width: 20px; height: 20px; margin-top: 2px; }
 
 /* verdict */
 .cd-verdict { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: var(--radius-container); border: 1px solid var(--ss-card-line); }
@@ -736,7 +741,7 @@
 .cd-review__explanation { margin: 0; font-size: 0.92rem; line-height: 1.55; }
 .cd-reference { white-space: pre-wrap; line-height: 1.6; margin: 0; font-size: 0.95rem; }
 
-.cd-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.cd-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
 @media (max-width: 720px) {
   .cd-pane { padding: 12px; }
@@ -831,8 +836,8 @@
 .cd-run__options legend { grid-column: 1 / -1; margin-bottom: 2px; padding: 0; font-size: 0.88rem; font-weight: 650; color: var(--color-text-secondary); }
 .cd-run__option { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 44px; padding: 9px 11px; border: 1px solid var(--ss-card-line); border-radius: var(--radius-element); background: var(--color-background-muted); cursor: pointer; line-height: 1.35; }
 .cd-run__option:has(input:checked) { border-color: var(--brand-accent); background: var(--brand-accent-soft); box-shadow: inset 0 0 0 1px var(--brand-accent); }
-.cd-run__option:focus-within { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
-.cd-run__option input { width: 18px; height: 18px; flex: none; margin: 0; accent-color: var(--brand-accent); }
+.cd-run__option:has(input:focus-visible) { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
+.cd-run__option input { width: 18px; height: 18px; flex: none; margin: 0; }
 .cd-run__option small { color: var(--color-text-secondary); font-size: 0.8rem; }
 .cd-run__time { grid-column: 1 / -1; display: grid; gap: 6px; }
 .cd-run__time label { font-size: 0.88rem; font-weight: 650; color: var(--color-text-secondary); }
@@ -899,12 +904,16 @@
   box-shadow: var(--shadow-low);
 }
 .cd-skip-card h3 { margin: 0; font-family: var(--font-family-heading); font-size: 1.05rem; }
+/* Focus lands here when the form opens; it is not a control, so no ring on a
+   programmatic focus, a ring if a keyboard reaches it. */
+.cd-skip-card h3:focus { outline: none; }
+.cd-skip-card h3:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 4px; border-radius: var(--radius-inner); }
 .cd-skip-reasons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .cd-skip-reasons legend { grid-column: 1 / -1; margin-bottom: 2px; padding: 0; font-size: 0.88rem; font-weight: 650; color: var(--color-text-secondary); }
 .cd-skip-reason { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 44px; padding: 9px 11px; border: 1px solid var(--ss-card-line); border-radius: var(--radius-element); background: var(--color-background-muted); cursor: pointer; }
 .cd-skip-reason:has(input:checked) { border-color: var(--brand-accent); background: var(--brand-accent-soft); box-shadow: inset 0 0 0 1px var(--brand-accent); }
-.cd-skip-reason:focus-within { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
-.cd-skip-reason input { width: 18px; height: 18px; flex: none; margin: 0; accent-color: var(--brand-accent); }
+.cd-skip-reason:has(input:focus-visible) { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
+.cd-skip-reason input { width: 18px; height: 18px; flex: none; margin: 0; }
 .cd-skip-reason span { min-width: 0; overflow-wrap: anywhere; font-size: 0.9rem; font-weight: 600; }
 .cd-skip-field { display: flex; flex-direction: column; gap: 6px; }
 .cd-skip-field label { font-size: 0.88rem; font-weight: 650; }
@@ -917,8 +926,8 @@
 /* Approach comparisons: one card per approach, each carrying its own cost. */
 .cd-approaches { display: flex; flex-direction: column; gap: 14px; }
 .cd-approach { border: 1px solid var(--color-border); border-radius: 12px; padding: 12px; }
-.cd-approach h4 { margin: 0 0 8px; font-size: 0.95rem; }
-.cd-approach pre { margin: 0 0 10px; overflow: auto; }
+.cd-approach h3 { margin: 0 0 8px; font-size: 0.95rem; }
+.cd-approach pre { margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .cd-approach dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 0.85rem; }
 .cd-approach dt { font-weight: 650; color: var(--color-text-secondary); }
 .cd-approach dd { margin: 0; }

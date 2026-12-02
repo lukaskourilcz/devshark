@@ -23,8 +23,10 @@ export default function LeaderboardVisibilitySwitch() {
         label={t('leaderboard.name.label')}
         description={t('leaderboard.name.hint')}
         value={setting?.mode ?? 'nickname'}
-        isDisabled={!setting || saving}
+        // Enabled while saving: disabling the focused control drops focus.
+        isDisabled={!setting}
         onChange={(value) => {
+          if (saving) return;
           setMessage(null);
           setMode(value === 'account' ? 'account' : 'nickname', { onError: () => setMessage(t('leaderboard.visibility.saveFailed')) });
         }}
@@ -36,8 +38,8 @@ export default function LeaderboardVisibilitySwitch() {
       </RadioList>
       <div className="lb-photo">
         <Switch label={t('leaderboard.name.photo')} description={t('leaderboard.name.photoHint')}
-          value={setting?.showPhoto === true} isDisabled={!setting || saving}
-          onChange={checked => { setMessage(null); setPhoto(checked, { onError: () => setMessage(t('leaderboard.visibility.saveFailed')) }); }} />
+          value={setting?.showPhoto === true} isDisabled={!setting}
+          onChange={checked => { if (saving) return; setMessage(null); setPhoto(checked, { onError: () => setMessage(t('leaderboard.visibility.saveFailed')) }); }} />
       </div>
       <AppToast open={!!message} message={message} onClose={() => setMessage(null)} severity="error" />
     </div>

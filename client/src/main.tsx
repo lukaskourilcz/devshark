@@ -24,7 +24,7 @@ import { MARKETING_LOADERS } from './lib/marketingTags';
 import { captureReferralFromUrl } from './lib/referral';
 import { installChunkErrorTracking } from './lib/routeRecovery';
 import { capturePublicGuide } from './lib/publicGuideHandoff';
-import { flushQuestXpBeacon } from './lib/xp';
+import { preconnectSupabase } from './lib/supabaseClient';
 
 // Cosmetic scroll feedback can load after the interactive entry.
 const scrollbarReady = import('./lib/scrollbarActivity').then(({ installScrollbarActivity }) => installScrollbarActivity()).catch(() => () => {});
@@ -49,11 +49,6 @@ if (MARKETING_LOADERS.length > 0) void import('./lib/marketing').then(({ install
 // Keep an invite code (`/?ref=<code>`, #228) and take it out of the address
 // bar before the router reads the URL. The server binds it after sign-in.
 captureReferralFromUrl();
-// Flush the debounced XP write when the browser hides the document.
-window.addEventListener('pagehide', flushQuestXpBeacon);
-window.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') flushQuestXpBeacon();
-});
 
 // React Query devtools, dev-only: the dynamic import lives in a DEV-gated branch
 // so it (and the dependency) is dropped from the production bundle entirely.
@@ -67,6 +62,7 @@ capturePublicGuide();
 // A returning learner's plan, asked now rather than once the header and the
 // page have rendered and auth has restored the user (lib/entitlement.ts).
 prefetchStoredAccountPlan();
+preconnectSupabase();
 // The first page's code, asked now: App renders it in a transition after its
 // first commit (lib/routePreload.ts useFirstPageTransition), and the import
 // it then runs is this one.

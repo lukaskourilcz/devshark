@@ -61,7 +61,7 @@ export function CriteriaList({ criteria }: { criteria: CriterionResult[] }) {
   const t = useT();
   if (criteria.length === 0) return null;
   return (
-    <ul className="lp-criteria">
+    <ul role="list" className="lp-criteria">
       {criteria.map((criterion) => (
         <li key={criterion.id} className={`lp-criterion lp-criterion--${criterion.passed ? 'passed' : 'failed'}`}>
           <span className="lp-criterion__mark" aria-hidden="true">
@@ -209,7 +209,7 @@ export function CheckActivity({
               {t('paths.check.questionNumber', { current: index + 1, total: questions.length })} — {question.prompt}
             </legend>
             {question.context && (
-              <pre className="lp-question__context">
+              <pre className="lp-question__context lp-scroll-region" role="region" tabIndex={0} aria-label={t('a11y.codeBlock', { language: question.context.language })}>
                 <code>{question.context.code}</code>
               </pre>
             )}
@@ -540,7 +540,7 @@ export function CodeActivity({
                 {code.skeleton && hintsShown >= ladder.length && (
                   <details>
                     <summary>{t('paths.code.skeleton')}</summary>
-                    <pre className="lp-question__context">
+                    <pre className="lp-question__context lp-scroll-region" role="region" tabIndex={0} aria-label={t('paths.code.skeleton')}>
                       <code>{code.skeleton}</code>
                     </pre>
                   </details>
@@ -551,7 +551,7 @@ export function CodeActivity({
             {code.tests && code.tests.length > 0 && (
               <section className="lp-section">
                 <h3>{t('paths.code.visibleTests')}</h3>
-                <ul className="lp-results">
+                <ul role="list" className="lp-results">
                   {code.tests.map((test, index) => {
                     const outcome = verdict?.results[index];
                     return (
@@ -592,7 +592,7 @@ export function CodeActivity({
             )}
             </section>
             <section role="tabpanel" id={`${tabId}-panel-console`} aria-labelledby={`${tabId}-tab-console`} tabIndex={0} hidden={tab !== 'console'}>
-              <pre className="lp-console">{verdict?.logs.join('\n') || pathCopy['paths.code.submitToSee']}</pre>
+              <pre className="lp-console"><code>{verdict?.logs.join('\n') || pathCopy['paths.code.submitToSee']}</code></pre>
             </section>
           </div>
         </div>
@@ -723,8 +723,9 @@ export function ArtifactActivity({
             const value = values[field.id] ?? '';
             const used = artifactFieldLength(field.kind, value);
             const over = used > field.maxLength;
-            const describedBy = `lp-help-${field.id} lp-count-${field.id}`;
             const failed = result?.criteria.find((one) => one.id === `field:${field.id}` && !one.passed);
+            const describedBy = `lp-help-${field.id} lp-count-${field.id}${failed?.detail ? ` lp-fail-${field.id}` : ''}`;
+            const invalid = over || Boolean(failed) || undefined;
             return (
               <div key={field.id} className="lp-field">
                 <label className="lp-field__label" htmlFor={`lp-field-${field.id}`}>
@@ -738,7 +739,8 @@ export function ArtifactActivity({
                   <textarea
                     id={`lp-field-${field.id}`}
                     aria-describedby={describedBy}
-                    aria-invalid={over || undefined}
+                    aria-invalid={invalid}
+                    aria-required={field.required || undefined}
                     value={value}
                     onChange={(event) => change(field.id, event.target.value)}
                     rows={field.kind === 'list' ? 6 : 10}
@@ -748,7 +750,8 @@ export function ArtifactActivity({
                   <input
                     id={`lp-field-${field.id}`}
                     aria-describedby={describedBy}
-                    aria-invalid={over || undefined}
+                    aria-invalid={invalid}
+                    aria-required={field.required || undefined}
                     type={field.kind === 'url' ? 'url' : 'text'}
                     value={value}
                     onChange={(event) => change(field.id, event.target.value)}
@@ -758,7 +761,7 @@ export function ArtifactActivity({
                 <span id={`lp-count-${field.id}`} className={`lp-field__count${over ? ' lp-field__count--over' : ''}`}>
                   {t('paths.artifact.count', { used, max: field.maxLength })}
                 </span>
-                {failed?.detail && <p className="lp-field__help">{failed.detail}</p>}
+                {failed?.detail && <p id={`lp-fail-${field.id}`} className="lp-field__help">{failed.detail}</p>}
               </div>
             );
           })}

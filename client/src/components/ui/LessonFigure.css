@@ -23,6 +23,19 @@
   font: 600 var(--ss-type-meta) var(--font-family-body);
   cursor: pointer;
 }
+/* The "In words" disclosure is a native <details>: a pill summary with its
+   own chevron in place of the list marker. */
+.ss-figure__toggle { display: inline-flex; align-items: center; gap: 8px; list-style: none; }
+.ss-figure__toggle::-webkit-details-marker { display: none; }
+.ss-figure__toggle::before {
+  content: '';
+  inline-size: 0.45em;
+  block-size: 0.45em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+.ss-figure__text[open] > .ss-figure__toggle::before { transform: rotate(45deg); }
 .ss-figure__toggle:hover, .ss-figure__button:hover:not(:disabled) { background: var(--color-background-muted); }
 .ss-figure__toggle:focus-visible, .ss-figure__button:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 2px; }
 .ss-figure__button:disabled { opacity: 0.5; cursor: default; }

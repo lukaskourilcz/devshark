@@ -60,8 +60,9 @@
 }
 .fr-select:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 2px; }
 
-.fr-check { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 4px 0; cursor: pointer; }
-.fr-check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--brand-accent); flex-shrink: 0; }
+.fr-check { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 4px 0; }
+.fr-check label { cursor: pointer; }
+.fr-check input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
 .fr-check > span { display: flex; flex-direction: column; gap: 2px; font-size: 0.9rem; font-weight: 650; }
 
 .fr-result { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }

@@ -131,7 +131,7 @@ export type XpHold =
 
 /** An ISO time as the learner's own clock shows it ("14:32"). */
 export const clockTime = (iso: string): string =>
-  new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', numberingSystem: 'latn' });
 
 const toastListeners = new Set<(t: XpToast) => void>();
 
@@ -241,20 +241,6 @@ export function awardLearningOutcome(deltaLearningXp: number, signedIn: boolean)
 }
 
 /* ──── account sync ─────────────────────────────────────────────────────── */
-
-/** @deprecated Account XP is server-authoritative; retained for old imports. */
-export async function pushQuestXpToServer(): Promise<void> {
-  await syncXpWithServer();
-}
-
-/**
- * Beacon-style flush for pagehide: fire any queued quest-XP push with
- * `keepalive: true` so a fresh gain isn't lost when the tab closes. No-op
- * if nothing is queued.
- */
-export function flushQuestXpBeacon(): void {
-  // Verified result receipts write account XP before the page can unload.
-}
 
 // On sign-in: pull the authoritative account XP and replace the optimistic
 // browser cache. A legacy account blob (one pre-split total, no

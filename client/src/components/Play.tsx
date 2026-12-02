@@ -52,6 +52,8 @@ import './DeepEndScreens.css';
 import './Play.css';
 import { BookIcon, TargetIcon } from './ui/icons';
 import { capture } from '../lib/analytics';
+import { codeInputHints } from '../lib/inputHints';
+import { isImeComposing } from '../lib/ime';
 import { visuallyHidden } from '../theme/MuiTheme';
 
 const POLL_FALLBACK_MS = 4000;
@@ -299,7 +301,7 @@ export function PlayLanding() {
           <Card padding={4} width="100%">
             <VStack gap={3}>
               <VStack gap={2}>
-                <Kicker>{t('play.hostGame')}</Kicker>
+                <Kicker as="h2">{t('play.hostGame')}</Kicker>
                 <RadioCardGroup className="de-mode-list" value={mode} onChange={(value) => setMode(value as 'ffa' | 'classroom')} label={t('play.gameMode')}>
                   {([
                     ['ffa', <TargetIcon key="ffa" size={20} />, t('play.multiplayerFfa'), t('play.modeFfaBlurb')],
@@ -416,7 +418,7 @@ export function PlayLanding() {
             <div className="ss-raised" style={{ display: 'flex', width: '100%' }}>
             <Card padding={4} width="100%">
               <VStack gap={2}>
-                <Kicker>{t('play.joinWithCode')}</Kicker>
+                <Kicker as="h2">{t('play.joinWithCode')}</Kicker>
                 {/* One frame around the field: the card. The code itself is
                     monospaced and spaced like a ticket stub; the label keeps
                     the body type (UX audit social-account-20). */}
@@ -426,9 +428,11 @@ export function PlayLanding() {
                     value={joinCode}
                     placeholder="ABC123"
                     onChange={(v) => setJoinCode(v.toUpperCase())}
+                    {...codeInputHints}
                     // Enter in the code joins, as it would in a form; the
-                    // join's own ref guard keeps a held key to one join.
-                    onEnter={() => void handleJoin()}
+                    // join's own ref guard keeps a held key to one join. The
+                    // Enter that confirms an IME candidate does not.
+                    onKeyDown={(event) => { if (event.key === 'Enter' && !isImeComposing(event)) void handleJoin(); }}
                   />
                 </div>
                 {/* Join stays secondary beside the page's one primary (Create)
@@ -436,7 +440,7 @@ export function PlayLanding() {
                 <div style={{ display: 'grid' }}>
                   <Button
                     variant={joinCode.trim().length >= MATCH_CODE_LENGTH ? 'primary' : 'secondary'}
-                    label={loading === 'join' ? '…' : `${t('play.join')} →`}
+                    label={`${t('play.join')} →`}
                     isLoading={loading === 'join'}
                     isDisabled={loading !== null}
                     onClick={handleJoin}
@@ -960,31 +964,47 @@ function PlayRoom() {
   );
 }
 
+/** Copy with a result that shows for a moment. One timer: a second press
+ * restarts it, so the first press's timeout cannot cut the new message short. */
+function useCopyStatus(): ['idle' | 'copied' | 'failed', (text: string) => void] {
+  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const timer = useRef(0);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const copy = useCallback((text: string) => {
+    void copyText(text).then((ok) => {
+      window.clearTimeout(timer.current);
+      setStatus(ok ? 'copied' : 'failed');
+      timer.current = window.setTimeout(() => setStatus('idle'), 1600);
+    });
+  }, []);
+  return [status, copy];
+}
+
+/** The copy result for screen readers: a button's own changing label is not
+ * announced, so the words arrive in a status line that is always on the page. */
+function CopyAnnouncement({ status }: { status: 'idle' | 'copied' | 'failed' }) {
+  const t = useT(playEn);
+  return <span className="ss-sr-only" role="status">{status === 'copied' ? t('play.copied') : status === 'failed' ? t('play.copyFailed') : ''}</span>;
+}
+
 const CodeBadge = ({ code }: { code: string }) => {
   const t = useT(playEn);
-  const [copied, setCopied] = useState(false);
-  const [copyFailed, setCopyFailed] = useState(false);
-  const status = copyFailed ? t('play.copyFailed') : copied ? t('play.copied') : t('play.copy');
+  const [copyState, copy] = useCopyStatus();
+  const status = copyState === 'failed' ? t('play.copyFailed') : copyState === 'copied' ? t('play.copied') : t('play.copy');
   return (
+    <>
     <Button
       variant="secondary"
       label={`${code} — ${status}`}
-      onClick={() => {
-        void copyText(code).then((ok) => {
-          setCopied(ok);
-          setCopyFailed(!ok);
-          setTimeout(() => {
-            setCopied(false);
-            setCopyFailed(false);
-          }, 1600);
-        });
-      }}
+      onClick={() => copy(code)}
     >
       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
         <span style={{ fontFamily: 'monospace', letterSpacing: '0.2em', fontWeight: 700 }}>{code}</span>
         <span style={{ fontSize: '0.75rem', opacity: 0.8 }}>{status}</span>
       </span>
     </Button>
+    <CopyAnnouncement status={copyState} />
+    </>
   );
 };
 
@@ -1006,7 +1026,7 @@ function Lobby({
   // The QR's box is held while the code draws, so the share text beside it
   // does not jump; a QR that cannot be drawn leaves the URL and the buttons.
   const [qrUrl, setQrUrl] = useState<string | null>('');
-  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const [copyStatus, copyLink] = useCopyStatus();
   useEffect(() => {
     let active = true;
     void import('qrcode')
@@ -1029,8 +1049,11 @@ function Lobby({
         <HStack gap={1.5} align="center">
           <Heading level={2}>{t('play.lobby')}</Heading>
           {participants.length > 0 && (
-            <span className="play-lobby__count">{participants.length}</span>
+            <span className="play-lobby__count" aria-hidden="true">{participants.length}</span>
           )}
+          {/* The count in words, announced as people join: a host on a screen
+              reader otherwise hears nothing and cannot tell when to start. */}
+          <span className="ss-sr-only" role="status">{t('play.lobbyCount', { n: participants.length })}</span>
         </HStack>
         <Text color="secondary">{isHost ? t('play.shareHost') : t('play.shareGuest')}</Text>
       </div>
@@ -1048,20 +1071,16 @@ function Lobby({
             <Button
               variant="secondary"
               label={copyStatus === 'copied' ? t('play.copied') : copyStatus === 'failed' ? t('play.copyFailed') : t('play.copyLink')}
-              onClick={() => {
-                void copyText(shareUrl).then((ok) => {
-                  setCopyStatus(ok ? 'copied' : 'failed');
-                  setTimeout(() => setCopyStatus('idle'), 1600);
-                });
-              }}
+              onClick={() => copyLink(shareUrl)}
             />
+            <CopyAnnouncement status={copyStatus} />
             <Button variant="ghost" label={t('play.printInvite')} onClick={() => window.print()} />
           </div>
         </div>
       </div>
 
       {participants.length > 0 ? (
-        <ul className="play-lobby__players" aria-label={t('play.players')}>
+        <ul role="list" className="play-lobby__players" aria-label={t('play.players')}>
           {participants.map((p) => (
             <li key={p.user_id} className="play-lobby__player">
               <Avatar name={p.display_name} size="small" />
@@ -1550,7 +1569,7 @@ function Finished({
         <Card padding={5} width="100%">
           <VStack gap={2} align="center">
             <div ref={headingRef} tabIndex={-1}>
-              <Heading level={1} type="display-3" justify="center">
+              <Heading level={2} type="display-3" justify="center">
                 {t('play.hostLeftTitle')}
               </Heading>
             </div>
@@ -1567,7 +1586,7 @@ function Finished({
       <VStack gap={3} align="center">
         <VStack gap={1.5} align="center">
           <div ref={headingRef} tabIndex={-1}>
-            <Heading level={1} type="display-3" justify="center">
+            <Heading level={2} type="display-3" justify="center">
               {t('play.matchComplete')}
             </Heading>
           </div>

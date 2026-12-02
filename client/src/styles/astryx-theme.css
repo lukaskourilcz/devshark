@@ -200,6 +200,13 @@
   --ss-header-border: rgba(var(--ss-ink-rgb), 0.08);
 }
 
+/* Native controls, scrollbars and light-dark() follow the chosen mode even if
+   the inline theme script never ran: the OS preference first, the stored
+   choice (data-theme) once it is applied. */
+:root { color-scheme: light dark; }
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
 /* Error banners put small descriptive text over a red tint. */
 .astryx-banner[data-status='error'] { --color-text-secondary: var(--color-text-primary); }
 
@@ -262,6 +269,7 @@
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-family-heading);
   letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
 /* ───────────────────────── Utility classes ───────────────────────── */
@@ -343,7 +351,7 @@ dialog.astryx-dialog .astryx-layout-footer {
 }
 @media (max-width: 560px) {
   dialog.astryx-dialog:not([data-variant='fullscreen']) {
-    width: calc(100vw - 16px) !important;
+    width: calc(100% - 16px) !important;
     max-width: none !important;
     max-height: calc(100dvh - 16px) !important;
     margin: auto 8px 8px !important;
@@ -445,12 +453,12 @@ dialog.astryx-dialog .astryx-layout-footer {
   mask: var(--ss-wave) repeat-x left center / 24px 6px;
   -webkit-mask: var(--ss-wave) repeat-x left center / 24px 6px;
 }
-.ss-kicker--center { text-align: center; margin-left: auto; margin-right: auto; }
+.ss-kicker--center { text-align: center; margin-inline: auto; }
 .ss-kicker.ss-section-title {
   color: var(--brand-accent-on-soft, var(--brand-accent));
   margin: 0 0 0.5rem;
   font-family: var(--font-family-heading);
-  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-size: clamp(1.75rem, 1.25rem + 1.25vw, 2.25rem);
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.015em;

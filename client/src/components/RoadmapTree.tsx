@@ -69,7 +69,7 @@ export default function RoadmapTree({ structure, track }: { structure: RoadmapSt
           stage, and its topic cards sit on the right, so a stage with one
           topic is one card tall instead of a centred card in an empty row.
           Stages are numbered as drawn: a hidden stage leaves no gap. */}
-      <ol className="rm-map__stages">
+      <ol role="list" className="rm-map__stages">
         {visibleStages.map(({ stage, index, topics }, position) => (
           <li key={stage.title} className="rm-stage">
             <div className="rm-stage__label">

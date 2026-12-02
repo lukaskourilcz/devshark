@@ -18,7 +18,7 @@ import { listAuthEvents } from '../../lib/devApi';
 const formatWhen = (iso: string): string => {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';
-  return d.toLocaleString(undefined, {
+  return d.toLocaleString('en-GB', {
     month: 'short',
     day: 'numeric',
     hour: '2-digit',

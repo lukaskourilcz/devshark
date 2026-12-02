@@ -51,7 +51,9 @@ export function ErrorPanel({ title, body, actions, busy, style, ref }: PanelProp
         }}
       >
         <div style={{ marginBottom: 8 }}>
-          <Heading level={3} justify="center">
+          {/* The error replaces the page, so its title is the page's h1 to a
+              screen reader while keeping the h3 look. */}
+          <Heading level={3} accessibilityLevel={1} justify="center">
             {title}
           </Heading>
         </div>

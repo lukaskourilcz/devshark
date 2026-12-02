@@ -39,7 +39,6 @@ export function LessonFigures({ figures }: { figures: readonly Figure[] }) {
 export function LessonFigureView({ figure }: { figure: Figure }) {
   const t = useT();
   const captionId = useId();
-  const [showText, setShowText] = useState(false);
 
   return (
     <figure className="ss-figure" aria-labelledby={captionId}>
@@ -60,17 +59,10 @@ export function LessonFigureView({ figure }: { figure: Figure }) {
 
       {/* The whole figure in words. Open it and the picture is redundant, which
           is the test of whether it was written properly. */}
-      <div className="ss-figure__text">
-        <button
-          type="button"
-          className="ss-figure__toggle"
-          aria-expanded={showText}
-          onClick={() => setShowText((current) => !current)}
-        >
-          {t('figure.inWords')}
-        </button>
-        {showText && <p className="ss-figure__alt">{figure.alt}</p>}
-      </div>
+      <details className="ss-figure__text">
+        <summary className="ss-figure__toggle">{t('figure.inWords')}</summary>
+        <p className="ss-figure__alt">{figure.alt}</p>
+      </details>
 
       {/* Abbreviation help beside the figure, never injected into its labels. */}
       <TermsBar

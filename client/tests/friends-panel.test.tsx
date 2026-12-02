@@ -327,6 +327,13 @@ describe('a request answered while its re-read is on the way', () => {
 });
 
 describe('the discoverable switch', () => {
+  it('is named by its label and described by its help', async () => {
+    serve();
+    renderPanel();
+    const box = await screen.findByRole('checkbox', { name: 'Let people find me by my sharkname' });
+    expect(box).toHaveAccessibleDescription('When off, nobody new can add you. Existing friends stay.');
+  });
+
   it('shows each new value while it saves, and stores the last one', async () => {
     serve();
     let release!: () => void;

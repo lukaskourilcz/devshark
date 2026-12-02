@@ -62,6 +62,7 @@ export function ReportDialog({ open, onClose, onSubmit }: Props) {
       }}
       purpose="form"
       width="min(560px, 94vw)"
+      aria-label={t('report.title')}
     >
       <DialogHeader
         ref={headerFocus}
