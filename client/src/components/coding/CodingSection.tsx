@@ -607,7 +607,7 @@ function CodingTrackList({ track }: { track: CodingTrack }) {
   useWarmWorkbench();
   const { t } = useLanguage(codingEn);
   const location = useLocation();
-  const catalogue = useRef<HTMLDivElement>(null);
+  const catalogue = useRef<HTMLElement>(null);
   const [params, setParams] = useSearchParams();
   const { isAuthenticated, isLoading: authLoading } = useAuth();
   const progress = useCodingProgress(isAuthenticated);
@@ -739,13 +739,19 @@ function CodingTrackList({ track }: { track: CodingTrack }) {
       {/* One filter row (UX audit coding-16): the search and one select per
           filter, the technique one at every width, and status with Saved for
           a signed-in learner. Under 760px it folds to a 2-column grid. */}
-      <div className="cd-search" ref={catalogue}>
+      <search className="cd-search" ref={catalogue}>
         <label className="cd-visually-hidden" htmlFor={`${track}-search`}>{t('coding.filter.searchLabel')}</label>
         <input
           key={track}
           ref={searchBox}
           id={`${track}-search`}
           type="search"
+          name="q"
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          enterKeyHint="search"
           defaultValue={query}
           placeholder={t('coding.filter.searchPlaceholder')}
           onChange={(event) => setFilter('q', event.target.value || null)}
@@ -802,7 +808,7 @@ function CodingTrackList({ track }: { track: CodingTrack }) {
         {filtersOn && (
           <Button variant="ghost" onClick={() => { if (searchBox.current) searchBox.current.value = ''; setParams(new URLSearchParams(), { replace: true }); }} label={t('coding.filter.reset')} />
         )}
-      </div>
+      </search>
       {isAuthenticated && bookmarks.isError && <p className="cd-note cd-note--error" role="alert">{bookmarks.data ? codingListCopy('coding.saved.stale') : t('coding.saved.loadFailed')} <Button variant="secondary" onClick={() => void bookmarks.refetch()} label={t('coding.retry')} /></p>}
       {/* The total is the header's; the count speaks only once a filter
           narrows the list. The live region stays in place, empty, so the
