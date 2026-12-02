@@ -8,6 +8,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { codingEn } from '../../i18n/translations.codingRoute';
 import { codingListCopy } from '../../i18n/translations.codingLists';
 import { useAuth } from '../../lib/auth';
+import { setPageTitle } from '../../lib/routeHead';
 import { accountEpoch } from '../../lib/accountData';
 import { FadeFinCta, Kicker, SwimCta } from '../landing/LandingKit';
 import { WaterlineProgress } from '../SharkFin';
@@ -958,6 +959,13 @@ function CodingTaskView({ track, taskId }: { track: CodingTrack; taskId: string 
   const keepOnDevice = Boolean(taskId && evolvingStage(taskId));
   const choice = useDraftChoice(task.data?.task.id ?? null, opening, task.data?.draftUpdatedAt, { signedIn: isAuthenticated, keepOnDevice });
   const { base: draftBase, epoch: draftEpoch } = choice;
+
+  // The tab and history entry carry the task's name once it is known; the
+  // shell only knows the track (lib/routeHead.ts).
+  const loadedTitle = task.data?.task.id === taskId ? task.data.task.title : null;
+  useEffect(() => {
+    if (loadedTitle) setPageTitle(`/coding/${track}/${taskId}`, t('title.codingTask', { title: loadedTitle, track: t(`coding.track.${track}` as never) }));
+  }, [loadedTitle, track, taskId, t]);
 
   const visitedTask = useRef<{ id: string; epoch: number } | null>(null);
   useEffect(() => {
