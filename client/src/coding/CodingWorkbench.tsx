@@ -463,7 +463,7 @@ export function CodingWorkbench(props: CodingWorkbenchProps) {
       // its verdict says.
       if (signedIn && fromScratch.current) {
         fromScratch.current = false;
-        await resetCoding({ session }).catch(() => {});
+        try { await resetCoding({ session }); } catch { /* the verdict says what it paid */ }
       }
       let result: CodingVerdictResponse;
       if (isReact) {
