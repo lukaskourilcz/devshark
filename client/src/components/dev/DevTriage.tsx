@@ -44,7 +44,7 @@ const selectStyle: React.CSSProperties = {
   border: '1px solid var(--color-border-strong)',
   background: 'var(--color-background-surface)',
   color: 'var(--color-text-primary)',
-  fontSize: '0.875rem',
+  fontSize: 'var(--ss-type-compact)',
 };
 
 // Mean → colour band for the score badge.
@@ -208,7 +208,7 @@ export default function DevTriage() {
 
   return (
     <div>
-      <p style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', margin: '0 0 12px' }}>
+      <p style={{ fontSize: 'var(--ss-type-compact)', color: 'var(--color-text-secondary)', margin: '0 0 12px' }}>
         Pre-computed triage of the question bank — gates (binary cut) kept separate from the 1–5 scores
         (R relevance · D discrimination · F difficulty-fit · C clarity). Default rule:{' '}
         <code>{triageQuery.data?.meta.keepRule}</code>. Delete permanently removes a question after confirmation.
@@ -259,10 +259,10 @@ export default function DevTriage() {
 
       {/* Bulk action */}
       <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', marginBottom: 16, padding: 8, border: '1px dashed var(--color-border)', borderRadius: 8 }}>
-        <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-secondary)' }}>Bulk:</span>
+        <span style={{ fontSize: 'var(--ss-type-meta)', fontWeight: 600, color: 'var(--color-text-secondary)' }}>Bulk:</span>
         <Button size="sm" variant="destructive" isDisabled={busy || filtered.length === 0} onClick={removeAllShown}
           label={`Delete all ${filtered.length} shown`} />
-        <span style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)' }}>
+        <span style={{ fontSize: 'var(--ss-type-meta)', color: 'var(--color-text-secondary)' }}>
           Applies to the current filter. Permanent — confirmed once.
         </span>
       </div>
@@ -282,13 +282,13 @@ export default function DevTriage() {
             {pageRows.map(({ q, v }) => (
               <TableRow key={q.id}>
                 <TableCell style={{ verticalAlign: 'top' }}>
-                  <div style={{ fontSize: '0.875rem', fontWeight: 600, whiteSpace: 'pre-wrap', wordBreak: 'break-word', color: 'var(--color-text-primary)' }}>
+                  <div style={{ fontSize: 'var(--ss-type-compact)', fontWeight: 600, whiteSpace: 'pre-wrap', wordBreak: 'break-word', color: 'var(--color-text-primary)' }}>
                     {q.question}
                   </div>
                   <div style={{ marginTop: 4, display: 'flex', flexDirection: 'column', gap: 1 }}>
                     {q.options.map((opt, i) => (
                       <div key={i} style={{
-                        fontSize: '0.75rem',
+                        fontSize: 'var(--ss-type-meta)',
                         color: i === q.correctAnswer ? 'var(--ss-success-strong)' : 'var(--color-text-secondary)',
                         fontWeight: i === q.correctAnswer ? 700 : 400,
                         whiteSpace: 'pre-wrap', wordBreak: 'break-word',
@@ -298,24 +298,24 @@ export default function DevTriage() {
                     ))}
                   </div>
                   {v.note && (
-                    <div style={{ fontSize: '0.75rem', marginTop: 4, fontStyle: 'italic', color: 'var(--color-text-secondary)' }}>
+                    <div style={{ fontSize: 'var(--ss-type-meta)', marginTop: 4, fontStyle: 'italic', color: 'var(--color-text-secondary)' }}>
                       “{v.note}”
                     </div>
                   )}
-                  <div style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)', marginTop: 2 }}>{q.id} · diff {v.diff}</div>
+                  <div style={{ fontSize: 'var(--ss-type-meta)', color: 'var(--color-text-secondary)', marginTop: 2 }}>{q.id} · diff {v.diff}</div>
                 </TableCell>
 
-                <TableCell><span style={{ fontSize: '0.75rem', color: 'var(--color-text-primary)' }}>{getCategoryLabel(q.category)}</span></TableCell>
+                <TableCell><span style={{ fontSize: 'var(--ss-type-meta)', color: 'var(--color-text-primary)' }}>{getCategoryLabel(q.category)}</span></TableCell>
 
                 <TableCell style={{ textAlign: 'center' }}>
                   <span title="Mean of the 4 axes" style={{
                     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                    minWidth: 34, height: 24, padding: '0 4px', borderRadius: 8, fontWeight: 700, fontSize: '0.8rem',
+                    minWidth: 34, height: 24, padding: '0 4px', borderRadius: 8, fontWeight: 700, fontSize: 'var(--ss-type-meta)',
                     color: textOnColor(meanColor(v.mean)), backgroundColor: meanColor(v.mean),
                   }}>
                     {v.mean.toFixed(2)}
                   </span>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)', marginTop: 2, fontFamily: 'monospace' }}>
+                  <div style={{ fontSize: 'var(--ss-type-meta)', color: 'var(--color-text-secondary)', marginTop: 2, fontFamily: 'monospace' }}>
                     R{v.rel} D{v.disc} F{v.fit} C{v.clar}
                   </div>
                 </TableCell>
@@ -337,7 +337,7 @@ export default function DevTriage() {
             {pageRows.length === 0 && (
               <TableRow>
                 <TableCell colSpan={5}>
-                  <div style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', textAlign: 'center', padding: '32px 0' }}>
+                  <div style={{ fontSize: 'var(--ss-type-compact)', color: 'var(--color-text-secondary)', textAlign: 'center', padding: '32px 0' }}>
                     No questions match these filters.
                   </div>
                 </TableCell>
@@ -349,7 +349,7 @@ export default function DevTriage() {
 
       {/* Pagination */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 16, padding: '8px 4px', flexWrap: 'wrap' }}>
-        <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.8125rem', color: 'var(--color-text-secondary)' }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 'var(--ss-type-meta)', color: 'var(--color-text-secondary)' }}>
           Rows per page:
           <select
             value={rowsPerPage}
@@ -359,7 +359,7 @@ export default function DevTriage() {
             {ROWS_PER_PAGE_OPTIONS.map((n) => <option key={n} value={n}>{n}</option>)}
           </select>
         </label>
-        <span style={{ fontSize: '0.8125rem', color: 'var(--color-text-secondary)' }}>
+        <span style={{ fontSize: 'var(--ss-type-meta)', color: 'var(--color-text-secondary)' }}>
           {rangeFrom}–{rangeTo} of {filtered.length}
         </span>
         <div style={{ display: 'flex', gap: 4 }}>

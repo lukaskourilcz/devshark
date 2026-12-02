@@ -47,7 +47,7 @@ type ImportanceFilter = 'all' | 'filler' | number;
 const ROWS_PER_PAGE_OPTIONS = [25, 50, 100];
 
 const captionStyle: React.CSSProperties = {
-  fontSize: '0.75rem',
+  fontSize: 'var(--ss-type-meta)',
   color: 'var(--color-text-secondary)',
 };
 
@@ -59,7 +59,7 @@ const selectStyle: React.CSSProperties = {
   color: 'var(--color-text-primary)',
   padding: '0 12px',
   fontFamily: 'inherit',
-  fontSize: '0.9rem',
+  fontSize: 'var(--ss-type-compact)',
 };
 
 // A native <select> dressed to sit alongside the Astryx inputs — replaces
@@ -80,7 +80,7 @@ function SelectField({
   const id = useId();
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 4, ...style }}>
-      {label && <label htmlFor={id} style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--color-text-primary)' }}>{label}</label>}
+      {label && <label htmlFor={id} style={{ fontSize: 'var(--ss-type-meta)', fontWeight: 600, color: 'var(--color-text-primary)' }}>{label}</label>}
       <select id={id} aria-label={label || 'Filter'} value={value} onChange={(e) => onChange(e.target.value)} style={selectStyle}>
         {children}
       </select>
@@ -140,7 +140,7 @@ function ActionButton({ label, onClick, danger }: { label: string; onClick: () =
         border: 'none',
         cursor: 'pointer',
         font: 'inherit',
-        fontSize: '0.8rem',
+        fontSize: 'var(--ss-type-meta)',
         fontWeight: 600,
         padding: '2px 6px',
         borderRadius: 'var(--radius-inner)',
@@ -171,7 +171,7 @@ function Pill({
         alignItems: 'center',
         height: 18,
         padding: '0 6px',
-        fontSize: '0.65rem',
+        fontSize: 'var(--ss-type-label)',
         lineHeight: 1,
         borderRadius: 999,
         border: '1px solid',
@@ -201,7 +201,7 @@ const REVIEW_COLOR: Record<AdminQuestion['review']['reason'], string> = {
 };
 
 function ReviewCell({ review }: { review: AdminQuestion['review'] }) {
-  if (review.reason === 'not-in-scope') return <span style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)' }}>—</span>;
+  if (review.reason === 'not-in-scope') return <span style={{ fontSize: 'var(--ss-type-meta)', color: 'var(--color-text-secondary)' }}>—</span>;
   const scores = review.relevance !== undefined && review.quality !== undefined ? ` · R ${review.relevance}/10 · Q ${review.quality}/5` : '';
   const title = [
     review.active ? 'Served: this exact wording has a current passing review.' : `Not served: ${review.reason}.`,
@@ -211,7 +211,7 @@ function ReviewCell({ review }: { review: AdminQuestion['review'] }) {
   return (
     <span title={title} style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
       <Pill label={review.reason} color={REVIEW_COLOR[review.reason]} />
-      {scores && <span style={{ fontSize: '0.7rem', color: 'var(--color-text-secondary)' }}>{scores.replace(/^ · /, '')}</span>}
+      {scores && <span style={{ fontSize: 'var(--ss-type-label)', color: 'var(--color-text-secondary)' }}>{scores.replace(/^ · /, '')}</span>}
     </span>
   );
 }
@@ -540,7 +540,7 @@ export default function DevQuestions() {
             border: '1px solid #f4b4b4',
           }}
         >
-          <span style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-text-primary)' }}>
+          <span style={{ fontSize: 'var(--ss-type-compact)', fontWeight: 600, color: 'var(--color-text-primary)' }}>
             {selected.size} selected
           </span>
           <Button variant="destructive" size="sm" label={`Delete selected (${selected.size})`} onClick={handleDeleteSelected} />
@@ -614,7 +614,7 @@ export default function DevQuestions() {
                   />
                 </TableCell>
                 <TableCell>
-                  <div style={{ fontSize: '0.875rem', fontWeight: 600, whiteSpace: 'pre-wrap', wordBreak: 'break-word', color: 'var(--color-text-primary)' }}>
+                  <div style={{ fontSize: 'var(--ss-type-compact)', fontWeight: 600, whiteSpace: 'pre-wrap', wordBreak: 'break-word', color: 'var(--color-text-primary)' }}>
                     {q.question}
                   </div>
 
@@ -625,7 +625,7 @@ export default function DevQuestions() {
                         <div
                           key={i}
                           style={{
-                            fontSize: '0.75rem',
+                            fontSize: 'var(--ss-type-meta)',
                             color: correct ? 'var(--ss-success-strong)' : 'var(--color-text-secondary)',
                             fontWeight: correct ? 700 : 400,
                             whiteSpace: 'pre-wrap',
@@ -639,12 +639,12 @@ export default function DevQuestions() {
                   </div>
 
                   {q.introduction && (
-                    <div style={{ fontSize: '0.75rem', marginTop: 6, color: 'var(--color-text-secondary)', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
+                    <div style={{ fontSize: 'var(--ss-type-meta)', marginTop: 6, color: 'var(--color-text-secondary)', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
                       <strong>Info:</strong> {q.introduction}
                     </div>
                   )}
                   {q.explanation && (
-                    <div style={{ fontSize: '0.75rem', marginTop: 4, color: 'var(--color-text-secondary)', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
+                    <div style={{ fontSize: 'var(--ss-type-meta)', marginTop: 4, color: 'var(--color-text-secondary)', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
                       <strong>Hint / explanation:</strong> {q.explanation}
                     </div>
                   )}
@@ -658,7 +658,7 @@ export default function DevQuestions() {
                   </div>
                 </TableCell>
                 <TableCell>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--color-text-primary)' }}>{getCategoryLabel(q.category)}</span>
+                  <span style={{ fontSize: 'var(--ss-type-meta)', color: 'var(--color-text-primary)' }}>{getCategoryLabel(q.category)}</span>
                 </TableCell>
                 <TableCell style={{ textAlign: 'center' }}>{q.difficulty}</TableCell>
                 <TableCell style={{ textAlign: 'center' }}>
@@ -673,7 +673,7 @@ export default function DevQuestions() {
                       padding: '0 4px',
                       borderRadius: 'var(--radius-inner)',
                       fontWeight: 700,
-                      fontSize: '0.8rem',
+                      fontSize: 'var(--ss-type-meta)',
                       color: textOnColor(SCORE_COLOR[importanceBand(q.importance)]),
                       backgroundColor: SCORE_COLOR[importanceBand(q.importance)],
                     }}
@@ -689,7 +689,7 @@ export default function DevQuestions() {
                       title={`${reportCounts[q.id]} report(s) — see the Flags tab`}
                     />
                   ) : (
-                    <span style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)' }}>—</span>
+                    <span style={{ fontSize: 'var(--ss-type-meta)', color: 'var(--color-text-secondary)' }}>—</span>
                   )}
                 </TableCell>
                 <TableCell style={{ textAlign: 'center' }}>
@@ -724,7 +724,7 @@ export default function DevQuestions() {
           justifyContent: 'flex-end',
           gap: 20,
           padding: '8px 4px',
-          fontSize: '0.8rem',
+          fontSize: 'var(--ss-type-meta)',
           color: 'var(--color-text-secondary)',
         }}
       >

@@ -58,7 +58,7 @@ export default function DevLogs() {
         <Button size="sm" variant="ghost" label="Refresh" onClick={reload} />
       </div>
 
-      <p style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', margin: '0 0 16px' }}>
+      <p style={{ fontSize: 'var(--ss-type-compact)', color: 'var(--color-text-secondary)', margin: '0 0 16px' }}>
         Authentication activity (newest first). A user's first-ever sign-in is a registration; later
         sign-ins are logins. Repeat sign-ins within a couple of minutes are de-duplicated.
       </p>
@@ -84,20 +84,20 @@ export default function DevLogs() {
                   )}
                 </TableCell>
                 <TableCell style={{ maxWidth: 320 }}>
-                  <div style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-text-primary)' }}>
+                  <div style={{ fontSize: 'var(--ss-type-compact)', fontWeight: 500, color: 'var(--color-text-primary)' }}>
                     {e.email || '(no email)'}
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)' }}>
+                  <div style={{ fontSize: 'var(--ss-type-meta)', color: 'var(--color-text-secondary)' }}>
                     {e.user_id}
                   </div>
                 </TableCell>
                 <TableCell>
-                  <span style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
+                  <span style={{ fontSize: 'var(--ss-type-compact)', color: 'var(--color-text-secondary)' }}>
                     {e.provider || '—'}
                   </span>
                 </TableCell>
                 <TableCell>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)', whiteSpace: 'nowrap' }}>
+                  <span style={{ fontSize: 'var(--ss-type-meta)', color: 'var(--color-text-secondary)', whiteSpace: 'nowrap' }}>
                     {formatWhen(e.created_at)}
                   </span>
                 </TableCell>
@@ -106,7 +106,7 @@ export default function DevLogs() {
             {events.length === 0 && (
               <TableRow>
                 <TableCell colSpan={4}>
-                  <div style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', textAlign: 'center', padding: '32px 0' }}>
+                  <div style={{ fontSize: 'var(--ss-type-compact)', color: 'var(--color-text-secondary)', textAlign: 'center', padding: '32px 0' }}>
                     No auth events yet. They appear here once people sign in (requires the auth_events
                     table — supabase/supabase-schema-015.sql).
                   </div>

@@ -197,7 +197,7 @@ function Help({ children, summary = 'How this works' }: { children: React.ReactN
 }
 
 export const captionStyle: React.CSSProperties = {
-  fontSize: '0.75rem',
+  fontSize: 'var(--ss-type-meta)',
   color: 'var(--color-text-secondary)',
 };
 
@@ -209,7 +209,7 @@ const selectStyle: React.CSSProperties = {
   color: 'var(--color-text-primary)',
   padding: '0 12px',
   fontFamily: 'inherit',
-  fontSize: '0.9rem',
+  fontSize: 'var(--ss-type-compact)',
 };
 
 // A native <select> dressed to sit alongside the Astryx TextInputs — replaces
@@ -232,7 +232,7 @@ function SelectField({
   const id = useId();
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 4, ...style }}>
-      <label htmlFor={id} style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--color-text-primary)' }}>{label}</label>
+      <label htmlFor={id} style={{ fontSize: 'var(--ss-type-meta)', fontWeight: 600, color: 'var(--color-text-primary)' }}>{label}</label>
       <select id={id} value={value} onChange={(e) => onChange(e.target.value)} style={selectStyle}>
         {children}
       </select>
@@ -525,7 +525,7 @@ export function Section({ title, children, collapsible = false, defaultOpen = fa
           display: 'block',
           margin: 0,
           marginBottom: 12,
-          fontSize: '0.7rem',
+          fontSize: 'var(--ss-type-label)',
           letterSpacing: '0.08em',
           textTransform: 'uppercase',
           color: 'var(--color-text-secondary)',
