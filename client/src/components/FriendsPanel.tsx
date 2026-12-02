@@ -29,6 +29,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useT } from '../i18n/LanguageContext';
 import { friendlyError } from '../lib/api';
+import { isImeComposing } from '../lib/ime';
 import { CrownBadge } from './ui/Crown';
 import { CountryFlag, countryOptions } from './ui/CountryFlag';
 import { InitialsAvatar } from './ui/InitialsAvatar';
@@ -326,7 +327,7 @@ function FindFriend({ ownHandle, onChanged }: { ownHandle: string; onChanged: ()
             setQuery(event.target.value);
             setResult(null);
           }}
-          onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); void look(); } }}
+          onKeyDown={(event) => { if (event.key === 'Enter' && !isImeComposing(event)) { event.preventDefault(); void look(); } }}
         />
         <Button variant="secondary" isDisabled={busy} onClick={() => void look()} label={busy ? t('friends.searching') : t('friends.find')} />
       </div>
