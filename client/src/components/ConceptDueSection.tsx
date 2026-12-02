@@ -56,7 +56,7 @@ export function ConceptDueSection() {
   return (
     <section className="today-section" aria-label={t('today.dueSection')}>
       <h2 className="today-section__title">{t('today.dueSection')}</h2>
-      <ul className="today-list">
+      <ul role="list" className="today-list">
         <li>
           <Link
             to="/quiz?mode=review"

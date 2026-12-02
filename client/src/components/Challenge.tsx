@@ -961,7 +961,7 @@ function Challenge({ onActiveChange }: { onActiveChange?: (active: boolean) => v
               <section className="sc-missed" aria-labelledby="challenge-missed">
                 <Heading level={2} id="challenge-missed">{t('sharkCards.missedTitle')}</Heading>
                 <Text type="supporting" color="secondary">{t('sharkCards.missedBody')}</Text>
-                <ol className="sc-missed__list">
+                <ol role="list" className="sc-missed__list">
                   {missed.map((one) => (
                     <li key={one.questionId} className="sc-missed__item">
                       <div className="sc-missed__question">{renderQuestion(one.question.question)}</div>
