@@ -141,7 +141,7 @@ function TopicCard({
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
         <div aria-hidden style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: color, flexShrink: 0 }} />
-        <div style={{ fontSize: '0.875rem', fontWeight: 700, color: unlocked ? 'var(--color-text-primary)' : 'var(--color-text-secondary)', lineHeight: 1.2 }}>
+        <div style={{ fontSize: 'var(--ss-type-compact)', fontWeight: 700, color: unlocked ? 'var(--color-text-primary)' : 'var(--color-text-secondary)', lineHeight: 1.2 }}>
           {t(categoryLabelKey(family))}
         </div>
         {complete && (
@@ -152,7 +152,7 @@ function TopicCard({
       </div>
 
       {detail && (
-        <div style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)', lineHeight: 1.4, minHeight: 32 }}>
+        <div style={{ fontSize: 'var(--ss-type-meta)', color: 'var(--color-text-secondary)', lineHeight: 1.4, minHeight: 32 }}>
           {detail}
         </div>
       )}
@@ -196,7 +196,7 @@ function PartPill({
   const style: CSSProperties = {
     flex: 1,
     textAlign: 'center',
-    fontSize: '0.75rem',
+    fontSize: 'var(--ss-type-meta)',
     fontWeight: 700,
     lineHeight: 1.4,
     padding: '6px 4px',

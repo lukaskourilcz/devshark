@@ -1400,13 +1400,13 @@ function LevelNode({
               background: passed ? passedFill : isCurrent ? 'var(--brand-accent-soft)' : 'var(--color-background-muted)',
               color: passed ? passedLine : unlocked ? 'var(--color-text-primary)' : 'var(--color-text-disabled)',
               cursor: unlocked ? 'pointer' : 'not-allowed',
-              display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.86rem',
+              display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 'var(--ss-type-compact)',
               boxShadow: isCurrent ? `0 0 0 5px ${accent}1f` : 'none',
               transition: 'transform 0.14s ease, box-shadow 0.2s ease',
               fontFamily: 'inherit',
             }}
           >
-            {passed ? (mastered ? <StarIcon size={20} /> : <CheckIcon />) : unlocked ? displayNum : unavailable ? <span aria-hidden="true" style={{ fontSize: '0.95rem', fontWeight: 800 }}>…</span> : <LockIcon />}
+            {passed ? (mastered ? <StarIcon size={20} /> : <CheckIcon />) : unlocked ? displayNum : unavailable ? <span aria-hidden="true" style={{ fontSize: 'var(--ss-type-body)', fontWeight: 800 }}>…</span> : <LockIcon />}
             {isCurrent && <span className="rm-current-fin" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M3 18 Q 6 6 15 3 Q 17 11 21 18 Z" fill={accent} /></svg></span>}
             {due && <span className="rm-due-marker" aria-hidden="true"><ReviewIcon size={10} /></span>}
             {coding && unlocked && <span className="rm-code-marker" aria-hidden="true"><CodeIcon size={9} /></span>}
@@ -1415,7 +1415,7 @@ function LevelNode({
       </div>
       <div
         style={{
-          fontSize: '0.75rem',
+          fontSize: 'var(--ss-type-meta)',
           fontWeight: isCurrent ? 700 : 500,
           fontStyle: unavailable ? 'italic' : undefined,
           // Secondary, not disabled: the lock glyph says it is locked, and the
@@ -1491,7 +1491,7 @@ function PartTestNode({
       </div>
       <div
         style={{
-          fontSize: '0.75rem',
+          fontSize: 'var(--ss-type-meta)',
           fontWeight: 700,
           color: unlocked ? 'var(--color-text-primary)' : 'var(--color-text-secondary)',
           textAlign: 'center',
@@ -1547,7 +1547,7 @@ function PremiumNode({ shape, label, title, cellW, onClick, t }: {
       </Tooltip>
       <div
         style={{
-          fontSize: '0.75rem',
+          fontSize: 'var(--ss-type-meta)',
           fontWeight: shape === 'test' ? 700 : 500,
           color: 'var(--color-text-secondary)',
           maxWidth: Math.min(cellW - 4, Math.max(72, Math.min(150, cellW - 10))),
