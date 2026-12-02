@@ -799,3 +799,17 @@
 /* Same specificity as the Apple chrome offset; mounted activities reserve
    only their focus inset. Auto margins become zero when content is taller. */
 :root[data-design='apple'] .ss-app-root:has(.ss-question, .ss-focus-page, .cd-workbench:not(.cd-workbench--landing), [data-activity='active']) #main-content { padding-top: var(--ss-focus-inset) !important; }
+
+/* Print. On screen the app is one viewport with <main> as the only scroller,
+   which would print the first screenful and nothing else. On paper the page
+   flows, the chrome goes, and the light tokens apply whatever mode is on
+   (dark-mode text tokens are near-white). The Play invite keeps its own
+   one-page rule (DeepEndScreens.css). */
+@media print {
+  :root { color-scheme: light !important; }
+  html, body, #root { max-width: none; overflow: visible; }
+  .ss-app-root { height: auto; max-width: none; overflow: visible; background: none; }
+  #main-content { overflow: visible !important; }
+  :root[data-design='apple'] .ss-app-root #main-content { padding-top: 0 !important; }
+  .ss-header, .ss-brand-footer, .ss-consent, .ss-skip-link, .ss-drawer-backdrop, .ss-drawer-panel { display: none !important; }
+}
