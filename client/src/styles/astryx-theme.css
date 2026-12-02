@@ -453,7 +453,7 @@ dialog.astryx-dialog .astryx-layout-footer {
   mask: var(--ss-wave) repeat-x left center / 24px 6px;
   -webkit-mask: var(--ss-wave) repeat-x left center / 24px 6px;
 }
-.ss-kicker--center { text-align: center; margin-left: auto; margin-right: auto; }
+.ss-kicker--center { text-align: center; margin-inline: auto; }
 .ss-kicker.ss-section-title {
   color: var(--brand-accent-on-soft, var(--brand-accent));
   margin: 0 0 0.5rem;
