@@ -308,9 +308,11 @@ describe('the setup screen (UX audit U2)', () => {
     expect(groups.map((group) => group.querySelector('[role="radiogroup"]')?.getAttribute('aria-labelledby'))).toEqual(['quiz-count-label', 'quiz-difficulty-label']);
     expect(start).toHaveClass('ss-swim-cta--md');
     expect(document.querySelectorAll('.ss-swim-cta')).toHaveLength(1);
-    // The empty error line takes no space until it has something to say.
+    // The empty error line takes no space until it has something to say, and
+    // stays in the accessibility tree so its first message is announced.
     const css = readFileSync(new URL('../src/components/Quiz.css', import.meta.url), 'utf8');
-    expect(css).toMatch(/\.quiz-setup__error:empty \{ display: none; \}/);
+    expect(css).toMatch(/\.quiz-setup__error:empty \{ position: absolute; width: 1px; height: 1px;[^}]*clip-path: inset\(50%\); \}/);
+    expect(css).not.toMatch(/:empty \{ display: none; \}/);
     expect(css).toMatch(/\.quiz-setup__panel \{[^}]*grid-template-columns: minmax\(0, 1.35fr\) minmax\(0, 1fr\)/);
   });
 });

@@ -84,7 +84,9 @@
   .quiz-setup__panel { grid-template-columns: 1fr; gap: 0; }
 }
 .quiz-setup__error { font-size: var(--ss-type-meta); font-weight: 600; color: var(--ss-error); }
-.quiz-setup__error:empty { display: none; }
+/* Empty, these live regions take no room but stay in the accessibility tree:
+   one that was display:none is not read when its words arrive. */
+.quiz-setup__error:empty { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
 .quiz-setup__settings { display: flex; flex-direction: column; gap: 0; }
 .quiz-setup__group { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .quiz-setup__topics, .quiz-setup__settings > .quiz-setup__group { padding-block: 20px; border-bottom: 1px solid var(--ss-card-line); }
@@ -135,7 +137,7 @@
 .quiz-run .ss-question-header__exit { grid-column: 3; grid-row: 1; }
 .quiz-run-status { display: flex; justify-content: space-between; flex-wrap: wrap; width: 100%; gap: 6px 12px; font-size: var(--ss-type-meta); color: var(--color-text-secondary); }
 .quiz-expiry-note { margin: 0; padding: 12px 16px; border: 1px solid var(--color-border); border-radius: var(--radius-element); font-size: var(--ss-type-compact); }
-.quiz-expiry-note:empty { display: none; }
+.quiz-expiry-note:empty { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
 
 .quiz-review-header { scroll-margin-top: 6rem; }
 .quiz-review-header:focus { outline: none; }
@@ -149,7 +151,7 @@
 .quiz-loading { flex: 1; min-height: 240px; }
 
 .quiz-save-status { margin: 0; font-size: var(--ss-type-compact); color: var(--color-text-secondary); }
-.quiz-save-status:empty { display: none; }
+.quiz-save-status:empty { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
 
 .quiz-question-nav__trigger { min-height: 44px; padding-inline: 4px; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
 .quiz-question-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(48px, 1fr)); gap: 6px; padding: 12px; max-height: 65dvh; overflow-y: auto; }
