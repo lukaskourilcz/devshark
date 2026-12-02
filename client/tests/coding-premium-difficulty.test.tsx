@@ -186,7 +186,9 @@ describe('a track page before the plan is known', () => {
     const row = within(easy).getByText(premiumTask().title).closest('li')!;
     expect(within(row).getByText('Premium')).toBeInTheDocument();
     const premiumRow = row.querySelector<HTMLButtonElement>('button.cd-row--premium')!;
-    expect(premiumRow).toHaveAttribute('aria-disabled', 'true');
+    // It opens the upgrade sheet, so it is not announced as unavailable.
+    expect(premiumRow).not.toHaveAttribute('aria-disabled');
+    expect(premiumRow).toHaveAttribute('aria-haspopup', 'dialog');
     fireEvent.click(premiumRow);
     expect(sheet.open).toHaveBeenCalled();
   });

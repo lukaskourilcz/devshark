@@ -262,10 +262,12 @@ const TaskRow = memo(function TaskRow({ task, status, premium = 'open', saved, o
   return (
     <li className="cd-row-item">
       {status === 'premium'
-        // Focusable and announced as unavailable; activating it explains why.
-        ? <button type="button" className="cd-row cd-row--premium" aria-disabled="true" onClick={() => askForPremium(task.id)}>{inner}</button>
+        // Both of these do something when pressed (the upgrade sheet, the
+        // lock's reason), so neither says "unavailable": the row's own
+        // "Premium" or "Locked" words carry the state.
+        ? <button type="button" className="cd-row cd-row--premium" data-gated="premium" aria-haspopup="dialog" onClick={() => askForPremium(task.id)}>{inner}</button>
         : locked
-          ? <button type="button" className="cd-row" aria-disabled="true" aria-describedby={reason ? lockId : undefined} aria-expanded={reason ? lockExpanded : undefined} onClick={() => setLockExpanded(open => !open)}>{inner}</button>
+          ? <button type="button" className="cd-row" data-gated="locked" aria-describedby={reason ? lockId : undefined} aria-expanded={reason ? lockExpanded : undefined} onClick={() => setLockExpanded(open => !open)}>{inner}</button>
           : <Link className="cd-row" to={`/coding/${task.track}/${task.id}`} state={returnTo ? { codingReturnTo: returnTo } : undefined}>{inner}</Link>}
       {save}
       {locked && reason && <p id={lockId} className={lockExpanded ? 'cd-row-item__reason' : 'cd-visually-hidden'} role={lockExpanded ? 'status' : undefined}>{reason}</p>}
