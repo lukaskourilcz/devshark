@@ -1569,7 +1569,7 @@ export function CodingWorkbench(props: CodingWorkbenchProps) {
               )}
               {!online && <p className="cd-note cd-note--warn" role="status">{t('coding.offline')}</p>}
               {draftTooLarge && <p className="cd-note cd-note--warn" role="status">{t('coding.draft.tooLarge')}</p>}
-              {formatError && <p className="cd-note cd-note--error" role="status">{formatError}</p>}
+              {formatError && <p className="cd-note cd-note--error" role="alert">{formatError}</p>}
               {submitError && !puzzleMode && <p className="cd-note cd-note--error" role="alert">{submitError}</p>}
               {!puzzleMode && refreshAction}
             </div>
