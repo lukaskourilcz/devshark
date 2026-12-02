@@ -345,8 +345,10 @@ function productMetadata(env: Record<string, string>): Plugin {
           + [...styles].filter(fresh).map((file) => `<link rel="preload" as="style" crossorigin href="/${file}" data-route-preload />`).join('');
       };
       const withRoute = (html: string, route: string) => html.replace('</head>', `${routePreloads(route)}</head>`);
+      // Not the Coding pages: on a phone they show a notice instead of the
+      // lists and the workbench, and a preload in the HTML would download
+      // that code anyway (tests/browser/coding-pages.spec.ts).
       const ROUTE_OF_PAGE: readonly (readonly [RegExp, string])[] = [
-        [/^\/coding(?:\/|$)/, '/src/components/coding/CodingSection.tsx'],
         [/^\/learn\/[^/]+$/, '/src/components/Roadmap.tsx'],
         [/^\/premium$/, '/src/components/PremiumPage.tsx'],
       ];
