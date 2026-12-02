@@ -33,6 +33,7 @@ import { useAuth } from '../lib/auth';
 import { accountEpoch } from '../lib/accountData';
 import { openSignIn } from '../lib/signInDialog';
 import { entitlementKeys } from '../lib/entitlement';
+import { codeInputHints } from '../lib/inputHints';
 import {
   forgetVoucherPrefill,
   readVoucherPrefill,
@@ -243,6 +244,7 @@ export default function PremiumVoucher({ billingClosed, inline = false }: { bill
                   }}
                   status={fieldMessage ? { type: 'error', message: fieldMessage } : undefined}
                   htmlName="voucher"
+                  {...codeInputHints}
                   isRequired
                 />
               </div>
