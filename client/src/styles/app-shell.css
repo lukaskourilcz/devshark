@@ -87,6 +87,9 @@
   transition: color 0.15s ease, background 0.15s ease;
 }
 .ss-navlink:hover { background: var(--color-background-muted); color: var(--color-text-primary); }
+/* Inside the link's box: the nav clips its overflow, so an outer ring loses
+   its top and bottom. */
+.ss-navlink:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: -2px; }
 .ss-navlink[data-active='true'] {
   /* Accent text on the accent's own tint: --brand-accent-on-soft, never the
      plain accent. See client/src/lib/contrast.ts. */
