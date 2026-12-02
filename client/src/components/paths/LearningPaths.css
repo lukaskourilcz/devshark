@@ -266,7 +266,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
 .lp-split { display: flex; flex-direction: column; gap: 16px; }
 @media (min-width: 60rem) {
   .lp-split { display: grid; grid-template-columns: minmax(280px, 5fr) minmax(320px, 7fr); align-items: start; gap: 20px; }
-  .lp-split__brief { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+  .lp-split__brief { position: sticky; top: 16px; max-height: calc(100dvh - 32px); overflow: auto; }
 }
 
 .lp-brief { display: flex; flex-direction: column; gap: 12px; }
