@@ -399,6 +399,9 @@ function LegalDocument({ title, lead, sections }: { title: CopyKey; lead: CopyKe
     let id: string;
     try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
     document.getElementById(id)?.scrollIntoView({ block: 'start' });
+    // Focus follows the scroll, as the in-page index does: otherwise the next
+    // Tab starts from the top of the policy and scrolls the reader away.
+    document.getElementById(`${id}-title`)?.focus({ preventScroll: true });
   }, [hash]);
 
   const render = (block: Block, index: number): ReactNode => {
