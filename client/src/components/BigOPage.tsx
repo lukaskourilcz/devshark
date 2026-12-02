@@ -1,4 +1,3 @@
-import { useNavigate } from 'react-router-dom';
 import { SwimCta } from './landing/LandingKit';
 import { useLanguage } from '../i18n/LanguageContext';
 import { LearnPageHeader } from './learn/LearnPageHeader';
@@ -14,7 +13,6 @@ const curves = [
 
 export default function BigOPage() {
   const { t } = useLanguage();
-  const navigate = useNavigate();
   // The Learn page header (UX audit learn-15); the route shell sets the 800px
   // column.
   return <article className="de-page bo-page">
@@ -53,7 +51,7 @@ export default function BigOPage() {
         1 itself rather than the page that lists it. */}
     <section className="bo-next" aria-labelledby="bo-next-title">
       <h2 id="bo-next-title">{t('bigO.freeLessons')}</h2>
-      <SwimCta label={t('bigO.startLesson')} onClick={() => navigate('/learn/big-o?lesson=1')} />
+      <SwimCta label={t('bigO.startLesson')} href="/learn/big-o?lesson=1" />
     </section>
   </article>;
 }
