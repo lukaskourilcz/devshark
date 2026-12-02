@@ -442,7 +442,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
   line-height: 1.55;
 }
 .lp-option:hover { border-color: var(--color-border-strong); }
-.lp-option:focus-within { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
+.lp-option:has(input:focus-visible) { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
 /* Same radio as the profile picker's checkbox: 20px, brand accent. */
 .lp-option input {
   width: 20px;
