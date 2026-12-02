@@ -59,13 +59,12 @@ BEGIN
   SELECT SUM(xp) INTO v_ledger FROM public.user_xp_days WHERE user_id = v_user;
   ASSERT v_ledger = 59, format('a Challenge run counts once: expected 59, got %s', v_ledger);
 
-  -- A coding challenge: the first pass's 20, not the failed run, the replay
-  -- or the later pass.
+  -- A coding challenge: the first pass's 20, not the failed run or the replay.
+  -- (A later pass pays again since 090; 104 covers that.)
   PERFORM public.record_coding_verdict(v_user, 'monthledgercode01', 'js-double-numbers', 'javascript', 'failed', TRUE, 20);
   v_result := public.record_coding_verdict(v_user, 'monthledgercode02', 'js-double-numbers', 'javascript', 'passed', TRUE, 20);
   ASSERT (v_result ->> 'xpAwarded')::BOOLEAN, format('the first pass pays: %s', v_result);
   PERFORM public.record_coding_verdict(v_user, 'monthledgercode02', 'js-double-numbers', 'javascript', 'passed', TRUE, 20);
-  PERFORM public.record_coding_verdict(v_user, 'monthledgercode03', 'js-double-numbers', 'javascript', 'passed', TRUE, 20);
   SELECT SUM(xp) INTO v_ledger FROM public.user_xp_days WHERE user_id = v_user;
   ASSERT v_ledger = 79, format('a coding first pass counts once: expected 79, got %s', v_ledger);
 
