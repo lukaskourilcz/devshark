@@ -255,6 +255,7 @@ export default function SignInDialog({ request }: { request: SignInRequest }) {
       width="min(440px, calc(100vw - 32px))"
       maxHeight="calc(100dvh - 32px)"
       className="ss-sign-in-dialog"
+      aria-label={title}
     >
       <DialogHeader title={title} subtitle={subtitle} onOpenChange={(open) => { if (!open) closeSignIn(); }} />
       <div className="ss-auth ss-auth--dialog" aria-busy={busy === 'submit' || undefined}>
