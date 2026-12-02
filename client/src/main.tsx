@@ -25,6 +25,7 @@ import { captureReferralFromUrl } from './lib/referral';
 import { installChunkErrorTracking } from './lib/routeRecovery';
 import { capturePublicGuide } from './lib/publicGuideHandoff';
 import { flushQuestXpBeacon } from './lib/xp';
+import { preconnectSupabase } from './lib/supabaseClient';
 
 // Cosmetic scroll feedback can load after the interactive entry.
 const scrollbarReady = import('./lib/scrollbarActivity').then(({ installScrollbarActivity }) => installScrollbarActivity()).catch(() => () => {});
@@ -67,6 +68,7 @@ capturePublicGuide();
 // A returning learner's plan, asked now rather than once the header and the
 // page have rendered and auth has restored the user (lib/entitlement.ts).
 prefetchStoredAccountPlan();
+preconnectSupabase();
 // The first page's code, asked now: App renders it in a transition after its
 // first commit (lib/routePreload.ts useFirstPageTransition), and the import
 // it then runs is this one.

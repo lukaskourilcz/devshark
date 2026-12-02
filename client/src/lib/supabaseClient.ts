@@ -196,6 +196,25 @@ export function mayHaveSession(): boolean {
 }
 
 /**
+ * Open the connection to Supabase early for a visitor who may be signed in:
+ * restoring the session talks to it as soon as supabase-js arrives, and the
+ * TLS handshake can happen while that download is still running. Signed-out
+ * visitors get no hint, so they open no connection they will not use.
+ */
+export function preconnectSupabase(): void {
+  if (!supabaseUrl || typeof document === 'undefined' || !mayHaveSession()) return;
+  try {
+    const link = document.createElement('link');
+    link.rel = 'preconnect';
+    link.href = new URL(supabaseUrl).origin;
+    link.crossOrigin = 'anonymous';
+    document.head.append(link);
+  } catch {
+    /* A malformed URL: the client reports that itself. */
+  }
+}
+
+/**
  * The client, importing supabase-js on first use. Resolves null in a build
  * without credentials. Rejects when the download fails. The next call imports
  * again, but a browser that remembers failed module fetches (Chromium up to
