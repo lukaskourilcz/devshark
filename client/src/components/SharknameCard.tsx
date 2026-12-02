@@ -33,6 +33,7 @@ import { InitialsAvatar } from './ui/InitialsAvatar';
 import LeaderboardVisibilitySwitch from './LeaderboardVisibilitySwitch';
 import { useT } from '../i18n/LanguageContext';
 import { ApiError, friendlyError } from '../lib/api';
+import { isImeComposing } from '../lib/ime';
 import {
   getHandle, getIdentity, setHandle as saveHandle, setIdentity as saveIdentity,
   type HandleState, type Identity,
@@ -253,7 +254,7 @@ function SharknameEditor({
             aria-describedby={[state.ordinal ? numberId : null, until ? noteId : null].filter(Boolean).join(' ') || undefined}
             placeholder={t('sharkname.placeholder')}
             onChange={(event) => { setDraft(event.target.value); setSaved(null); setTaken(null); setError(null); }}
-            onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); void submit(); } }}
+            onKeyDown={(event) => { if (event.key === 'Enter' && !isImeComposing(event)) { event.preventDefault(); void submit(); } }}
           />
           {state.ordinal && <span id={numberId} className="sn-field__number">{state.ordinal}</span>}
         </div>
