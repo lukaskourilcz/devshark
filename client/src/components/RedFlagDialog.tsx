@@ -68,6 +68,7 @@ export function RedFlagDialog({ open, onClose, onSubmit }: Props) {
       }}
       purpose="form"
       width="min(520px, 94vw)"
+      aria-label={t('flag.title')}
     >
       <DialogHeader
         ref={headerFocus}
