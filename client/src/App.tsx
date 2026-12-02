@@ -600,7 +600,7 @@ function App() {
 
             {/* Centre slot: primary nav links, perfectly centred between logo
                 and auth widget from 1024px up. Below that, the drawer. */}
-            <nav className="ss-nav-center">
+            <nav className="ss-nav-center" aria-label={t('nav.primary')}>
               {primaryNavItems.map((item) => (
                 <Link
                   key={item.to}
