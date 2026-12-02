@@ -166,7 +166,7 @@ const APP_POLICY = {
   'object-src': ["'none'"],
   // Stripe.js for checkout (client/src/lib/stripeCheckoutForm.ts), and each
   // inline script of client/index.html by its hash.
-  'script-src': ["'self'", 'https://js.stripe.com', 'https://*.js.stripe.com', 'https://checkout.stripe.com', ...bootstrapHashes],
+  'script-src': ["'self'", 'https://js.stripe.com', 'https://*.js.stripe.com', 'https://checkout.stripe.com', "'report-sample'", ...bootstrapHashes],
   'style-src': ["'self'", "'unsafe-inline'"],
   'font-src': ["'self'"],
   // Google profile photos (the only avatar host lib/public-identity.ts and
