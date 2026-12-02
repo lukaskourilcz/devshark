@@ -24,7 +24,9 @@ import { MARKETING_LOADERS } from './lib/marketingTags';
 import { captureReferralFromUrl } from './lib/referral';
 import { installChunkErrorTracking } from './lib/routeRecovery';
 import { capturePublicGuide } from './lib/publicGuideHandoff';
-import { preconnectSupabase } from './lib/supabaseClient';
+import { freshStoredAccessToken, preconnectSupabase, storedSessionUserId } from './lib/supabaseClient';
+import { walletQuery } from './lib/rewards';
+import { syncProgressWithServer } from './lib/roadmap';
 
 // Cosmetic scroll feedback can load after the interactive entry.
 const scrollbarReady = import('./lib/scrollbarActivity').then(({ installScrollbarActivity }) => installScrollbarActivity()).catch(() => () => {});
@@ -62,6 +64,15 @@ capturePublicGuide();
 // A returning learner's plan, asked now rather than once the header and the
 // page have rendered and auth has restored the user (lib/entitlement.ts).
 prefetchStoredAccountPlan();
+// The same early start for the two other reads every signed-in page makes
+// once auth has restored the user: the wallet (the header's crown) and the
+// account's progress. Both waited behind the supabase-js download; with a
+// fresh stored token they leave now, under the key and the dedupe their
+// later callers use (App.tsx), so nothing is asked twice.
+if (storedSessionUserId() && freshStoredAccessToken()) {
+  void queryClient.prefetchQuery({ ...walletQuery, retry: false });
+  syncProgressWithServer().catch(() => {});
+}
 preconnectSupabase();
 // The first page's code, asked now: App renders it in a transition after its
 // first commit (lib/routePreload.ts useFirstPageTransition), and the import
