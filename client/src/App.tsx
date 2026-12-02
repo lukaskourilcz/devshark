@@ -1,6 +1,6 @@
 import { FDE_SECTION_VISIBLE } from '../../shared/learn-section-ids';
 import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Routes, Route, Link, Navigate, useLocation, useNavigate, useNavigationType, useParams } from 'react-router-dom';
+import { Routes, Route, Link, Navigate, useLocation, useNavigationType, useParams } from 'react-router-dom';
 import { Button } from '@astryxdesign/core/Button';
 import { IconButton as AxIconButton } from '@astryxdesign/core/IconButton';
 import { AppToast } from './components/ui/AppToast';
@@ -293,7 +293,6 @@ function AccountRetry({ retry, busy }: { retry: () => void; busy: boolean }) {
 function App() {
   const location = useLocation();
   const startupGuidePath = useRef(/^\/topics\//.test(location.pathname) ? location.pathname : null);
-  const navigate = useNavigate();
   const { t } = useLanguage();
   const config = useGameConfig();
   const membership = useEntitlement();
@@ -633,8 +632,8 @@ function App() {
                       size="lg"
                       label={t('nav.leaderboard')}
                       tooltip={t('nav.leaderboard')}
-                      onClick={() => navigate('/leaderboard')}
-                      data-route="/leaderboard"
+                      as={Link}
+                      href="/leaderboard"
                       icon={<TrophyIcon size={20} />}
                     />
                   )}
@@ -643,8 +642,8 @@ function App() {
                     size="lg"
                     label={t(membership.tier === 'premium' ? 'nav.premiumMember' : 'nav.premium')}
                     tooltip={t('nav.premium')}
-                    onClick={() => navigate('/premium')}
-                    data-route="/premium"
+                    as={Link}
+                    href="/premium"
                     icon={<PremiumNavIcon member={membership.tier === 'premium'} />}
                   />
                   <AxIconButton
@@ -652,8 +651,8 @@ function App() {
                     size="lg"
                     label={t('nav.shop')}
                     tooltip={t('nav.shop')}
-                    onClick={() => navigate('/shop')}
-                    data-route="/shop"
+                    as={Link}
+                    href="/shop"
                     icon={<CoinsIcon />}
                   />
                 </span>
