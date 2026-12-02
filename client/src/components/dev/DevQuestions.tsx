@@ -752,14 +752,18 @@ export default function DevQuestions() {
           <Button
             variant="ghost"
             size="sm"
-            label="‹"
+            label="Previous page"
+            isIconOnly
+            icon={<span aria-hidden="true">‹</span>}
             onClick={() => setPage(currentPage - 1)}
             isDisabled={currentPage <= 0}
           />
           <Button
             variant="ghost"
             size="sm"
-            label="›"
+            label="Next page"
+            isIconOnly
+            icon={<span aria-hidden="true">›</span>}
             onClick={() => setPage(currentPage + 1)}
             isDisabled={atLastPage}
           />
