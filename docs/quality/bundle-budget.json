@@ -1,9 +1,9 @@
 {
-  "initialGzipBytes": 216450,
+  "initialGzipBytes": 216000,
   "baselineGzipBytes": 224479,
   "scope": "The initial requests of index.html (entry script, modulepreload links, stylesheets), gzipped, from a production-shaped devShark build. Excludes lazy routes, the coding sandbox and fonts.",
   "recorded": "2026-12-02",
-  "lastChange": "2 December 2026: about +380 gzip bytes. The Modern Web Guidance audit (PR #710) put work in the entry that has to run before any route: the mobile menu makes the page behind it inert, the colour mode follows the system scheme until the learner picks one, a returning learner preconnects to Supabase, the primary nav is labelled, and the base CSS declares color-scheme, accent-color and text-wrap.",
+  "lastChange": "2 December 2026: the Modern Web Guidance audit (PR #710) added about 700 gzip bytes of entry-level work (inert page behind the mobile menu, colour mode following the system, Supabase preconnect, print and forced-colours CSS, toast hold) and took back about 1,500 by building for ES2022 instead of ES2020: the app already needs a 2023 runtime (toSorted, AbortSignal.timeout). The budget stays at 216,000.",
   "measuredBuild": {
     "outDir": "dist-budget",
     "note": "Production sets these build-time variables, and client code depends on them. The check builds with these placeholders, in its own output directory, so the number matches what devshark.app serves; while the Supabase client was created eagerly, a build without the Supabase pair left out about 55 kB gzipped that production served. None is a credential: each is derived from a fixed seed and has the real value's length and alphabet, so it compresses like the real one. CI's main build reads the Supabase pair from here too, so tests/browser/lazy-auth.spec.ts runs against a build that signs in the way production does.",
