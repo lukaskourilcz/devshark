@@ -58,7 +58,10 @@
 .cd-track-directory { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--ss-card-line); }
 .cd-track-entry { display: flex; gap: 14px; padding: 24px 18px; color: inherit; text-decoration: none; min-width: 0; }
 .cd-track-entry + .cd-track-entry { border-left: 1px solid var(--ss-card-line); }
-.cd-track-entry__body { flex: 1; min-width: 0; display: grid; gap: 12px; }
+/* Rows pack at the top: a card with a shorter blurb is as tall as its
+   neighbours, and stretching spread that slack between its rows, so its
+   count and waterline sat lower than theirs. */
+.cd-track-entry__body { flex: 1; min-width: 0; display: grid; gap: 12px; align-content: start; }
 .cd-track-entry .cd-track__title { align-items: flex-start; flex-direction: column; }
 .cd-track-entry__symbol { display: inline-flex; flex-shrink: 0; width: 30px; height: 30px; }
 .cd-track-entry__arrow { margin-left: auto; color: var(--color-text-accent); }
