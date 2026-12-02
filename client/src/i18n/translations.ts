@@ -1116,6 +1116,8 @@ export const shellEn = {
   // Coding challenges (devShark)
   'nav.coding': 'Coding',
   'title.coding': 'Coding · devShark',
+  'title.codingTrack': '{name} coding challenges · devShark',
+  'title.codingTask': '{title} · {track} · devShark',
   'coding.kicker': 'Coding',
   'coding.title': 'Coding challenges',
   'coding.subtitle': 'JavaScript, TypeScript, React and algorithm tasks, graded by running tests.',
@@ -1240,6 +1242,7 @@ export const shellEn = {
   // these are the keys the rewrite added.
   'nav.premium': 'Premium',
   'title.premium': 'Premium · devShark',
+  'title.premiumCheckout': 'Checkout · devShark',
   'title.premiumSuccess': 'Premium checkout · devShark',
   'title.premiumCancel': 'Cancel Premium · devShark',
   'landing.compare.kicker': 'Plans',
@@ -1623,6 +1626,7 @@ export const shellEn = {
   'challenge.shareText': 'I got {n} right before three strikes in the devShark Biggest Shark Challenge. Can you beat it?',
   // Question of the day, /daily (#239)
   'title.daily': 'Question of the day · devShark',
+  'title.dailyDated': 'Question of the day, {date} · devShark',
   'daily.title': '{track} question of the day',
   'daily.titlePlain': 'Question of the day',
   'daily.description': 'One developer question a day from devShark, from a different track each day. Pick an answer and check it, no account needed.',

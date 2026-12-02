@@ -40,7 +40,7 @@ const ROUTE_TITLE_KEYS: Record<string, TranslationKey> = {
   '/terms': 'title.terms',
   '/premium': 'title.premium',
   '/premium/success': 'title.premiumSuccess',
-  '/premium/checkout': 'title.premium',
+  '/premium/checkout': 'title.premiumCheckout',
   '/premium/cancel': 'title.premiumCancel',
   '/daily': 'title.daily',
   '/classroom': 'title.classroom',
@@ -81,9 +81,42 @@ export function routeTitle(rawPath: string, t: Translate): string {
   const path = PATH_TITLE_NAMES.find(([prefix]) => pathname === prefix || pathname.startsWith(`${prefix}/`));
   if (path) return t('title.path', { name: t(path[1]) });
   if (pathname.startsWith('/play/')) return t('title.playMatch');
+  // A dated question names its day, as the page the build writes for it does.
+  const daily = /^\/daily\/(\d{4})-(\d{2})-(\d{2})$/.exec(pathname);
+  if (daily) return t('title.dailyDated', { date: `${Number(daily[3])} ${SHORT_MONTHS[Number(daily[2]) - 1] ?? ''} ${daily[1]}` });
   if (pathname.startsWith('/daily/')) return t('title.daily');
+  // A track page names its track. A task page starts as its track's and takes
+  // its own title once the task has loaded (setPageTitle).
+  const track = /^\/coding\/([a-z-]+)(?:\/|$)/.exec(pathname)?.[1];
+  if (track) {
+    const key = `coding.track.${track}`;
+    const name = t(key as TranslationKey);
+    if (name !== key) return t('title.codingTrack', { name });
+  }
   if (pathname.startsWith('/coding/')) return t('title.coding');
   return t('title.notFound');
+}
+
+const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
+
+// ── Titles a page learns after it loads ───────────────────────────────────
+
+/** Titles pages have reported for their own path: a coding task's name is
+ * not in the shell, so its screen says it once the task is read. Kept so a
+ * return to the page has its title at once. */
+const pageTitles = new Map<string, string>();
+
+/** A page's own title for `rawPath`, written now if that route is showing. */
+export function setPageTitle(rawPath: string, title: string): void {
+  const pathname = trimSlash(rawPath);
+  if (pageTitles.size > 200) pageTitles.clear();
+  pageTitles.set(pathname, title);
+  if (headPath !== pathname || typeof document === 'undefined') return;
+  // A share page that arrived with its own head keeps that head.
+  if (document.querySelector('link[rel="canonical"]')?.getAttribute('href') === PUBLIC_ORIGIN + pathname) return;
+  document.title = title;
+  document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
+  document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title);
 }
 
 // ── Share pages ────────────────────────────────────────────────────────────
@@ -163,7 +196,7 @@ export function applyRouteHead(rawPath: string, t: Translate, shareHead: ShareHe
   }
 
   const publicTopic = topicFromPath(pathname);
-  document.title = routeTitle(pathname, t);
+  document.title = pageTitles.get(pathname) ?? routeTitle(pathname, t);
   // /premium and /premium/cancel carry their own description and canonical,
   // the same ones the build writes into their static HTML, cut the same way.
   const page = publicPage(pathname);
