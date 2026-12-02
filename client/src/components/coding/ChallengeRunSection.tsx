@@ -84,8 +84,8 @@ export function ChallengeRunSection() {
       <ul className="today-list">
         <li>
           {scheduled
-            ? <button type="button" className="today-card ss-panel ss-lift today-card--button" data-start-here={due ? '' : undefined} aria-label={`${actionLabel}: ${meta}`} disabled={advance.isPending} onClick={begin}>{body}</button>
-            : <Link to={taskHref(current!)} className="today-card ss-panel ss-lift" aria-label={`${actionLabel}: ${meta}`}>{body}</Link>}
+            ? <button type="button" className="today-card ss-panel ss-lift today-card--button" data-start-here={due ? '' : undefined} aria-label={`${actionLabel}: ${meta}. ${reason}`} disabled={advance.isPending} onClick={begin}>{body}</button>
+            : <Link to={taskHref(current!)} className="today-card ss-panel ss-lift" aria-label={`${actionLabel}: ${meta}. ${reason}`}>{body}</Link>}
         </li>
       </ul>
       {failedRun === session.sessionId && <p className="today-summary" role="alert">{t('coding.run.failed')}</p>}
