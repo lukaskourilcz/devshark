@@ -196,12 +196,12 @@ function AuthButton() {
               }}
             >
               <div
+                className="ss-auth-xp-fill"
                 style={{
                   width: `${levelInfo.progressPct}%`,
                   height: '100%',
                   borderRadius: 2,
                   background: 'var(--brand-accent)',
-                  transition: 'width 0.4s ease',
                 }}
               />
             </div>

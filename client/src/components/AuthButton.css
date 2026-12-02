@@ -38,3 +38,9 @@
   outline: 2px solid var(--ss-focus);
   outline-offset: -2px;
 }
+
+/* The header's XP bar grows to its new width, and jumps under reduced motion. */
+.ss-auth-xp-fill { transition: width 0.4s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .ss-auth-xp-fill { transition: none; }
+}
