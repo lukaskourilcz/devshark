@@ -34,7 +34,7 @@
 .cd-page h1 { margin: 0; font-family: var(--font-family-heading); letter-spacing: -0.015em; }
 .cd-page h2 { margin: 0; font-family: var(--font-family-heading); }
 .cd-lead { margin: 6px 0 0; color: var(--color-text-secondary); max-width: 62ch; }
-.cd-signin-line { margin: 6px 0 0; max-width: 68ch; font-size: 0.9rem; color: var(--color-text-secondary); }
+.cd-signin-line { margin: 6px 0 0; max-width: 68ch; font-size: var(--ss-type-compact); color: var(--color-text-secondary); }
 .cd-page a.cd-link { color: var(--color-text-accent); font-weight: 600; }
 
 /* ── section lists ─────────────────────────────────────────────────────── */
@@ -44,8 +44,8 @@
 .cd-next { display: flex; align-items: center; gap: 12px 20px; width: min(100%, 400px); padding: 14px 16px 14px 18px; border: 0; border-radius: var(--radius-element); background: color-mix(in srgb, var(--brand-accent) 23%, var(--color-background-surface)); }
 .cd-next__text { flex: 1; display: grid; gap: 4px; min-width: 0; }
 .cd-page .cd-next__label { margin: 0; font-family: var(--font-family-body); font-size: var(--ss-type-label); font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-text-primary); }
-.cd-next__title { margin: 0; min-height: 1.3em; font-family: var(--font-family-heading); font-size: 1.1rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
-.cd-next__title--error { font-family: var(--font-family-body); font-size: 0.9rem; font-weight: 600; }
+.cd-next__title { margin: 0; min-height: 1.3em; font-family: var(--font-family-heading); font-size: var(--ss-type-large); font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.cd-next__title--error { font-family: var(--font-family-body); font-size: var(--ss-type-compact); font-weight: 600; }
 /* Where the title will be while progress loads; still, so reduced motion needs nothing. */
 .cd-next__placeholder { display: inline-block; width: 9ch; height: 0.85em; border-radius: 4px; background: var(--color-border-strong); vertical-align: -0.05em; }
 .cd-next > .ss-swim-cta, .cd-next > .astryx-button { flex: none; }
@@ -71,11 +71,11 @@
 /* The first row "Show all" reveals takes focus: it shows where the list went on. */
 .cd-project:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: -3px; }
 .cd-project { display: grid; grid-template-columns: 26px minmax(0, 1fr) minmax(110px, .65fr) auto; align-items: center; gap: 16px; padding: 22px 8px; border-bottom: 1px solid var(--ss-card-line); }
-.cd-project__number { color: var(--color-text-secondary); font: .8rem var(--cd-mono); }
+.cd-project__number { color: var(--color-text-secondary); font: var(--ss-type-meta) var(--cd-mono); }
 .cd-project__name { min-width: 0; }
-.cd-project__name h3 { font-size: 1.05rem; margin: 4px 0 0; overflow-wrap: anywhere; }
-.cd-project__track { font-size: .75rem; color: var(--color-text-secondary); margin: 0; }
-.cd-project__progress p { font-size: .75rem; color: var(--color-text-secondary); margin: 7px 0 0; }
+.cd-project__name h3 { font-size: var(--ss-type-body); margin: 4px 0 0; overflow-wrap: anywhere; }
+.cd-project__track { font-size: var(--ss-type-meta); color: var(--color-text-secondary); margin: 0; }
+.cd-project__progress p { font-size: var(--ss-type-meta); color: var(--color-text-secondary); margin: 7px 0 0; }
 .cd-stage-meter { display: flex; gap: 4px; }
 .cd-stage-meter span { flex: 1; height: 5px; border-radius: 2px; background: var(--color-border-strong); }
 .cd-stage-meter span[data-complete="true"] { background: var(--brand-accent); }
@@ -111,9 +111,9 @@
 }
 
 .cd-track__title { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.cd-track__title h2 { font-size: 1.15rem; }
-.cd-track__blurb { margin: 0; color: var(--color-text-secondary); font-size: 0.92rem; line-height: 1.5; }
-.cd-track__count { font-size: 0.85rem; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.cd-track__title h2 { font-size: var(--ss-type-large); }
+.cd-track__blurb { margin: 0; color: var(--color-text-secondary); font-size: var(--ss-type-compact); line-height: 1.5; }
+.cd-track__count { font-size: var(--ss-type-compact); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
 
 /* Technique groups. They were a flat row of pills reading "Loops · 24", which
  * says the name and the number and nothing else — the techniques themselves,
@@ -149,19 +149,19 @@
 .cd-technique__name {
   font-family: var(--font-family-heading, inherit);
   font-weight: 700;
-  font-size: 1.02rem;
+  font-size: var(--ss-type-body);
   /* A long group name wraps rather than pushing the count off the row. */
   min-width: 0;
 }
 .cd-technique__count {
   flex-shrink: 0;
-  font-size: 0.85rem;
+  font-size: var(--ss-type-compact);
   color: var(--color-text-secondary);
   font-variant-numeric: tabular-nums;
 }
 .cd-technique__blurb {
   color: var(--color-text-secondary);
-  font-size: 0.9rem;
+  font-size: var(--ss-type-compact);
   line-height: 1.5;
 }
 
@@ -174,7 +174,7 @@
   background: var(--color-background-surface);
   color: var(--color-text-primary);
   font: inherit;
-  font-size: 0.9rem;
+  font-size: var(--ss-type-compact);
   cursor: pointer;
 }
 .cd-chip[aria-pressed='true'] { background: var(--ss-ink); color: var(--color-background-surface); border-color: var(--ss-ink); }
@@ -202,13 +202,13 @@
 .cd-project-browser { display: grid; gap: 16px; }
 .cd-project-formats { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 20px; border-bottom: 1px solid var(--ss-card-line); }
 .cd-project-formats a { display: flex; align-items: center; min-height: 44px; padding: 4px 0; color: var(--color-text-secondary); text-decoration: none; border-bottom: 2px solid transparent; font-size: var(--ss-type-compact); }
-.cd-project-formats a[aria-current='page'] { color: var(--brand-accent); border-color: var(--brand-accent); font-weight: 650; }
+.cd-project-formats a[aria-current='page'] { color: var(--brand-accent); border-color: var(--brand-accent); font-weight: 600; }
 .cd-project-formats a:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 3px; }
 .cd-project-browser .cd-projects { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .cd-project-browser .cd-projects__intro .cd-lead { margin: 0; }
 .cd-project-browser .cd-projects__rule { max-width: none; margin-top: 8px; }
 .cd-technique-browser { border-top: 1px solid var(--ss-card-line); padding-top: 12px; }
-.cd-technique-browser > summary { cursor: pointer; min-height: 44px; font-weight: 650; }
+.cd-technique-browser > summary { cursor: pointer; min-height: 44px; font-weight: 600; }
 .cd-technique-browser > summary:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 3px; }
 @media (max-width: 700px) { .cd-catalogue { grid-template-columns: minmax(0, 1fr); } }
 .cd-row {
@@ -234,8 +234,8 @@
 .cd-row--premium { font: inherit; text-align: start; width: 100%; cursor: pointer; }
 .cd-row--premium[data-gated] { opacity: 0.85; }
 .cd-row__main { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
-.cd-row__title { font-weight: 650; overflow-wrap: anywhere; }
-.cd-row__meta { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--color-text-secondary); white-space: nowrap; }
+.cd-row__title { font-weight: 600; overflow-wrap: anywhere; }
+.cd-row__meta { display: inline-flex; align-items: center; gap: 6px; font-size: var(--ss-type-meta); color: var(--color-text-secondary); white-space: nowrap; }
 /* On a phone the meta often wraps under the title, and a second line that
    opens with the separator reads as a stray mark. There the separator is
    dropped: the meta's smaller, quieter type sets it apart on either line. */
@@ -243,10 +243,10 @@
   .cd-row__meta > [aria-hidden] { display: none; }
 }
 .cd-row__main .cd-tag { align-self: center; }
-.cd-row__status { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
+.cd-row__status { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: var(--ss-type-compact); font-weight: 600; white-space: nowrap; }
 .cd-status--passed { color: var(--ss-success-strong, var(--ss-success)); }
 .cd-status--revealed, .cd-status--locked { color: var(--color-text-secondary); }
-.cd-tag { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--color-background-muted); font-family: var(--cd-mono); font-size: 0.78rem; }
+.cd-tag { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--color-background-muted); font-family: var(--cd-mono); font-size: var(--ss-type-meta); }
 
 /* ── workbench ─────────────────────────────────────────────────────────── */
 /* One frame for every task (UX audit coding-01, coding-03). From 1024px the
@@ -279,7 +279,7 @@
 .cd-workbench--landing .cd-actions--commands button[aria-label] { min-width: 44px; min-height: 44px; }
 .cd-workbench--landing .cd-pane--output { contain: none; min-height: 200px; }
 .cd-workbench--landing .cd-splitter { display: none; }
-.cd-workbench--landing .cd-brief__title { font-size: 1.15rem; }
+.cd-workbench--landing .cd-brief__title { font-size: var(--ss-type-large); }
 .cd-workbench--landing .cd-prompt { font-size: var(--ss-type-label); }
 .cd-workbench--landing .cd-output-scroll { max-height: 280px; }
 .cd-workbench--landing .cd-panel[role='tabpanel']:not([hidden]) { display: flex; flex-direction: column; }
@@ -416,7 +416,7 @@
 .cd-brief__head { display: grid; gap: 2px; }
 .cd-page .cd-brief__meta { margin: 0; font-family: var(--font-family-body); font-size: var(--ss-type-meta); font-weight: 600; line-height: 1.4; color: var(--color-text-secondary); overflow-wrap: anywhere; }
 .cd-brief__line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
-.cd-page .cd-brief__title { margin: 0; font-family: var(--font-family-heading); font-size: 1.35rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--color-text-primary); overflow-wrap: anywhere; }
+.cd-page .cd-brief__title { margin: 0; font-family: var(--font-family-heading); font-size: var(--ss-type-heading-sm); font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--color-text-primary); overflow-wrap: anywhere; }
 .cd-editor-slot { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; }
 .cd-pane--editor .cd-editor { flex: 1; background: var(--cd-editor-bg); }
 /* An editor that fills its box (Editor fill): a flex column down to
@@ -428,7 +428,7 @@
 .cd-workbench .cd-panel pre, .cd-workbench .cd-console { max-height: none; }
 .cd-pane__head h1 { font-size: 1.5em; }
 .cd-pane__head { display: flex; flex-direction: column; gap: 6px; }
-.cd-pane__meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 0.85rem; color: var(--color-text-secondary); }
+.cd-pane__meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: var(--ss-type-compact); color: var(--color-text-secondary); }
 /* Briefs, hints and notes carry code and error messages with long tokens
    (a member chain, a URL, a minified line) that would push the page sideways
    at 360 px and 200 % text; they break anywhere instead. */
@@ -443,15 +443,15 @@
 }
 /* Earlier stage briefs: still binding, no longer the task. Smaller, lighter and
    numbered, so the current brief above keeps the weight. */
-.cd-previous { font-size: 0.86rem; color: var(--color-text-secondary); }
-.cd-previous > summary { cursor: pointer; font-weight: 600; font-size: 0.82rem; min-height: var(--ss-control-height); display: flex; align-items: center; gap: 6px; }
+.cd-previous { font-size: var(--ss-type-compact); color: var(--color-text-secondary); }
+.cd-previous > summary { cursor: pointer; font-weight: 600; font-size: var(--ss-type-meta); min-height: var(--ss-control-height); display: flex; align-items: center; gap: 6px; }
 .cd-previous > summary:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 2px; border-radius: 4px; }
 .cd-previous__list { list-style: none; margin: 8px 0 0; padding: 0 0 0 12px; display: grid; gap: 10px; border-left: 2px solid var(--color-border); }
 .cd-previous__list li { display: grid; gap: 2px; }
-.cd-previous__stage { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-secondary); }
-.cd-prompt--previous { font-size: 0.86rem; line-height: 1.5; font-weight: 400; color: var(--color-text-secondary); }
+.cd-previous__stage { font-size: var(--ss-type-label); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-secondary); }
+.cd-prompt--previous { font-size: var(--ss-type-compact); line-height: 1.5; font-weight: 400; color: var(--color-text-secondary); }
 .cd-prompt--previous code { padding: 0 3px; font-size: 0.9em; color: inherit; }
-.cd-api { margin: 0; padding: 10px 12px; border-radius: var(--radius-inner); background: var(--color-background-muted); font-size: 0.88rem; line-height: 1.5; overflow-wrap: anywhere; }
+.cd-api { margin: 0; padding: 10px 12px; border-radius: var(--radius-inner); background: var(--color-background-muted); font-size: var(--ss-type-compact); line-height: 1.5; overflow-wrap: anywhere; }
 .cd-api code { font-family: var(--cd-mono); }
 
 .cd-editor { border-radius: var(--radius-element); overflow: hidden; border: 1px solid var(--ss-card-edge); }
@@ -462,7 +462,7 @@
 /* The pane takes focus when "Use the editor here" replaces the
    waiting note, and shows it the way the verdict card does. */
 .cd-pane--editor:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 3px; }
-.cd-editor-label { font-weight: 650; font-size: 0.92rem; }
+.cd-editor-label { font-weight: 600; font-size: var(--ss-type-compact); }
 
 .cd-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .cd-actions--end { justify-content: flex-end; }
@@ -516,7 +516,7 @@
   }
 }
 
-.cd-note { margin: 0; padding: 10px 12px; border-radius: var(--radius-inner); background: var(--ss-info-soft); font-size: 0.9rem; line-height: 1.5; overflow-wrap: anywhere; }
+.cd-note { margin: 0; padding: 10px 12px; border-radius: var(--radius-inner); background: var(--ss-info-soft); font-size: var(--ss-type-compact); line-height: 1.5; overflow-wrap: anywhere; }
 .cd-note--warn { background: var(--ss-warning-soft); }
 /* The waiting state below 1024px: one note with its one button inline. */
 .cd-wait { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
@@ -555,7 +555,7 @@
 }
 .cd-tab[aria-selected='true'] { color: var(--color-text-primary); border-bottom-color: var(--brand-accent); }
 .cd-tab:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: -3px; }
-.cd-tab__badge { font-size: 0.78rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--color-background-muted); color: var(--color-text-primary); }
+.cd-tab__badge { font-size: var(--ss-type-meta); font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--color-background-muted); color: var(--color-text-primary); }
 .cd-tab__badge--good { background: var(--ss-success-soft); }
 .cd-tab__badge--bad { background: var(--ss-error-soft); }
 /* From 600px the tabs sit a little closer, so a TypeScript or React strip
@@ -564,13 +564,13 @@
    scrolling its last tab out of view. */
 @media (min-width: 600px) {
   .cd-tabs { gap: 2px; }
-  .cd-tab { gap: 6px; padding-inline: 10px; font-size: 0.95rem; }
+  .cd-tab { gap: 6px; padding-inline: 10px; font-size: var(--ss-type-compact); }
   .cd-tab__badge { padding-inline: 6px; }
 }
 /* A phone: tighter tabs, and Resources drops its count (its label says
    enough), so four plain tabs fit a 328px strip. */
 @media (max-width: 599px) {
-  .cd-tab { padding: 8px; font-size: 0.9rem; }
+  .cd-tab { padding: 8px; font-size: var(--ss-type-compact); }
   .cd-tab[data-tab='resources'] .cd-tab__badge { display: none; }
 }
 .cd-output-header {
@@ -626,7 +626,7 @@
 .cd-editor-bar__path li { gap: 3px; }
 .cd-workbench:not(.cd-workbench--landing) .cd-editor-actions { margin: 0; padding: 12px 16px; border-top: 1px solid var(--ss-card-line); }
 .cd-workbench:not(.cd-workbench--landing) .cd-actions--commands > .ss-swim-cta { margin-inline-start: auto; }
-.cd-workbench:not(.cd-workbench--landing) .cd-brief__title { font-size: 1.375rem; }
+.cd-workbench:not(.cd-workbench--landing) .cd-brief__title { font-size: var(--ss-type-heading-sm); }
 .cd-workbench:not(.cd-workbench--landing) .cd-prompt { font-size: var(--ss-type-compact); line-height: 1.65; }
 .cd-prompt-group { display: grid; gap: 12px; }
 .cd-workbench:not(.cd-workbench--landing) .cd-complexity { margin-top: 0; padding-top: 4px; border: 0; font-size: var(--ss-type-meta); }
@@ -676,7 +676,7 @@
   min-height: 48px;
   padding: 12px 4px;
   border-bottom: 1px solid var(--ss-card-line);
-  font-size: 0.88rem;
+  font-size: var(--ss-type-compact);
 }
 .cd-result--idle .cd-result__status { color: var(--color-text-secondary); }
 .cd-result__status { grid-row: 1 / span 3; font-weight: 700; white-space: nowrap; }
@@ -686,14 +686,14 @@
 .cd-result__line { font-family: var(--cd-mono); overflow-wrap: anywhere; }
 .cd-result__expect { color: var(--color-text-secondary); }
 .cd-result__edge { margin-inline-start: 8px; font-size: var(--ss-type-label); vertical-align: 1px; }
-.cd-result__label { grid-column: 2; color: var(--color-text-secondary); font-size: 0.82rem; }
-.cd-result__detail { grid-column: 2; font-family: var(--cd-mono); font-size: 0.82rem; overflow-wrap: anywhere; color: var(--color-text-secondary); }
+.cd-result__label { grid-column: 2; color: var(--color-text-secondary); font-size: var(--ss-type-meta); }
+.cd-result__detail { grid-column: 2; font-family: var(--cd-mono); font-size: var(--ss-type-meta); overflow-wrap: anywhere; color: var(--color-text-secondary); }
 .cd-result__detail b { color: var(--color-text-primary); font-weight: 600; }
-.cd-summary { margin: 0; font-weight: 650; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+.cd-summary { margin: 0; font-weight: 600; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
 .cd-summary small { font-weight: 500; color: var(--color-text-secondary); }
 
-.cd-console { margin: 0; padding: 10px 12px; border-radius: var(--radius-inner); background: var(--cd-editor-bg); color: var(--cd-editor-fg); font-family: var(--cd-mono); font-size: 0.82rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 320px; overflow: auto; }
-.cd-console__empty { color: var(--color-text-secondary); font-size: 0.9rem; margin: 0; }
+.cd-console { margin: 0; padding: 10px 12px; border-radius: var(--radius-inner); background: var(--cd-editor-bg); color: var(--cd-editor-fg); font-family: var(--cd-mono); font-size: var(--ss-type-meta); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 320px; overflow: auto; }
+.cd-console__empty { color: var(--color-text-secondary); font-size: var(--ss-type-compact); margin: 0; }
 
 .cd-frame { width: 100%; min-height: 320px; border: 1px solid var(--ss-card-line); border-radius: var(--radius-inner); background: var(--color-background-body); }
 /* Nothing rendered yet: the frame is there for the sandbox to load, and takes
@@ -707,20 +707,20 @@
   padding: 10px 12px;
   border-radius: var(--radius-inner);
   background: var(--color-background-muted);
-  font-size: 0.92rem;
+  font-size: var(--ss-type-compact);
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
-.cd-hint__label { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-secondary); margin-bottom: 4px; }
-.cd-hint pre { margin: 6px 0 0; font-family: var(--cd-mono); font-size: 0.82rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cd-hint__label { display: block; font-size: var(--ss-type-meta); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-secondary); margin-bottom: 4px; }
+.cd-hint pre { margin: 6px 0 0; font-family: var(--cd-mono); font-size: var(--ss-type-meta); white-space: pre-wrap; overflow-wrap: anywhere; }
 .cd-hint a { color: var(--color-text-accent); font-weight: 600; }
 
-.cd-solution pre { margin: 0; padding: 12px; border-radius: var(--radius-inner); background: var(--cd-editor-bg); color: var(--cd-editor-fg); font-family: var(--cd-mono); font-size: 0.82rem; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow: auto; }
+.cd-solution pre { margin: 0; padding: 12px; border-radius: var(--radius-inner); background: var(--cd-editor-bg); color: var(--cd-editor-fg); font-family: var(--cd-mono); font-size: var(--ss-type-meta); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow: auto; }
 /* The Solution tab: two ways to write it, one after the other, each named for
    the engineer who would write it that way. */
 .cd-solutions { display: grid; gap: 12px; }
-.cd-solution__title { margin: 0; font-family: var(--cd-mono); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.01em; }
-.cd-solution__note { margin: 2px 0 8px; font-size: 0.82rem; color: var(--color-text-secondary); }
+.cd-solution__title { margin: 0; font-family: var(--cd-mono); font-size: var(--ss-type-compact); font-weight: 700; letter-spacing: 0.01em; }
+.cd-solution__note { margin: 2px 0 8px; font-size: var(--ss-type-meta); color: var(--color-text-secondary); }
 
 .cd-checklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .cd-checklist label { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 8px 10px; border-radius: var(--radius-inner); border: 1px solid var(--ss-card-line); cursor: pointer; }
@@ -732,9 +732,9 @@
 .cd-verdict--failed, .cd-verdict--error, .cd-verdict--timeout { background: var(--ss-warning-soft); }
 /* An accepted order is not a pass, so it does not wear the pass colour. */
 .cd-verdict--puzzle { background: var(--color-background-muted); }
-.cd-verdict__title { margin: 0; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+.cd-verdict__title { margin: 0; font-size: var(--ss-type-large); display: flex; align-items: center; gap: 10px; }
 .cd-verdict__xp { font-family: var(--cd-mono); font-weight: 700; }
-.cd-verdict__row { margin: 0; font-size: 0.9rem; }
+.cd-verdict__row { margin: 0; font-size: var(--ss-type-compact); }
 /* Signed out: the pass's one line on the account, then its 44px Sign in. */
 .cd-verdict__signin { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .cd-verdict__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
@@ -745,7 +745,7 @@
 .cd-design__step { display: flex; flex-direction: column; gap: 12px; }
 .cd-design__nav { display: flex; flex-wrap: wrap; gap: 8px; }
 .cd-estimate { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.cd-estimate input { min-height: 44px; padding: 8px 12px; border-radius: var(--radius-element); border: 1px solid var(--color-border-strong); font: inherit; font-size: 1.05rem; width: 12ch; background: var(--color-background-surface); color: inherit; }
+.cd-estimate input { min-height: 44px; padding: 8px 12px; border-radius: var(--radius-element); border: 1px solid var(--color-border-strong); font: inherit; font-size: var(--ss-type-body); width: 12ch; background: var(--color-background-surface); color: inherit; }
 .cd-estimate input:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
 .cd-sequence { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .cd-sequence li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 8px 10px; border-radius: var(--radius-inner); border: 1px solid var(--ss-card-line); }
@@ -757,8 +757,8 @@
 .cd-review__verdict { font-weight: 700; margin: 0 0 4px; }
 .cd-review__step--correct .cd-review__verdict { color: var(--ss-success-strong, var(--ss-success)); }
 .cd-review__step--incorrect .cd-review__verdict { color: var(--ss-error); }
-.cd-review__explanation { margin: 0; font-size: 0.92rem; line-height: 1.55; }
-.cd-reference { white-space: pre-wrap; line-height: 1.6; margin: 0; font-size: 0.95rem; }
+.cd-review__explanation { margin: 0; font-size: var(--ss-type-compact); line-height: 1.55; }
+.cd-reference { white-space: pre-wrap; line-height: 1.6; margin: 0; font-size: var(--ss-type-body); }
 
 .cd-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
@@ -775,17 +775,17 @@
 /* Task resources: reference pages, always open, never a hint. */
 .cd-resources ul { list-style: none; margin: 10px 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .cd-resources li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; }
-.cd-resources li a { grid-column: 1; font-weight: 650; }
+.cd-resources li a { grid-column: 1; font-weight: 600; }
 .cd-resources__source {
   grid-column: 2;
   grid-row: 1;
   align-self: center;
-  font-size: 0.68rem;
+  font-size: var(--ss-type-label);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--color-text-secondary);
 }
-.cd-resources__blurb { grid-column: 1 / -1; font-size: 0.82rem; color: var(--color-text-secondary); }
+.cd-resources__blurb { grid-column: 1 / -1; font-size: var(--ss-type-meta); color: var(--color-text-secondary); }
 
 /* The failure-specific hint. Marked by an accent edge and its own label, not
    by colour alone: the label says which kind of failure it is. */
@@ -814,14 +814,14 @@
   border-radius: 10px;
   background: transparent;
   color: var(--color-text-secondary);
-  font-size: 1.05rem;
+  font-size: var(--ss-type-body);
   cursor: pointer;
 }
 .cd-save:hover { background: var(--color-background-muted); color: var(--color-text-primary); }
 .cd-save--on { color: var(--brand-accent); border-color: var(--brand-accent); }
 .cd-save:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 2px; }
 /* The same star in the workbench toolbar, sized like the report flag beside it. */
-.cd-save--toolbar { min-width: 44px; width: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-element); font-size: 1.15rem; }
+.cd-save--toolbar { min-width: 44px; width: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-element); font-size: var(--ss-type-large); }
 .cd-save:disabled, .cd-save[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; }
 
 /* The challenge-run planner on the Coding home: a form the learner shapes a
@@ -835,8 +835,8 @@
 .cd-run__body { display: contents; }
 .cd-run__head { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 44px; }
 .cd-run__intro { display: grid; gap: 0; min-width: 0; }
-.cd-page .cd-run__title { margin: 0; font-family: var(--font-family-heading); font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
-.cd-run__lead { margin: 0; font-size: 0.9rem; line-height: 1.4; color: var(--color-text-secondary); }
+.cd-page .cd-run__title { margin: 0; font-family: var(--font-family-heading); font-size: var(--ss-type-body); font-weight: 700; line-height: 1.3; }
+.cd-run__lead { margin: 0; font-size: var(--ss-type-compact); line-height: 1.4; color: var(--color-text-secondary); }
 .cd-run__toggle { flex: none; }
 /* A phone: the title and "Plan a run" share the first line and the lead
    runs under both, so the collapsed row is 84px at 390px rather than 114px
@@ -850,23 +850,23 @@
 }
 .cd-run__form { display: grid; gap: 16px; }
 .cd-run__field { display: grid; gap: 8px; }
-.cd-run__label { font-size: 0.88rem; font-weight: 650; color: var(--color-text-secondary); }
+.cd-run__label { font-size: var(--ss-type-compact); font-weight: 600; color: var(--color-text-secondary); }
 .cd-run__options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
-.cd-run__options legend { grid-column: 1 / -1; margin-bottom: 2px; padding: 0; font-size: 0.88rem; font-weight: 650; color: var(--color-text-secondary); }
+.cd-run__options legend { grid-column: 1 / -1; margin-bottom: 2px; padding: 0; font-size: var(--ss-type-compact); font-weight: 600; color: var(--color-text-secondary); }
 .cd-run__option { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 44px; padding: 9px 11px; border: 1px solid var(--ss-card-line); border-radius: var(--radius-element); background: var(--color-background-muted); cursor: pointer; line-height: 1.35; }
 .cd-run__option:has(input:checked) { border-color: var(--brand-accent); background: var(--brand-accent-soft); box-shadow: inset 0 0 0 1px var(--brand-accent); }
 .cd-run__option:has(input:focus-visible) { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
 .cd-run__option input { width: 18px; height: 18px; flex: none; margin: 0; }
 .cd-run__option small { color: var(--color-text-secondary); font-size: var(--ss-type-meta); }
 .cd-run__time { grid-column: 1 / -1; display: grid; gap: 6px; }
-.cd-run__time label { font-size: 0.88rem; font-weight: 650; color: var(--color-text-secondary); }
+.cd-run__time label { font-size: var(--ss-type-compact); font-weight: 600; color: var(--color-text-secondary); }
 .cd-run__time input { min-height: 44px; padding: 8px 10px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-element); background: var(--color-background-surface); color: inherit; font: inherit; max-width: 320px; }
 .cd-run__time input:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
 .cd-run__card { display: grid; gap: 8px; }
-.cd-run__summary { margin: 0; font-family: var(--font-family-heading); font-size: 1.2rem; font-weight: 700; }
+.cd-run__summary { margin: 0; font-family: var(--font-family-heading); font-size: var(--ss-type-large); font-weight: 700; }
 .cd-run__when { margin: 0; color: var(--color-text-secondary); }
 .cd-run__ending { display: flex; flex: 1 1 auto; align-items: center; justify-content: flex-end; gap: 12px; min-width: 0; }
-.cd-run__ending > span { min-width: 0; color: var(--color-text-secondary); font-size: 0.85rem; }
+.cd-run__ending > span { min-width: 0; color: var(--color-text-secondary); font-size: var(--ss-type-compact); }
 .cd-run__ending > .astryx-button { flex: none; }
 @media (max-width: 560px) { .cd-run__options { grid-template-columns: minmax(0, 1fr); } }
 
@@ -886,7 +886,7 @@
   .cd-search { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cd-search input[type="search"], .cd-search > .astryx-button { grid-column: 1 / -1; }
 }
-.cd-filter-count { margin: 0; font-size: 0.85rem; color: var(--color-text-secondary); }
+.cd-filter-count { margin: 0; font-size: var(--ss-type-compact); color: var(--color-text-secondary); }
 /* Empty, it stays a live region but takes no room in the page's column. */
 .cd-filter-count:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .cd-search input, .cd-search select {
@@ -922,20 +922,20 @@
   background: var(--color-background-surface);
   box-shadow: var(--shadow-low);
 }
-.cd-skip-card h3 { margin: 0; font-family: var(--font-family-heading); font-size: 1.05rem; }
+.cd-skip-card h3 { margin: 0; font-family: var(--font-family-heading); font-size: var(--ss-type-body); }
 /* Focus lands here when the form opens; it is not a control, so no ring on a
    programmatic focus, a ring if a keyboard reaches it. */
 .cd-skip-card h3:focus { outline: none; }
 .cd-skip-card h3:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 4px; border-radius: var(--radius-inner); }
 .cd-skip-reasons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
-.cd-skip-reasons legend { grid-column: 1 / -1; margin-bottom: 2px; padding: 0; font-size: 0.88rem; font-weight: 650; color: var(--color-text-secondary); }
+.cd-skip-reasons legend { grid-column: 1 / -1; margin-bottom: 2px; padding: 0; font-size: var(--ss-type-compact); font-weight: 600; color: var(--color-text-secondary); }
 .cd-skip-reason { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 44px; padding: 9px 11px; border: 1px solid var(--ss-card-line); border-radius: var(--radius-element); background: var(--color-background-muted); cursor: pointer; }
 .cd-skip-reason:has(input:checked) { border-color: var(--brand-accent); background: var(--brand-accent-soft); box-shadow: inset 0 0 0 1px var(--brand-accent); }
 .cd-skip-reason:has(input:focus-visible) { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
 .cd-skip-reason input { width: 18px; height: 18px; flex: none; margin: 0; }
-.cd-skip-reason span { min-width: 0; overflow-wrap: anywhere; font-size: 0.9rem; font-weight: 600; }
+.cd-skip-reason span { min-width: 0; overflow-wrap: anywhere; font-size: var(--ss-type-compact); font-weight: 600; }
 .cd-skip-field { display: flex; flex-direction: column; gap: 6px; }
-.cd-skip-field label { font-size: 0.88rem; font-weight: 650; }
+.cd-skip-field label { font-size: var(--ss-type-compact); font-weight: 600; }
 @media (max-width: 34rem) {
   .cd-skip-reasons { grid-template-columns: minmax(0, 1fr); }
   .cd-editor-actions, .cd-editor-actions > .cd-actions { width: 100%; }
@@ -945,10 +945,10 @@
 /* Approach comparisons: one card per approach, each carrying its own cost. */
 .cd-approaches { display: flex; flex-direction: column; gap: 14px; }
 .cd-approach { border: 1px solid var(--color-border); border-radius: 12px; padding: 12px; }
-.cd-approach h3 { margin: 0 0 8px; font-size: 0.95rem; }
+.cd-approach h3 { margin: 0 0 8px; font-size: var(--ss-type-body); }
 .cd-approach pre { margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
-.cd-approach dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 0.85rem; }
-.cd-approach dt { font-weight: 650; color: var(--color-text-secondary); }
+.cd-approach dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: var(--ss-type-compact); }
+.cd-approach dt { font-weight: 600; color: var(--color-text-secondary); }
 .cd-approach dd { margin: 0; }
 @media (max-width: 30rem) {
   .cd-approach dl { grid-template-columns: 1fr; gap: 2px; }
@@ -959,7 +959,7 @@
    stop with a roving tabindex, so a reader is not walked through fourteen
    items to reach the button. */
 .cd-puzzle { display: flex; flex-direction: column; gap: 10px; }
-.cd-puzzle h3 { margin: 0; font-size: 1rem; }
+.cd-puzzle h3 { margin: 0; font-size: var(--ss-type-body); }
 .cd-puzzle__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .cd-puzzle__line {
   display: flex;
@@ -978,7 +978,7 @@
   min-width: 22px;
   text-align: right;
   color: var(--color-text-secondary);
-  font-size: 0.75rem;
+  font-size: var(--ss-type-meta);
 }
 /* Selected is marked by the border and the arrow, not by colour alone. */
 .cd-puzzle__line--on { border-color: var(--brand-accent); box-shadow: inset 3px 0 0 var(--brand-accent); }
@@ -1000,7 +1000,7 @@
 
 /* Compact samples keep every output tab readable instead of clipping labels. */
 .cd-workbench--landing .cd-tabs { flex-wrap: wrap; overflow-x: visible; padding-inline-end: 0; -webkit-mask-image: none; mask-image: none; }
-.cd-workbench--landing .cd-tab { flex: 0 0 auto; min-height: 44px; padding: .5rem; font-size: .75rem; }
+.cd-workbench--landing .cd-tab { flex: 0 0 auto; min-height: 44px; padding: .5rem; font-size: var(--ss-type-meta); }
 
 .cd-complete { width: 100%; max-width: var(--ss-width-task); margin-inline: auto; }
 .cd-complete .cd-verdict { margin-bottom: 20px; }
@@ -1020,6 +1020,6 @@
 .cd-result__case summary { min-height: 44px; cursor: pointer; padding-block: 8px; overflow-wrap: anywhere; }
 .cd-result__case summary .cd-result__status { margin-inline-end: .6rem; }
 .cd-result__case dl { display: grid; gap: 2px; margin: 0 0 12px; }
-.cd-result__case dt { font-weight: 650; }
+.cd-result__case dt { font-weight: 600; }
 .cd-result__case dd { margin: 0 0 8px; min-width: 0; }
 .cd-result__case pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }

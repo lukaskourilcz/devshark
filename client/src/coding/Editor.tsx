@@ -32,7 +32,7 @@ const theme = EditorView.theme({
   '&': {
     backgroundColor: 'var(--cd-editor-bg)',
     color: 'var(--cd-editor-fg)',
-    fontSize: '14px',
+    fontSize: 'var(--ss-type-compact)',
     borderRadius: 'var(--radius-element)',
   },
   '.cm-content': {
