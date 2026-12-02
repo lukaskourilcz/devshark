@@ -43,7 +43,7 @@
 /* The next challenge, beside the heading: its name and a way in, nothing else. */
 .cd-next { display: flex; align-items: center; gap: 12px 20px; width: min(100%, 400px); padding: 14px 16px 14px 18px; border: 0; border-radius: var(--radius-element); background: color-mix(in srgb, var(--brand-accent) 23%, var(--color-background-surface)); }
 .cd-next__text { flex: 1; display: grid; gap: 4px; min-width: 0; }
-.cd-page .cd-next__label { margin: 0; font-family: var(--font-family-body); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-text-primary); }
+.cd-page .cd-next__label { margin: 0; font-family: var(--font-family-body); font-size: var(--ss-type-label); font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-text-primary); }
 .cd-next__title { margin: 0; min-height: 1.3em; font-family: var(--font-family-heading); font-size: 1.1rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
 .cd-next__title--error { font-family: var(--font-family-body); font-size: 0.9rem; font-weight: 600; }
 /* Where the title will be while progress loads; still, so reduced motion needs nothing. */
@@ -414,7 +414,7 @@
    eyebrow, then the task's name as the page heading with its difficulty
    beside it. The name is no longer the size and green of its breadcrumb. */
 .cd-brief__head { display: grid; gap: 2px; }
-.cd-page .cd-brief__meta { margin: 0; font-family: var(--font-family-body); font-size: 0.8rem; font-weight: 600; line-height: 1.4; color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.cd-page .cd-brief__meta { margin: 0; font-family: var(--font-family-body); font-size: var(--ss-type-meta); font-weight: 600; line-height: 1.4; color: var(--color-text-secondary); overflow-wrap: anywhere; }
 .cd-brief__line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .cd-page .cd-brief__title { margin: 0; font-family: var(--font-family-heading); font-size: 1.35rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--color-text-primary); overflow-wrap: anywhere; }
 .cd-editor-slot { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; }
@@ -495,7 +495,7 @@
 /* Submit (and a lesson's Continue) is the workbench's one filled primary:
    SwimCta md, 44px with 0.95rem text, beside Run in the page-action type
    (UX audit coding-02). Nothing in the row is smaller than 44px. */
-.cd-shortcuts { margin: 0; font-size: 0.8rem; color: var(--color-text-secondary); }
+.cd-shortcuts { margin: 0; font-size: var(--ss-type-meta); color: var(--color-text-secondary); }
 
 .cd-note { margin: 0; padding: 10px 12px; border-radius: var(--radius-inner); background: var(--ss-info-soft); font-size: 0.9rem; line-height: 1.5; overflow-wrap: anywhere; }
 .cd-note--warn { background: var(--ss-warning-soft); }
@@ -666,7 +666,7 @@
 .cd-result__call,
 .cd-result__line { font-family: var(--cd-mono); overflow-wrap: anywhere; }
 .cd-result__expect { color: var(--color-text-secondary); }
-.cd-result__edge { margin-inline-start: 8px; font-size: 0.72rem; vertical-align: 1px; }
+.cd-result__edge { margin-inline-start: 8px; font-size: var(--ss-type-label); vertical-align: 1px; }
 .cd-result__label { grid-column: 2; color: var(--color-text-secondary); font-size: 0.82rem; }
 .cd-result__detail { grid-column: 2; font-family: var(--cd-mono); font-size: 0.82rem; overflow-wrap: anywhere; color: var(--color-text-secondary); }
 .cd-result__detail b { color: var(--color-text-primary); font-weight: 600; }
@@ -772,7 +772,7 @@
    by colour alone: the label says which kind of failure it is. */
 .cd-hint--failure {
   padding: 8px 10px;
-  font-size: 0.8rem;
+  font-size: var(--ss-type-meta);
   line-height: 1.4;
   border-left: 3px solid var(--brand-accent);
   background: color-mix(in srgb, var(--brand-accent) 7%, transparent);
@@ -785,7 +785,7 @@
 .cd-row-item { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; border-bottom: 1px solid var(--ss-card-line); }
 /* The row shares its line with the star: basis 0, or its width: 100% pushes the star under it. */
 .cd-row-item .cd-row { flex: 1 1 0; min-width: 0; }
-.cd-row-item__error { flex-basis: 100%; margin: 0 0 8px; color: var(--color-text-primary); font-size: 0.875rem; }
+.cd-row-item__error { flex-basis: 100%; margin: 0 0 8px; color: var(--color-text-primary); font-size: var(--ss-type-compact); }
 .cd-save {
   flex: none;
   min-width: 44px;
@@ -838,7 +838,7 @@
 .cd-run__option:has(input:checked) { border-color: var(--brand-accent); background: var(--brand-accent-soft); box-shadow: inset 0 0 0 1px var(--brand-accent); }
 .cd-run__option:has(input:focus-visible) { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
 .cd-run__option input { width: 18px; height: 18px; flex: none; margin: 0; }
-.cd-run__option small { color: var(--color-text-secondary); font-size: 0.8rem; }
+.cd-run__option small { color: var(--color-text-secondary); font-size: var(--ss-type-meta); }
 .cd-run__time { grid-column: 1 / -1; display: grid; gap: 6px; }
 .cd-run__time label { font-size: 0.88rem; font-weight: 650; color: var(--color-text-secondary); }
 .cd-run__time input { min-height: 44px; padding: 8px 10px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-element); background: var(--color-background-surface); color: inherit; font: inherit; max-width: 320px; }

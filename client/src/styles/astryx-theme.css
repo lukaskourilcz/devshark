@@ -437,7 +437,7 @@ dialog.astryx-dialog .astryx-layout-footer {
   max-width: 100%;
   font-family: var(--font-family-body);
   font-weight: 700;
-  font-size: 0.72rem;
+  font-size: var(--ss-type-label);
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--brand-accent);

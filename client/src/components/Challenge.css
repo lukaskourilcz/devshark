@@ -10,7 +10,7 @@
 }
 .challenge-run__score strong {
   color: var(--brand-accent-on-soft, var(--brand-accent));
-  font-size: 1.125rem;
+  font-size: var(--ss-type-large);
   font-variant-numeric: tabular-nums;
 }
 .challenge-run__clock {

@@ -607,7 +607,7 @@
 .rm-section-empty p { margin: 0 0 16px; }
 .rm-section-empty__title {
   margin: 0 0 6px;
-  font-size: 1.125rem;
+  font-size: var(--ss-type-large);
   font-weight: 700;
   color: var(--color-text-primary);
 }
