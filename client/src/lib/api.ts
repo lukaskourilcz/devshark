@@ -11,8 +11,8 @@ export class ApiError extends Error {
   code?: string;
   /** The rest of the server's `error` (a 409 draft_conflict's `updatedAt`). */
   detail?: Record<string, unknown>;
-  constructor(message: string, status: number, code?: string, detail?: Record<string, unknown>) {
-    super(message);
+  constructor(message: string, status: number, code?: string, detail?: Record<string, unknown>, options?: ErrorOptions) {
+    super(message, options);
     this.status = status;
     this.code = code;
     this.detail = detail;
@@ -161,10 +161,13 @@ export async function apiFetch<T>(url: string, opts: Options = {}): Promise<T> {
         timedOut ? 'timeout' : 'cancelled',
       );
     }
+    // The cause keeps the browser's own error (and its stack) for monitoring.
     throw new ApiError(
       err instanceof Error ? err.message : 'Network error',
       0,
       'network',
+      undefined,
+      { cause: err },
     );
   } finally {
     clearTimeout(timeoutId);
