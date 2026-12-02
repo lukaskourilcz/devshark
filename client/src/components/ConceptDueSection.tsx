@@ -61,7 +61,6 @@ export function ConceptDueSection() {
           <Link
             to="/quiz?mode=review"
             className="today-card ss-panel ss-lift"
-            aria-label={`${actionLabel}: ${meta}`}
           >
             <span className="today-card__glyph" aria-hidden="true" style={{ color: 'var(--brand-accent)' }}>
               <ClockGlyph size={22} />
@@ -72,7 +71,9 @@ export function ConceptDueSection() {
               <span className="today-card__reason">
                 {t('today.dueReason', { n: names.length, minutes: data?.estimatedMinutes ?? names.length })}
               </span>
-            </span>
+            </span>{' '}
+            {/* The link is named by what it shows, count and minutes included. */}
+            <span className="ss-sr-only">{actionLabel}</span>
             <span className="today-card__action" aria-hidden="true">
               <span className="today-card__action-label">{actionLabel}</span>
               <ArrowGlyph />
