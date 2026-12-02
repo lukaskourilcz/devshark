@@ -22,7 +22,10 @@ interface Props {
  * beneath, and holds for at least MIN_LOADING_MS so it reads as a beat, not a
  * flicker. Use `holdLoadingScreen(startedAt)` after the fetch resolves. */
 
-export const MIN_LOADING_MS = 1200;
+// 700 ms: long enough to read as a beat, half a second shorter than the
+// 1.2 s every quiz, daily and Challenge start used to wait even when the
+// server had answered in a tenth of that.
+export const MIN_LOADING_MS = 700;
 
 export const holdLoadingScreen = (startedAt: number): Promise<void> =>
   new Promise((resolve) => window.setTimeout(resolve, Math.max(0, MIN_LOADING_MS - (Date.now() - startedAt))));
