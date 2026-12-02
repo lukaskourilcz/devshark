@@ -225,6 +225,7 @@ export default function QuestionEditor({ open, initial, categories, onClose, onS
       width="min(900px, 96vw)"
       maxHeight="92vh"
       padding={0}
+      aria-label={initial ? 'Edit question' : 'New question'}
     >
       <DialogHeader title={initial ? 'Edit question' : 'New question'} onOpenChange={requestClose} hasDivider />
 
