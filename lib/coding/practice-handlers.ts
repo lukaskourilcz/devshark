@@ -21,7 +21,7 @@ import { codingTaskForHistory } from './catalog';
 import { javascriptLevelsCleared } from './handlers';
 import { evolvingStage, evolvingUnlocked, evolvingPassed } from '../../shared/evolving';
 import { codingContent, isOpenTo, type Tier } from '../../shared/tiers';
-import { isCodingSectionTrack, isCodingTaskId, tierUnlocked, tierLockReason, type CodingTaskSummary } from '../../shared/coding-catalog';
+import { isDifficulty, isCodingSectionTrack, isCodingTaskId, tierUnlocked, tierLockReason, type CodingTaskSummary, type Difficulty } from '../../shared/coding-catalog';
 import {
   isPracticeOrder,
   isPracticeSessionMinutes,
@@ -370,11 +370,45 @@ const toSession = (row: Record<string, unknown>): PracticeSession => {
  * Pure apart from the shuffle, which is injected so the contracts can prove
  * a shuffled run is a permutation of the sequential one.
  */
+/** A task's topic: its first focus, within its track. */
+const topicOf = (task: CodingTaskSummary): string => task.track + ':' + (task.focus[0] ?? '');
+
+/** The first task's topic first, in catalogue order: every task that shares a
+ * focus with it, then the rest, so a run stays on one topic as long as the
+ * open catalogue allows. */
+export function oneTopicFirst(list: CodingTaskSummary[]): CodingTaskSummary[] {
+  const anchor = list[0];
+  if (!anchor) return list;
+  const focus = new Set(anchor.focus);
+  const same = list.filter((task) => task.track === anchor.track && task.focus.some((one) => focus.has(one)));
+  const picked = new Set(same);
+  return [...same, ...list.filter((task) => !picked.has(task))];
+}
+
+/** One task from each topic in turn, keeping the given order within a topic,
+ * so neighbouring challenges in a shuffled run cover different topics. */
+export function mixTopics(list: CodingTaskSummary[]): CodingTaskSummary[] {
+  const groups = new Map<string, CodingTaskSummary[]>();
+  for (const task of list) {
+    const key = topicOf(task);
+    const group = groups.get(key);
+    if (group) group.push(task); else groups.set(key, [task]);
+  }
+  const lanes = [...groups.values()];
+  const mixed: CodingTaskSummary[] = [];
+  for (let round = 0; mixed.length < list.length; round++) {
+    for (const lane of lanes) if (lane[round]) mixed.push(lane[round]!);
+  }
+  return mixed;
+}
+
 export function buildQueue(input: {
   minutes: number;
   count?: number | null;
   order?: PracticeOrder;
   topic: string | null;
+  /** The difficulties the learner asked for; empty or absent means all. */
+  difficulties?: readonly Difficulty[];
   /** The learner's plan, resolved once for the whole queue. */
   plan: Tier;
   passed: Set<string>;
@@ -387,6 +421,7 @@ export function buildQueue(input: {
   const eligible = SECTION_TASKS.filter((task) =>
     !evolvingStage(task.id) &&
     (!input.topic || task.track === input.topic)
+    && (!input.difficulties?.length || input.difficulties.includes(task.difficulty))
     && tierUnlocked({
       track: task.track, tier: task.tier, progress: { passed: input.passed },
       tasks: SECTION_TASKS, javascriptLevelsCleared: input.javascriptLevelsCleared ?? 0,
@@ -395,7 +430,11 @@ export function buildQueue(input: {
   );
   const review = eligible.filter((task) => input.due.has(task.id));
   const fresh = eligible.filter((task) => !input.due.has(task.id) && !input.passed.has(task.id));
-  const ordered = input.order === 'random' ? (input.shuffle ?? secureShuffle)([...review, ...fresh]) : [...review, ...fresh];
+  // In order keeps one topic together; shuffled mixes topics (owner,
+  // 2 December 2026).
+  const ordered = input.order === 'random'
+    ? mixTopics((input.shuffle ?? secureShuffle)([...review, ...fresh]))
+    : oneTopicFirst([...review, ...fresh]);
   const queue: string[] = [];
   if (input.count) {
     for (const task of ordered) {
@@ -477,6 +516,10 @@ export async function handlePracticeSession(req: VercelRequest, res: VercelRespo
     const when = parseScheduledFor(body.scheduledFor);
     if ('error' in when) return jsonError(res, 400, 'bad_request', when.error);
     const topic = typeof body.topic === 'string' && isCodingSectionTrack(body.topic) ? body.topic : null;
+    if (body.difficulties !== undefined && (!Array.isArray(body.difficulties) || body.difficulties.length > 3 || !body.difficulties.every(isDifficulty))) {
+      return jsonError(res, 400, 'bad_request', 'Difficulties are easy, medium and hard');
+    }
+    const difficulties: Difficulty[] = [...new Set(body.difficulties ?? [])];
 
     // The plan, the passed tasks and the cleared Learn levels are read
     // together; none of them needs another.
@@ -488,7 +531,7 @@ export async function handlePracticeSession(req: VercelRequest, res: VercelRespo
     if (plan === null) return jsonError(res, 503, 'entitlement_unavailable', 'Could not check your plan. Try again in a moment.');
     const due = new Set<string>();
 
-    const queue = buildQueue({ minutes: minutes ?? 0, count, order, topic, plan, passed, due, javascriptLevelsCleared: cleared });
+    const queue = buildQueue({ minutes: minutes ?? 0, count, order, topic, difficulties, plan, passed, due, javascriptLevelsCleared: cleared });
     if (queue.length === 0) {
       return jsonError(res, 409, 'nothing_eligible', 'There is nothing eligible to practise right now');
     }
