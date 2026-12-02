@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react';
+import React, { memo, Suspense } from 'react';
 import { useT } from '../i18n/LanguageContext';
 import { lazyShellPart } from '../lib/routeRecovery';
 import { ShellPartBoundary } from './ShellPartBoundary';
@@ -128,10 +128,14 @@ function CodeBox({ children }: { children?: React.ReactNode }) {
 
 const PlainCode = ({ code }: { code: string }) => <code style={CODE_STYLE}>{code}</code>;
 
-export function CodeBlock({ code, language }: { code: string; language: string }) {
+/** Memoised on its two strings: a parent that re-renders every second (the
+ * Challenge clock) must not re-tokenise the code each time. The <pre> scrolls,
+ * so it is a named region a keyboard can focus and scroll (Safari does not
+ * focus scrollers on its own). */
+export const CodeBlock = memo(function CodeBlock({ code, language }: { code: string; language: string }) {
   const t = useT();
   return (
-    <pre aria-label={t('a11y.codeBlock', { language })} style={PRE_STYLE}>
+    <pre className="ss-code-block" role="region" tabIndex={0} aria-label={t('a11y.codeBlock', { language })} style={PRE_STYLE}>
       <Suspense fallback={<PlainCode code={code} />}>
         <ShellPartBoundary fallback={() => <PlainCode code={code} />}>
           <Highlighter code={code} language={language} />
@@ -139,7 +143,7 @@ export function CodeBlock({ code, language }: { code: string; language: string }
       </Suspense>
     </pre>
   );
-}
+});
 
 // Inline code style — a soft chip that reads as code without the visual noise
 // of raw backticks. Kept subtle so a stem stays legible even when it names

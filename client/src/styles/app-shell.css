@@ -798,6 +798,9 @@
    only their focus inset. Auto margins become zero when content is taller. */
 :root[data-design='apple'] .ss-app-root:has(.ss-question, .ss-focus-page, .cd-workbench:not(.cd-workbench--landing), [data-activity='active']) #main-content { padding-top: var(--ss-focus-inset) !important; }
 
+/* A question's code block scrolls and takes keyboard focus (CodeBlock.tsx). */
+.ss-code-block:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 2px; }
+
 /* Forced colours (Windows contrast themes) drop backgrounds, shadows and
    author border colours, which is how these controls show "selected" and how
    progress bars show their fill. Say it with system colours instead.
