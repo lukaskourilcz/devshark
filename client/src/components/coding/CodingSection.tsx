@@ -608,6 +608,8 @@ function CodingTrackList({ track }: { track: CodingTrack }) {
   const { t } = useLanguage(codingEn);
   const location = useLocation();
   const catalogue = useRef<HTMLElement>(null);
+  const listRef = useRef<HTMLElement>(null);
+  const pagedByUser = useRef(false);
   const [params, setParams] = useSearchParams();
   const { isAuthenticated, isLoading: authLoading } = useAuth();
   const progress = useCodingProgress(isAuthenticated);
@@ -683,6 +685,12 @@ function CodingTrackList({ track }: { track: CodingTrack }) {
   const requestedPage = Number(params.get('page') ?? 1);
   const page = Math.min(pageCount, Math.max(1, Number.isSafeInteger(requestedPage) ? requestedPage : 1));
   const pageRows = ordered.slice((page - 1) * TASK_PAGE_SIZE, page * TASK_PAGE_SIZE);
+  // After the learner pages (changePage below), focus goes to the new rows.
+  useEffect(() => {
+    if (!pagedByUser.current) return;
+    pagedByUser.current = false;
+    listRef.current?.focus({ preventScroll: true });
+  }, [page]);
   // The plan decides which rows carry the Premium mark, so the list waits for
   // it, as the Coding home does; a plan that cannot load says so.
   if (planLoading || (isAuthenticated && progress.isLoading && !progress.data)) return <LoadingScreen label={t('coding.loading')} />;
@@ -719,6 +727,9 @@ function CodingTrackList({ track }: { track: CodingTrack }) {
     if (nextPage === 1) next.delete('page'); else next.set('page', String(nextPage));
     setParams(next, { preventScrollReset: true });
     catalogue.current?.scrollIntoView?.({ block: 'start' });
+    // Focus follows the scroll to the new page of rows: left on Next it sits
+    // off-screen at the bottom, and on the last page Next disables under it.
+    pagedByUser.current = true;
   };
 
   return (
@@ -817,7 +828,7 @@ function CodingTrackList({ track }: { track: CodingTrack }) {
 
       {filtered.length === 0 && !(savedOnly && !bookmarks.data) && <p className="cd-note">{filtersOn ? t('coding.filter.empty') : t('coding.empty')}</p>}
       {pageRows.length > 0 && <>
-        <section className="cd-catalogue" aria-label={t('coding.title')}>
+        <section className="cd-catalogue" aria-label={t('coding.title')} ref={listRef} tabIndex={-1}>
           {[pageRows.slice(0, 10), pageRows.slice(10)].filter(column => column.length > 0).map((column, index) => <ul className="cd-rows" key={index}>
             {column.map(task => {
               const status = statusOf(task);

@@ -193,6 +193,8 @@
 .cd-track-paths { margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--ss-card-line); }
 .cd-rows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--ss-card-line); align-content: start; }
 .cd-catalogue { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+/* Takes focus after paging (CodingSection changePage); not a control. */
+.cd-catalogue:focus { outline: none; }
 .cd-catalogue .cd-row__title { font-size: var(--ss-type-compact); }
 .cd-catalogue .cd-row__meta { font-size: var(--ss-type-label); }
 .cd-pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--color-text-secondary); font-size: var(--ss-type-meta); }
