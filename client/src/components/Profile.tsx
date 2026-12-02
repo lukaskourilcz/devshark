@@ -262,7 +262,6 @@ function ProfileBody({
             role="tab"
             id="profile-tab-overview"
             aria-selected={tab === 'overview'}
-            aria-controls="profile-panel-overview"
             tabIndex={tab === 'overview' ? 0 : -1}
             className="de-tab"
             onClick={() => setTab('overview')}
@@ -274,7 +273,6 @@ function ProfileBody({
             role="tab"
             id="profile-tab-friends"
             aria-selected={tab === 'friends'}
-            aria-controls="profile-panel-friends"
             tabIndex={tab === 'friends' ? 0 : -1}
             className="de-tab"
             onClick={() => setTab('friends')}
@@ -422,6 +420,7 @@ export function StreakCard({
                     <Text
                       size="2xl"
                       weight="bold"
+                      role={unavailable || streakUnknown ? 'img' : undefined}
                       aria-label={unavailable || streakUnknown ? t('profile.streakValueUnavailable') : undefined}
                     >
                       {currentStreakDisplay}
@@ -442,6 +441,7 @@ export function StreakCard({
                     <Text
                       size="2xl"
                       weight="bold"
+                      role={unavailable ? 'img' : undefined}
                       aria-label={unavailable ? t('profile.streakValueUnavailable') : undefined}
                     >
                       {longestStreakDisplay}
