@@ -339,7 +339,13 @@ export function CodingWorkbench(props: CodingWorkbenchProps) {
   }, [verdict, verdictSource]);
 
   const setSplit = useCallback((next: number) => {
-    setLayout((current) => ({ ...current, split: Math.min(SPLIT_MAX, Math.max(SPLIT_MIN, Math.round(next))) }));
+    // Same object when the rounded value has not moved: a drag fires many
+    // pointer events per percent, and each new object re-renders the workbench
+    // and rewrites the stored layout.
+    setLayout((current) => {
+      const split = Math.min(SPLIT_MAX, Math.max(SPLIT_MIN, Math.round(next)));
+      return split === current.split ? current : { ...current, split };
+    });
   }, []);
 
   // The separator is a real one: it takes focus, arrows move it in steps, Home
