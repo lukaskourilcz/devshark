@@ -129,7 +129,7 @@ test('the homepage path keeps every step in view and starts the selected topic b
   await topic.focus();
   await page.keyboard.press('Enter');
   await expect(topic).toHaveAttribute('aria-pressed', 'true');
-  const start = page.getByRole('button', { name: 'Start learning TypeScript', exact: true });
+  const start = page.getByRole('link', { name: 'Start learning TypeScript', exact: true });
   await start.focus();
   await expect(start).toBeFocused();
   await page.keyboard.press('Enter');

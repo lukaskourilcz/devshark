@@ -82,7 +82,7 @@ it('shows the FDE path as a pitch with one access line and four stats', async ()
   expect([...stats.children].map((stat) => stat.textContent)).toEqual(['15Modules', '28Lessons', '120Questions', '15Code exercises']);
   // The pitch and its action sit in the left column, the stats on the right.
   const copy = section.querySelector('.ss-fde-feature__copy')!;
-  expect(copy).toContainElement(within(section).getByRole('button', { name: 'Explore the FDE path' }));
+  expect(copy).toContainElement(within(section).getByRole('link', { name: 'Explore the FDE path' }));
   expect(section.querySelector('.ss-fde-feature__aside')).toContainElement(stats as HTMLElement);
   expect(within(section).getByText('The diagnostic and first module are free; Premium opens the rest as it becomes available. Your work in its exercises is recorded.')).toBeInTheDocument();
 });

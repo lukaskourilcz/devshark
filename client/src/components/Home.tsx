@@ -12,7 +12,7 @@ import { captureActivation } from '../lib/analytics';
 // this file is the reference implementation of.
 
 import { useRef, useState, type ReactNode } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { SharkFin, Waterline } from './SharkFin';
 import { CategoryGlyph } from './ui/techIcons';
 import { TrophyIcon } from './ui/icons';
@@ -113,7 +113,7 @@ function TopicCard({
 
 // ───────────────────────────── Roadmap preview ────────────────────────────
 
-function RoadmapPreview({ topic, onStart }: { topic: LandingTopic; onStart: () => void }) {
+function RoadmapPreview({ topic, onStart, startHref }: { topic: LandingTopic; onStart: () => void; startHref: string }) {
   const t = useT();
   return (
     <section
@@ -153,7 +153,7 @@ function RoadmapPreview({ topic, onStart }: { topic: LandingTopic; onStart: () =
         <CheckpointNode label={t('home.checkpoint')} />
       </PathStrip>
       <div className="ss-home-path__actions">
-        <SwimCta label={t('home.startLearning', { name: topic.name })} onClick={onStart} dir={-1} />
+        <SwimCta label={t('home.startLearning', { name: topic.name })} href={startHref} onClick={onStart} dir={-1} />
       </div>
     </section>
   );
@@ -170,7 +170,6 @@ const STRIP_ICON = (path: ReactNode) => (
 
 export default function Home() {
   const { t } = useLanguage();
-  const navigate = useNavigate();
   const subject = useActiveSubject();
   const { isAuthenticated, isLoading } = useAuth();
   const topicsRef = useRef<HTMLElement>(null);
@@ -285,7 +284,7 @@ export default function Home() {
       </section>
 
       {/* ── Roadmap preview ── */}
-      {selected && <RoadmapPreview topic={selected} onStart={() => { captureActivation('learning_cta_clicked', { product: CURRENT_PRODUCT.id, source: 'home', category: selected.id }); navigate(learnTopicHref(selected.id)); }} />}
+      {selected && <RoadmapPreview topic={selected} startHref={learnTopicHref(selected.id)} onStart={() => captureActivation('learning_cta_clicked', { product: CURRENT_PRODUCT.id, source: 'home', category: selected.id })} />}
 
       {FDE_SECTION_VISIBLE && <FdePathFeature />}
 
