@@ -486,6 +486,29 @@ describe('the draft autosave', () => {
     expect(localStorage.getItem(`devshark:path:draft:${ENROLLMENT}:${A}`)).toBeNull();
   });
 
+  // "Kept on this device" must be true: with storage full or blocked the
+  // page says the draft is held by this tab alone.
+  it('does not claim a device copy when this device refuses the draft', async () => {
+    await mount(A);
+    await waitFor(() => expect(editor().value).toBe(`STARTER_FOR_${A}`));
+    const key = `devshark:path:draft:${ENROLLMENT}:${A}`;
+    const real = Storage.prototype.setItem;
+    const refuse = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (this: Storage, name: string, value: string) {
+      if (name === key) throw new DOMException('full', 'QuotaExceededError');
+      real.call(this, name, value);
+    });
+    try {
+      Object.defineProperty(window.navigator, 'onLine', { value: false, configurable: true });
+      await type('written with no room');
+      await wait(1000);
+      expect(status()).toBe('Not saved yet, and this device could not keep a copy. Keep this tab open until it saves.');
+      expect(localStorage.getItem(key)).toBeNull();
+    } finally {
+      refuse.mockRestore();
+      Object.defineProperty(window.navigator, 'onLine', { value: true, configurable: true });
+    }
+  });
+
   it.each(['visibilitychange', 'pagehide'])('keeps the last keystrokes when the browser sends %s before the debounce', async (event) => {
     const key = `devshark:path:draft:${ENROLLMENT}:${A}`;
     await mount(A);
