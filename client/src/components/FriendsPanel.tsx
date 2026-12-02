@@ -207,7 +207,7 @@ function HandleCard({
 
   return (
     <section className="fr-card ss-panel" aria-labelledby={`${inputId}-title`}>
-      <h3 id={`${inputId}-title`} className="fr-card__title">{t('friends.handleTitle')}</h3>
+      <h2 id={`${inputId}-title`} className="fr-card__title">{t('friends.handleTitle')}</h2>
       <div className="fr-row fr-row--sharkname">
         <p className="fr-note">
           {state?.handle
@@ -305,7 +305,7 @@ function FindFriend({ ownHandle, onChanged }: { ownHandle: string; onChanged: ()
 
   return (
     <section className="fr-card ss-panel" aria-labelledby={`${inputId}-title`}>
-      <h3 id={`${inputId}-title`} className="fr-card__title">{t('friends.findTitle')}</h3>
+      <h2 id={`${inputId}-title`} className="fr-card__title">{t('friends.findTitle')}</h2>
       <p className="fr-note">{t('friends.findHelp', { handle: ownHandle })}</p>
       <div className="fr-row">
         <label className="ss-sr-only" htmlFor={inputId}>{t('friends.findTitle')}</label>
@@ -381,7 +381,7 @@ function Requests({ requests, onChanged }: { requests: FriendRequest[]; onChange
 
   return (
     <section className="fr-card ss-panel" aria-labelledby={titleId}>
-      <h3 id={titleId} className="fr-card__title">{t('friends.requestsTitle')}</h3>
+      <h2 id={titleId} className="fr-card__title">{t('friends.requestsTitle')}</h2>
       <ul className="fr-list">
         {incoming.map((one) => (
           <li key={one.handle} className="fr-item">
@@ -441,7 +441,7 @@ function FriendList({ friends, hasHandle, onChanged }: { friends: Friend[]; hasH
 
   return (
     <section className="fr-card ss-panel" aria-labelledby={titleId}>
-      <h3 id={titleId} ref={headingRef} tabIndex={-1} className="fr-card__title">{t('friends.listTitle', { n: friends.length })}</h3>
+      <h2 id={titleId} ref={headingRef} tabIndex={-1} className="fr-card__title">{t('friends.listTitle', { n: friends.length })}</h2>
       {friends.length === 0 ? (
         <p className="fr-note">{hasHandle ? t('friends.empty') : t('friends.emptyNoHandle')}</p>
       ) : (
