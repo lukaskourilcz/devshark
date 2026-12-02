@@ -46,6 +46,7 @@ export const playEn = {
   'play.copy': 'copy',
   'play.copyFailed': 'Copy failed',
   'play.lobby': 'Lobby',
+  'play.lobbyCount': '{n} in the lobby',
   'play.shareHost': 'Share the code, then press Start when everyone has joined.',
   'play.shareGuest': 'Share the code, then wait for the host to start.',
   'play.players': 'Players',

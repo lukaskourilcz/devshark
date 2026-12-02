@@ -1049,8 +1049,11 @@ function Lobby({
         <HStack gap={1.5} align="center">
           <Heading level={2}>{t('play.lobby')}</Heading>
           {participants.length > 0 && (
-            <span className="play-lobby__count">{participants.length}</span>
+            <span className="play-lobby__count" aria-hidden="true">{participants.length}</span>
           )}
+          {/* The count in words, announced as people join: a host on a screen
+              reader otherwise hears nothing and cannot tell when to start. */}
+          <span className="ss-sr-only" role="status">{t('play.lobbyCount', { n: participants.length })}</span>
         </HStack>
         <Text color="secondary">{isHost ? t('play.shareHost') : t('play.shareGuest')}</Text>
       </div>
