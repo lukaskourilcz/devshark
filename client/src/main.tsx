@@ -24,7 +24,6 @@ import { MARKETING_LOADERS } from './lib/marketingTags';
 import { captureReferralFromUrl } from './lib/referral';
 import { installChunkErrorTracking } from './lib/routeRecovery';
 import { capturePublicGuide } from './lib/publicGuideHandoff';
-import { flushQuestXpBeacon } from './lib/xp';
 import { preconnectSupabase } from './lib/supabaseClient';
 
 // Cosmetic scroll feedback can load after the interactive entry.
@@ -50,11 +49,6 @@ if (MARKETING_LOADERS.length > 0) void import('./lib/marketing').then(({ install
 // Keep an invite code (`/?ref=<code>`, #228) and take it out of the address
 // bar before the router reads the URL. The server binds it after sign-in.
 captureReferralFromUrl();
-// Flush the debounced XP write when the browser hides the document.
-window.addEventListener('pagehide', flushQuestXpBeacon);
-window.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') flushQuestXpBeacon();
-});
 
 // React Query devtools, dev-only: the dynamic import lives in a DEV-gated branch
 // so it (and the dependency) is dropped from the production bundle entirely.

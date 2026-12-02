@@ -242,20 +242,6 @@ export function awardLearningOutcome(deltaLearningXp: number, signedIn: boolean)
 
 /* ──── account sync ─────────────────────────────────────────────────────── */
 
-/** @deprecated Account XP is server-authoritative; retained for old imports. */
-export async function pushQuestXpToServer(): Promise<void> {
-  await syncXpWithServer();
-}
-
-/**
- * Beacon-style flush for pagehide: fire any queued quest-XP push with
- * `keepalive: true` so a fresh gain isn't lost when the tab closes. No-op
- * if nothing is queued.
- */
-export function flushQuestXpBeacon(): void {
-  // Verified result receipts write account XP before the page can unload.
-}
-
 // On sign-in: pull the authoritative account XP and replace the optimistic
 // browser cache. A legacy account blob (one pre-split total, no
 // per-subject map) is attributed to the active subject, matching the local
