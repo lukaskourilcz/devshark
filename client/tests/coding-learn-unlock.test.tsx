@@ -5,7 +5,7 @@
 // TypeScript or React learner with the levels cleared still sees tier 3
 // locked, with the reason that names the track's own sweep.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { LanguageProvider } from '../src/i18n/LanguageContext';
@@ -57,6 +57,13 @@ describe('the Learn unlock of tier 3', () => {
   for (const track of ['typescript', 'react']) {
     it(`leaves ${track} tier 3 locked behind its own sweep`, () => {
       const tier = combineTier(track);
+      // Medium also lists tier 1 and 2 tasks the difficulty review of
+      // 2 December 2026 relabelled, ahead of tier 3: page on to its rows.
+      while (!within(tier).queryAllByText(SWEEP).length) {
+        const next = screen.queryByRole('button', { name: 'Next' });
+        if (!next || next.hasAttribute('disabled') || next.getAttribute('aria-disabled') === 'true') break;
+        fireEvent.click(next);
+      }
       expect(within(tier).getAllByText(SWEEP)[0]).toBeInTheDocument();
       expect(within(tier).queryByText(FOUNDATIONS)).toBeNull();
     });

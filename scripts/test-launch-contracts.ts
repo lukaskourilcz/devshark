@@ -1,4 +1,5 @@
 // Clear local service credentials before any handler dependency is evaluated.
+import { REVIEWED_MEDIUM } from '../lib/coding/difficulty-review';
 import './launch-test-env';
 import { transformSync } from 'esbuild';
 import { handleCspReport, privateCspReport } from '../lib/csp-reports';
@@ -651,7 +652,9 @@ async function tierContracts() {
     assert.ok(task && indexIds.has(id), `${id} is issued`);
     assert.equal(task.estimatedMinutes, 5, `${id}: a five-minute checkpoint`);
     assert.equal(task.tier, 2, `${id}: tier 2`);
-    assert.equal(CODING_INDEX.find((one) => one.id === id)?.difficulty, 'easy', `${id}: reads Easy`);
+    // Unless the difficulty review of 2 December 2026 relabelled it Medium.
+    const label = Object.hasOwn(REVIEWED_MEDIUM, id) ? 'medium' : 'easy';
+    assert.equal(CODING_INDEX.find((one) => one.id === id)?.difficulty, label, `${id}: reads ${label}`);
     const last = challenge.stages.filter(isEvolvingCheckpoint).at(-1)!;
     assert.equal(isFreeCodingTask(last), false, `${challenge.id}: its last checkpoint, ${last}, is Premium`);
   }

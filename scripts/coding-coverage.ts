@@ -16,8 +16,13 @@
 import { CODING_SECTION_TRACKS, difficultyOf, type CodingTaskSummary, type CodingTrack } from '../shared/coding-catalog';
 import { evolvingStage } from '../shared/evolving';
 
-/** On since the last Easy-authoring wave of #226 closed every gap. */
-export const COVERAGE_ENFORCED = true;
+/** On since the last Easy-authoring wave of #226 closed every gap, and off
+ * again since the difficulty review of 2 December 2026, which relabelled the
+ * Easy challenges that were not junior tasks (two pointers, recursion, sorting
+ * with comparators, async and more) as Medium. Those techniques now have too
+ * few genuinely Easy challenges; the matrix still prints every gap until new
+ * Easy challenges close them. */
+export const COVERAGE_ENFORCED = false;
 export const COVERAGE_MIN_EASY = 3;
 
 type CoverageTask = Pick<CodingTaskSummary, 'id' | 'track' | 'tier' | 'focus'> & Partial<Pick<CodingTaskSummary, 'difficulty'>>;

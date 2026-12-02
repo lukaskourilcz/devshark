@@ -27,7 +27,7 @@ vi.mock('../src/coding/CodingWorkbench', () => ({ CodingWorkbench: ({ saveAction
 const PREMIUM = { tier: 'premium', source: null, currentPeriodEnd: null, cancelAtPeriodEnd: false, inGrace: false, validUntil: null };
 const DOWN = () => HttpResponse.json({ error: { code: 'db_error', message: 'Could not load' } }, { status: 500 });
 const TASK = {
-  task: { id: 'js-digit-sum', track: 'javascript', starter: '// starter', title: 'Digit sum' },
+  task: { id: 'js-easy3-digits-only', track: 'javascript', starter: '// starter', title: 'Keep only the digits' },
   session: 'session-1', locked: null, progress: null, draft: null, signedIn: true,
 };
 
@@ -40,7 +40,7 @@ function answer(failing: string[]) {
       seen.push(`${request.method} ${op}`);
       if (failing.includes(`${request.method} ${op}`)) return DOWN();
       if (op === 'entitlement') return HttpResponse.json(PREMIUM);
-      if (op === 'coding-progress') return HttpResponse.json({ tasks: { 'js-digit-sum': { status: 'passed', passes: 1, reviewStage: 0, nextReviewAt: null, revealCount: 0, bestPassedAt: null } }, due: [], javascriptLevelsCleared: 0, passedByTrack: {} });
+      if (op === 'coding-progress') return HttpResponse.json({ tasks: { 'js-easy3-digits-only': { status: 'passed', passes: 1, reviewStage: 0, nextReviewAt: null, revealCount: 0, bestPassedAt: null } }, due: [], javascriptLevelsCleared: 0, passedByTrack: {} });
       if (op === 'practice-session') return HttpResponse.json({ session: null });
       if (op === 'coding-bookmarks') return HttpResponse.json({ saved: [], collections: [] });
       return HttpResponse.json({ error: { code: 'not_found', message: 'Not found' } }, { status: 404 });
@@ -63,7 +63,7 @@ async function mountAt(path: string, route: string, page: ReactNode, search = ''
 
 beforeAll(async () => {
   vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
-  await preloadPath('/coding/javascript/js-digit-sum');
+  await preloadPath('/coding/javascript/js-easy3-digits-only');
 });
 afterEach(() => { visits += 1; });
 
@@ -103,7 +103,7 @@ it('does not invent zero progress in home tracks or galleries after an initial r
 it('preserves cached progress and identifies a failed refresh', async () => {
   answer(['GET coding-progress']);
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
-  client.setQueryData(codingKeys.progress(), { tasks: { 'js-digit-sum': { status: 'passed' } }, due: [], javascriptLevelsCleared: 0 }, { updatedAt: 1 });
+  client.setQueryData(codingKeys.progress(), { tasks: { 'js-easy3-digits-only': { status: 'passed' } }, due: [], javascriptLevelsCleared: 0 }, { updatedAt: 1 });
   await mountAt('/coding', '/coding', <CodingHome />, '', client);
   expect(await screen.findByRole('alert')).toHaveTextContent('Progress could not be refreshed. Showing your last saved progress.');
   expect(screen.getAllByText(/^1 of \d+ passed$/).length).toBeGreaterThan(0);
@@ -130,16 +130,16 @@ it('distinguishes a failed Saved read from a genuinely empty list, then retries'
 it('keeps the last Saved list visible if its refresh fails', async () => {
   answer(['GET coding-bookmarks']);
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
-  client.setQueryData(practiceKeys.bookmarks(), { saved: ['js-digit-sum'], collections: [] }, { updatedAt: 1 });
+  client.setQueryData(practiceKeys.bookmarks(), { saved: ['js-easy3-digits-only'], collections: [] }, { updatedAt: 1 });
   await mountAt('/coding/javascript', '/coding/:track', <CodingTrackScreen />, '?saved=1', client);
   expect(await screen.findByRole('alert')).toHaveTextContent('Saved challenges could not be refreshed. Showing your last saved list.');
-  expect(screen.getByRole('link', { name: /Digit sum/ })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /Keep only the digits/ })).toBeInTheDocument();
 });
 
 it('keeps focus on the star and names the row whose save failed', async () => {
   answer(['PUT coding-bookmarks']);
   await mountAt('/coding/javascript', '/coding/:track', <CodingTrackScreen />);
-  const row = (await screen.findByRole('link', { name: /Digit sum/ })).closest('li')!;
+  const row = (await screen.findByRole('link', { name: /Keep only the digits/ })).closest('li')!;
   const star = within(row).getByRole('button', { name: /Save this challenge/ });
   star.focus();
   await act(async () => fireEvent.click(star));
@@ -156,11 +156,11 @@ it('serializes track bookmark writes so older full-set responses cannot overwrit
   server.use(http.put('*/api/user/*', async () => {
     writes += 1;
     await waiting;
-    return HttpResponse.json({ saved: ['js-digit-sum'], collections: [] });
+    return HttpResponse.json({ saved: ['js-easy3-digits-only'], collections: [] });
   }));
   await mountAt('/coding/javascript', '/coding/:track', <CodingTrackScreen />);
   const starFor = (name: RegExp) => within(screen.getByRole('link', { name }).closest('li')!).getByRole('button', { name: /Save this challenge/ });
-  const first = starFor(/Digit sum/), second = starFor(/Count multiples/);
+  const first = starFor(/Keep only the digits/), second = starFor(/Count multiples/);
   await act(async () => { fireEvent.click(first); fireEvent.click(second); });
   try {
     await waitFor(() => {
@@ -177,7 +177,7 @@ it('serializes track bookmark writes so older full-set responses cannot overwrit
 
 it('says the saved challenges could not load on a task page, and offers to load them again', async () => {
   const seen = answer(['GET coding-bookmarks']);
-  await mountAt('/coding/javascript/js-digit-sum', '/coding/:track/:taskId', <CodingTaskScreen />);
+  await mountAt('/coding/javascript/js-easy3-digits-only', '/coding/:track/:taskId', <CodingTaskScreen />);
   const alert = await screen.findByRole('alert');
   expect(alert).toHaveTextContent('Could not load your saved challenges.');
   expect(alert).not.toHaveTextContent(/save the collection/);
@@ -187,7 +187,7 @@ it('says the saved challenges could not load on a task page, and offers to load 
 
 it('still says a star that did not save did not save', async () => {
   answer(['PUT coding-bookmarks']);
-  await mountAt('/coding/javascript/js-digit-sum', '/coding/:track/:taskId', <CodingTaskScreen />);
+  await mountAt('/coding/javascript/js-easy3-digits-only', '/coding/:track/:taskId', <CodingTaskScreen />);
   await act(async () => fireEvent.click(await screen.findByRole('button', { name: /Save this challenge/ })));
   expect(await screen.findByRole('alert')).toHaveTextContent('Could not save the collection. Try again.');
 });
@@ -208,10 +208,10 @@ it('says a track page’s progress could not load instead of showing nothing pas
   expect(screen.getByRole('heading', { level: 1, name: 'JavaScript' })).toBeInTheDocument();
   // No count, no rows: either would claim "0 passed" and "Open" for a passed task.
   expect(screen.queryByText(/\d+ of \d+ passed/)).toBeNull();
-  expect(screen.queryByRole('link', { name: /Digit sum/ })).toBeNull();
+  expect(screen.queryByRole('link', { name: /Keep only the digits/ })).toBeNull();
   answer([]);
   await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Try again' })));
-  const row = await screen.findByRole('link', { name: /Digit sum/ });
+  const row = await screen.findByRole('link', { name: /Keep only the digits/ });
   expect(row).toHaveTextContent('Passed');
   expect(screen.getAllByText(/^1 of \d+ passed$/).length).toBeGreaterThan(0);
   expect(screen.queryByRole('alert')).toBeNull();
