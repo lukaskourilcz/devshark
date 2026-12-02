@@ -921,8 +921,8 @@
 /* Approach comparisons: one card per approach, each carrying its own cost. */
 .cd-approaches { display: flex; flex-direction: column; gap: 14px; }
 .cd-approach { border: 1px solid var(--color-border); border-radius: 12px; padding: 12px; }
-.cd-approach h4 { margin: 0 0 8px; font-size: 0.95rem; }
-.cd-approach pre { margin: 0 0 10px; overflow: auto; }
+.cd-approach h3 { margin: 0 0 8px; font-size: 0.95rem; }
+.cd-approach pre { margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .cd-approach dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 0.85rem; }
 .cd-approach dt { font-weight: 650; color: var(--color-text-secondary); }
 .cd-approach dd { margin: 0; }

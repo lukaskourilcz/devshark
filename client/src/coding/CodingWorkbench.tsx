@@ -905,8 +905,8 @@ export function CodingWorkbench(props: CodingWorkbenchProps) {
       <p className="cd-shortcuts">{t('coding.approaches.intro')}</p>
       {approachList.map((approach, index) => (
         <article key={index} className="cd-approach">
-          <h4>{approach.name}</h4>
-          <pre>{approach.code}</pre>
+          <h3>{approach.name}</h3>
+          <pre><code>{approach.code}</code></pre>
           <dl>
             <dt>{t('coding.approaches.cost')}</dt>
             <dd>{t('coding.approaches.costValue', { time: approach.time, space: approach.space })}</dd>
@@ -930,7 +930,7 @@ export function CodingWorkbench(props: CodingWorkbenchProps) {
       <p className="cd-shortcuts">{t('coding.solution.intro')}</p>
       {([['junior', solutions.junior], ['senior', solutions.senior]] as const).map(([level, code]) => (
         <article key={level} className="cd-hint cd-solution">
-          <h4 className="cd-solution__title">{t(`coding.solution.${level}`)}</h4>
+          <h3 className="cd-solution__title">{t(`coding.solution.${level}`)}</h3>
           <p className="cd-solution__note">{t(`coding.solution.${level}Note`)}</p>
           <pre>{code}</pre>
         </article>
