@@ -658,6 +658,9 @@ interface DraftChannel {
   lastSaved: PathDraft | null;
   conflict: boolean;
   queued: PathDraft['content'] | null;
+  /** Whether this device took the copy of what is queued. Storage can refuse
+   *  (full, or blocked), and then nothing holds the edits but this tab. */
+  heldHere: boolean;
   epoch: number;
 }
 
@@ -768,6 +771,8 @@ export function ModuleWorkspace({ pathId }: { pathId: LearningPathId }) {
             activityId,
             revision: kept?.revision ?? serverDraft?.revision ?? 0,
             sending: null,
+            // A copy read back from this device is held here.
+            heldHere: true,
             lastSaved: null,
             conflict,
             queued: kept?.content ?? null,
@@ -813,7 +818,7 @@ export function ModuleWorkspace({ pathId }: { pathId: LearningPathId }) {
           // Offline keeps the copy on this device and says so; reconnecting
           // sends it. It never overwrites a newer server revision: that save
           // would conflict first.
-          if (live()) setDraftStatus('offline');
+          if (live()) setDraftStatus(channel.heldHere ? 'offline' : 'unsaved');
           return;
         }
         const content = channel.queued;
@@ -830,7 +835,7 @@ export function ModuleWorkspace({ pathId }: { pathId: LearningPathId }) {
           if (channelGone(channel)) return;
           channel.revision = saved.draft.revision;
           channel.lastSaved = saved.draft;
-          if (channel.queued) keepDraftLocally(channel.enrollmentId, channel.activityId, channel.revision, channel.queued);
+          if (channel.queued) channel.heldHere = keepDraftLocally(channel.enrollmentId, channel.activityId, channel.revision, channel.queued);
           else forgetLocalDraft(channel.enrollmentId, channel.activityId);
           if (live()) {
             setDraft(saved.draft);
@@ -842,7 +847,8 @@ export function ModuleWorkspace({ pathId }: { pathId: LearningPathId }) {
           // connection coming back.
           channel.queued ??= content;
           channel.conflict = caught instanceof ApiError && caught.code === 'draft_conflict';
-          if (live()) setDraftStatus(channel.conflict ? 'conflict' : 'error');
+          // "Still here on this device" is only true if the device took it.
+          if (live()) setDraftStatus(channel.conflict ? 'conflict' : channel.heldHere ? 'error' : 'unsaved');
           return;
         }
       }
@@ -857,7 +863,7 @@ export function ModuleWorkspace({ pathId }: { pathId: LearningPathId }) {
       const channel = [drafts.current, leftDrafts.current].find((one) => one?.activityId === forActivity);
       if (!channel || channelGone(channel)) return;
       channel.queued = content;
-      keepDraftLocally(channel.enrollmentId, channel.activityId, channel.revision, content);
+      channel.heldHere = keepDraftLocally(channel.enrollmentId, channel.activityId, channel.revision, content);
       void pushDraft(channel);
     },
     [pushDraft],

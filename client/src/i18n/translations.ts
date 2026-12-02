@@ -1584,6 +1584,7 @@ export const shellEn = {
   'paths.draft.saved': 'Draft saved',
   'paths.draft.error': 'Draft not saved. It is still here on this device.',
   'paths.draft.conflict': 'A different draft is saved to your account. These edits are kept on this device and have not replaced it.',
+  'paths.draft.unsaved': 'Not saved yet, and this device could not keep a copy. Keep this tab open until it saves.',
   'paths.draft.offline': 'Offline. Kept on this device; it will save when you reconnect.',
   'paths.domain.complexity': 'Complexity',
   'paths.domain.structures': 'Data structures',

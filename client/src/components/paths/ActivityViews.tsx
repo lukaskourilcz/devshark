@@ -295,7 +295,7 @@ const LazyEditor = lazyShellPart(() => loadEditor().then((Editor) => ({ default:
 
 const DRAFT_DEBOUNCE_MS = 900;
 const focusOnMount = (node: HTMLButtonElement | null) => { node?.focus(); };
-export type DraftStatus = 'idle' | 'saving' | 'saved' | 'error' | 'conflict' | 'offline';
+export type DraftStatus = 'idle' | 'saving' | 'saved' | 'error' | 'conflict' | 'offline' | 'unsaved';
 
 /**
  * The autosave debounce. What is still waiting when the view unmounts is sent

@@ -162,8 +162,9 @@ type TFn = (key: TranslationKey, vars?: Record<string, string | number>) => stri
 const TOPIC_KEY = 'devquiz:roadmap:topic';
 const readSectionTopic = (section: LearnSectionId): string | null =>
   readJSON<Partial<Record<LearnSectionId, string>>>(SECTION_TOPIC_KEY, {})[section] ?? null;
-const writeSectionTopic = (section: LearnSectionId, topic: string): void =>
+const writeSectionTopic = (section: LearnSectionId, topic: string): void => {
   writeJSON(SECTION_TOPIC_KEY, { ...readJSON<Partial<Record<LearnSectionId, string>>>(SECTION_TOPIC_KEY, {}), [section]: topic });
+};
 const PART_KEY = 'devquiz:roadmap:part';
 const CHECKPOINT_GOLD = BRAND.gold;
 const CHECKPOINT_GRAD: [string, string] = ['#ffd54f', BRAND.gold];

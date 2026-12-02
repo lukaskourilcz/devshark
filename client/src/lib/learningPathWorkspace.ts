@@ -68,8 +68,9 @@ export function withChangedEnrollments(
 
 const localDraftKey = (enrollmentId: string, activityId: string) => `devshark:path:draft:${enrollmentId}:${activityId}`;
 
-export function keepDraftLocally(enrollmentId: string, activityId: string, baseRevision: number, content: PathDraft['content']): void {
-  writeJSON(localDraftKey(enrollmentId, activityId), { baseRevision, content });
+/** False when this device refused the copy (storage full or blocked). */
+export function keepDraftLocally(enrollmentId: string, activityId: string, baseRevision: number, content: PathDraft['content']): boolean {
+  return writeJSON(localDraftKey(enrollmentId, activityId), { baseRevision, content });
 }
 
 export function forgetLocalDraft(enrollmentId: string, activityId: string): void {
