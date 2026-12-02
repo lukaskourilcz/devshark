@@ -79,8 +79,8 @@ it('asks for difficulties, explains the order and offers no planning', () => {
   mount(false);
   expect(screen.queryByText('Plan it')).toBeNull();
   expect(screen.queryByRole('group', { name: 'When' })).toBeNull();
-  expect(screen.getByText('Challenges on one topic, one after another.')).toBeInTheDocument();
-  expect(screen.getByText('A mix of topics, in random order.')).toBeInTheDocument();
+  expect(screen.getByText('One topic at a time.')).toBeInTheDocument();
+  expect(screen.getByText('Mixed topics, shuffled.')).toBeInTheDocument();
   const group = screen.getByRole('group', { name: 'Difficulty' });
   for (const name of ['Easy', 'Medium', 'Hard']) expect(within(group).getByRole('button', { name, pressed: true })).toBeInTheDocument();
   fireEvent.click(within(group).getByRole('button', { name: 'Hard' }));
