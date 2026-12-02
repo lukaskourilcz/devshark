@@ -55,6 +55,8 @@ import './Coding.css';
 /** Moves focus to a confirmation's safe choice when it appears. Module-level,
  * so its identity is stable and it runs once per mount. */
 const focusOnMount = (node: HTMLButtonElement | null) => { node?.focus(); };
+/** The same for a heading or note that opens far from the control that opened it. */
+const focusRegionOnMount = (node: HTMLElement | null) => { node?.focus(); };
 
 /** A React suite that moves focus inside the preview frame takes the page's
  * focus with it. Call before a run; the function it returns gives focus back
@@ -254,6 +256,7 @@ export function CodingWorkbench(props: CodingWorkbenchProps) {
   const startedAt = useRef(Date.now());
   const verdictRef = useRef<HTMLElement | null>(null);
   const resetRef = useRef<HTMLButtonElement | null>(null);
+  const skipRef = useRef<HTMLButtonElement | null>(null);
   const runRef = useRef<HTMLButtonElement | null>(null);
   const revealRef = useRef<HTMLButtonElement | null>(null);
   const moreRef = useRef<HTMLButtonElement | null>(null);
@@ -1314,7 +1317,7 @@ export function CodingWorkbench(props: CodingWorkbenchProps) {
         <Button variant="ghost" ref={resetRef} isIconOnly icon={<ResetIcon />} tooltip={t('coding.reset')} onClick={() => setConfirming('reset')} isDisabled={resetDisabled} label={t('coding.reset')} />
       </>}
       {sectionLayout && <>
-        {showSkip && <Button variant="ghost" isIconOnly icon={<SkipIcon />} tooltip={t('coding.skip.action')} onClick={() => setSkipping(open => !open)} aria-expanded={skipping} label={t('coding.skip.action')} />}
+        {showSkip && <Button variant="ghost" ref={skipRef} isIconOnly icon={<SkipIcon />} tooltip={t('coding.skip.action')} onClick={() => setSkipping(open => !open)} aria-expanded={skipping} label={t('coding.skip.action')} />}
         {!locked && saveAction}
         <Button variant="ghost" isIconOnly icon={<FlagIcon />} label={t('coding.reportTask')} tooltip={t('coding.reportTask')} onClick={() => setReportOpen(true)} />
       </>}
@@ -1498,7 +1501,9 @@ export function CodingWorkbench(props: CodingWorkbenchProps) {
                     and nothing here unlocks anything. */}
                 {skipping && !skipResult && (
                   <form className="cd-skip-card" onSubmit={(event) => { event.preventDefault(); void confirmSkip(); }}>
-                    <h3>{t('coding.skip.title')}</h3>
+                    {/* The form opens below the editor, far from the Skip button in
+                        the tab order: focus moves to it, and Cancel hands focus back. */}
+                    <h3 ref={focusRegionOnMount} tabIndex={-1}>{t('coding.skip.title')}</h3>
                     <fieldset className="cd-skip-reasons" disabled={skipSubmitting}>
                       <legend>{t('coding.skip.reasonLabel')}</legend>
                       {SKIP_REASONS.map((reason) => (
@@ -1528,13 +1533,13 @@ export function CodingWorkbench(props: CodingWorkbenchProps) {
                     </div>
                     {skipError && <p className="cd-note cd-note--error" role="alert">{skipError}</p>}
                     <div className="cd-actions cd-actions--end">
-                      <Button variant="ghost" isDisabled={skipSubmitting} onClick={() => setSkipping(false)} label={t('coding.skip.cancel')} />
+                      <Button variant="ghost" isDisabled={skipSubmitting} onClick={() => { setSkipping(false); skipRef.current?.focus(); }} label={t('coding.skip.cancel')} />
                       <Button type="submit" variant="primary" isDisabled={skipSubmitting} label={t('coding.skip.confirm')} />
                     </div>
                   </form>
                 )}
                 {skipResult && (
-                  <div className="cd-note" role="status">
+                  <div className="cd-note" role="status" ref={focusRegionOnMount} tabIndex={-1}>
                     <p style={{ margin: '0 0 8px' }}>{t(skipResult.required ? 'coding.skip.required' : 'coding.skip.optional')}</p>
                     {skipResult.next && (
                       <Button variant="secondary" as={Link} href={`/coding/${task.track}/${skipResult.next}`} label={t('coding.skip.next')} />

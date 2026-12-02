@@ -899,6 +899,10 @@
   box-shadow: var(--shadow-low);
 }
 .cd-skip-card h3 { margin: 0; font-family: var(--font-family-heading); font-size: 1.05rem; }
+/* Focus lands here when the form opens; it is not a control, so no ring on a
+   programmatic focus, a ring if a keyboard reaches it. */
+.cd-skip-card h3:focus { outline: none; }
+.cd-skip-card h3:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 4px; border-radius: var(--radius-inner); }
 .cd-skip-reasons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .cd-skip-reasons legend { grid-column: 1 / -1; margin-bottom: 2px; padding: 0; font-size: 0.88rem; font-weight: 650; color: var(--color-text-secondary); }
 .cd-skip-reason { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 44px; padding: 9px 11px; border: 1px solid var(--ss-card-line); border-radius: var(--radius-element); background: var(--color-background-muted); cursor: pointer; }
