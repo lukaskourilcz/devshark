@@ -100,7 +100,7 @@
   position: fixed;
   inset: 0;
   z-index: 1200;
-  background: rgba(10, 16, 24, 0.4);
+  background: color-mix(in srgb, var(--brand-ink) 40%, transparent);
   -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
 }
