@@ -29,7 +29,7 @@ export default function AdminUsers() {
     {query.isPending ? <p role="status">{t('admin.users.loading')}</p> : query.isError ? <StatePanel level={2} title={t('admin.unavailable')} body={friendlyError(query.error)}><Button variant="secondary" label={t('admin.retry')} onClick={() => void query.refetch()} /></StatePanel> : <>
       <p className="admin-muted" role="status">{t('admin.users.count', { shown: users.length, total: query.data.total })}</p>
       {query.data.voucherHistoryPartial && <Banner status="warning" title={t('admin.users.partial')} />}
-      {users.length === 0 ? <StatePanel level={2} title={t('admin.users.empty')} body={search ? t('admin.users.noMatch') : t('admin.users.emptyBody')} /> : <div className="admin-table-scroll" role="region" aria-label={t('admin.users.table')} tabIndex={0}><table className="admin-table"><thead><tr>
+      {users.length === 0 ? <StatePanel level={2} title={t('admin.users.empty')} body={search ? t('admin.users.noMatch') : t('admin.users.emptyBody')} /> : <div className="admin-table-scroll" role="region" aria-label={t('admin.users.table')} tabIndex={0}><table className="admin-table"><caption className="ss-sr-only">{t('admin.users.table')}</caption><thead><tr>
         <th scope="col">{t('admin.users.account')}</th><th scope="col">{t('admin.users.premium')}</th><th scope="col">{t('admin.users.lastSignIn')}</th>
       </tr></thead><tbody>{users.map(user => <tr key={user.id}>
         <th scope="row">
