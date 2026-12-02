@@ -613,6 +613,10 @@
 @supports selector(::-webkit-scrollbar) {
   * { scrollbar-width: auto; scrollbar-color: auto; }
 }
+/* A learner who asks for more contrast always sees the thumb. */
+@media (prefers-contrast: more) {
+  * { --ss-scrollbar-thumb: var(--color-text-primary); }
+}
 @media (forced-colors: active) {
   * { scrollbar-color: auto; }
   *::-webkit-scrollbar-thumb { background: CanvasText; }
