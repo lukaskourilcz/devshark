@@ -132,7 +132,7 @@ describe('/daily', () => {
     expect(await screen.findByText('Right answer')).toBeInTheDocument();
     expect(screen.getByText('typeof null is "object", a historical quirk.')).toBeInTheDocument();
     expect(sent).toEqual([{ sessionId: 'sealed-session', answers: { 'q-1': 1 } }]);
-    expect(screen.getByRole('radio', { name: '"object", Correct answer' })).toBeDisabled();
+    expect(screen.getByRole('radio', { name: '"object", Correct answer' })).toHaveAttribute('aria-disabled', 'true');
     // The one primary after the check, in the shared action row (UX audit U2).
     expect(screen.getByRole('button', { name: `Practice ${trackName(today)} questions` })).toHaveClass('ss-swim-cta');
     expect(screen.queryByText(/nothing is recorded/i)).not.toBeInTheDocument();
