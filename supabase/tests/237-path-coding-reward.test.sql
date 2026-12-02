@@ -15,17 +15,18 @@ BEGIN
   ASSERT result->>'replayed'='true' AND result->'result'->>'xpAwarded'='25';
   ASSERT result->'coding'->>'xpKind'='first';
   ASSERT (SELECT quest_xp FROM public.user_xp WHERE user_id=u)=25;
-  -- The same task on another screen has the same reward ledger.
+  -- The same task on another screen shares the reward ledger: it is no first
+  -- pass, and since 090 it pays the repeat XP.
   result := public.record_coding_verdict(u,'sqlordinaryattempt1','js-shared-path-task','javascript','passed',TRUE,25,'webdev');
-  ASSERT result->>'xpAwarded'='false';
-  ASSERT (SELECT quest_xp FROM public.user_xp WHERE user_id=u)=25;
+  ASSERT result->>'xpAwarded'='true' AND result->>'xpKind'='repeat' AND result->>'firstPass'='false';
+  ASSERT (SELECT quest_xp FROM public.user_xp WHERE user_id=u)=50;
   -- A distinct reliably above-target task pays 15, atomically with acceptance.
   a := 'sqlpathattempt00002';
   PERFORM public.open_learning_path_attempt(u,a,e,'dsa-code-two','exercise',1,1,60);
   packet := packet || jsonb_build_object('p_attempt_id',a,'p_idempotency_key','sqlpathkey00000002');
   result := public.accept_learning_path_coding_result(packet,'js-second-path-task','javascript',15,repeat('b',64));
   ASSERT result->'result'->>'xpAwarded'='15';
-  ASSERT (SELECT quest_xp FROM public.user_xp WHERE user_id=u)=40;
+  ASSERT (SELECT quest_xp FROM public.user_xp WHERE user_id=u)=65;
   -- A foreign owner cannot accept an attempt or allocate a reward.
   result := public.accept_learning_path_coding_result(packet || '{"p_user_id":"sql-path-foreign"}'::JSONB,'js-third-path-task','javascript',25,repeat('b',64));
   ASSERT result->>'ok'='false';
@@ -39,5 +40,5 @@ BEGIN
     RAISE EXCEPTION 'expected invalid coding verdict';
   EXCEPTION WHEN OTHERS THEN ASSERT SQLERRM='invalid_coding_verdict'; END;
   ASSERT (SELECT state FROM public.learning_path_attempts WHERE attempt_id=a)='open';
-  ASSERT (SELECT quest_xp FROM public.user_xp WHERE user_id=u)=40;
+  ASSERT (SELECT quest_xp FROM public.user_xp WHERE user_id=u)=65;
 END; $$;

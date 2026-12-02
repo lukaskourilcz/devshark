@@ -631,16 +631,13 @@ are typed as anything but `unknown`, its type tests must fail the reference
 with every parameter typed `any`.
 
 XP follows `CODING_TASK_XP` on a task's first verified pass, once per account
-and task, with its coins. It pays again ("repeat XP") on a verified pass after
-the learner reset the task to its starter (Reset calls
-`?resource=coding-reset`, recorded by `record_coding_reset`), at least 60
-minutes after the task last paid or a reveal forfeited it, with no reveal
-since the reset (`record_coding_repeat_reveal`). Any verified pass closes the
-reset, so each payment takes a reset of its own. A repeat is XP only, under
-its own award id (`coding:<account>:<task>:r<n>`), into the balance and the
-month's ledger: no coins. The verdict's `repeatXp` says when the XP opens
-again and why a pass paid nothing; the workbench says it under the verdict,
-and a toast says "+N XP earned", "+N XP again" or what earns the XP again.
+and task, with its coins. Since migration 090 (owner, 2 December 2026) every
+later verified pass pays the task's XP again ("repeat XP"), with no reset and
+no hour to wait; only a reveal recorded since an open reset
+(`record_coding_repeat_reveal`) forfeits that attempt's XP. A repeat is XP
+only, under its own award id (`coding:<account>:<task>:r<n>`), into the
+balance and the month's ledger: no coins. The verdict says how many times the
+task has been passed, and a toast says "+N XP earned" or "+N XP again".
 Guests earn no XP, so a guest's Reset stays in the browser. The five coding
 badges join the shared badge sync. Storage starts in
 `supabase/supabase-schema-025.sql`; `record_coding_verdict` keeps the

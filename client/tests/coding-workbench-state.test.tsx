@@ -534,13 +534,15 @@ it('shows three landing examples while Run still checks every test', async () =>
   expect(vi.mocked(runCodeTests).mock.calls[0][0].tests).toHaveLength(5);
 });
 
-it('keeps Big O space targets and guidance exclusively inside its named tooltip', () => {
+it('keeps Big O space targets and guidance exclusively inside its named hover card', () => {
   mount({ subject: { ...task, prompt: 'Target: O(n) time, and O(1) extra space.' } });
   expect(screen.getByText('Desired complexity: O(n)')).toBeVisible();
   const info = screen.getByRole('link', { name: 'About Big O complexity' });
   const tooltip = document.getElementById(info.getAttribute('aria-describedby')!)!;
-  expect(tooltip).toHaveAttribute('role', 'tooltip');
+  // A hover card (a non-modal dialog), since it holds a link to the Big O path.
+  expect(tooltip).toHaveAttribute('role', 'dialog');
   expect(info).toHaveAttribute('href', '/big-o');
+  expect(within(tooltip).getByRole('link', { name: 'Learn how Big O works', hidden: true })).toHaveAttribute('href', '/learn/big-o');
   expect(tooltip).toHaveTextContent('array items, string characters, list nodes');
   expect(tooltip).toHaveTextContent('Variables such as n, m or L refer to the sizes described in the brief.');
   expect(document.querySelector('.cd-complexity details')).toBeNull();

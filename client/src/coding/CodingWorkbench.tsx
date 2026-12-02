@@ -182,6 +182,12 @@ function useOnline(): boolean {
   return online;
 }
 
+/** An empty editor or the starter as authored: nothing of an earlier attempt. */
+export function isFreshCode(code: string, starter: string): boolean {
+  const trimmed = code.trim();
+  return trimmed === '' || trimmed === starter.trim();
+}
+
 export function CodingWorkbench(props: CodingWorkbenchProps) {
   const { task, session, locked, signedIn, progress, initialCode, mode, onDraft, onEdit, onVerdict, onRevealed, nextHref, backHref, onContinue, saveAction, onRefreshTask } = props;
   const evolution = evolvingStage(task.id);
@@ -197,6 +203,16 @@ export function CodingWorkbench(props: CodingWorkbenchProps) {
 
   const [code, setCode] = useState<string>(initialCode ?? task.starter);
   const shownCode = useRef(code);
+  // Code written from an empty editor or the untouched starter is a fresh
+  // attempt, the same as one after Reset: its pass earns the task's repeat XP
+  // (owner, 2 December 2026). Before, only the Reset button opened it, so a
+  // task opened with no draft and solved again paid nothing.
+  const fromScratch = useRef(false);
+  const markedCode = useRef<string | null>(null);
+  if (code !== markedCode.current) {
+    markedCode.current = code;
+    if (isFreshCode(code, task.starter)) fromScratch.current = true;
+  }
   // The last code Format produced, or the starter as authored: Format has
   // something to do once the code differs from it. Prettier (about 170 KB
   // gzip) loads on the first press only, never to decide this (perf baseline
@@ -442,6 +458,13 @@ export function CodingWorkbench(props: CodingWorkbenchProps) {
     setVerdictSource(null);
     const durationMs = Date.now() - startedAt.current;
     try {
+      // A fresh attempt records its reset before the pass that it opens.
+      // A reset the server missed only means this pass pays nothing, which
+      // its verdict says.
+      if (signedIn && fromScratch.current) {
+        fromScratch.current = false;
+        try { await resetCoding({ session }); } catch { /* the verdict says what it paid */ }
+      }
       let result: CodingVerdictResponse;
       if (isReact) {
         if (checklist) {
@@ -520,7 +543,7 @@ export function CodingWorkbench(props: CodingWorkbenchProps) {
       setRunPhase(null);
       setPhase('idle');
     }
-  }, [phase, session, isReact, checklist, checked, code, runCount, taken, harness, files, codeTrack, task.id, task.tests, task.typeTests, onVerdict, onDraft, t, submitFailure, selectTab, wantCompiler]);
+  }, [phase, session, signedIn, isReact, checklist, checked, code, runCount, taken, harness, files, codeTrack, task.id, task.tests, task.typeTests, onVerdict, onDraft, t, submitFailure, selectTab, wantCompiler]);
 
   const format = useCallback(async () => {
     try {
@@ -569,8 +592,11 @@ export function CodingWorkbench(props: CodingWorkbenchProps) {
     setConfirming(null);
     // Signed in, the reset opens the task's XP again (migration 058). A reset
     // the server missed only means the next pass pays nothing, which its
-    // verdict says.
+    // verdict says. It is recorded here, so the starter it restores does not
+    // record it a second time on Submit.
     if (signedIn && session) void resetCoding({ session }).catch(() => {});
+    markedCode.current = task.starter;
+    fromScratch.current = false;
     // Reset is off now (there is nothing left to reset), so focus goes to the
     // code that was just replaced rather than to the page.
     editorPaneRef.current?.querySelector<HTMLElement>('.cm-content')?.focus();
@@ -1146,7 +1172,7 @@ export function CodingWorkbench(props: CodingWorkbenchProps) {
           )}
         </>
       ) : (
-        !isReact && verdict.verdict === 'passed' && verdict.progress && <p className="cd-verdict__row">{verdict.firstPass ? t('coding.verdict.firstPass') : t('coding.verdict.again')}</p>
+        !isReact && verdict.verdict === 'passed' && verdict.progress && <p className="cd-verdict__row">{verdict.firstPass || verdict.progress.passes < 2 ? t('coding.verdict.firstPass') : t('coding.verdict.passCount', { n: verdict.progress.passes })}</p>
       )}
       {/* Signed out, a pass says here, where it matters, that it needs an
           account, with the way to get one (UX audit coding-10). */}

@@ -1,7 +1,7 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@astryxdesign/core/Button';
-import { Tooltip } from '@astryxdesign/core/Tooltip';
+import { HoverCard } from '@astryxdesign/core/HoverCard';
 import { useT } from '../i18n/LanguageContext';
 import { codingEn } from '../i18n/translations.codingRoute';
 import { InfoIcon } from '../components/ui/icons';
@@ -12,9 +12,11 @@ import './Coding.css';
 
 export function ComplexityInfo({ guidance }: { guidance: ComplexityGuidance }) {
   const t = useT(codingEn);
-  return <Tooltip placement="above" content={<div className="cd-complexity__tip"><p>{guidance.note}</p><p>{t('coding.complexity.learn')}</p></div>}>
+  // A hover card, not a tooltip: it holds a link to the Big O path, and it
+  // stays open while the pointer moves onto it (owner, 2 December 2026).
+  return <HoverCard placement="above" content={<div className="cd-complexity__tip"><p>{guidance.note}</p><p><Link className="cd-complexity__learn" to="/learn/big-o">{t('coding.complexity.learn')}</Link></p></div>}>
     <Button as={Link} href="/big-o" variant="ghost" isIconOnly icon={<InfoIcon size={16} />} label={t('coding.complexity.info')} className="cd-complexity__info" />
-  </Tooltip>;
+  </HoverCard>;
 }
 
 /** Every coding screen renders the actual server award and the same two actions. */
