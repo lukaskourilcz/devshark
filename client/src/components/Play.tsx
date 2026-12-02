@@ -440,7 +440,7 @@ export function PlayLanding() {
                 <div style={{ display: 'grid' }}>
                   <Button
                     variant={joinCode.trim().length >= MATCH_CODE_LENGTH ? 'primary' : 'secondary'}
-                    label={loading === 'join' ? '…' : `${t('play.join')} →`}
+                    label={`${t('play.join')} →`}
                     isLoading={loading === 'join'}
                     isDisabled={loading !== null}
                     onClick={handleJoin}
