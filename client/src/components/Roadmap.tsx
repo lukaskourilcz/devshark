@@ -1029,7 +1029,17 @@ function Roadmap({ onActiveChange }: { onActiveChange?: (active: boolean) => voi
 
   return (
     <div className="de-page">
-      <Breadcrumb items={[{ label: t('roadmap.title'), href: '/learn' }, { label: sectionName }]} />
+      {/* One top row: where you are on the left, the section switcher on the
+          right. On a phone the switcher is a full-width list and takes its own
+          row under the breadcrumb. */}
+      <div className="rm-learn-top">
+        <Breadcrumb items={[{ label: t('roadmap.title'), href: '/learn' }, { label: sectionName }]} />
+        <SectionSwitcher
+          value={section}
+          items={switcherItems}
+          onActivate={(id) => switchSection(id)}
+        />
+      </div>
       <header className="rm-journey-heading"><Kicker as="h1" className="ss-section-title">{sectionName}</Kicker></header>
 
       {retired && (
@@ -1040,12 +1050,6 @@ function Roadmap({ onActiveChange }: { onActiveChange?: (active: boolean) => voi
           <p style={{ margin: 0 }}>{t('roadmap.retiredHistory')}</p>
         </div>
       )}
-
-      <SectionSwitcher
-        value={section}
-        items={switcherItems}
-        onActivate={(id) => switchSection(id)}
-      />
 
       {/* Keyed by section: a switch fades the section in (rmTrackIn, none
           under reduced motion) and re-measures the map. */}

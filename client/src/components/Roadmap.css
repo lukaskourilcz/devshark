@@ -505,6 +505,13 @@
 /* ── Learn sections (components/learn/*): the switcher, the section line and
    its one action, the dimmed rail state, and the empty section. Tokens only. */
 .rm-section-switcher { margin: 4px 0 12px; max-width: 100%; }
+/* The Learn page's top row: breadcrumb left, switcher right, on one line. */
+.rm-learn-top { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
+.rm-learn-top > .ss-breadcrumb { flex: 0 1 auto; }
+.rm-learn-top > .rm-section-switcher { margin: 0; min-width: 0; }
+@media (max-width: 639px) {
+  .rm-learn-top > .rm-section-switcher { flex: 1 1 100%; margin-bottom: 8px; }
+}
 /* Should the names ever outgrow the row above 640px, the switcher scrolls
    inside its own box (the page never does), and the open section is kept in
    view. */
