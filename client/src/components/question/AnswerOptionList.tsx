@@ -65,7 +65,12 @@ export function AnswerOptionList({ options, value, onChange, onActivate, labelle
             index={index}
             label={markText ? `${option}, ${markText}` : option}
             padding={2}
-            disabled={disabled}
+            // A graded list stays reachable: "Correct answer" and "Your pick"
+            // live in these names, and a natively disabled button is skipped
+            // by Tab and by screen-reader browsing. Unavailable keeps focus
+            // and arrow keys, and blocks selecting.
+            disabled={disabled && !grade}
+            unavailable={Boolean(disabled && grade)}
             tone={mark === 'correct' ? 'success' : mark === 'pick' ? 'error' : 'default'}
             className="ss-answer-option"
           >
