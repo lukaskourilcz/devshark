@@ -6,7 +6,7 @@
 .play-code input {
   font-family: var(--font-family-mono, ui-monospace, monospace);
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: var(--ss-type-large);
   letter-spacing: 0.32em;
 }
 .play-code input::placeholder { letter-spacing: 0.32em; }

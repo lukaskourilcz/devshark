@@ -93,7 +93,7 @@
    grows to 44×44 around the track, as on the 'Leaderboards show' column
    beside it (.lb-photo), so both photo switches are the same target. */
 .sn-see input[role='switch'] { top: -10px !important; left: -2px !important; width: 44px !important; height: 44px !important; }
-.sn-column__title { margin: 0; font-weight: 650; }
+.sn-column__title { margin: 0; font-weight: 600; }
 /* An option with a description, and a photo switch with its hint, keep the
    control on the label's first line; Astryx centres it on the whole block,
    which left the radio and the switch floating between two or three lines. */

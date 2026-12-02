@@ -17,11 +17,11 @@
 .fr-card__title {
   margin: 0;
   font-family: var(--font-family-heading, inherit);
-  font-size: 1.02rem;
+  font-size: var(--ss-type-body);
   font-weight: 700;
 }
 
-.fr-note { margin: 0; font-size: 0.85rem; line-height: 1.5; color: var(--color-text-secondary); }
+.fr-note { margin: 0; font-size: var(--ss-type-compact); line-height: 1.5; color: var(--color-text-secondary); }
 .fr-note--error { color: var(--ss-danger, var(--color-text-primary)); }
 .fr-note--ok { color: var(--ss-success, var(--color-text-primary)); }
 
@@ -42,7 +42,7 @@
 .fr-input:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 2px; }
 
 .fr-row--country { align-items: center; }
-.fr-label { font-size: 0.9rem; font-weight: 650; }
+.fr-label { font-size: var(--ss-type-compact); font-weight: 600; }
 /* The flag sits with the select rather than inside it: a native <select> can
    render an option's text and nothing else, so the chosen flag has to live
    beside the control to be visible at all. */
@@ -63,7 +63,7 @@
 .fr-check { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 4px 0; }
 .fr-check label { cursor: pointer; }
 .fr-check input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
-.fr-check > span { display: flex; flex-direction: column; gap: 2px; font-size: 0.9rem; font-weight: 650; }
+.fr-check > span { display: flex; flex-direction: column; gap: 2px; font-size: var(--ss-type-compact); font-weight: 600; }
 
 .fr-result { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .fr-result__handle { font-weight: 700; font-variant-ligatures: none; }
@@ -80,7 +80,7 @@
   border-top: 1px solid var(--ss-card-line);
 }
 .fr-list > :first-child { border-top: 0; }
-.fr-item__handle { font-weight: 650; }
+.fr-item__handle { font-weight: 600; }
 .fr-item__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* min-width:0 so a long row ellipsizes instead of pushing Remove off. */

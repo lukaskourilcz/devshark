@@ -45,7 +45,7 @@
 }
 .ss-consent__title {
   margin: 0;
-  font: 750 1rem/1.3 var(--font-family-heading);
+  font: 700 var(--ss-type-body)/1.3 var(--font-family-heading);
 }
 .ss-consent__body {
   margin: 0.25rem 0 0;

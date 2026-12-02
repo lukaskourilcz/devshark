@@ -1,12 +1,12 @@
 /* The Terms and the privacy policy (#222): one reading column of sections on
  * the public info-page layout. Plain type, one rule between sections, and the
  * waiver sentence and the model form set apart so a reader finds them. */
-.ss-legal-updated { margin: -0.5rem 0 0; font-size: 0.85rem; color: var(--color-text-secondary); }
+.ss-legal-updated { margin: -0.5rem 0 0; font-size: var(--ss-type-compact); color: var(--color-text-secondary); }
 .ss-legal { display: flex; flex-direction: column; }
 /* The floating header sits over <main>, the scroll container: a jump leaves
    the section's title clear of it. */
 .ss-legal-section { padding: 1.35rem 0; border-top: 1px solid var(--ss-card-line); scroll-margin-top: 6rem; }
-.ss-legal-section h2 { margin: 0 0 0.6rem; font: 750 1.15rem/1.3 var(--font-family-heading); letter-spacing: -0.01em; }
+.ss-legal-section h2 { margin: 0 0 0.6rem; font: 700 var(--ss-type-large)/1.3 var(--font-family-heading); letter-spacing: -0.01em; }
 .ss-legal-section h2:focus { outline: none; }
 .ss-legal-section h2:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 4px; border-radius: var(--radius-inner); }
 
@@ -24,7 +24,7 @@
   list-style: none;
 }
 .ss-legal-index summary::-webkit-details-marker { display: none; }
-.ss-legal-index summary::after { content: '+'; content: '+' / ''; font: 700 1.1rem/1 var(--font-family-heading); color: var(--color-text-secondary); }
+.ss-legal-index summary::after { content: '+'; content: '+' / ''; font: 700 var(--ss-type-large)/1 var(--font-family-heading); color: var(--color-text-secondary); }
 .ss-legal-index[open] summary::after { content: '−'; content: '−' / ''; }
 .ss-legal-index summary:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 2px; border-radius: var(--radius-inner); }
 .ss-legal-index ol { margin: 0.25rem 0 0; padding-left: 1.5rem; line-height: 1.5; color: var(--color-text-secondary); }
@@ -55,7 +55,7 @@
   padding: 0.5rem 0;
   border-bottom: 1px solid var(--ss-card-line);
 }
-.ss-legal-trader dt { color: var(--color-text-secondary); font-size: 0.9rem; }
+.ss-legal-trader dt { color: var(--color-text-secondary); font-size: var(--ss-type-compact); }
 .ss-legal-trader dd { margin: 0; color: var(--color-text-primary); overflow-wrap: anywhere; }
 .ss-legal-trader a { display: inline-flex; align-items: center; min-width: var(--ss-control-height); min-height: var(--ss-control-height); color: var(--brand-accent); text-underline-offset: 3px; }
 
@@ -68,7 +68,7 @@
   border-radius: var(--radius-inner);
   background: var(--ss-card-bg);
 }
-.ss-legal-form h3 { margin: 0 0 0.35rem; font: 750 1rem var(--font-family-heading); }
+.ss-legal-form h3 { margin: 0 0 0.35rem; font: 700 var(--ss-type-body) var(--font-family-heading); }
 .ss-legal-section .ss-legal-form p { margin: 0.35rem 0; color: var(--color-text-primary); }
 .ss-legal-section .ss-legal-form .ss-legal-form__intro { color: var(--color-text-secondary); font-style: italic; }
 
@@ -83,7 +83,7 @@
 .ss-legal-list li { margin: 0.3rem 0; overflow-wrap: anywhere; }
 .ss-legal-table { max-width: 100%; margin: 0.9rem 0; overflow-x: auto; border: 1px solid var(--ss-card-line); border-radius: var(--radius-inner); background: var(--ss-card-bg); }
 .ss-legal-table:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
-.ss-legal-table table { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: 0.9rem; line-height: 1.5; }
+.ss-legal-table table { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: var(--ss-type-compact); line-height: 1.5; }
 .ss-legal-table caption { padding: 0.65rem 0.85rem 0; text-align: left; font-weight: 700; color: var(--color-text-primary); }
 .ss-legal-table th,
 .ss-legal-table td { padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--ss-card-line); text-align: left; vertical-align: top; }
