@@ -316,7 +316,9 @@ function FindFriend({ ownHandle, onChanged }: { ownHandle: string; onChanged: ()
           maxLength={HANDLE_MAX_LENGTH}
           autoComplete="off"
           autoCapitalize="none"
+          autoCorrect="off"
           spellCheck={false}
+          enterKeyHint="search"
           placeholder={t('friends.findPlaceholder')}
           onChange={(event) => {
             // A lookup still on its way answers a handle the box no longer
