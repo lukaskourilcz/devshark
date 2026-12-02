@@ -200,6 +200,13 @@
   --ss-header-border: rgba(var(--ss-ink-rgb), 0.08);
 }
 
+/* Native controls, scrollbars and light-dark() follow the chosen mode even if
+   the inline theme script never ran: the OS preference first, the stored
+   choice (data-theme) once it is applied. */
+:root { color-scheme: light dark; }
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
 /* Error banners put small descriptive text over a red tint. */
 .astryx-banner[data-status='error'] { --color-text-secondary: var(--color-text-primary); }
 
