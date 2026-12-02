@@ -1172,7 +1172,7 @@ export function CodingWorkbench(props: CodingWorkbenchProps) {
           )}
         </>
       ) : (
-        !isReact && verdict.verdict === 'passed' && verdict.progress && <p className="cd-verdict__row">{verdict.firstPass ? t('coding.verdict.firstPass') : t('coding.verdict.again')}</p>
+        !isReact && verdict.verdict === 'passed' && verdict.progress && <p className="cd-verdict__row">{verdict.firstPass || verdict.progress.passes < 2 ? t('coding.verdict.firstPass') : t('coding.verdict.passCount', { n: verdict.progress.passes })}</p>
       )}
       {/* Signed out, a pass says here, where it matters, that it needs an
           account, with the way to get one (UX audit coding-10). */}

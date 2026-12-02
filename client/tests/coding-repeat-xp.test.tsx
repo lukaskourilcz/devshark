@@ -105,7 +105,7 @@ it('tells the server about a Reset signed in, and says what it opens', () => {
   fireEvent.change(screen.getByLabelText('Test editor'), { target: { value: 'const one = () => 1;' } });
   fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
   const dialog = screen.getByRole('alertdialog', { name: 'Reset' });
-  expect(dialog).toHaveTextContent('Replace your code with the starter? Solving it again earns its XP again, an hour after you last earned it.');
+  expect(dialog).toHaveTextContent('Replace your code with the starter? Solving it again earns its XP again.');
   fireEvent.click(within(dialog).getByRole('button', { name: 'Reset' }));
   expect(resetCoding).toHaveBeenCalledWith({ session: 'test-session' });
   expect(screen.getByLabelText('Test editor')).toHaveValue(task.starter);
@@ -153,4 +153,12 @@ it('records a Reset once, not again on the Submit after it', async () => {
   fireEvent.change(screen.getByLabelText('Test editor'), { target: { value: 'const one = () => 1;' } });
   await submitWith(verdict(null, { xpAwarded: 25 }));
   expect(resetCoding).toHaveBeenCalledTimes(1);
+});
+
+// Owner, 2 December 2026: a repeat pass says how many times the task was passed.
+it('says how many times the challenge has been passed', async () => {
+  mount();
+  await submitWith(verdict(null, { xpAwarded: 25, progress: { ...passed, passes: 3 } }));
+  expect(screen.getByText('You have passed this challenge 3 times.')).toBeVisible();
+  expect(screen.queryByText('Passed again.')).toBeNull();
 });
