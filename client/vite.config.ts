@@ -210,6 +210,9 @@ function productMetadata(env: Record<string, string>): Plugin {
     name: product.brand,
     short_name: product.brand,
     description,
+    // A stable identity, separate from the launch URL: start_url can gain a
+    // query later without installed copies becoming a different app.
+    id: '/',
     start_url: '/',
     scope: '/',
     display: 'standalone',
