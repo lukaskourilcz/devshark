@@ -10,6 +10,7 @@ import { Tooltip } from '@astryxdesign/core/Tooltip';
 import { AlertDialog } from '@astryxdesign/core/AlertDialog';
 import { AppToast } from './ui/AppToast';
 import { ApiError, apiFetch, friendlyError } from '../lib/api';
+import { isImeComposing } from '../lib/ime';
 import {
   fetchChallengeBatch,
   completeChallengeRun,
@@ -794,7 +795,7 @@ function Challenge({ onActiveChange }: { onActiveChange?: (active: boolean) => v
   useEffect(() => {
     if (phase !== 'playing' || !current || dialogOpen) return;
     const handler = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || isImeComposing(e)) return;
       const target = e.target instanceof Element ? e.target : null;
       if (target?.closest('input, textarea, select, button, a, [contenteditable="true"], [role="textbox"], [role="radio"], [role="checkbox"], [role="dialog"], [role="alertdialog"]')) return;
       if (lastResult) {
