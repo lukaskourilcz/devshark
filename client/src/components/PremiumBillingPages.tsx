@@ -543,6 +543,7 @@ export function PremiumCancelPage() {
             <TextInput
               type="email"
               htmlName="email"
+              {...({ autoComplete: 'email' } as object)}
               label={t('billing.cancel.emailLabel')}
               description={t('billing.cancel.emailHint')}
               value={email}
