@@ -454,6 +454,9 @@
 
 .cd-editor { border-radius: var(--radius-element); overflow: hidden; border: 1px solid var(--ss-card-edge); }
 .cd-editor:focus-within { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
+/* In the workbench the editor sits flush in a clipping pane: draw the ring
+   inside it, or its sides are cut off. */
+.cd-workbench:not(.cd-workbench--landing) .cd-editor:focus-within { outline-offset: -3px; }
 /* The pane takes focus when "Use the editor here" replaces the
    waiting note, and shows it the way the verdict card does. */
 .cd-pane--editor:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 3px; }
