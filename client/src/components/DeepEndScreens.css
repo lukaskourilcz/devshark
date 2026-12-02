@@ -36,8 +36,11 @@
 /* Classroom/multiplayer invite: isolated as a printable handout so a teacher
    can put one code/QR on a wall or projector. The lobby's own layout and the
    printed QR size are in Play.css. */
+/* Only while a lobby invite is on the page: this file loads with most
+   routes, and an unscoped rule printed every other page blank. :where() keeps
+   the hiding rule at zero specificity so the invite's own rule below wins. */
 @media print {
-  body * { visibility: hidden !important; }
+  :where(body:has(.play-invite)) * { visibility: hidden !important; }
   .play-invite, .play-invite * { visibility: visible !important; }
   .play-invite { position: fixed; inset: 24px; box-shadow: none !important; }
   .play-invite button { display: none !important; }
