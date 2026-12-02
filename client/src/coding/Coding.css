@@ -632,7 +632,7 @@
 /* Keep this after the workbench's compact typography. An editable field
    under 16px makes mobile Safari zoom on focus; desktop keeps its 14px type. */
 @media (max-width: 1023px) and (pointer: coarse) {
-  .cd-pane--editor .cd-editor .cm-editor { font-size: 16px; }
+  .cd-pane--editor .cd-editor .cm-editor { font-size: max(16px, 1rem); }
 }
 
 /* The React preview while a suite runs under another tab: laid out, so focus
