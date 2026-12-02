@@ -113,6 +113,10 @@
   .lb-table th, .lb-table td, .lb-skeleton { padding-left: 16px; padding-right: 16px; }
 }
 
+/* A row's photo sits over its initials (Leaderboard.tsx RowAvatar). */
+.lb-avatar { position: relative; display: inline-flex; flex: none; }
+.lb-avatar__photo { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+
 /* ── Phones: stacked rows ─────────────────────────────────────────────────── */
 
 .lb-cards { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }

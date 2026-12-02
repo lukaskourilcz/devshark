@@ -459,9 +459,30 @@ function Who({ row }: { row: Row }) {
 }
 
 /** The photo, the name's initials, or for an unnamed learner the default
- *  avatar rather than an "L" for "Learner". */
+ *  avatar rather than an "L" for "Learner". The board lists up to 100 rows,
+ *  so the photo is a lazy image over the initials: rows below the fold do not
+ *  fetch theirs until they near the viewport, and a photo that fails to load
+ *  leaves the initials showing. */
 function RowAvatar({ row }: { row: Row }) {
-  return <Avatar src={row.picture ?? undefined} name={row.anonymous ? undefined : row.name} size="small" />;
+  const [failed, setFailed] = useState<string | null>(null);
+  const photo = row.picture && failed !== row.picture ? row.picture : null;
+  return (
+    <span className="lb-avatar">
+      <Avatar name={row.anonymous ? undefined : row.name} size="small" />
+      {photo && (
+        <img
+          className="lb-avatar__photo"
+          src={photo}
+          alt=""
+          width={36}
+          height={36}
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailed(photo)}
+        />
+      )}
+    </span>
+  );
 }
 
 /** The name, and "You" beside it on the learner's own row, named or not. */
