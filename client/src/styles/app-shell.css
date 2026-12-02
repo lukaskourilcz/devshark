@@ -598,7 +598,9 @@
 .ss-topic-article summary:focus-visible, .ss-topic-article a:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 4px; }
 .ss-topic-article .topic-practice p { margin-top: 1rem; }
 .ss-topic-cta { display: inline-flex; align-items: center; min-height: var(--ss-control-height); padding: 0 20px; border-radius: 999px; background: var(--brand-accent); color: var(--brand-on-accent); font-size: 1rem; font-weight: 600; text-decoration: none; }
-.ss-topic-cta:hover { background: var(--brand-accent-hover); }
+/* Toward the ink, as SharkCards.css does: --brand-accent-hover is the light
+   accent in dark mode too, which drops the dark label to 3.5:1. */
+.ss-topic-cta:hover { background: color-mix(in srgb, var(--brand-accent) 85%, var(--ss-ink)); }
 .ss-topic-cta:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 3px; }
 
 /* Keep scrollbar geometry stable; only the thumb's paint follows activity. */

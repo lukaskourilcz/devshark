@@ -68,7 +68,7 @@ it('draws the practice link as the page action and the questions as details', ()
   expect(declared(rules, '.ss-topic-cta', 'border-radius')).toBe('999px');
   expect(declared(rules, '.ss-topic-cta', 'font-size')).toBe('1rem');
   expect(declared(rules, '.ss-topic-cta', 'font-weight')).toBe('600');
-  expect(declared(rules, '.ss-topic-cta:hover', 'background')).toBe('var(--brand-accent-hover)');
+  expect(declared(rules, '.ss-topic-cta:hover', 'background')).toBe('color-mix(in srgb, var(--brand-accent) 85%, var(--ss-ink))');
 });
 
 // Verification round 1: All guides stood a whole section gap above the
