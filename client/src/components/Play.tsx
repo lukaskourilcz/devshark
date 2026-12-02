@@ -301,7 +301,7 @@ export function PlayLanding() {
           <Card padding={4} width="100%">
             <VStack gap={3}>
               <VStack gap={2}>
-                <Kicker>{t('play.hostGame')}</Kicker>
+                <Kicker as="h2">{t('play.hostGame')}</Kicker>
                 <RadioCardGroup className="de-mode-list" value={mode} onChange={(value) => setMode(value as 'ffa' | 'classroom')} label={t('play.gameMode')}>
                   {([
                     ['ffa', <TargetIcon key="ffa" size={20} />, t('play.multiplayerFfa'), t('play.modeFfaBlurb')],
@@ -418,7 +418,7 @@ export function PlayLanding() {
             <div className="ss-raised" style={{ display: 'flex', width: '100%' }}>
             <Card padding={4} width="100%">
               <VStack gap={2}>
-                <Kicker>{t('play.joinWithCode')}</Kicker>
+                <Kicker as="h2">{t('play.joinWithCode')}</Kicker>
                 {/* One frame around the field: the card. The code itself is
                     monospaced and spaced like a ticket stub; the label keeps
                     the body type (UX audit social-account-20). */}
@@ -1554,7 +1554,7 @@ function Finished({
         <Card padding={5} width="100%">
           <VStack gap={2} align="center">
             <div ref={headingRef} tabIndex={-1}>
-              <Heading level={1} type="display-3" justify="center">
+              <Heading level={2} type="display-3" justify="center">
                 {t('play.hostLeftTitle')}
               </Heading>
             </div>
@@ -1571,7 +1571,7 @@ function Finished({
       <VStack gap={3} align="center">
         <VStack gap={1.5} align="center">
           <div ref={headingRef} tabIndex={-1}>
-            <Heading level={1} type="display-3" justify="center">
+            <Heading level={2} type="display-3" justify="center">
               {t('play.matchComplete')}
             </Heading>
           </div>
