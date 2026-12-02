@@ -444,7 +444,10 @@
 /* "I don't know yet" — a dashed, honest opt-out under the answer list: one
    answer row's height and radius, so it reads as part of the list without
    being an answer, and a solid fill when selected. */
-.rm-idk-btn {
+.ss-radio-card.rm-idk-btn {
+  display: block;
+  text-align: center;
+  box-shadow: none;
   width: 100%;
   min-height: var(--ss-answer-row-min, var(--ss-control-height));
   padding: 11px 16px;
@@ -458,9 +461,10 @@
   cursor: pointer;
   transition: border-color var(--ss-motion-feedback, 0.12s) ease, background-color var(--ss-motion-feedback, 0.12s) ease, color var(--ss-motion-feedback, 0.12s) ease;
 }
-.rm-idk-btn:hover { border-color: var(--brand-accent); background: var(--color-background-muted); }
-.rm-idk-btn:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 2px; }
-.rm-idk-btn[data-selected='true'] {
+.ss-radio-card.rm-idk-btn:hover { border-color: var(--brand-accent); background: var(--color-background-muted); }
+.ss-radio-card.rm-idk-btn:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 2px; }
+.ss-radio-card.rm-idk-btn[data-selected='true'] {
+  box-shadow: none;
   border-style: solid;
   border-color: var(--brand-accent);
   background: var(--brand-accent-soft);

@@ -1873,7 +1873,8 @@ function SkillCheckRunner({
   const primaryLabel = isLastInRound && round >= totalRounds ? learnText('placement.finish') : learnText('placement.next');
   const primaryDisabled = isLastInRound ? !roundComplete : !answered;
   const onPrimary = isLastInRound ? () => void submitRound() : goNext;
-  const optionValue = answered && answers[current.id] >= 0 ? answers[current.id] : null;
+  // The honest skip (IDK_INDEX) is one of the group's choices too.
+  const optionValue = answered ? answers[current.id] : null;
 
   const roundLabel = learnText('placement.roundOf', { n: round, total: totalRounds });
   return (
@@ -1918,19 +1919,12 @@ function SkillCheckRunner({
         value={optionValue}
         onChange={pick}
         labelledBy="placement-question"
+        // "I don't know yet": an explicit miss (index -1), so an honest skip
+        // is offered instead of forcing a blind guess. It is the group's
+        // last radio, not a toggle beside it: choosing it clears an answer
+        // and choosing an answer clears it.
+        extra={{ value: IDK_INDEX, label: learnText('placement.idkYet'), className: 'rm-idk-btn' }}
       />
-      {/* "I don't know yet" — an explicit miss (index -1), so an honest skip
-          is offered instead of forcing a blind guess. Selecting it clears any
-          option pick for this question. */}
-      <button
-        type="button"
-        className="rm-idk-btn"
-        data-selected={answers[current.id] === IDK_INDEX}
-        aria-pressed={answers[current.id] === IDK_INDEX}
-        onClick={() => pick(IDK_INDEX)}
-      >
-        {learnText('placement.idkYet')}
-      </button>
       <p className="rm-idk-hint">{learnText('placement.idkYetHint')}</p>
     </QuestionShell>
   );

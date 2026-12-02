@@ -24,6 +24,12 @@ export interface AnswerOptionListProps {
   onActivate?: (index: number) => void;
   /** Id of the question block that names the group. */
   labelledBy: string;
+  /**
+   * One more exclusive choice after the answers, such as "I don't know yet":
+   * part of the same radio group (arrow keys reach it, "5 of 5"), drawn in
+   * its own style rather than as a numbered answer row.
+   */
+  extra?: { value: number; label: string; className: string };
   /** No more picks: graded, locked or checking. */
   disabled?: boolean;
   /**
@@ -43,7 +49,7 @@ export interface AnswerOptionListProps {
  * semibold when selected, and the brand accent for the selection. Arrow keys
  * move along the column only, so a runner can keep Left/Right for questions.
  */
-export function AnswerOptionList({ options, value, onChange, onActivate, labelledBy, disabled, grade, renderOption, className }: AnswerOptionListProps) {
+export function AnswerOptionList({ options, value, onChange, onActivate, labelledBy, extra, disabled, grade, renderOption, className }: AnswerOptionListProps) {
   return (
     <RadioCardGroup
       value={value}
@@ -92,6 +98,11 @@ export function AnswerOptionList({ options, value, onChange, onActivate, labelle
           </RadioCard>
         );
       })}
+      {extra && (
+        <RadioCard value={extra.value} index={options.length} label={extra.label} disabled={disabled} className={extra.className} style={{ padding: '11px 16px' }}>
+          {extra.label}
+        </RadioCard>
+      )}
     </RadioCardGroup>
   );
 }
