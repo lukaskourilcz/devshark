@@ -939,6 +939,7 @@ function Challenge({ onActiveChange }: { onActiveChange?: (active: boolean) => v
                 </span>
               </Text>
               {/* The big number IS the score — no repeated caption underneath. */}
+              <span style={visuallyHidden}>{t('challenge.score')}:</span>
               <MotionPop>
                 <div style={{ fontSize: 'clamp(3rem, 12vw, 4.5rem)', fontWeight: 800, lineHeight: 1, color: 'var(--brand-accent)' }}>
                   {score}
