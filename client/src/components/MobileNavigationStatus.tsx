@@ -25,6 +25,25 @@ function restoreDrawerFocus(panel: HTMLElement, opener: HTMLElement | null) {
   ].find(visibleTarget)?.focus({ preventScroll: true });
 }
 
+/** Make everything outside the open drawer inert: every sibling of the
+ * drawer (its backdrop and panel stay live, so a tap outside still closes it)
+ * and of each of its ancestors up to <body>. A Tab trap alone keeps keyboard
+ * focus in, but a screen reader's virtual cursor would still read the page
+ * behind. Returns the undo, which touches only what this call set. */
+function inertOutside(panel: HTMLElement): () => void {
+  const touched: HTMLElement[] = [];
+  const drawer = panel.parentElement ?? panel;
+  for (let node: HTMLElement | null = drawer; node && node !== document.body; node = node.parentElement) {
+    for (const sibling of Array.from(node.parentElement?.children ?? [])) {
+      if (sibling === node || !(sibling instanceof HTMLElement) || sibling.hasAttribute('inert')) continue;
+      if (sibling instanceof HTMLScriptElement || sibling instanceof HTMLStyleElement) continue;
+      sibling.setAttribute('inert', '');
+      touched.push(sibling);
+    }
+  }
+  return () => { for (const element of touched) element.removeAttribute('inert'); };
+}
+
 /** Both the cold menu and its loaded renderer keep the same modal contract. */
 export function useDrawerFocus(
   open: boolean,
@@ -35,6 +54,7 @@ export function useDrawerFocus(
   useEffect(() => {
     const panel = panelRef.current;
     if (!open || !panel || !visibleTarget(panel)) return;
+    const restoreInert = inertOutside(panel);
     const focusables = () => Array.from(panel.querySelectorAll<HTMLElement>(
       'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
     )).filter(visibleTarget);
@@ -63,6 +83,7 @@ export function useDrawerFocus(
     document.addEventListener('keydown', onKey);
     return () => {
       document.removeEventListener('keydown', onKey);
+      restoreInert();
       restoreDrawerFocus(panel, opener);
     };
   }, [open, panelRef, opener, onClose]);
