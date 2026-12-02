@@ -123,7 +123,7 @@ const PathShelf = lazyShellPart(() => import('./paths/PathShelf'));
 // opens or the learner reaches for one (learn/lessonParts.tsx).
 /** A step a press opens: an enabled level or part test on the map, or the
  * next-step card's action. A Premium node opens the upgrade sheet instead. */
-const STEP_CONTROL = '.rm-path-canvas button:not([disabled]):not([aria-disabled="true"]), .rm-overview-card button';
+const STEP_CONTROL = '.rm-path-canvas button:not([disabled]):not([aria-disabled="true"]):not(.rm-premium-btn), .rm-overview-card button';
 /** A step whose level opens with a reading (`data-lesson`). */
 const READING_STEP = '[data-lesson]';
 /** A step of a topic whose questions carry code (`data-code`). */
@@ -1526,7 +1526,9 @@ function PremiumNode({ shape, label, title, cellW, onClick, t }: {
         <button
           type="button"
           className="rm-level-btn rm-premium-btn"
-          aria-disabled="true"
+          // Pressing it opens the upgrade sheet, so it is not "unavailable";
+          // its name already ends in "Premium".
+          aria-haspopup="dialog"
           aria-label={label}
           onClick={onClick}
           style={{
