@@ -35,8 +35,8 @@
   background: var(--color-background-surface) !important;
   box-shadow: var(--shadow-low) !important;
 }
-.quiz-review-item.is-correct .quiz-review-card { border-top: 4px solid var(--ss-success-strong, #16803c) !important; }
-.quiz-review-item.is-incorrect .quiz-review-card { border-top: 4px solid var(--ss-error, #dc2626) !important; }
+.quiz-review-item.is-correct .quiz-review-card { border-top: 4px solid var(--ss-success-strong) !important; }
+.quiz-review-item.is-incorrect .quiz-review-card { border-top: 4px solid var(--ss-error) !important; }
 .quiz-review-item > .quiz-review-card { height: 100%; }
 .quiz-review-explanation {
   margin: 4px 0 0;
