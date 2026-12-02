@@ -51,7 +51,9 @@ export function initialRequests(html) {
     const isEntry = tag.startsWith('<script') && attr('type') === 'module' && attr('src');
     const isLink = tag.startsWith('<link');
     const rel = attr('rel');
-    const isPreload = isLink && (rel === 'modulepreload' || rel === 'stylesheet');
+    // A page's own route chunks (data-route-preload, client/vite.config.ts)
+    // are not the shell: the budget is what every page pays.
+    const isPreload = isLink && (rel === 'modulepreload' || rel === 'stylesheet') && !/\bdata-route-preload\b/.test(tag);
     const isFont = isLink && rel === 'preload' && attr('as') === 'font';
     const url = isEntry ? attr('src') : isPreload || isFont ? attr('href') : undefined;
     if (url && url.startsWith('/assets/')) (isFont ? fonts : files).push(url.slice(1));
@@ -127,6 +129,7 @@ export function liveBundleRequests(html, origin) {
     const script = /^<script\b/i.test(tag) && attrs.type?.toLowerCase() === 'module' && Object.hasOwn(attrs, 'src');
     const link = /^<link\b/i.test(tag), rel = attrs.rel?.toLowerCase();
     const font = link && rel === 'preload' && attrs.as?.toLowerCase() === 'font';
+    if (Object.hasOwn(attrs, 'data-route-preload')) continue;
     if (!script && !(link && ['modulepreload', 'stylesheet'].includes(rel)) && !font) continue;
     const reference = script ? attrs.src : attrs.href;
     if (typeof reference !== 'string' || !reference || /[\s\\]/.test(reference)) throw new LiveTransferError('malformed_asset_reference');
