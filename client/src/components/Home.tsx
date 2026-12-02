@@ -268,11 +268,10 @@ export default function Home() {
             />
           ))}
           {moreCount > 0 && (
-            <button
-              type="button"
-              onClick={() => navigate('/learn')}
+            <Link
+              to="/learn"
               aria-label={t('home.seeAllTopics')}
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, textAlign: 'center', background: 'var(--color-background-muted)', border: '1px dashed var(--ss-card-edge)', borderRadius: 'var(--radius-container)', padding: '14px 16px', cursor: 'pointer' }}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, textAlign: 'center', background: 'var(--color-background-muted)', border: '1px dashed var(--ss-card-edge)', borderRadius: 'var(--radius-container)', padding: '14px 16px', cursor: 'pointer', textDecoration: 'none' }}
             >
               <span style={{ display: 'flex', flexDirection: 'column' }}>
                 <span style={{ fontFamily: 'var(--font-family-heading)', fontWeight: 700, fontSize: '1rem', letterSpacing: '-0.01em', color: 'var(--brand-accent)' }}>
@@ -280,7 +279,7 @@ export default function Home() {
                 </span>
                 <span style={{ fontSize: 'var(--ss-type-label)', fontWeight: 500, color: 'var(--color-text-secondary)' }}>{t('home.seeAllTopics')}</span>
               </span>
-            </button>
+            </Link>
           )}
         </div>
       </section>
@@ -295,12 +294,11 @@ export default function Home() {
         <Kicker>{t('home.moreKicker')}</Kicker>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: '12px 28px' }}>
           {strip.map((item) => (
-            <button
+            <Link
               key={item.titleKey}
-              type="button"
+              to={item.to}
               className="ss-strip-tile"
-              onClick={() => navigate(item.to)}
-              style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '10px 0', background: 'none', border: 'none', textAlign: 'left', cursor: 'pointer' }}
+              style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '10px 0', textAlign: 'left', textDecoration: 'none' }}
             >
               <span aria-hidden style={{ display: 'grid', placeItems: 'center', width: 36, height: 36, borderRadius: 'var(--radius-inner)', color: 'var(--color-text-secondary)', background: 'var(--color-background-muted)', boxShadow: 'inset 0 0 0 1px var(--ss-card-line)', flexShrink: 0 }}>
                 {item.icon}
@@ -309,7 +307,7 @@ export default function Home() {
                 <span style={{ fontFamily: 'var(--font-family-heading)', fontWeight: 700, fontSize: 'var(--ss-type-compact)', color: 'var(--color-text-primary)' }}>{t(item.titleKey)}</span>
                 <span style={{ fontSize: 'var(--ss-type-compact)', color: 'var(--color-text-secondary)' }}>{t(item.textKey)}</span>
               </span>
-            </button>
+            </Link>
           ))}
         </div>
       </section>

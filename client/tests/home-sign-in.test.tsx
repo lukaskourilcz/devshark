@@ -87,7 +87,7 @@ it('opens the daily challenge from the Daily challenge tile', async () => {
       </MemoryRouter>
     </QueryClientProvider>,
   );
-  fireEvent.click(screen.getByRole('button', { name: /^Daily challenge/ }));
+  fireEvent.click(screen.getByRole('link', { name: /^Daily challenge/ }));
   expect(await screen.findByTestId('location')).toHaveTextContent('/quiz?mode=daily');
 });
 

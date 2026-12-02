@@ -104,7 +104,8 @@ it('lays the topic picker out with the shared grid class, not an inline grid', (
   expect(grid).not.toBeNull();
   expect(grid.getAttribute('style')).toBeNull();
   const tiles = within(grid).getAllByRole('button');
-  expect(tiles.length).toBeGreaterThanOrEqual(8);
+  // The topics are buttons that pick one; "see every topic" is a link to Learn.
+  expect(tiles.length + within(grid).queryAllByRole('link').length).toBeGreaterThanOrEqual(8);
   // The selected tile says so by aria-pressed (and its border and tint); the
   // tick is decoration and hides on a phone.
   const selected = tiles.find((tile) => tile.getAttribute('aria-pressed') === 'true')!;
