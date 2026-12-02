@@ -52,6 +52,8 @@ import './DeepEndScreens.css';
 import './Play.css';
 import { BookIcon, TargetIcon } from './ui/icons';
 import { capture } from '../lib/analytics';
+import { codeInputHints } from '../lib/inputHints';
+import { isImeComposing } from '../lib/ime';
 import { visuallyHidden } from '../theme/MuiTheme';
 
 const POLL_FALLBACK_MS = 4000;
@@ -426,9 +428,11 @@ export function PlayLanding() {
                     value={joinCode}
                     placeholder="ABC123"
                     onChange={(v) => setJoinCode(v.toUpperCase())}
+                    {...codeInputHints}
                     // Enter in the code joins, as it would in a form; the
-                    // join's own ref guard keeps a held key to one join.
-                    onEnter={() => void handleJoin()}
+                    // join's own ref guard keeps a held key to one join. The
+                    // Enter that confirms an IME candidate does not.
+                    onKeyDown={(event) => { if (event.key === 'Enter' && !isImeComposing(event)) void handleJoin(); }}
                   />
                 </div>
                 {/* Join stays secondary beside the page's one primary (Create)
