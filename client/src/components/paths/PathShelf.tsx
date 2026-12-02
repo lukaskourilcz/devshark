@@ -54,7 +54,7 @@ export function PathCard({ entry, enrollment, premium }: {
       <p className="lp-lead" style={{ margin: 0 }}>
         {manifest.summary}
       </p>
-      <ul className="lp-inventory">
+      <ul role="list" className="lp-inventory">
         <li>
           <strong>{inventory.modules}</strong> {t('paths.inventory.modules')}
         </li>

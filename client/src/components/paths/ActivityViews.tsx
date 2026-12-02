@@ -61,7 +61,7 @@ export function CriteriaList({ criteria }: { criteria: CriterionResult[] }) {
   const t = useT();
   if (criteria.length === 0) return null;
   return (
-    <ul className="lp-criteria">
+    <ul role="list" className="lp-criteria">
       {criteria.map((criterion) => (
         <li key={criterion.id} className={`lp-criterion lp-criterion--${criterion.passed ? 'passed' : 'failed'}`}>
           <span className="lp-criterion__mark" aria-hidden="true">
@@ -551,7 +551,7 @@ export function CodeActivity({
             {code.tests && code.tests.length > 0 && (
               <section className="lp-section">
                 <h3>{t('paths.code.visibleTests')}</h3>
-                <ul className="lp-results">
+                <ul role="list" className="lp-results">
                   {code.tests.map((test, index) => {
                     const outcome = verdict?.results[index];
                     return (

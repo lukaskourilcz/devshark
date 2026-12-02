@@ -234,7 +234,7 @@ function ModuleCard({
           <li key={position}>{outcome}</li>
         ))}
       </ul>
-      <ul className="lp-activities">
+      <ul role="list" className="lp-activities">
         {module.activities.map((activity, position) => (
           <ActivityRow
             key={activity.id}
@@ -386,7 +386,7 @@ export function PathOverview({ pathId }: { pathId: LearningPathId }) {
           </p>
           <h1>{manifest.title}</h1>
           <p className="lp-lead">{manifest.summary}</p>
-          <ul className="lp-inventory">
+          <ul role="list" className="lp-inventory">
             <li>
               <strong>{inventory.modules}</strong> {t('paths.inventory.modules')}
             </li>
@@ -1208,7 +1208,7 @@ export function ModuleWorkspace({ pathId }: { pathId: LearningPathId }) {
       </div>
       <section className="lp-section lp-module-activities">
         <h2 ref={listHeading} tabIndex={-1}>{t('paths.activities')}</h2>
-        <ul className="lp-activities">
+        <ul role="list" className="lp-activities">
           {module.activities.map((one) => (
             <ActivityRow
               key={one.id}

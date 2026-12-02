@@ -262,7 +262,7 @@ export default function LearningPathsCard() {
           </div>
         )}
 
-        <ul className="lp-activities">
+        <ul role="list" className="lp-activities">
           {activePaths.map(({ manifest, entry, enrollment }) => (
             <li key={manifest.id}>
               <Link className="lp-activity" to={pathHref(manifest.id)}>

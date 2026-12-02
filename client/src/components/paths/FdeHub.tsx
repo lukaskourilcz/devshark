@@ -51,7 +51,7 @@ export function FdeLoop({ manifest, progress, pending, error, retry }: HubProps 
     <section className="lp-section" aria-labelledby="fde-loop-title">
       <h2 id="fde-loop-title">{copy['paths.hub.loop']}</h2>
       <ProgressBar label={copy['paths.hub.moduleProgress']} value={modules.length ? completed.size / modules.length * 100 : 0} />
-      <ol className="lp-loop">
+      <ol role="list" className="lp-loop">
         {DELIVERY_PHASES.map(phase => {
           const members = modules.filter(module => module.deliveryPhase === phase);
           const current = nextModule?.deliveryPhase === phase;
@@ -101,7 +101,7 @@ export function FdeEvidence({ manifest, progress, pending, error, reachable, act
           <span className="lp-disclosure__meta">{copy['paths.hub.areas'].replace('{count}', String(areas.length))}</span>
         </summary>
         <p className="lp-note">{progress ? copy['paths.hub.note'] : copy['paths.hub.preview']}</p>
-        <ul className="lp-evidence">
+        <ul role="list" className="lp-evidence">
           {areas.map(({ competency, activities, counts }) => <li key={competency.id}>
             <details>
               <summary className="lp-evidence__row">

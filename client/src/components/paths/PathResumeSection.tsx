@@ -128,7 +128,7 @@ export function PathResumeSection() {
   return (
     <section className="today-section today-path-section" aria-label={t('today.pathSection')}>
       <h2 className="today-section__title">{t('today.pathSection')}</h2>
-      <ul className="today-list">
+      <ul role="list" className="today-list">
         {rows.map((row) => (
           <PathRow key={row.enrollment.enrollmentId} row={row} />
         ))}
