@@ -50,11 +50,6 @@ export const CATEGORY_OPTIONS: CategoryOption[] = [
 
 export const CATEGORY_LOOKUP = new Map(CATEGORY_OPTIONS.map((c) => [c.value, c]));
 
-// Categories shown only to the owner. The server enforces this too; hiding the
-// chips here is UX only (not a security boundary).
-export const OWNER_EMAIL = 'kouril.lukas@gmail.com';
-export const PRIVATE_CATEGORIES: CategoryType[] = [];
-
 // Casual/fun categories that belong in the social Play mode only — they are
 // hidden from the solo Quiz picker and have no Learn path.
 export const PLAY_ONLY_CATEGORIES: CategoryType[] = ['cool-stuff'];
@@ -120,9 +115,8 @@ export const visibleCategoryOptionsFor = (
   // lookups below still resolve it, so an old attempt still renders with its
   // own name rather than as a blank.
   const scoped = CATEGORY_OPTIONS.filter((c) => inSubject.has(c.value) && !isRetiredTopic(c.value));
-  const base =
-    (email ?? '').toLowerCase() === OWNER_EMAIL
-      ? scoped
-      : scoped.filter((c) => !PRIVATE_CATEGORIES.includes(c.value));
-  return opts.includePlayOnly ? base : base.filter((c) => !PLAY_ONLY_CATEGORIES.includes(c.value));
+  // No category is private to an account today; the server decides that, and
+  // no address is compared here, so none ships in the bundle.
+  void email;
+  return opts.includePlayOnly ? scoped : scoped.filter((c) => !PLAY_ONLY_CATEGORIES.includes(c.value));
 };
