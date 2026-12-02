@@ -43,7 +43,7 @@ for (const theme of ['light', 'dark'] as const) {
     expect((await new AxeBuilder({ page }).include('.ss-fde-feature').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
     await page.setViewportSize({ width: 390, height: 844 }); await feature.scrollIntoViewIfNeeded();
     await page.screenshot({ path: info.outputPath(`fde-feature-${theme}.png`) });
-    await feature.getByRole('button', { name: 'Explore the FDE path' }).click();
+    await feature.getByRole('link', { name: 'Explore the FDE path' }).click();
     await expect(page).toHaveURL(/\/learn\/forward-deployed-engineer\/path$/);
     await expect(page.locator('.lp-page h1')).toHaveText('Forward Deployed Engineer');
     await page.goto('/premium');

@@ -1480,9 +1480,12 @@ export function CodingWorkbench(props: CodingWorkbenchProps) {
                   the action bar and scrolls inside; stacked, it
                   starts at --cd-editor-min and grows with the code. */}
               {editorMounted && <EditorPart loadingLabel={t('common.loading')} failedLabel={t('coding.loadError')} fill={mode !== 'landing'} minHeight={mode === 'landing' ? 160 : undefined} maxHeight={mode === 'landing' ? 160 : undefined} value={code} onChange={onCodeChange} track={task.track} ariaLabel={t('coding.editorLabel')} describedBy={`${baseId}-keys`} readOnly={Boolean(solution) && mode === 'lesson'} />}
-              {/* The shortcuts are not printed on the page; a screen reader
-                  hears them with the editor, Escape then Tab included. */}
-              <span id={`${baseId}-keys`} className="cd-visually-hidden">{t(mode === 'landing' ? 'coding.shortcuts.preview' : 'coding.shortcuts')}</span>
+              {/* A screen reader hears the shortcuts with the editor. Sighted
+                  keyboard users see them as a small note while the editor has
+                  focus: Tab indents in the editor, so how to leave it
+                  (Escape, then Tab) must be findable. Hidden otherwise, and
+                  on touch screens. */}
+              <span id={`${baseId}-keys`} className="cd-editor-keys">{t(mode === 'landing' ? 'coding.shortcuts.preview' : 'coding.shortcuts')}</span>
             </div>
             {!puzzleMode && !pendingOnDesktop && actionBar}
           </section>

@@ -870,7 +870,11 @@ describe('a level on the shared question parts', () => {
     expect(screen.getByRole('button', { name: 'Cancel' }).closest('.ss-question-header__exit')).not.toBeNull();
     expect(swimCtas()).toHaveLength(1);
     expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
-    fireEvent.click(screen.getByRole('button', { name: 'I don’t know yet' }));
+    // The honest skip is the group's last radio.
+    const idk = screen.getByRole('radio', { name: 'I don’t know yet' });
+    expect(screen.getByRole('radiogroup')).toContainElement(idk);
+    fireEvent.click(idk);
+    expect(idk).toHaveAttribute('aria-checked', 'true');
     expect(screen.getByRole('button', { name: 'Next' })).toBeEnabled();
   });
 

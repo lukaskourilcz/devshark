@@ -42,6 +42,7 @@ import { Kicker } from './landing/LandingKit';
 import { ReferralInvite } from './ReferralInvite';
 import { PageHeader } from './ui/PageHeader';
 import { StatePanel } from './ui/StatePanel';
+import { countryOptions } from './ui/CountryFlag';
 import { useT } from '../i18n/LanguageContext';
 import type { TranslationKey } from '../i18n/translations';
 import { useAuth } from '../lib/auth';
@@ -94,6 +95,7 @@ const ADDRESS_AUTOCOMPLETE: Record<keyof ShippingAddress, string> = {
 };
 
 const EMPTY_ADDRESS: ShippingAddress = { name: '', line1: '', line2: '', city: '', postalCode: '', country: '' };
+const COUNTRIES = countryOptions();
 const LEDGER_PREVIEW = 5;
 
 const projectTitle = (id: string): string => EVOLVING_CHALLENGES.find((one) => one.id === id)?.title ?? id;
@@ -604,6 +606,9 @@ function Shop() {
     });
   };
 
+  /** A tooltip for a price the balance does not cover, else nothing. The row
+   * prints how many coins are missing and Buy is described by that line too. */
+  const shortTip = (price: number) => (isAuthenticated && balance < price ? t('shop.notEnough') : undefined);
   const buyCrown = () => spend(async (say) => {
     try {
       await cosmetic.mutateAsync({ op: 'buy' });
@@ -685,6 +690,10 @@ function Shop() {
                     variant="primary"
                     label={t('shop.buy')}
                     aria-describedby={describedBy}
+                    // Short of coins it stays focusable (a tooltip makes the
+                    // button aria-disabled, not disabled), so a keyboard
+                    // reaches it and hears how many coins are missing.
+                    tooltip={shortTip(shop.data!.crown.tokenPrice)}
                     isDisabled={!isAuthenticated || cosmetic.isPending || balance < shop.data!.crown.tokenPrice}
                     onClick={buyCrown}
                   />
@@ -703,6 +712,7 @@ function Shop() {
                     variant="primary"
                     label={t('shop.buy')}
                     aria-describedby={describedBy}
+                    tooltip={shortTip(shop.data!.protection!.tokenPrice)}
                     isDisabled={!isAuthenticated || protection.isPending || balance < shop.data!.protection!.tokenPrice}
                     onClick={buyProtection}
                   />
@@ -798,15 +808,33 @@ function Shop() {
           ] as const).map(([field, key]) => (
             <div key={field} className="rw-checkout__field">
               <label className="ss-field-label" htmlFor={`addr-${field}`}>{t(key)}</label>
-              <input
-                id={`addr-${field}`}
-                className="ss-input"
-                autoComplete={ADDRESS_AUTOCOMPLETE[field]}
-                required={field !== 'line2'}
-                maxLength={field === 'country' ? 2 : 120}
-                value={address[field] ?? ''}
-                onChange={(event) => setAddress((current) => ({ ...current, [field]: event.target.value }))}
-              />
+              {field === 'country' ? (
+                // A named list, not a two-letter code to recall; the value
+                // stays the ISO code the order takes.
+                <select
+                  id={`addr-${field}`}
+                  name={field}
+                  className="ss-select"
+                  autoComplete={ADDRESS_AUTOCOMPLETE[field]}
+                  required
+                  value={address.country ?? ''}
+                  onChange={(event) => setAddress((current) => ({ ...current, country: event.target.value }))}
+                >
+                  <option value="" disabled>{t('shop.address.countryChoose')}</option>
+                  {COUNTRIES.map((country) => <option key={country.code} value={country.code}>{country.name}</option>)}
+                </select>
+              ) : (
+                <input
+                  id={`addr-${field}`}
+                  name={field}
+                  className="ss-input"
+                  autoComplete={ADDRESS_AUTOCOMPLETE[field]}
+                  required={field !== 'line2'}
+                  maxLength={120}
+                  value={address[field] ?? ''}
+                  onChange={(event) => setAddress((current) => ({ ...current, [field]: event.target.value }))}
+                />
+              )}
             </div>
           ))}
           <p className="rw-muted rw-checkout__note">{t('shop.addressNote')}</p>

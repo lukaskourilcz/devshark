@@ -124,7 +124,7 @@ describe('Big O guide and introduction', () => {
     const reads = mount(false, '/big-o');
     expect(screen.getByRole('heading', { level: 2, name: 'Two free lessons' })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /learning path/ })).toBeNull();
-    const start = screen.getByRole('button', { name: 'Start lesson 1' });
+    const start = screen.getByRole('link', { name: 'Start lesson 1' });
     expect(document.querySelectorAll('.ss-swim-cta')).toHaveLength(1);
     fireEvent.click(start);
     await screen.findByRole('heading', { name: 'Complexity Basics', level: 1 });

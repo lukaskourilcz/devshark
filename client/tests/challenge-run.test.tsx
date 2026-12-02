@@ -801,8 +801,9 @@ describe('the verdict', () => {
     await mount();
     await start();
     await answer('wrong');
-    expect(screen.getByRole('radio', { name: 'right, Correct answer' })).toBeDisabled();
-    expect(screen.getByRole('radio', { name: 'wrong, Your pick' })).toBeDisabled();
+    // Graded rows no longer answer but stay focusable, so the marks can be read.
+    expect(screen.getByRole('radio', { name: 'right, Correct answer' })).toHaveAttribute('aria-disabled', 'true');
+    expect(screen.getByRole('radio', { name: 'wrong, Your pick' })).toHaveAttribute('aria-disabled', 'true');
     expect(screen.getByText('Your pick')).toBeInTheDocument();
   });
 

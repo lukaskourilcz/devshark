@@ -123,7 +123,7 @@ const PathShelf = lazyShellPart(() => import('./paths/PathShelf'));
 // opens or the learner reaches for one (learn/lessonParts.tsx).
 /** A step a press opens: an enabled level or part test on the map, or the
  * next-step card's action. A Premium node opens the upgrade sheet instead. */
-const STEP_CONTROL = '.rm-path-canvas button:not([disabled]):not([aria-disabled="true"]), .rm-overview-card button';
+const STEP_CONTROL = '.rm-path-canvas button:not([disabled]):not([aria-disabled="true"]):not(.rm-premium-btn), .rm-overview-card button';
 /** A step whose level opens with a reading (`data-lesson`). */
 const READING_STEP = '[data-lesson]';
 /** A step of a topic whose questions carry code (`data-code`). */
@@ -162,8 +162,9 @@ type TFn = (key: TranslationKey, vars?: Record<string, string | number>) => stri
 const TOPIC_KEY = 'devquiz:roadmap:topic';
 const readSectionTopic = (section: LearnSectionId): string | null =>
   readJSON<Partial<Record<LearnSectionId, string>>>(SECTION_TOPIC_KEY, {})[section] ?? null;
-const writeSectionTopic = (section: LearnSectionId, topic: string): void =>
+const writeSectionTopic = (section: LearnSectionId, topic: string): void => {
   writeJSON(SECTION_TOPIC_KEY, { ...readJSON<Partial<Record<LearnSectionId, string>>>(SECTION_TOPIC_KEY, {}), [section]: topic });
+};
 const PART_KEY = 'devquiz:roadmap:part';
 const CHECKPOINT_GOLD = BRAND.gold;
 const CHECKPOINT_GRAD: [string, string] = ['#ffd54f', BRAND.gold];
@@ -1526,7 +1527,9 @@ function PremiumNode({ shape, label, title, cellW, onClick, t }: {
         <button
           type="button"
           className="rm-level-btn rm-premium-btn"
-          aria-disabled="true"
+          // Pressing it opens the upgrade sheet, so it is not "unavailable";
+          // its name already ends in "Premium".
+          aria-haspopup="dialog"
           aria-label={label}
           onClick={onClick}
           style={{
@@ -1870,7 +1873,8 @@ function SkillCheckRunner({
   const primaryLabel = isLastInRound && round >= totalRounds ? learnText('placement.finish') : learnText('placement.next');
   const primaryDisabled = isLastInRound ? !roundComplete : !answered;
   const onPrimary = isLastInRound ? () => void submitRound() : goNext;
-  const optionValue = answered && answers[current.id] >= 0 ? answers[current.id] : null;
+  // The honest skip (IDK_INDEX) is one of the group's choices too.
+  const optionValue = answered ? answers[current.id] : null;
 
   const roundLabel = learnText('placement.roundOf', { n: round, total: totalRounds });
   return (
@@ -1915,19 +1919,12 @@ function SkillCheckRunner({
         value={optionValue}
         onChange={pick}
         labelledBy="placement-question"
+        // "I don't know yet": an explicit miss (index -1), so an honest skip
+        // is offered instead of forcing a blind guess. It is the group's
+        // last radio, not a toggle beside it: choosing it clears an answer
+        // and choosing an answer clears it.
+        extra={{ value: IDK_INDEX, label: learnText('placement.idkYet'), className: 'rm-idk-btn' }}
       />
-      {/* "I don't know yet" — an explicit miss (index -1), so an honest skip
-          is offered instead of forcing a blind guess. Selecting it clears any
-          option pick for this question. */}
-      <button
-        type="button"
-        className="rm-idk-btn"
-        data-selected={answers[current.id] === IDK_INDEX}
-        aria-pressed={answers[current.id] === IDK_INDEX}
-        onClick={() => pick(IDK_INDEX)}
-      >
-        {learnText('placement.idkYet')}
-      </button>
       <p className="rm-idk-hint">{learnText('placement.idkYetHint')}</p>
     </QuestionShell>
   );

@@ -161,7 +161,7 @@ for (const theme of ['light', 'dark'] as const) for (const width of [360, 1440])
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Big O');
     // The guide ends on one row whose one primary opens lesson 1 itself
     // (UX audit learn-19), not a link to the page that lists the lessons.
-    const start = page.getByRole('button', { name: 'Start lesson 1', exact: true });
+    const start = page.getByRole('link', { name: 'Start lesson 1', exact: true });
     await expect(start).toBeVisible();
     await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

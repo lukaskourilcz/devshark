@@ -34,6 +34,22 @@ function modernReport(input: unknown) {
   return sanitizeReport(body.effectiveDirective, 'blockedURL' in body ? body.blockedURL : null);
 }
 
+const browserReportTypes = new Set(['deprecation', 'intervention', 'crash']);
+
+/**
+ * A deprecation, intervention or crash report from the `default` reporting
+ * endpoint, cut to what says which platform feature is involved: the type and
+ * the browser's own feature id or crash reason. No URL, message, source file
+ * or line is kept, since those can carry a learner's address or page content.
+ */
+export function browserReport(input: unknown): { type: string; id: string } | null {
+  if (!input || typeof input !== 'object' || !('type' in input) || typeof input.type !== 'string' || !browserReportTypes.has(input.type)) return null;
+  const body = 'body' in input && input.body && typeof input.body === 'object' ? input.body as Record<string, unknown> : {};
+  const raw = input.type === 'crash' ? body.reason : body.id;
+  const id = typeof raw === 'string' && /^[A-Za-z0-9_.:-]{1,80}$/.test(raw) ? raw : 'unknown';
+  return { type: input.type, id };
+}
+
 function sentryEndpoint() {
   try {
     const dsn = new URL(process.env.VITE_SENTRY_DSN ?? '');
@@ -70,6 +86,14 @@ export async function handleCspReport(req: VercelRequest, res: VercelResponse) {
   if (!Array.isArray(batch)) return res.status(400).end();
   if (batch.length > maxBatchReports) return res.status(413).end();
   const reports = batch.map(modern ? modernReport : privateCspReport).filter(report => report !== null);
+  // Deprecation, intervention and crash reports go to the function log, one
+  // short line each, so an API the browser is about to remove is seen before
+  // it breaks. They are not forwarded: the sink below takes CSP reports only.
+  if (modern) {
+    for (const report of batch.map(browserReport)) {
+      if (report) console.warn(`browser-report ${report.type} ${report.id}`);
+    }
+  }
   const endpoint = sentryEndpoint();
   if (!endpoint || reports.length === 0) return res.status(204).end();
 

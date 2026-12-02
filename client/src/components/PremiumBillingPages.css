@@ -56,6 +56,10 @@
   .ss-checkout-card .ss-state-panel--inline > .ss-state-panel__actions { flex-direction: column; }
 }
 .ss-checkout-form[data-ready="true"] { min-height: 320px; }
+/* Stripe's form is drawn with a fixed light appearance (dark label text,
+   lib/stripeCheckoutForm.ts) on a transparent frame. In dark mode it sits on
+   its own light plate, so its labels are never dark on the dark page. */
+:root[data-theme='dark'] .ss-checkout-form[data-ready="true"] { padding: 16px; border-radius: var(--radius-element); background: #ffffff; color-scheme: light; }
 /* Until Stripe mounts into it the host is empty, and its flex slot would add
    a second 0.9rem gap above the footer row (money-04); it stays in the flow,
    so the mount and the focus move still find it. */

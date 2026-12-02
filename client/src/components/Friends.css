@@ -99,7 +99,7 @@
 /* A glyph, not an image: line-height 1 stops the taller emoji metrics adding a
    few pixels of leading that only some platforms would show. */
 .ss-flag { line-height: 1; }
-.fr-friend__meta { font-size: 0.8rem; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.fr-friend__meta { font-size: var(--ss-type-meta); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
 /* A word as well as a colour: "today" reads the same to anyone. */
 .fr-today { font-weight: 700; color: var(--ss-success, var(--color-text-primary)); }
 
@@ -119,7 +119,7 @@
   overflow-wrap: anywhere;
 }
 .fr-handle {
-  font-size: 0.8rem;
+  font-size: var(--ss-type-meta);
   font-weight: 500;
   color: var(--color-text-secondary);
   font-variant-ligatures: none;

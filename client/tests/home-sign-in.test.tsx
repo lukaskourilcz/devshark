@@ -100,7 +100,7 @@ it('keeps progress-storage copy off the homepage for guests and accounts', async
   };
   const guest = renderHome();
   expect(screen.queryByText(/stays on this device only/)).toBeNull();
-  expect(screen.getByRole('button', { name: 'Start learning JavaScript' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Start learning JavaScript' })).toBeInTheDocument();
   expect(screen.getByRole('group', { name: 'What does this return?' })).toHaveTextContent('2 ** 3;');
   expect(screen.queryByRole('textbox', { name: 'Your code' })).toBeNull();
   expect(screen.queryByText('Progress saves to your account.')).toBeNull();
@@ -135,8 +135,8 @@ it('starts the selected learning path from its renamed action', async () => {
   expect(within(path).getAllByRole('listitem')).toHaveLength(6);
   expect(within(path).getByText('Basic Types')).toBeInTheDocument();
   expect(screen.getByRole('group', { name: 'What does this return?' })).toHaveTextContent('2 ** 3;');
-  expect(screen.queryByRole('button', { name: 'Start learning JavaScript' })).toBeNull();
-  fireEvent.click(screen.getByRole('button', { name: 'Start learning TypeScript' }));
+  expect(screen.queryByRole('link', { name: 'Start learning JavaScript' })).toBeNull();
+  fireEvent.click(screen.getByRole('link', { name: 'Start learning TypeScript' }));
   expect(await screen.findByTestId('location')).toHaveTextContent('/learn/web-developer?topic=typescript');
 });
 

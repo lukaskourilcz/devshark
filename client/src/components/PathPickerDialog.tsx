@@ -201,7 +201,8 @@ export default function PathPickerDialog({
       <DialogHeader
         ref={headerFocus}
         title={pickerCopy(TITLE[step])}
-        subtitle={pickerCopy(SUBTITLE[step])}
+        // Which of the three steps this is, ahead of the step's own line.
+        subtitle={`${pickerCopy('paths.picker.step', { n: STEPS.indexOf(step) + 1, total: STEPS.length })} ${pickerCopy(SUBTITLE[step])}`}
         onOpenChange={(next) => {
           if (!next) onClose();
         }}

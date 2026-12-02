@@ -5,7 +5,7 @@
 .bo-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
 .bo-chart text { fill: currentColor; font-size: 12px; }
 .bo-grid { stroke: currentColor; opacity: .12; }
-.bo-chart figcaption { margin-top: 12px; font-size: .875rem; }
+.bo-chart figcaption { margin-top: 12px; font-size: var(--ss-type-compact); }
 .bo-table-wrap { overflow-x: auto; }
 .bo-table { width: 100%; border-collapse: collapse; text-align: left; }
 .bo-table caption { font-weight: 600; text-align: left; padding-bottom: 12px; }

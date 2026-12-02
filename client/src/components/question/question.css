@@ -178,8 +178,10 @@
   box-shadow: inset 0 0 0 1px var(--ss-error);
   background: var(--ss-error-soft);
 }
-/* A graded list is disabled, but its marks are the answer: full strength. */
-.ss-answer-list .ss-answer-option.ss-radio-card:is([data-tone='success'], [data-tone='error']):disabled { opacity: 1; }
+/* A graded list is unavailable, but its marks are the answer: full strength.
+   Its rows no longer answer, so they do not light up under the pointer. */
+.ss-answer-list .ss-answer-option.ss-radio-card:is([data-tone='success'], [data-tone='error']):is(:disabled, [aria-disabled='true']) { opacity: 1; }
+.ss-answer-list .ss-answer-option.ss-radio-card[aria-disabled='true'][data-tone='default']:hover { background: var(--color-background-surface); }
 .ss-answer-option__row { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0; padding-inline-end: 20px; }
 .ss-answer-option__key {
   display: grid;

@@ -117,7 +117,8 @@ describe('the sign-in dialog', () => {
     expect(google.compareDocumentPosition(email) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(within(dialog).getByText('or')).toBeInTheDocument();
     expect(email).toHaveAttribute('type', 'email');
-    expect(email).toHaveAttribute('autocomplete', 'email');
+    // The account's username to a password manager, beside its password.
+    expect(email).toHaveAttribute('autocomplete', 'username');
     expect(email).toHaveAttribute('autocapitalize', 'none');
     expect(password).toHaveAttribute('type', 'password');
     expect(password).toHaveAttribute('autocomplete', 'current-password');

@@ -15,7 +15,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { LanguageProvider, useLanguage } from '../src/i18n/LanguageContext';
-import { applyRouteHead, readShareHead, type ShareHead } from '../src/lib/routeHead';
+import { applyRouteHead, readShareHead, routeTitle, setPageTitle, type ShareHead } from '../src/lib/routeHead';
 import { NotFoundPage } from '../src/components/PublicInfoPages';
 import { META_DESCRIPTION_MAX, codingShareDescription, metaDescription } from '../src/lib/publicMetadata';
 import { en } from '../src/i18n/translations';
@@ -57,7 +57,7 @@ describe('the tab title', () => {
     ['/learn/forward-deployed-engineer/path', 'Forward Deployed Engineer · devShark'],
     ['/learn/forward-deployed-engineer/path/m03', 'Forward Deployed Engineer · devShark'],
     ['/play/ABCD', 'Live match · devShark'],
-    ['/coding/javascript', 'Coding · devShark'],
+    ['/coding/javascript', 'JavaScript coding challenges · devShark'],
     ['/daily', 'Question of the day · devShark'],
     ['/no-such-page', 'Page not found · devShark'],
     ['/roadmap/paths/not-a-path', 'Page not found · devShark'],
@@ -145,9 +145,13 @@ describe('a share page opened directly', () => {
     visit('/today', head);
     expect(canonical()).toBeNull();
     expect(meta('meta[name="description"]')).not.toBe(TASK_TEXT);
-    // Another task reached inside the app has no head of its own here.
+    // Another task reached inside the app starts with its track's title and
+    // takes its own once its screen has read the task.
     visit('/coding/javascript/js-other-task', head);
-    expect(document.title).toBe('Coding · devShark');
+    expect(document.title).toBe('JavaScript coding challenges · devShark');
+    setPageTitle('/coding/javascript/js-other-task', 'Other task · JavaScript · devShark');
+    expect(document.title).toBe('Other task · JavaScript · devShark');
+    expect(meta('meta[property="og:title"]')).toBe('Other task · JavaScript · devShark');
     visit(TASK, head);
     expect(document.title).toBe(TASK_TITLE);
     expect(canonical()).toBe(TASK_URL);
@@ -368,5 +372,27 @@ describe('public and private route metadata', () => {
     expect(document.querySelector('#site-schema')).toBeNull();
     expect(canonical()).toBe('https://devshark.app/quiz');
     expect(meta('meta[name="description"]')).toBe(en['quiz.buildTitle'] + ' ' + en['quiz.buildSubtitle']);
+  });
+});
+
+describe('titles that tell pages apart after an in-app navigation', () => {
+  const t = language.current.t;
+  it('names a dated question of the day by its date', () => {
+    expect(routeTitle('/daily/2026-12-02', t)).toBe('Question of the day, 2 Dec 2026 · devShark');
+    expect(routeTitle('/daily', t)).not.toContain('2026');
+  });
+  it('names a coding track, and falls back for a track the shell has no word for', () => {
+    expect(routeTitle('/coding/typescript', t)).toBe('TypeScript coding challenges · devShark');
+    expect(routeTitle('/coding/no-such-track', t)).toBe('Coding · devShark');
+  });
+  it('gives checkout its own title', () => {
+    expect(routeTitle('/premium/checkout', t)).not.toBe(routeTitle('/premium', t));
+  });
+  it('keeps a reported page title for the next visit, and writes it only while that page shows', () => {
+    visit('/today');
+    setPageTitle('/coding/react/some-task', 'Some task · React · devShark');
+    expect(document.title).not.toBe('Some task · React · devShark');
+    visit('/coding/react/some-task');
+    expect(document.title).toBe('Some task · React · devShark');
   });
 });

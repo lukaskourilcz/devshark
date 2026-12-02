@@ -444,7 +444,10 @@
 /* "I don't know yet" — a dashed, honest opt-out under the answer list: one
    answer row's height and radius, so it reads as part of the list without
    being an answer, and a solid fill when selected. */
-.rm-idk-btn {
+.ss-radio-card.rm-idk-btn {
+  display: block;
+  text-align: center;
+  box-shadow: none;
   width: 100%;
   min-height: var(--ss-answer-row-min, var(--ss-control-height));
   padding: 11px 16px;
@@ -458,9 +461,10 @@
   cursor: pointer;
   transition: border-color var(--ss-motion-feedback, 0.12s) ease, background-color var(--ss-motion-feedback, 0.12s) ease, color var(--ss-motion-feedback, 0.12s) ease;
 }
-.rm-idk-btn:hover { border-color: var(--brand-accent); background: var(--color-background-muted); }
-.rm-idk-btn:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 2px; }
-.rm-idk-btn[data-selected='true'] {
+.ss-radio-card.rm-idk-btn:hover { border-color: var(--brand-accent); background: var(--color-background-muted); }
+.ss-radio-card.rm-idk-btn:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 2px; }
+.ss-radio-card.rm-idk-btn[data-selected='true'] {
+  box-shadow: none;
   border-style: solid;
   border-color: var(--brand-accent);
   background: var(--brand-accent-soft);
@@ -586,12 +590,15 @@
 /* A topic outside the plan of a section the learner has not joined: dimmed
    with "Not in your plan" as text. It keeps a solid edge, which tells it apart
    from the dashed edge and lock of a topic behind a prerequisite. */
+/* Dimmed without fading the words: opacity over the whole pill put "Not in
+   your plan" at about 2.4:1. The text takes the secondary token (4.5:1 on the
+   muted fill) and only the glyph fades. */
 .rm-topic-pill--dimmed {
-  opacity: 0.6;
   cursor: not-allowed;
+  color: var(--color-text-secondary);
   background-color: var(--color-background-muted);
 }
-.rm-topic-pill--dimmed .rm-topic-glyph { filter: grayscale(1); }
+.rm-topic-pill--dimmed .rm-topic-glyph { filter: grayscale(1); opacity: 0.6; }
 
 /* A section with nothing open (UX audit learn-09): in the column, on its
    left edge like the rail above it, with no card of its own, then one row of
@@ -604,7 +611,7 @@
 .rm-section-empty p { margin: 0 0 16px; }
 .rm-section-empty__title {
   margin: 0 0 6px;
-  font-size: 1.125rem;
+  font-size: var(--ss-type-large);
   font-weight: 700;
   color: var(--color-text-primary);
 }

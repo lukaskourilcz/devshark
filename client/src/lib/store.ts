@@ -23,8 +23,14 @@ const emitsOf = (store: Store<unknown>): number => emits.get(store) ?? 0;
 
 export function createStore<T>(read: () => T): Store<T> {
   const listeners = new Set<() => void>();
+  // While an emit is telling its listeners, they all take one read: each
+  // subscriber asking again parsed the same storage keys once per component
+  // (every saved-card button on a results page, on every save). Outside an
+  // emit a read is fresh, as before.
+  let round: { value: T } | null = null;
+  let emitting = false;
   const store: Store<T> = {
-    get: read,
+    get: () => (emitting ? (round ??= { value: read() }).value : read()),
     subscribe(listener) {
       listeners.add(listener);
       return () => {
@@ -33,7 +39,17 @@ export function createStore<T>(read: () => T): Store<T> {
     },
     emit() {
       emits.set(store, emitsOf(store) + 1);
-      listeners.forEach((listener) => listener());
+      // A listener may write and emit again: the inner round reads afresh and
+      // the outer one then drops its copy, which that write made stale.
+      const outer = emitting;
+      emitting = true;
+      round = null;
+      try {
+        listeners.forEach((listener) => listener());
+      } finally {
+        emitting = outer;
+        round = null;
+      }
     },
   };
   stores.add(store);

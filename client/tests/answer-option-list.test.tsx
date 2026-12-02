@@ -63,7 +63,9 @@ describe('AnswerOptionList', () => {
     expect(radios[0]).toHaveTextContent('✕Your pick');
     expect(radios[2]).toHaveAttribute('aria-label', '"undefined"');
     expect(radios[2]).toHaveAttribute('data-tone', 'default');
-    expect(radios.every((radio) => radio.hasAttribute('disabled'))).toBe(true);
+    // Graded rows stay focusable so the marks can be read, and say they no
+    // longer answer.
+    expect(radios.every((radio) => !radio.hasAttribute('disabled') && radio.getAttribute('aria-disabled') === 'true')).toBe(true);
   });
 
   it('keeps a graded row its height: a reserved end slot draws the glyph, the words go to the name', () => {

@@ -2,7 +2,7 @@
 import { REVIEWED_MEDIUM } from '../lib/coding/difficulty-review';
 import './launch-test-env';
 import { transformSync } from 'esbuild';
-import { handleCspReport, privateCspReport } from '../lib/csp-reports';
+import { browserReport, handleCspReport, privateCspReport } from '../lib/csp-reports';
 import { adminDirectoryContracts } from './test-admin-directory';
 import { createCodingSession as encodeCodingSession } from '../lib/coding/session';
 import assert from 'node:assert/strict';
@@ -4100,6 +4100,11 @@ async function cspReportingContracts() {
     assert.equal(await post(Array(8).fill(item), 'application/reports+json', address), 204);
     assert.equal(await post(Array(5).fill(item), 'application/reports+json', address), 429);
     assert.equal(sent.length, 11, 'a batch over its remaining allowance forwards no partial batch');
+    // The default endpoint's reports keep the feature id only.
+    assert.deepEqual(browserReport({ type: 'deprecation', url: 'https://example.test/private', body: { id: 'UnloadHandler', message: 'private text', sourceFile: 'https://example.test/a.js' } }), { type: 'deprecation', id: 'UnloadHandler' });
+    assert.deepEqual(browserReport({ type: 'crash', body: { reason: 'oom' } }), { type: 'crash', id: 'oom' });
+    assert.deepEqual(browserReport({ type: 'intervention', body: { id: 'a private sentence with spaces' } }), { type: 'intervention', id: 'unknown' });
+    assert.equal(browserReport(item), null, 'a CSP report is not a browser report');
     console.log('PASS CSP collector: modern and legacy formats, sanitized envelopes, batch limits and unchanged per-report quota');
   } finally {
     globalThis.fetch = originalFetch;

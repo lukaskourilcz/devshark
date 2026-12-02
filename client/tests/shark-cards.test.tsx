@@ -291,7 +291,7 @@ describe('/collection', () => {
     serveDeck([QUIZ_CARD]);
     await mount(<Collection />);
     expect(screen.getByRole('heading', { level: 1, name: 'Shark Cards' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Shark Cards' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'Shark Cards' })).toHaveAttribute('aria-current', 'page');
     expect(await screen.findByText(QUIZ_CARD.question)).toBeInTheDocument();
     // The deck inside the page does not repeat the page heading.
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
@@ -326,10 +326,10 @@ describe('/collection', () => {
 
   it('keeps one filled primary: the open tab is secondary with aria-current, the other ghost, and the gate owns the primary', async () => {
     const { container } = render(<Collection />, { wrapper });
-    const open = screen.getByRole('button', { name: 'Shark Cards' });
+    const open = screen.getByRole('link', { name: 'Shark Cards' });
     expect(open).toHaveAttribute('aria-current', 'page');
     expect(open).toHaveAttribute('data-variant', 'secondary');
-    const other = screen.getByRole('button', { name: 'Coding challenges' });
+    const other = screen.getByRole('link', { name: 'Coding challenges' });
     expect(other).not.toHaveAttribute('aria-current');
     expect(other).toHaveAttribute('data-variant', 'ghost');
     const primaries = container.querySelectorAll('button[data-variant="primary"]');

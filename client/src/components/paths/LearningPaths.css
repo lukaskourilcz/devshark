@@ -71,7 +71,7 @@
 
 .lp-kicker {
   margin: 0 0 4px;
-  font-size: 0.8rem;
+  font-size: var(--ss-type-meta);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-text-secondary);
@@ -240,7 +240,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
   flex: none;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: var(--ss-type-meta);
   font-weight: 600;
   border: 1px solid var(--ss-card-line);
   background: var(--color-background-surface);
@@ -727,7 +727,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
 .lp-loop > li { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; border-top: 3px solid var(--ss-card-line); padding-top: 12px; min-width: 0; overflow-wrap: break-word; }
 .lp-loop > li[aria-current='step'] { border-color: var(--brand-accent); }
 .lp-loop h3 { font-size: 0.95rem; line-height: 1.35; }
-.lp-loop__count { color: var(--color-text-secondary); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.lp-loop__count { color: var(--color-text-secondary); font-size: var(--ss-type-compact); font-variant-numeric: tabular-nums; }
 /* Competency evidence (UX audit learn-11): one 56px disclosure below the
    modules, closed by default, with one 56px row per competency inside. Each
    row is its own disclosure for the activities behind its count. Hairlines,
@@ -784,7 +784,7 @@ details[open] > summary > .lp-disclosure__chevron { transform: rotate(45deg); }
   color: var(--color-text-secondary);
 }
 details[open] > .lp-evidence__row > .lp-evidence__summary { white-space: normal; overflow-wrap: anywhere; }
-.lp-evidence__count { grid-area: count; justify-self: end; text-align: end; font-size: 0.875rem; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.lp-evidence__count { grid-area: count; justify-self: end; text-align: end; font-size: var(--ss-type-compact); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
 .lp-evidence__activities { margin: 0 0 12px; padding-left: calc(18px + 1.15em); }
 .lp-evidence__activities a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 30rem) {

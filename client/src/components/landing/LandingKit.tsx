@@ -6,6 +6,7 @@
 // implement.
 
 import { forwardRef, useEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode, type Ref } from 'react';
+import { Link } from 'react-router-dom';
 import { generateFinHover, finHoverStyle, type FinHoverAnimation } from '../../lib/finHover';
 import { useWaveVariant } from '../../lib/waveBank';
 import { useT } from '../../i18n/LanguageContext';
@@ -84,18 +85,25 @@ export function StatItem({ value, label }: StatSpec) {
 
 /** A CTA whose fin fades in on hover (no drift — see DESIGN_RULES §3). */
 export function FadeFinCta({
-  label, primary, onClick, finLeft, finSize, accent, disabled, ariaLabel,
+  label, primary, onClick, href, state, finLeft, finSize, accent, disabled, ariaLabel,
 }: {
-  label: string; primary?: boolean; onClick: () => void; finLeft: string; finSize: number; accent: string; disabled?: boolean; ariaLabel?: string;
+  label: string; primary?: boolean; onClick?: () => void;
+  /** Where it goes. With an address it is a link (open in a new tab, copy the
+   *  address, preloaded on intent); without one it is a button that acts. */
+  href?: string; state?: unknown;
+  finLeft: string; finSize: number; accent: string; disabled?: boolean; ariaLabel?: string;
 }) {
   const [hover, setHover] = useState(false);
   const reduce = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const Tag = (href && !disabled ? Link : 'button') as React.ElementType;
+  const own = href && !disabled ? { to: href, state } : { type: 'button', disabled };
   return (
-    <button
-      type="button" className="ss-fin-button" onClick={onClick} disabled={disabled} aria-label={ariaLabel}
+    <Tag
+      {...own} className="ss-fin-button" onClick={onClick} aria-label={ariaLabel}
       onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
       onFocus={() => setHover(true)} onBlur={() => setHover(false)}
       style={{
+        textDecoration: 'none',
         position: 'relative', overflow: 'hidden', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
         // One longhand only. Pairing the `background` shorthand with a
         // `backgroundColor` longhand in the same object made React clear the
@@ -116,7 +124,7 @@ export function FadeFinCta({
         <Fin size={finSize} color={primary ? 'var(--brand-on-accent)' : accent} opacity={primary ? 0.35 : 0.22} />
       </span>
       <span style={{ position: 'relative' }}>{label}</span>
-    </button>
+    </Tag>
   );
 }
 
@@ -139,14 +147,18 @@ export const FinButton = forwardRef<HTMLButtonElement, ComponentPropsWithoutRef<
  * names the missing category in `describedBy`). `type="submit"` makes it the
  * submit button of the form around it, which then needs no `onClick`.
  */
-export function SwimCta({ label, onClick, type = 'button', dir, disabled, unavailable, describedBy, size = 'md' }: { label: string; onClick?: () => void; type?: 'button' | 'submit'; dir?: 1 | -1; disabled?: boolean; unavailable?: boolean; describedBy?: string; size?: 'sm' | 'md' | 'lg' }) {
+export function SwimCta({ label, onClick, href, state, type = 'button', dir, disabled, unavailable, describedBy, size = 'md' }: { label: string; onClick?: () => void; /** An address makes it a link; see FadeFinCta. */ href?: string; state?: unknown; type?: 'button' | 'submit'; dir?: 1 | -1; disabled?: boolean; unavailable?: boolean; describedBy?: string; size?: 'sm' | 'md' | 'lg' }) {
   const [animation] = useState(() => generateFinHover(Math.random,dir));
   const off = disabled || unavailable;
+  const asLink = Boolean(href) && !off;
+  const Tag = (asLink ? Link : 'button') as React.ElementType;
+  const own = asLink ? { to: href, state } : { type, disabled, 'aria-disabled': unavailable || undefined };
   return (
-    <button type={type} onClick={onClick} disabled={disabled} aria-disabled={unavailable || undefined} aria-describedby={describedBy}
+    <Tag {...own} onClick={onClick} aria-describedby={describedBy}
       className={`ss-fin-button ss-swim-cta ss-swim-cta--${size}`}
       style={{
         ...finHoverStyle(animation),
+        textDecoration: 'none',
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
         background: 'var(--brand-accent)', color: 'var(--brand-on-accent)', border: 'none',
         borderRadius: 'var(--radius-element)', padding: size === 'lg' ? '13px 26px' : size === 'sm' ? '5px 8px' : '10px 18px', minHeight: 'var(--swim-cta-height, 44px)',
@@ -154,7 +166,7 @@ export function SwimCta({ label, onClick, type = 'button', dir, disabled, unavai
         cursor: off ? 'not-allowed' : 'pointer', opacity: off ? 0.5 : 1,
       }}>
       <FinHover animation={animation} /><span className="ss-fin-button__label">{label}</span>
-    </button>
+    </Tag>
   );
 }
 

@@ -1,6 +1,5 @@
 /** Public outline, using the same fetched manifest as Learn. No answer material. */
 import { useEffect, useRef, useState, type RefObject } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useT } from '../../i18n/LanguageContext';
 import { entryFor, FDE_PATH_ROUTE, usePathCatalog } from '../../lib/learningPaths';
 import { pathInventory } from '../../../../shared/learning-paths';
@@ -28,7 +27,6 @@ function useNearView(ref: RefObject<HTMLElement | null>): boolean {
 
 export function FdePathFeature() {
   const t = useT();
-  const navigate = useNavigate();
   const sectionRef = useRef<HTMLElement>(null);
   // The catalog is the whole public FDE manifest (about 30 kB gzipped) and the
   // section sits far below the fold, so a first visit fetches it only when
@@ -48,7 +46,7 @@ export function FdePathFeature() {
       <h2 id="home-fde-title" className="ss-section-title">{t('home.fde.title')}</h2>
       <p>{t('home.fde.body')}</p>
       <p>{recording ? `${t('home.fde.access')} ${recording}` : t('home.fde.access')}</p>
-      <div><FadeFinCta label={t('home.fde.cta')} onClick={() => navigate(FDE_PATH_ROUTE)} finLeft="-12px" finSize={60} accent="var(--brand-accent)" /></div>
+      <div><FadeFinCta label={t('home.fde.cta')} href={FDE_PATH_ROUTE} finLeft="-12px" finSize={60} accent="var(--brand-accent)" /></div>
     </div>
     <div className="ss-fde-feature__aside">
       {inventory ? (

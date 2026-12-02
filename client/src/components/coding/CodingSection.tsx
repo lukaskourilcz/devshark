@@ -8,6 +8,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { codingEn } from '../../i18n/translations.codingRoute';
 import { codingListCopy } from '../../i18n/translations.codingLists';
 import { useAuth } from '../../lib/auth';
+import { setPageTitle } from '../../lib/routeHead';
 import { accountEpoch } from '../../lib/accountData';
 import { FadeFinCta, Kicker, SwimCta } from '../landing/LandingKit';
 import { WaterlineProgress } from '../SharkFin';
@@ -261,10 +262,12 @@ const TaskRow = memo(function TaskRow({ task, status, premium = 'open', saved, o
   return (
     <li className="cd-row-item">
       {status === 'premium'
-        // Focusable and announced as unavailable; activating it explains why.
-        ? <button type="button" className="cd-row cd-row--premium" aria-disabled="true" onClick={() => askForPremium(task.id)}>{inner}</button>
+        // Both of these do something when pressed (the upgrade sheet, the
+        // lock's reason), so neither says "unavailable": the row's own
+        // "Premium" or "Locked" words carry the state.
+        ? <button type="button" className="cd-row cd-row--premium" data-gated="premium" aria-haspopup="dialog" onClick={() => askForPremium(task.id)}>{inner}</button>
         : locked
-          ? <button type="button" className="cd-row" aria-disabled="true" aria-describedby={reason ? lockId : undefined} aria-expanded={reason ? lockExpanded : undefined} onClick={() => setLockExpanded(open => !open)}>{inner}</button>
+          ? <button type="button" className="cd-row" data-gated="locked" aria-describedby={reason ? lockId : undefined} aria-expanded={reason ? lockExpanded : undefined} onClick={() => setLockExpanded(open => !open)}>{inner}</button>
           : <Link className="cd-row" to={`/coding/${task.track}/${task.id}`} state={returnTo ? { codingReturnTo: returnTo } : undefined}>{inner}</Link>}
       {save}
       {locked && reason && <p id={lockId} className={lockExpanded ? 'cd-row-item__reason' : 'cd-visually-hidden'} role={lockExpanded ? 'status' : undefined}>{reason}</p>}
@@ -958,6 +961,13 @@ function CodingTaskView({ track, taskId }: { track: CodingTrack; taskId: string 
   const keepOnDevice = Boolean(taskId && evolvingStage(taskId));
   const choice = useDraftChoice(task.data?.task.id ?? null, opening, task.data?.draftUpdatedAt, { signedIn: isAuthenticated, keepOnDevice });
   const { base: draftBase, epoch: draftEpoch } = choice;
+
+  // The tab and history entry carry the task's name once it is known; the
+  // shell only knows the track (lib/routeHead.ts).
+  const loadedTitle = task.data?.task.id === taskId ? task.data.task.title : null;
+  useEffect(() => {
+    if (loadedTitle) setPageTitle(`/coding/${track}/${taskId}`, t('title.codingTask', { title: loadedTitle, track: t(`coding.track.${track}` as never) }));
+  }, [loadedTitle, track, taskId, t]);
 
   const visitedTask = useRef<{ id: string; epoch: number } | null>(null);
   useEffect(() => {

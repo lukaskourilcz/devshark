@@ -191,7 +191,8 @@ export const shellEn = {
   'shop.address.line2': 'Address, second line (optional)',
   'shop.address.city': 'City',
   'shop.address.postalCode': 'Postcode',
-  'shop.address.country': 'Country code (two letters)',
+  'shop.address.country': 'Country',
+  'shop.address.countryChoose': 'Choose a country',
   'shop.addressNote': 'We store your name and address only to send this item. sprd.net AG, which prints and ships devShark merchandise, receives them for that. Deleting your account deletes them here.',
   'shop.payWithTokens': 'Redeem with coins',
   'shop.payWithMoney': 'Pay with money',
@@ -221,6 +222,7 @@ export const shellEn = {
   'shop.tokensUnit': 'coins',
   'shop.insufficient': 'Not enough coins',
   'shop.shortBy': '{n} more coins',
+  'shop.notEnough': 'Not enough coins yet',
 
   // ── Coins and the Rewards screen (D8, #227). One block; English only. ──
   'register.bodyNoCoins': 'Sign in so the XP and streak you earn from now on are saved to your account.',
@@ -1116,6 +1118,8 @@ export const shellEn = {
   // Coding challenges (devShark)
   'nav.coding': 'Coding',
   'title.coding': 'Coding · devShark',
+  'title.codingTrack': '{name} coding challenges · devShark',
+  'title.codingTask': '{title} · {track} · devShark',
   'coding.kicker': 'Coding',
   'coding.title': 'Coding challenges',
   'coding.subtitle': 'JavaScript, TypeScript, React and algorithm tasks, graded by running tests.',
@@ -1240,6 +1244,7 @@ export const shellEn = {
   // these are the keys the rewrite added.
   'nav.premium': 'Premium',
   'title.premium': 'Premium · devShark',
+  'title.premiumCheckout': 'Checkout · devShark',
   'title.premiumSuccess': 'Premium checkout · devShark',
   'title.premiumCancel': 'Cancel Premium · devShark',
   'landing.compare.kicker': 'Plans',
@@ -1579,6 +1584,7 @@ export const shellEn = {
   'paths.draft.saved': 'Draft saved',
   'paths.draft.error': 'Draft not saved. It is still here on this device.',
   'paths.draft.conflict': 'A different draft is saved to your account. These edits are kept on this device and have not replaced it.',
+  'paths.draft.unsaved': 'Not saved yet, and this device could not keep a copy. Keep this tab open until it saves.',
   'paths.draft.offline': 'Offline. Kept on this device; it will save when you reconnect.',
   'paths.domain.complexity': 'Complexity',
   'paths.domain.structures': 'Data structures',
@@ -1623,6 +1629,7 @@ export const shellEn = {
   'challenge.shareText': 'I got {n} right before three strikes in the devShark Biggest Shark Challenge. Can you beat it?',
   // Question of the day, /daily (#239)
   'title.daily': 'Question of the day · devShark',
+  'title.dailyDated': 'Question of the day, {date} · devShark',
   'daily.title': '{track} question of the day',
   'daily.titlePlain': 'Question of the day',
   'daily.description': 'One developer question a day from devShark, from a different track each day. Pick an answer and check it, no account needed.',

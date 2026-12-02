@@ -13,12 +13,15 @@ export function readJSON<T>(key: string, fallback: T): T {
   }
 }
 
-/** JSON-stringify and store a value, ignoring quota/private-mode failures. */
-export function writeJSON(key: string, value: unknown): void {
+/** JSON-stringify and store a value. Storage is best-effort: a full quota or
+ * a private mode that refuses writes returns false instead of throwing, so a
+ * caller that promises "kept on this device" can check that it was. */
+export function writeJSON(key: string, value: unknown): boolean {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch {
-    // ignore — storage is best-effort
+    return false;
   }
 }
 
