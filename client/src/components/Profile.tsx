@@ -632,7 +632,7 @@ function CareerCard({ totals }: { totals: { quizzes: number; questions: number; 
   const title = t(rankKeys.key, rankKeys.vars);
   const nextKeys = info.next ? rankLabelKeyFor(info.next, track) : null;
   const nextTitle = nextKeys ? t(nextKeys.key, nextKeys.vars) : null;
-  const nf = (n: number) => n.toLocaleString();
+  const nf = (n: number) => n.toLocaleString('en-GB');
   const nextLabel = info.isMax
     ? t('profile.maxRank')
     : t('profile.xpToNext', { xp: nf(info.xpToNext), title: nextTitle ?? '' });
