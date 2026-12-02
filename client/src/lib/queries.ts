@@ -15,6 +15,7 @@ import { apiFetch } from './api';
 import { listFlashcards } from './flashcards';
 import { getChallengeLeaderboard } from './challengeApi';
 import { useSubject, type SubjectId } from './subjects';
+import { STATIC_READ_GC_MS } from './queryClient';
 
 /** The roadmap level/checkpoint map, as one set of options the hook and a
  * page's first-data prefetch share. */
@@ -23,6 +24,7 @@ export const roadmapStructureQuery = queryOptions({
   // React Query supplies an AbortSignal that fetchRoadmapStructure forwards to fetch.
   queryFn: ({ signal }) => fetchRoadmapStructure(signal),
   staleTime: 5 * 60_000, // the structure only changes when questions are edited in /dev
+  gcTime: STATIC_READ_GC_MS,
 });
 
 /** The roadmap level/checkpoint map. Shared by the Learn path and the roadmap tree. */

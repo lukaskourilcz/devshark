@@ -6,11 +6,13 @@
 // entry: one request per opening, as before.
 import { queryOptions, type QueryClient } from '@tanstack/react-query';
 import { fetchLearnLesson } from '../../lib/roadmap';
+import { STATIC_READ_GC_MS } from '../../lib/queryClient';
 
 export const learnLessonQuery = (lessonId: string) => queryOptions({
   queryKey: ['learn-lesson', lessonId],
   queryFn: ({ signal }) => fetchLearnLesson(lessonId, signal),
   staleTime: 5 * 60_000,
+  gcTime: STATIC_READ_GC_MS,
   retry: false,
 });
 

@@ -15,6 +15,12 @@ function retryQuery(failures: number, error: unknown): boolean {
   return failures < 1 && !(typeof status === 'number' && status >= 400 && status < 500);
 }
 
+/** How long a public, same-for-everyone read stays in memory after the last
+ * screen that showed it left. The default (5 minutes) dropped the Learn map,
+ * a lesson or a task brief during any quiz or coding task longer than that,
+ * so coming back fetched it again and held the page for it. */
+export const STATIC_READ_GC_MS = 30 * 60_000;
+
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {

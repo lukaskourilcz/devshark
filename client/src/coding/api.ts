@@ -5,7 +5,7 @@ import { isGithubInstallUrl } from '../lib/safeRedirect';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { queryOptions, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { apiFetch } from '../lib/api';
-import { staleProfileStats } from '../lib/queryClient';
+import { STATIC_READ_GC_MS, staleProfileStats } from '../lib/queryClient';
 import { announceVerifiedQuestXp, announceXpHeld, syncXpWithServer } from '../lib/xp';
 import { joinCodingTaskRead } from '../../../shared/coding-task-read';
 import type {
@@ -191,6 +191,7 @@ export const codingBriefQuery = (id: string) => queryOptions({
   queryFn: ({ signal }) => fetchCodingBrief(id, signal),
   retry: retryTaskRead,
   staleTime: BRIEF_STALE_MS,
+  gcTime: STATIC_READ_GC_MS,
   retryOnMount: false,
 });
 
