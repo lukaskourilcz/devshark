@@ -60,7 +60,7 @@ export default function DevQuality() {
         <Badge variant="neutral" label={`${query.data?.scanned ?? 0} questions checked`} />
         <Badge variant="neutral" label={`${query.data?.issues.length ?? 0} issues`} />
         {(['all', 'high', 'medium', 'low'] as const).map((value) => (
-          <button key={value} type="button" data-active={filter === value} onClick={() => setFilter(value)}>{value}</button>
+          <button key={value} type="button" data-active={filter === value} aria-pressed={filter === value} onClick={() => setFilter(value)}>{value}</button>
         ))}
       </div>
 
