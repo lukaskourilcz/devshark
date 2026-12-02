@@ -387,7 +387,7 @@ function Requests({ requests, onChanged }: { requests: FriendRequest[]; onChange
   return (
     <section className="fr-card ss-panel" aria-labelledby={titleId}>
       <h2 id={titleId} className="fr-card__title">{t('friends.requestsTitle')}</h2>
-      <ul className="fr-list">
+      <ul role="list" className="fr-list">
         {incoming.map((one) => (
           <li key={one.handle} className="fr-item">
             <span className="fr-item__handle">
@@ -450,7 +450,7 @@ function FriendList({ friends, hasHandle, onChanged }: { friends: Friend[]; hasH
       {friends.length === 0 ? (
         <p className="fr-note">{hasHandle ? t('friends.empty') : t('friends.emptyNoHandle')}</p>
       ) : (
-        <ul className="fr-list">
+        <ul role="list" className="fr-list">
           {friends.map((friend) => (
             <li key={friend.handle} className="fr-friend">
               {/* The name is written beside it, so the avatar is decoration. */}

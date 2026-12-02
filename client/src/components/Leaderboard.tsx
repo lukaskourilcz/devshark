@@ -549,13 +549,13 @@ function MobileBoard({ rows, pinned, caption }: { rows: Row[]; pinned: Row | nul
   );
   return (
     <>
-      <ol className="lb-cards" aria-label={caption}>
+      <ol role="list" className="lb-cards" aria-label={caption}>
         {rows.map(card)}
       </ol>
       {pinned && (
         <div className="lb-pinned">
           <p className="lb-pinned__label">{t('leaderboard.yourPlace')}</p>
-          <ul className="lb-cards">{card(pinned)}</ul>
+          <ul role="list" className="lb-cards">{card(pinned)}</ul>
         </div>
       )}
     </>

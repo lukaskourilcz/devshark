@@ -1065,7 +1065,7 @@ function Lobby({
       </div>
 
       {participants.length > 0 ? (
-        <ul className="play-lobby__players" aria-label={t('play.players')}>
+        <ul role="list" className="play-lobby__players" aria-label={t('play.players')}>
           {participants.map((p) => (
             <li key={p.user_id} className="play-lobby__player">
               <Avatar name={p.display_name} size="small" />
