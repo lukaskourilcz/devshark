@@ -243,17 +243,20 @@ function HandleCard({
             </span>
           </div>
           <p className="fr-note">{t('friends.countryHelp')}</p>
-          <label className="fr-check">
+          {/* The help is the checkbox's description, not part of its name. */}
+          <div className="fr-check">
             <input
+              id={`${inputId}-discoverable`}
               type="checkbox"
               checked={shownDiscoverable}
+              aria-describedby={`${inputId}-discoverable-help`}
               onChange={(event) => save({ discoverable: event.target.checked })}
             />
             <span>
-              {t('friends.discoverable')}
-              <span className="fr-note">{t('friends.discoverableHelp')}</span>
+              <label htmlFor={`${inputId}-discoverable`}>{t('friends.discoverable')}</label>
+              <span id={`${inputId}-discoverable-help`} className="fr-note">{t('friends.discoverableHelp')}</span>
             </span>
-          </label>
+          </div>
         </>
       )}
     </section>
