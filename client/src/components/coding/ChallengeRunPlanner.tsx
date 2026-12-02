@@ -1,11 +1,13 @@
-// A challenge run: the learner picks a track, a size and an order, then
-// starts it now or plans it for a moment they choose. The server chooses the
-// queue from what the learner can already open; this screen only asks.
+// A challenge run: the learner picks a track, a size, the difficulties and an
+// order, then starts it. A run always starts now (owner, 2 December 2026); a
+// run planned earlier still shows here until it is started or cancelled. The
+// server chooses the queue from what the learner can already open; this
+// screen only asks.
 //
 // One run at a time. While a run is open — active, or planned for later —
 // the planner shows that run instead of a form: where it stands, when it is
 // due, and the way to continue, start, cancel, or put it in a calendar.
-import { useCallback, useId, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
+import { useCallback, useId, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { codingEn } from '../../i18n/translations.codingRoute';
@@ -15,7 +17,7 @@ import { useAdvanceSession, usePracticeSession, useStartSession } from '../../co
 import { ApiError } from '../../lib/api';
 import { accountEpoch } from '../../lib/accountData';
 import { CODING_INDEX } from '../../../../shared/coding-index';
-import { CODING_SECTION_TRACKS, type CodingTrack } from '../../../../shared/coding-catalog';
+import { CODING_DIFFICULTIES, CODING_SECTION_TRACKS, type CodingTrack, type Difficulty } from '../../../../shared/coding-catalog';
 import { PRACTICE_RUN_COUNTS, type PracticeOrder, type PracticeSession } from '../../../../shared/coding-api';
 import { Button } from '@astryxdesign/core/Button';
 
@@ -77,18 +79,6 @@ export function calendarHref(session: PracticeSession, title: string): string {
   ];
   return `data:text/calendar;charset=utf-8,${encodeURIComponent(lines.join('\r\n'))}`;
 }
-
-/** What the picker sends as `datetime-local`, as a value the server reads. */
-const localToIso = (value: string): string | null => {
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? null : date.toISOString();
-};
-const nowLocal = (): string => {
-  const date = new Date(Date.now() + 5 * 60_000);
-  date.setSeconds(0, 0);
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
-};
 
 export function runSummary(session: PracticeSession, t: (key: TranslationKey, vars?: Record<string, string | number>) => string): string {
   const track = session.topic ? t(`coding.track.${session.topic}` as TranslationKey) : t('coding.run.anyTrack');
@@ -180,10 +170,12 @@ export function ChallengeRunPlanner({ signedIn, collapsible = false, resumeInPri
   const [track, setTrack] = useState<CodingTrack | null>(null);
   const [count, setCount] = useState<number>(PRACTICE_RUN_COUNTS[0]);
   const [order, setOrder] = useState<PracticeOrder>('sequential');
-  const [later, setLater] = useState(false);
-  const [at, setAt] = useState<string>(nowLocal);
+  const [difficulties, setDifficulties] = useState<readonly Difficulty[]>(CODING_DIFFICULTIES);
   const [error, setError] = useState<string | null>(null);
-  const minLocal = useMemo(nowLocal, []);
+  // At least one difficulty stays chosen: a run of none would be empty.
+  const toggleDifficulty = (one: Difficulty) => setDifficulties((current) => (
+    current.includes(one) ? (current.length > 1 ? current.filter((value) => value !== one) : current) : CODING_DIFFICULTIES.filter((value) => value === one || current.includes(value))
+  ));
   const open = session.data?.session ?? null;
   // One start at a time. The button turns busy only once the mutation's
   // state reaches React, a task or two later, and a second press in that gap
@@ -194,12 +186,11 @@ export function ChallengeRunPlanner({ signedIn, collapsible = false, resumeInPri
     event.preventDefault();
     if (starting.current) return;
     setError(null);
-    const scheduledFor = later ? localToIso(at) : null;
-    if (later && !scheduledFor) { setError(t('coding.run.badTime')); return; }
     starting.current = true;
     // A start answered after the account changed is not the next learner's.
     const epoch = accountEpoch();
-    start.mutate({ count, order, ...(track ? { topic: track } : {}), ...(scheduledFor ? { scheduledFor } : {}) }, {
+    const some = difficulties.length < CODING_DIFFICULTIES.length ? { difficulties: [...difficulties] } : {};
+    start.mutate({ count, order, ...(track ? { topic: track } : {}), ...some }, {
       onSettled: () => { starting.current = false; },
       onSuccess: (data) => {
         const run = data.session;
@@ -263,6 +254,14 @@ export function ChallengeRunPlanner({ signedIn, collapsible = false, resumeInPri
               ))}
             </div>
           </div>
+          <div className="cd-run__field">
+            <span className="cd-run__label" id="cd-run-difficulty">{codingListCopy('coding.run.difficulty')}</span>
+            <div className="cd-chips" role="group" aria-labelledby="cd-run-difficulty">
+              {CODING_DIFFICULTIES.map((one) => (
+                <button key={one} type="button" className="cd-chip" aria-pressed={difficulties.includes(one)} onClick={() => toggleDifficulty(one)}>{codingListCopy(`coding.run.difficulty.${one}`)}</button>
+              ))}
+            </div>
+          </div>
           <fieldset className="cd-run__options">
             <legend>{t('coding.run.order')}</legend>
             {(['sequential', 'random'] as const).map((one) => (
@@ -272,25 +271,8 @@ export function ChallengeRunPlanner({ signedIn, collapsible = false, resumeInPri
               </label>
             ))}
           </fieldset>
-          <fieldset className="cd-run__options">
-            <legend>{t('coding.run.when')}</legend>
-            <label className="cd-run__option">
-              <input type="radio" name="cd-run-when" value="now" checked={!later} onChange={() => setLater(false)} />
-              <span><strong>{t('coding.run.now')}</strong></span>
-            </label>
-            <label className="cd-run__option">
-              <input type="radio" name="cd-run-when" value="later" checked={later} onChange={() => setLater(true)} />
-              <span><strong>{t('coding.run.later')}</strong><br /><small>{t('coding.run.laterNote')}</small></span>
-            </label>
-            {later && (
-              <div className="cd-run__time">
-                <label htmlFor="cd-run-at">{t('coding.run.at')}</label>
-                <input id="cd-run-at" type="datetime-local" value={at} min={minLocal} required onChange={(event) => setAt(event.target.value)} />
-              </div>
-            )}
-          </fieldset>
           <div className="cd-actions">
-            <Button type="submit" variant="secondary" label={start.isPending ? t('coding.submitting') : t(later ? 'coding.run.plan' : 'coding.run.start')} isDisabled={start.isPending} />
+            <Button type="submit" variant="secondary" label={start.isPending ? t('coding.submitting') : t('coding.run.start')} isDisabled={start.isPending} />
           </div>
           {error && <p className="cd-note cd-note--error" role="alert">{error}</p>}
         </form>
