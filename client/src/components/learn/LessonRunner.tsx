@@ -36,6 +36,7 @@ import { useAuth } from '../../lib/auth';
 import { ApiError, friendlyError } from '../../lib/api';
 import { reportQuestion } from '../../lib/supabase';
 import { shuffleDifferentFrom } from '../../lib/shuffle';
+import { isImeComposing } from '../../lib/ime';
 import { autosaveDraft, codingDraftQuery, flushAutosave, forgetDeviceDraft, openingDraft, saveDraft } from '../../coding/drafts';
 import { fetchCodingTask } from '../../coding/api';
 import { DraftNote, useDraftChoice } from '../../coding/DraftNote';
@@ -441,7 +442,7 @@ export function LessonRunner({
   useEffect(() => {
     if (finished || restart || showIntro || codingPhase) return;
     const handler = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || isImeComposing(e)) return;
       const target = e.target instanceof Element ? e.target : null;
       if (target?.closest('input, textarea, select, button, a, [contenteditable="true"], [role="textbox"], [role="radio"], [role="checkbox"]')) return;
       if (!revealed && /^[1-9]$/.test(e.key)) {
