@@ -147,6 +147,8 @@ function SharknameEditor({
   const inputId = useId();
   const noteId = useId();
   const numberId = useId();
+  const errorId = useId();
+  const takenId = useId();
   const input = useRef<HTMLInputElement>(null);
   const current = state.base ?? state.handle ?? '';
   const preview = (base: string) => base === current && state.handle ? state.handle : numberedSharkname(base, state.ordinal);
@@ -249,9 +251,12 @@ function SharknameEditor({
             maxLength={HANDLE_MAX_LENGTH - 1}
             autoComplete="off"
             autoCapitalize="none"
+            autoCorrect="off"
+            enterKeyHint="done"
             spellCheck={false}
             readOnly={rolling || until !== null}
-            aria-describedby={[state.ordinal ? numberId : null, until ? noteId : null].filter(Boolean).join(' ') || undefined}
+            aria-invalid={error || taken ? true : undefined}
+            aria-describedby={[state.ordinal ? numberId : null, until ? noteId : null, error ? errorId : null, taken ? takenId : null].filter(Boolean).join(' ') || undefined}
             placeholder={t('sharkname.placeholder')}
             onChange={(event) => { setDraft(event.target.value); setSaved(null); setTaken(null); setError(null); }}
             onKeyDown={(event) => { if (event.key === 'Enter' && !isImeComposing(event)) { event.preventDefault(); void submit(); } }}
@@ -275,10 +280,10 @@ function SharknameEditor({
       {state.ordinal && <p className="fr-note">{t('sharkname.numberStable')}</p>}
       {until && <p id={noteId} className="fr-note">{t('sharkname.cooldown', { date: dateLabel })}</p>}
       {saved && <p className="fr-note fr-note--ok" role="status">{t('sharkname.saved', { name: saved })}</p>}
-      {error && <p className="fr-note fr-note--error" role="alert">{error}</p>}
+      {error && <p id={errorId} className="fr-note fr-note--error" role="alert">{error}</p>}
       {taken && (
         <div className="sn-taken" role="alert">
-          <p className="fr-note fr-note--error">{t('sharkname.taken', { name: taken.name })}</p>
+          <p id={takenId} className="fr-note fr-note--error">{t('sharkname.taken', { name: taken.name })}</p>
           <Button
             variant="secondary"
             onClick={() => { setDraft(taken.suggestion); setTaken(null); input.current?.focus(); }}
