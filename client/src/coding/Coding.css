@@ -496,6 +496,25 @@
    SwimCta md, 44px with 0.95rem text, beside Run in the page-action type
    (UX audit coding-02). Nothing in the row is smaller than 44px. */
 .cd-shortcuts { margin: 0; font-size: var(--ss-type-meta); color: var(--color-text-secondary); }
+/* The editor's shortcuts (CodingWorkbench): read by a screen reader always,
+   shown as a note at the editor's lower edge while it has focus on a device
+   with a keyboard-style pointer. It takes no clicks and no layout space. */
+.cd-editor-slot { position: relative; }
+.cd-editor-keys { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .cd-editor-slot:focus-within > .cd-editor-keys {
+    inset: auto 10px 8px auto;
+    width: auto; height: auto; margin: 0; overflow: visible; clip-path: none;
+    padding: 3px 8px;
+    border-radius: var(--radius-inner);
+    background: color-mix(in srgb, var(--color-background-surface) 92%, transparent);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    font-size: var(--ss-type-label);
+    pointer-events: none;
+    z-index: 1;
+  }
+}
 
 .cd-note { margin: 0; padding: 10px 12px; border-radius: var(--radius-inner); background: var(--ss-info-soft); font-size: 0.9rem; line-height: 1.5; overflow-wrap: anywhere; }
 .cd-note--warn { background: var(--ss-warning-soft); }

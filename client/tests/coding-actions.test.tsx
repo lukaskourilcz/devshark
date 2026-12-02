@@ -144,10 +144,13 @@ it('keeps the brief in Description and the editor with its actions, with reveale
   expect(pane.firstElementChild).toHaveClass('cd-editor-slot');
   expect(pane.lastElementChild).toBe(bar);
   expect(bar.compareDocumentPosition(screen.getByLabelText('Test editor')) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
-  // No visible editor label and no printed shortcuts; the editor still describes them.
+  // No visible editor label. The shortcuts describe the editor and show as a
+  // note only while it has focus (Coding.css .cd-editor-keys).
   expect(screen.queryByText('Your code')).toBeNull();
   expect(screen.queryByText('Leave the editor')).toBeNull();
-  expect(screen.getByText(/Escape then Tab leaves the editor/)).toHaveClass('cd-visually-hidden');
+  const keys = screen.getByText(/Escape then Tab leaves the editor/);
+  expect(keys).toHaveClass('cd-editor-keys');
+  expect(keys.id).toMatch(/-keys$/);
   const hint = screen.getByText('Use a function.');
   expect(hint.closest('li')).toBeInTheDocument();
   expect(bar.compareDocumentPosition(hint) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
