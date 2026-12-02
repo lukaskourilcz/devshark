@@ -18,7 +18,10 @@ const mount = (figure: LessonFigure) => render(<LanguageProvider><LessonFigureVi
 it('shows a trace with no frames as its words, without throwing', () => {
   mount(steps([]));
   expect(screen.getByText('A test trace')).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: 'This figure in words' })).toBeInTheDocument();
+  // A native disclosure: the words are in the page (and findable) while closed.
+  const summary = screen.getByText('This figure in words');
+  expect(summary.tagName).toBe('SUMMARY');
+  expect(summary.closest('details')?.querySelector('.ss-figure__alt')).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'Next' })).toBeNull();
 });
 
