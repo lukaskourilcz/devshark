@@ -174,7 +174,7 @@ export default function AdminEmails() {
       </div>
 
       <div className="admin-email-preview-pane">
-        <h3>{t('admin.emails.preview')}</h3>
+        <h2>{t('admin.emails.preview')}</h2>
         <p className="admin-muted">{t('admin.emails.previewNote')}</p>
         {preview ? <>
           <p className="admin-email-preview-subject">{preview.subject}</p>
