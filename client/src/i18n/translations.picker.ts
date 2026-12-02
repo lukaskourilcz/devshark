@@ -11,6 +11,7 @@ import { FDE_SECTION_VISIBLE } from '../../../shared/learn-section-ids';
 export const pickerEn = {
   'home.pathDialogTitle': 'Choose your learning path',
   'home.pathCurrent': 'Current',
+  'paths.picker.step': 'Step {n} of {total}.',
   'paths.picker.trackSubtitle': 'This is your Web Developer focus. It decides which topics come first.',
   'paths.picker.trackFootnote': 'Switching tracks later reorders what is recommended. It never deletes progress.',
 
