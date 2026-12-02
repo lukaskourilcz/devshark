@@ -221,6 +221,7 @@ export const shellEn = {
   'shop.tokensUnit': 'coins',
   'shop.insufficient': 'Not enough coins',
   'shop.shortBy': '{n} more coins',
+  'shop.notEnough': 'Not enough coins yet',
 
   // ── Coins and the Rewards screen (D8, #227). One block; English only. ──
   'register.bodyNoCoins': 'Sign in so the XP and streak you earn from now on are saved to your account.',

@@ -205,8 +205,10 @@ describe('the Rewards screen', () => {
     const crown = rows[0];
     const short = within(crown).getByText('560 more coins');
     const buy = within(crown).getByRole('button', { name: 'Buy' });
-    expect(buy).toBeDisabled();
-    expect(buy).toHaveAttribute('aria-describedby', short.id);
+    // Unavailable but focusable, so a keyboard reaches it and hears why.
+    expect(buy).not.toBeDisabled();
+    expect(buy).toHaveAttribute('aria-disabled', 'true');
+    expect(buy.getAttribute('aria-describedby')?.split(' ')).toContain(short.id);
     // 250 is covered: no line, no description.
     expect(within(rows[1]).queryByText(/more coins/)).toBeNull();
     expect(within(rows[1]).getByRole('button', { name: 'Buy' })).not.toHaveAttribute('aria-describedby');

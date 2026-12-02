@@ -604,6 +604,9 @@ function Shop() {
     });
   };
 
+  /** A tooltip for a price the balance does not cover, else nothing. The row
+   * prints how many coins are missing and Buy is described by that line too. */
+  const shortTip = (price: number) => (isAuthenticated && balance < price ? t('shop.notEnough') : undefined);
   const buyCrown = () => spend(async (say) => {
     try {
       await cosmetic.mutateAsync({ op: 'buy' });
@@ -685,6 +688,10 @@ function Shop() {
                     variant="primary"
                     label={t('shop.buy')}
                     aria-describedby={describedBy}
+                    // Short of coins it stays focusable (a tooltip makes the
+                    // button aria-disabled, not disabled), so a keyboard
+                    // reaches it and hears how many coins are missing.
+                    tooltip={shortTip(shop.data!.crown.tokenPrice)}
                     isDisabled={!isAuthenticated || cosmetic.isPending || balance < shop.data!.crown.tokenPrice}
                     onClick={buyCrown}
                   />
@@ -703,6 +710,7 @@ function Shop() {
                     variant="primary"
                     label={t('shop.buy')}
                     aria-describedby={describedBy}
+                    tooltip={shortTip(shop.data!.protection!.tokenPrice)}
                     isDisabled={!isAuthenticated || protection.isPending || balance < shop.data!.protection!.tokenPrice}
                     onClick={buyProtection}
                   />
