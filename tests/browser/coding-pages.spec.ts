@@ -197,7 +197,7 @@ test.describe('signed in', () => {
       if (route.request().method() === 'PUT') {
         writes += 1;
         await writing;
-        return route.fulfill({ json: { saved: ['js-digit-sum'], collections: [] } });
+        return route.fulfill({ json: { saved: ['js-easy3-digits-only'], collections: [] } });
       }
       return failing
         ? route.fulfill({ status: 500, json: { error: { code: 'db_error', message: 'Could not load bookmarks' } } })
@@ -210,7 +210,8 @@ test.describe('signed in', () => {
     await page.getByRole('button', { name: 'Try again' }).click();
     await expect(page.getByText('No challenge matches those filters. Clear them to see the rest.')).toBeVisible();
     await page.getByRole('button', { name: 'Clear filters' }).click();
-    const star = page.getByRole('link', { name: /Digit sum/ }).locator('..').getByRole('button');
+    // An Easy task on the first page (Digit sum reads Medium since the difficulty review).
+    const star = page.getByRole('link', { name: /Keep only the digits/ }).locator('..').getByRole('button');
     const other = page.getByRole('link', { name: /Count multiples/ }).locator('..').getByRole('button');
     await star.click();
     await expect(other).toHaveAttribute('aria-disabled', 'true');
@@ -260,14 +261,14 @@ test.describe('signed in', () => {
     await answer(page, {
       progress: (route) => failing
         ? route.fulfill({ status: 500, json: { error: { code: 'db_error', message: 'Could not load coding progress' } } })
-        : route.fulfill({ json: PROGRESS }),
+        : route.fulfill({ json: { ...PROGRESS, tasks: { 'js-easy3-digits-only': PROGRESS.tasks[TASK] } } }),
     });
     await page.goto('/coding/javascript');
     await expect(page.getByRole('alert')).toContainText('Could not load your progress.');
     await expect(page.getByText(/\d+ of \d+ passed/)).toHaveCount(0);
     failing = false;
     await page.getByRole('button', { name: 'Try again' }).click();
-    await expect(page.getByRole('link', { name: /Digit sum/ })).toContainText('Passed');
+    await expect(page.getByRole('link', { name: /Keep only the digits/ })).toContainText('Passed');
     await expect(page.getByRole('alert')).toHaveCount(0);
   });
 
