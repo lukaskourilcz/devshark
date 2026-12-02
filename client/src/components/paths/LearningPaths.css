@@ -744,7 +744,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
 .lp-evidence__row::-webkit-details-marker { display: none; }
 .lp-disclosure__summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 8px 0; }
 .lp-disclosure__meta { color: var(--color-text-secondary); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
-.lp-disclosure__meta::before { content: '· '; }
+.lp-disclosure__meta::before { content: '· '; content: '· ' / ''; }
 .lp-disclosure__chevron {
   flex: none;
   width: 8px;

@@ -71,11 +71,12 @@
 .ss-premium-faq__item summary::-webkit-details-marker { display: none; }
 .ss-premium-faq__item summary::after {
   content: '+';
+  content: '+' / ''; /* decoration: <summary> already says open or closed */
   margin-left: auto;
   font: 700 1.1rem/1 var(--font-family-heading);
   color: var(--color-text-secondary);
 }
-.ss-premium-faq__item[open] summary::after { content: '−'; }
+.ss-premium-faq__item[open] summary::after { content: '−'; content: '−' / ''; }
 .ss-premium-faq__item p { margin: 0 0.25rem 0.75rem; max-width: 68ch; color: var(--color-text-secondary); line-height: 1.6; }
 .ss-premium-faq__item .ss-text-links { margin: -0.25rem 0.25rem 0.5rem; }
 
