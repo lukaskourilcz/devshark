@@ -199,7 +199,7 @@ function StatusText({ status }: { status: Status }) {
 }
 
 /** Save is offered only after both access and progression are known to open a challenge. */
-function SaveButton({ taskId, saved, onToggle, busy, toolbar = false }: { taskId: string; saved: boolean; onToggle: (next: boolean) => void; busy: boolean; toolbar?: boolean }) {
+function SaveButton({ taskId, title, saved, onToggle, busy, toolbar = false }: { taskId: string; title?: string; saved: boolean; onToggle: (next: boolean) => void; busy: boolean; toolbar?: boolean }) {
   const { t } = useLanguage(codingEn);
   return (
     <button
@@ -208,11 +208,11 @@ function SaveButton({ taskId, saved, onToggle, busy, toolbar = false }: { taskId
       aria-pressed={saved}
       aria-disabled={busy || undefined}
       aria-busy={busy || undefined}
-      title={t(saved ? 'coding.saved.remove' : 'coding.saved.add')}
       onClick={(event) => { event.preventDefault(); event.stopPropagation(); if (!busy) onToggle(!saved); }}
     >
       <span aria-hidden>{saved ? '★' : '☆'}</span>
-      <span className="cd-visually-hidden">{t(saved ? 'coding.saved.remove' : 'coding.saved.add', { id: taskId })}</span>
+      {/* In a list every row has one: the task's title tells them apart. */}
+      <span className="cd-visually-hidden">{t(saved ? 'coding.saved.remove' : 'coding.saved.add', { id: taskId })}{title ? `: ${title}` : ''}</span>
     </button>
   );
 }
@@ -256,7 +256,7 @@ const TaskRow = memo(function TaskRow({ task, status, premium = 'open', saved, o
     </>
   );
   const save = onSave && !locked && status !== 'premium' && premium === 'open'
-    ? <SaveButton taskId={task.id} saved={saved === true} busy={saving === true} onToggle={(next) => onSave(task.id, next)} />
+    ? <SaveButton taskId={task.id} title={task.title} saved={saved === true} busy={saving === true} onToggle={(next) => onSave(task.id, next)} />
     : null;
   return (
     <li className="cd-row-item">
