@@ -209,7 +209,7 @@ export function CheckActivity({
               {t('paths.check.questionNumber', { current: index + 1, total: questions.length })} — {question.prompt}
             </legend>
             {question.context && (
-              <pre className="lp-question__context">
+              <pre className="lp-question__context lp-scroll-region" role="region" tabIndex={0} aria-label={t('a11y.codeBlock', { language: question.context.language })}>
                 <code>{question.context.code}</code>
               </pre>
             )}
@@ -540,7 +540,7 @@ export function CodeActivity({
                 {code.skeleton && hintsShown >= ladder.length && (
                   <details>
                     <summary>{t('paths.code.skeleton')}</summary>
-                    <pre className="lp-question__context">
+                    <pre className="lp-question__context lp-scroll-region" role="region" tabIndex={0} aria-label={t('paths.code.skeleton')}>
                       <code>{code.skeleton}</code>
                     </pre>
                   </details>
@@ -592,7 +592,7 @@ export function CodeActivity({
             )}
             </section>
             <section role="tabpanel" id={`${tabId}-panel-console`} aria-labelledby={`${tabId}-tab-console`} tabIndex={0} hidden={tab !== 'console'}>
-              <pre className="lp-console">{verdict?.logs.join('\n') || pathCopy['paths.code.submitToSee']}</pre>
+              <pre className="lp-console"><code>{verdict?.logs.join('\n') || pathCopy['paths.code.submitToSee']}</code></pre>
             </section>
           </div>
         </div>
