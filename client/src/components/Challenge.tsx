@@ -112,9 +112,11 @@ const dropPendingReward = (runToken: string) =>
  * whose question paid XP less than an hour ago (migration 060), with the time
  * the last of them pays again. The sending stops when the account signs
  * out: the rest are no longer this browser's to send. */
-async function sendPendingRewards(userId: string | null): Promise<{ kept: number; xp: number; held: QuestionXpHeld | null; accountSaved: boolean }> {
+async function sendPendingRewards(userId: string | null): Promise<{ sent: number; kept: number; xp: number; held: QuestionXpHeld | null; accountSaved: boolean }> {
   const epoch = accountEpoch();
   let kept = 0;
+  // Runs the server took: only those can have changed the board.
+  let sent = 0;
   let accountSaved = false;
   let xp = 0;
   let held = null as QuestionXpHeld | null;
@@ -131,6 +133,7 @@ async function sendPendingRewards(userId: string | null): Promise<{ kept: number
         };
       }
       dropPendingReward(run.runToken);
+      sent += 1;
     } catch (err) {
       // 409: the run is already on the board with another result, and
       // sending it again is refused the same way.
@@ -143,7 +146,7 @@ async function sendPendingRewards(userId: string | null): Promise<{ kept: number
       if (err instanceof ApiError && (err.status === 0 || err.status === 429)) break;
     }
   }
-  return { kept, xp, held, accountSaved };
+  return { sent, kept, xp, held, accountSaved };
 }
 
 /** The batch session that issued the question can no longer grade it: it
@@ -313,7 +316,7 @@ function Challenge({ onActiveChange }: { onActiveChange?: (active: boolean) => v
   const syncRewards = useCallback((userId: string | null) => {
     rewardSync.current = rewardSync.current.then(async () => {
       const epoch = accountEpoch();
-      const { kept, xp, held, accountSaved } = await sendPendingRewards(userId);
+      const { sent, kept, xp, held, accountSaved } = await sendPendingRewards(userId);
       // Signed out while the runs were on their way: what they earned is not
       // news for whoever is here now, and its rank marker is not theirs.
       if (accountEpoch() !== epoch) return;
@@ -327,7 +330,9 @@ function Challenge({ onActiveChange }: { onActiveChange?: (active: boolean) => v
         if (accountEpoch() !== epoch) return;
       }
       if (kept > 0) setSnack(t('challenge.rewardPending'));
-      else void boardQuery.refetch();
+      // With nothing sent the board is the one the page just read: asking
+      // again fetched it twice on every visit.
+      else if (sent > 0) void boardQuery.refetch();
     });
     return rewardSync.current;
   }, [t, boardQuery.refetch]);
