@@ -321,7 +321,7 @@ export default function DevQuestions() {
           return summarize(a.question).localeCompare(summarize(b.question));
       }
     };
-    return [...filtered].sort((a, b) => cmp(a, b) * dir);
+    return filtered.toSorted((a, b) => cmp(a, b) * dir);
   }, [filtered, sortBy, sortDir]);
 
   // Keep the current page in range as filters change.
