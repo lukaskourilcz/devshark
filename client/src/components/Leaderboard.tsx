@@ -33,6 +33,7 @@ import { PageHeader } from './ui/PageHeader';
 import { useT } from '../i18n/LanguageContext';
 import { useIsMobile, useMediaQuery } from '../lib/useMediaQuery';
 import { useAuth } from '../lib/auth';
+import { storedSessionUserId } from '../lib/supabaseClient';
 import { ApiError, friendlyError } from '../lib/api';
 import { leaderboardQuery, useLeaderboard, type LeaderboardRequest } from '../lib/queries';
 import { leaderboardVisibilityQuery, useLeaderboardVisibility } from '../lib/leaderboardVisibility';
@@ -128,9 +129,9 @@ function isOffline(error: unknown): boolean {
  *  Signed in, that board carries the learner's own line, and the learner's
  *  name setting comes with it, so their pinned line and the switch draw once.
  *  Offline the screen draws at once and shows the last board it loaded. */
-function useBoardFirstData(request: LeaderboardRequest, viewer: string | null) {
+function useBoardFirstData(request: LeaderboardRequest, viewer: string | null, viewerPending: boolean) {
   const queryClient = useQueryClient();
-  useFirstData(`leaderboard ${viewer ?? ''} ${request.period}`, () => settled([
+  useFirstData(viewerPending ? null : `leaderboard ${viewer ?? ''} ${request.period}`, () => settled([
     readOnce(queryClient, leaderboardQuery(request, viewer)),
     viewer ? readOnce(queryClient, leaderboardVisibilityQuery(viewer)) : null,
   ]));
@@ -144,8 +145,12 @@ function Leaderboard() {
   // there the control is the small size, with the short labels.
   const compact = useMediaQuery('(max-width: 479.95px)');
   const subject = useActiveSubject();
-  const { user } = useAuth();
+  const { user, isLoading: authLoading } = useAuth();
   const viewer = user?.id ?? null;
+  // A stored session that auth has not restored yet: the board about to be
+  // asked for is the learner's own (their line is part of it), so the guest
+  // board is not read first and thrown away a moment later.
+  const viewerPending = !user && authLoading && storedSessionUserId() !== null;
   const topics = visibleCategoryOptionsFor();
   const selectId = useId();
 
@@ -174,9 +179,11 @@ function Leaderboard() {
       : { period: 'global', categories: subjectCategories };
   const cacheKey = `${request.period}:${request.period === '30d' || request.period === 'category' ? request.category ?? '' : ''}`;
 
-  useBoardFirstData(request, viewer);
+  useBoardFirstData(request, viewer, viewerPending);
   const { setting } = useLeaderboardVisibility();
-  const { data, error, isLoading, isFetching, isPlaceholderData, fetchStatus, dataUpdatedAt, refetch } = useLeaderboard(request, viewer);
+  const board$ = useLeaderboard(request, viewer, !viewerPending);
+  const { data, error, isFetching, isPlaceholderData, fetchStatus, dataUpdatedAt, refetch } = board$;
+  const isLoading = board$.isLoading || viewerPending;
   const reload = () => void refetch();
 
   // While the next board loads, the previous one stays on screen (a

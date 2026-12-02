@@ -27,6 +27,7 @@ import type {
   SubmitActivityResponse,
 } from '../../../shared/learning-path-api';
 import type { LearningPathId } from '../../../shared/learning-paths';
+import { STATIC_READ_GC_MS } from './queryClient';
 
 const ROADMAP = '/api/quiz/roadmap';
 const USER = '/api/user/[op]';
@@ -50,6 +51,7 @@ export const pathCatalogQuery = queryOptions({
   queryKey: learningPathKeys.catalog(),
   queryFn: ({ signal }) => fetchPathCatalog(signal),
   staleTime: 5 * 60_000,
+  gcTime: STATIC_READ_GC_MS,
 });
 
 /** The published manifests. Guests get this too — the outline is previewable

@@ -21,15 +21,15 @@
 /* The two plans side by side, stacked below 640px. */
 .ss-premium-plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .ss-premium-plan { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
-.ss-premium-plan h3 { margin: 0; font: 750 1.05rem var(--font-family-heading); }
+.ss-premium-plan h3 { margin: 0; font: 700 var(--ss-type-body) var(--font-family-heading); }
 .ss-info-card .ss-premium-plan__price { margin: 0.25rem 0 0; color: var(--color-text-secondary); line-height: 1.2; }
 .ss-premium-plan__price strong {
   font: 800 2.25rem/1 var(--font-family-heading);
   letter-spacing: -0.02em;
   color: var(--color-text-primary);
 }
-.ss-info-card .ss-premium-plan__saving { margin: 0; font-size: 0.85rem; font-weight: 700; color: var(--brand-accent); }
-.ss-info-card .ss-premium-plan__terms { margin: 0.25rem 0 0; font-size: 0.9rem; line-height: 1.5; }
+.ss-info-card .ss-premium-plan__saving { margin: 0; font-size: var(--ss-type-compact); font-weight: 700; color: var(--brand-accent); }
+.ss-info-card .ss-premium-plan__terms { margin: 0.25rem 0 0; font-size: var(--ss-type-compact); line-height: 1.5; }
 .ss-premium-plan__action { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; margin-top: auto; padding-top: 0.75rem; }
 .ss-premium-plan__action > * { max-width: 100%; }
 .ss-premium-unreachable { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
@@ -42,10 +42,10 @@
   border-radius: var(--radius-inner);
   background: var(--color-background-muted);
   color: var(--color-text-secondary);
-  font-size: 0.9rem;
+  font-size: var(--ss-type-compact);
   line-height: 1.55;
 }
-.ss-premium-smallprint h3 { margin: 0 0 0.5rem; font: 750 0.95rem var(--font-family-heading); color: var(--color-text-primary); }
+.ss-premium-smallprint h3 { margin: 0 0 0.5rem; font: 700 var(--ss-type-body) var(--font-family-heading); color: var(--color-text-primary); }
 .ss-premium-smallprint ul { margin: 0; padding-left: 1.15rem; display: grid; gap: 0.4rem; }
 .ss-premium-smallprint q { color: var(--color-text-primary); }
 
@@ -73,7 +73,7 @@
   content: '+';
   content: '+' / ''; /* decoration: <summary> already says open or closed */
   margin-left: auto;
-  font: 700 1.1rem/1 var(--font-family-heading);
+  font: 700 var(--ss-type-large)/1 var(--font-family-heading);
   color: var(--color-text-secondary);
 }
 .ss-premium-faq__item[open] summary::after { content: '−'; content: '−' / ''; }
@@ -94,10 +94,10 @@
 .ss-premium-voucher .ss-info-actions { margin-top: 0.25rem; }
 .ss-premium-voucher__form input { font-family: var(--font-family-mono, ui-monospace, monospace); letter-spacing: 0.06em; }
 .ss-premium-voucher__loading { display: flex; align-items: center; min-height: 44px; }
-.ss-premium-voucher__done h3 { margin: 0; font: 750 1.15rem/1.3 var(--font-family-heading); }
+.ss-premium-voucher__done h3 { margin: 0; font: 700 var(--ss-type-large)/1.3 var(--font-family-heading); }
 .ss-premium-voucher__done h3:focus { outline: none; }
 .ss-premium-voucher__done h3:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 3px; border-radius: var(--radius-inner); }
-.ss-premium-voucher .ss-premium-voucher__end { color: var(--color-text-primary); font-weight: 650; }
+.ss-premium-voucher .ss-premium-voucher__end { color: var(--color-text-primary); font-weight: 600; }
 .ss-premium-voucher__sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 /* With billing on the voucher is a secondary path after the plans: no card,
    one row (UX audit money-09). The title sits on the left; the field (at most

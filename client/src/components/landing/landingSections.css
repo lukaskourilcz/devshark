@@ -148,13 +148,13 @@
   margin: 0;
   font-family: var(--font-family-heading);
   font-weight: 800;
-  font-size: 1.75rem;
+  font-size: var(--ss-type-page-title);
   line-height: 1.2;
   letter-spacing: -0.015em;
   color: var(--color-text-primary);
 }
 @media (max-width: 599px) {
-  .ss-section-title { font-size: 1.5rem; }
+  .ss-section-title { font-size: var(--ss-type-heading); }
 }
 
 /* ── Topic picker ──────────────────────────────────────────────────────────
@@ -230,10 +230,10 @@
   .ss-home-path__step:nth-child(3n) .ss-home-path__connector { display: none; }
   .ss-home-roadmap { padding: 20px !important; }
 }
-:root[data-design='apple'] .ss-hero-grid h1 { font-weight: 650 !important; letter-spacing: -.045em !important; line-height: 1.035 !important; text-wrap: balance; }
+:root[data-design='apple'] .ss-hero-grid h1 { font-weight: 600 !important; letter-spacing: -.045em !important; line-height: 1.035 !important; text-wrap: balance; }
 :root[data-design='apple'] .ss-hero-grid > div:first-child { gap: 1.5rem !important; }
-:root[data-design='apple'] .ss-hero-grid > div:first-child > p { font-size: 1.2rem !important; line-height: 1.55; }
-:root[data-design='apple'] .ss-home h2 { font-weight: 650 !important; letter-spacing: -.025em !important; }
+:root[data-design='apple'] .ss-hero-grid > div:first-child > p { font-size: var(--ss-type-large) !important; line-height: 1.55; }
+:root[data-design='apple'] .ss-home h2 { font-weight: 600 !important; letter-spacing: -.025em !important; }
 :root[data-design='apple'] .ss-hero-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -243,8 +243,8 @@
   margin-top: .5rem;
 }
 :root[data-design='apple'] .ss-hero-stats > div { min-width: 0; }
-:root[data-design='apple'] .ss-hero-stats > div > span:first-child { font-size: 1.75rem !important; font-weight: 600 !important; }
-:root[data-design='apple'] .ss-hero-stats > div > span:last-child { letter-spacing: .045em !important; font-size: .7rem !important; }
+:root[data-design='apple'] .ss-hero-stats > div > span:first-child { font-size: var(--ss-type-page-title) !important; font-weight: 600 !important; }
+:root[data-design='apple'] .ss-hero-stats > div > span:last-child { letter-spacing: .045em !important; font-size: var(--ss-type-label) !important; }
 :root[data-design='apple'] .ss-topic-card {
   min-height: 5rem;
   border-bottom-width: 1px !important;

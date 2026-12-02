@@ -77,7 +77,7 @@
   color: var(--color-text-primary);
 }
 .lb-score {
-  font: 700 1rem/1 var(--font-family-body);
+  font: 700 var(--ss-type-body)/1 var(--font-family-body);
   color: var(--color-text-primary);
   font-variant-numeric: tabular-nums;
 }

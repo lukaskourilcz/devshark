@@ -381,7 +381,7 @@
 .ss-info-page { width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
 .ss-info-page__header { display: flex; flex-direction: column; align-items: flex-start; gap: 0.7rem; padding: 1rem 0; }
 .ss-info-page__header h1 { margin: 0; font: 800 var(--ss-type-title)/1.08 var(--font-family-heading); letter-spacing: -0.03em; }
-.ss-info-page__header p { max-width: 68ch; margin: 0; color: var(--color-text-secondary); font-size: 1.05rem; }
+.ss-info-page__header p { max-width: 68ch; margin: 0; color: var(--color-text-secondary); font-size: var(--ss-type-body); }
 /* The kicker line is always there, empty when a Page passes none, so the h1
    sits at one y on every Page (UX audit shell-public-13). */
 .ss-info-page__kicker { min-height: 1lh; color: var(--brand-accent); font-weight: 800; font-size: var(--ss-type-label); letter-spacing: 0.08em; text-transform: uppercase; }
@@ -391,17 +391,17 @@
    browser's triangle (UX audit shell-public-12). */
 .topic-practice summary { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; list-style: none; cursor: pointer; font-weight: 700; }
 .topic-practice summary::-webkit-details-marker { display: none; }
-.topic-practice summary::after { content: '+'; font: 700 1.1rem/1 var(--font-family-heading); color: var(--color-text-secondary); }
+.topic-practice summary::after { content: '+'; font: 700 var(--ss-type-large)/1 var(--font-family-heading); color: var(--color-text-secondary); }
 .topic-practice[open] summary::after { content: '−'; }
 .topic-practice p { color: var(--color-text-secondary); }
 .ss-info-card { padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--ss-card-line); border-bottom: 2px solid var(--ss-card-edge); border-radius: var(--radius-container); background: var(--ss-card-bg); }
-.ss-info-card h2 { margin: 0 0 0.65rem; font: 700 1.05rem var(--font-family-heading); }
+.ss-info-card h2 { margin: 0 0 0.65rem; font: 700 var(--ss-type-body) var(--font-family-heading); }
 .ss-info-card p { margin: 0.5rem 0; color: var(--color-text-secondary); line-height: 1.65; }
 .ss-info-note { padding: 0.85rem 1rem; border-radius: var(--radius-inner); background: var(--color-background-muted); }
 .ss-cost-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem; margin: 0; }
 .ss-cost-grid div { padding: 0.75rem; border-radius: var(--radius-inner); background: var(--color-background-muted); }
 .ss-cost-grid dt { color: var(--color-text-secondary); font-size: var(--ss-type-label); }
-.ss-cost-grid dd { margin: 0.25rem 0 0; min-width: 0; overflow-wrap: anywhere; color: var(--color-text-primary); font: 700 1rem var(--font-family-heading); }
+.ss-cost-grid dd { margin: 0.25rem 0 0; min-width: 0; overflow-wrap: anywhere; color: var(--color-text-primary); font: 700 var(--ss-type-body) var(--font-family-heading); }
 .ss-info-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
 /* A row of standalone text links (legal pages, /premium): 44px targets and a
    visible focus ring, in the accent. */
@@ -597,7 +597,7 @@
 .ss-topic-article a:not(.ss-topic-cta) { color: var(--brand-accent); font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .ss-topic-article summary:focus-visible, .ss-topic-article a:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 4px; }
 .ss-topic-article .topic-practice p { margin-top: 1rem; }
-.ss-topic-cta { display: inline-flex; align-items: center; min-height: var(--ss-control-height); padding: 0 20px; border-radius: 999px; background: var(--brand-accent); color: var(--brand-on-accent); font-size: 1rem; font-weight: 600; text-decoration: none; }
+.ss-topic-cta { display: inline-flex; align-items: center; min-height: var(--ss-control-height); padding: 0 20px; border-radius: 999px; background: var(--brand-accent); color: var(--brand-on-accent); font-size: var(--ss-type-body); font-weight: 600; text-decoration: none; }
 /* Toward the ink, as SharkCards.css does: --brand-accent-hover is the light
    accent in dark mode too, which drops the dark label to 3.5:1. */
 .ss-topic-cta:hover { background: color-mix(in srgb, var(--brand-accent) 85%, var(--ss-ink)); }
@@ -675,19 +675,19 @@
   color: var(--color-text-secondary);
   text-decoration-thickness: 0.08em;
 }
-.ss-premium-plan__price .ss-offer-amount__regular { font-size: 1.1rem; margin-right: 0.15rem; }
+.ss-premium-plan__price .ss-offer-amount__regular { font-size: var(--ss-type-large); margin-right: 0.15rem; }
 .ss-offer-note {
   margin-top: 1rem;
   padding: 0.9rem 1.1rem;
   border: 1px solid var(--ss-card-line);
   border-radius: var(--radius-inner);
-  font-size: 0.9rem;
+  font-size: var(--ss-type-compact);
   line-height: 1.5;
   color: var(--color-text-secondary);
 }
-.ss-offer-note__title { margin: 0 0 0.35rem; font: 750 0.95rem var(--font-family-heading); color: var(--color-text-primary); }
+.ss-offer-note__title { margin: 0 0 0.35rem; font: 700 var(--ss-type-body) var(--font-family-heading); color: var(--color-text-primary); }
 .ss-offer-note ul { margin: 0; padding-left: 1.15rem; display: grid; gap: 0.25rem; }
-.ss-offer-note--compact { margin-top: 0; padding: 0.7rem 0.9rem; font-size: 0.85rem; }
+.ss-offer-note--compact { margin-top: 0; padding: 0.7rem 0.9rem; font-size: var(--ss-type-compact); }
 
 /* Compact announcement aligned with the comparison card's right edge. */
 .ss-launch-banner {
@@ -704,7 +704,7 @@
 }
 .ss-launch-banner__copy { min-width: 0; }
 .ss-launch-banner p { margin: 0; line-height: 1.5; }
-.ss-launch-banner h2 { margin: 0 0 0.35rem; font: 750 1.05rem/1.3 var(--font-family-heading); }
+.ss-launch-banner h2 { margin: 0 0 0.35rem; font: 700 var(--ss-type-body)/1.3 var(--font-family-heading); }
 .ss-launch-banner .ss-launch-banner__terms { margin-top: 0.5rem; color: var(--color-text-secondary); font-size: var(--ss-type-meta); }
 
 /* Apple application chrome and surfaces. */
@@ -797,6 +797,14 @@
 /* Same specificity as the Apple chrome offset; mounted activities reserve
    only their focus inset. Auto margins become zero when content is taller. */
 :root[data-design='apple'] .ss-app-root:has(.ss-question, .ss-focus-page, .cd-workbench:not(.cd-workbench--landing), [data-activity='active']) #main-content { padding-top: var(--ss-focus-inset) !important; }
+
+/* One heading voice. Page titles came in three weights (400 on operational
+   pages, 600 on the landing page, 800 on Learn, tracks, Premium and the legal
+   pages). They all take the landing page's: semibold with tight tracking. */
+:root[data-design='apple'] :is(.ss-page-header h1, .ss-info-page__header h1, .ss-section-title, .ss-kicker.ss-section-title) {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
 
 /* A question's code block scrolls and takes keyboard focus (CodeBlock.tsx). */
 .ss-code-block:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 2px; }

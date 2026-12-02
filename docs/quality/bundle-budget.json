@@ -1,7 +1,7 @@
 {
   "initialGzipBytes": 216000,
   "baselineGzipBytes": 224479,
-  "scope": "The initial requests of index.html (entry script, modulepreload links, stylesheets), gzipped, from a production-shaped devShark build. Excludes lazy routes, the coding sandbox and fonts.",
+  "scope": "The initial requests of index.html (entry script, modulepreload links, stylesheets), gzipped, from a production-shaped devShark build. Excludes lazy routes, the coding sandbox and fonts. A page's own route chunks, which its HTML names with data-route-preload so they download beside the entry, are that page's route and are not counted: the budget is what every page pays.",
   "recorded": "2026-12-02",
   "lastChange": "2 December 2026: the Modern Web Guidance audit (PR #710) added about 700 gzip bytes of entry-level work (inert page behind the mobile menu, colour mode following the system, Supabase preconnect, print and forced-colours CSS, toast hold) and took back about 1,500 by building for ES2022 instead of ES2020: the app already needs a 2023 runtime (toSorted, AbortSignal.timeout). The budget stays at 216,000.",
   "measuredBuild": {

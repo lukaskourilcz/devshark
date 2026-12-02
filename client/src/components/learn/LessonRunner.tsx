@@ -375,7 +375,13 @@ export function LessonRunner({
   }, [playable.sessionId, codingPhase, codingTasks, complete, reportError]);
   useEffect(() => {
     if (!user || codingTasks.length === 0 || finished) return;
-    const refresh = () => { if (document.visibilityState === 'visible') void checkCoding(); };
+    // Coming back to the tab fires both events: one check answers both.
+    let checking = false;
+    const refresh = () => {
+      if (document.visibilityState !== 'visible' || checking) return;
+      checking = true;
+      void checkCoding().finally(() => { checking = false; });
+    };
     window.addEventListener('focus', refresh);
     document.addEventListener('visibilitychange', refresh);
     return () => { window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh); };
@@ -583,7 +589,7 @@ export function LessonRunner({
         />
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
           <AxButton isIconOnly icon={<CloseIcon size={18} />} variant="ghost" size="md" label={t('roadmap.exit')} onClick={onExit} />
-          <span style={{ fontWeight: 700, backgroundColor: `${accent}22`, color: 'var(--color-text-primary)', borderRadius: 999, padding: '2px 10px', fontSize: '0.8125rem', display: 'inline-block' }}>
+          <span style={{ fontWeight: 700, backgroundColor: `${accent}22`, color: 'var(--color-text-primary)', borderRadius: 999, padding: '2px 10px', fontSize: 'var(--ss-type-meta)', display: 'inline-block' }}>
             {`${t('roadmap.levelLabel', { n: playable.ref })} · ${playable.title}`}
           </span>
           <Kicker style={{ marginLeft: 'auto' }}>{t('coding.lesson.kicker')} · {t('coding.lesson.counter', { n: codingIndex + 1, total: codingTasks.length })}</Kicker>

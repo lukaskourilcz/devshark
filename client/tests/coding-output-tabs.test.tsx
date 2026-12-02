@@ -263,12 +263,12 @@ it('scrolls the tab strip instead of squeezing its tabs, and drops the Resources
   expect(tab).toContain('flex: none;');
   expect(css).toMatch(/\.cd-tabs \{[^}]*overflow-x: auto;[^}]*mask-image: linear-gradient\(to right, #000 calc\(100% - 16px\), transparent\);/);
   const phone = css.slice(css.indexOf('@media (max-width: 599px)'));
-  expect(phone).toMatch(/\.cd-tab \{ padding: 8px; font-size: 0\.9rem; \}/);
+  expect(phone).toMatch(/\.cd-tab \{ padding: 8px; font-size: var\(--ss-type-compact\); \}/);
   expect(phone).toMatch(/\.cd-tab\[data-tab='resources'\] \.cd-tab__badge \{ display: none; \}/);
   // From 600px the tabs sit closer, so four tabs with their run badges fit a
   // 1280px frame's results pane instead of scrolling the last one away.
   const wider = css.slice(css.indexOf('@media (min-width: 600px) {\n  .cd-tabs'));
-  expect(wider).toMatch(/^@media \(min-width: 600px\) \{\s*\.cd-tabs \{ gap: 2px; \}\s*\.cd-tab \{ gap: 6px; padding-inline: 10px; font-size: 0\.95rem; \}\s*\.cd-tab__badge \{ padding-inline: 6px; \}/);
+  expect(wider).toMatch(/^@media \(min-width: 600px\) \{\s*\.cd-tabs \{ gap: 2px; \}\s*\.cd-tab \{ gap: 6px; padding-inline: 10px; font-size: var\(--ss-type-compact\); \}\s*\.cd-tab__badge \{ padding-inline: 6px; \}/);
 });
 
 it('previews checks in one list and expands the first failure with its input, expected and received values', async () => {

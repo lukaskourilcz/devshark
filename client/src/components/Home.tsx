@@ -101,7 +101,7 @@ function TopicCard({
         );
       })}
       <TopicIcon topic={topic} />
-      <span style={{ fontFamily: 'var(--font-family-heading)', fontWeight: 700, fontSize: '1rem', letterSpacing: '-0.01em', color: 'var(--color-text-primary)', minWidth: 0 }}>
+      <span style={{ fontFamily: 'var(--font-family-heading)', fontWeight: 700, fontSize: 'var(--ss-type-body)', letterSpacing: '-0.01em', color: 'var(--color-text-primary)', minWidth: 0 }}>
         {topic.name}
       </span>
       {/* The tick sits on the selected card's accent tint, so it takes the
@@ -219,7 +219,7 @@ export default function Home() {
           <h1 style={{ margin: 0, fontFamily: 'var(--font-family-heading)', fontWeight: 800, fontSize: 'var(--ss-type-display)', lineHeight: 1.06, letterSpacing: '-0.02em' }}>
             {heroTitle}
           </h1>
-          <p style={{ margin: 0, fontSize: '1.125rem', color: 'var(--color-text-secondary)', maxWidth: '46ch' }}>{heroSubtitle}</p>
+          <p style={{ margin: 0, fontSize: 'var(--ss-type-large)', color: 'var(--color-text-secondary)', maxWidth: '46ch' }}>{heroSubtitle}</p>
           {/* One call to action; signing in (or going on) is a text link beside it. */}
           <div style={{ display: 'flex', gap: '8px 20px', flexWrap: 'wrap', alignItems: 'center' }}>
             <FadeFinCta label={t('home.chooseTopic')} primary onClick={scrollToTopics} finLeft="-2px" finSize={58} accent={subject.accent} />
@@ -273,7 +273,7 @@ export default function Home() {
               style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, textAlign: 'center', background: 'var(--color-background-muted)', border: '1px dashed var(--ss-card-edge)', borderRadius: 'var(--radius-container)', padding: '14px 16px', cursor: 'pointer', textDecoration: 'none' }}
             >
               <span style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{ fontFamily: 'var(--font-family-heading)', fontWeight: 700, fontSize: '1rem', letterSpacing: '-0.01em', color: 'var(--brand-accent)' }}>
+                <span style={{ fontFamily: 'var(--font-family-heading)', fontWeight: 700, fontSize: 'var(--ss-type-body)', letterSpacing: '-0.01em', color: 'var(--brand-accent)' }}>
                   {t('home.andMore', { n: String(moreCount) })}
                 </span>
                 <span style={{ fontSize: 'var(--ss-type-label)', fontWeight: 500, color: 'var(--color-text-secondary)' }}>{t('home.seeAllTopics')}</span>

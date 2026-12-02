@@ -102,7 +102,7 @@ export default function DevReports() {
         <Button size="sm" variant="ghost" label="Refresh" onClick={reload} />
       </div>
 
-      <p style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', margin: '0 0 16px' }}>
+      <p style={{ fontSize: 'var(--ss-type-compact)', color: 'var(--color-text-secondary)', margin: '0 0 16px' }}>
         Learners flag questions that look wrong or misleading. Find the question in the Questions tab
         (search its id) to fix or hide it, then dismiss the report here.
       </p>
@@ -128,25 +128,25 @@ export default function DevReports() {
                   </TableCell>
                   <TableCell style={{ maxWidth: 380 }}>
                     {r.questionSummary ? (
-                      <div style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-text-primary)' }} title={r.questionSummary}>
+                      <div style={{ fontSize: 'var(--ss-type-compact)', fontWeight: 500, color: 'var(--color-text-primary)' }} title={r.questionSummary}>
                         {r.questionSummary}
                       </div>
                     ) : (
-                      <div style={{ fontSize: '0.875rem', fontStyle: 'italic', color: 'var(--color-text-secondary)' }}>
+                      <div style={{ fontSize: 'var(--ss-type-compact)', fontStyle: 'italic', color: 'var(--color-text-secondary)' }}>
                         (question no longer in the bank)
                       </div>
                     )}
-                    <div style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)' }}>
+                    <div style={{ fontSize: 'var(--ss-type-meta)', color: 'var(--color-text-secondary)' }}>
                       {r.questionId}
                     </div>
                   </TableCell>
                   <TableCell style={{ maxWidth: 280 }}>
-                    <span style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
+                    <span style={{ fontSize: 'var(--ss-type-compact)', color: 'var(--color-text-secondary)' }}>
                       {r.detail || '—'}
                     </span>
                   </TableCell>
                   <TableCell>
-                    <span style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)', whiteSpace: 'nowrap' }}>
+                    <span style={{ fontSize: 'var(--ss-type-meta)', color: 'var(--color-text-secondary)', whiteSpace: 'nowrap' }}>
                       {formatWhen(r.createdAt)}
                     </span>
                   </TableCell>
@@ -159,7 +159,7 @@ export default function DevReports() {
             {shown.length === 0 && (
               <TableRow>
                 <TableCell colSpan={5}>
-                  <div style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', textAlign: 'center', padding: '32px 0' }}>
+                  <div style={{ fontSize: 'var(--ss-type-compact)', color: 'var(--color-text-secondary)', textAlign: 'center', padding: '32px 0' }}>
                     {filter === 'flags' ? 'No flagged reports.' : 'No reports yet.'}
                   </div>
                 </TableCell>

@@ -15,6 +15,7 @@ import { apiFetch } from './api';
 import { listFlashcards } from './flashcards';
 import { getChallengeLeaderboard } from './challengeApi';
 import { useSubject, type SubjectId } from './subjects';
+import { STATIC_READ_GC_MS } from './queryClient';
 
 /** The roadmap level/checkpoint map, as one set of options the hook and a
  * page's first-data prefetch share. */
@@ -23,6 +24,7 @@ export const roadmapStructureQuery = queryOptions({
   // React Query supplies an AbortSignal that fetchRoadmapStructure forwards to fetch.
   queryFn: ({ signal }) => fetchRoadmapStructure(signal),
   staleTime: 5 * 60_000, // the structure only changes when questions are edited in /dev
+  gcTime: STATIC_READ_GC_MS,
 });
 
 /** The roadmap level/checkpoint map. Shared by the Learn path and the roadmap tree. */
@@ -100,8 +102,8 @@ export function leaderboardQuery(request: LeaderboardRequest, activeViewer?: str
 /** A leaderboard board. The screen's hold reads the board it opens on, so a
  * failure there draws the screen's error at once (HELD_READ); a board picked
  * later loads as before. */
-export function useLeaderboard(request: LeaderboardRequest, activeViewer: string | null) {
-  return useQuery({ ...leaderboardQuery(request, activeViewer), ...HELD_READ });
+export function useLeaderboard(request: LeaderboardRequest, activeViewer: string | null, enabled = true) {
+  return useQuery({ ...leaderboardQuery(request, activeViewer), ...HELD_READ, enabled });
 }
 
 export const profileStatsQueryKey = (userId: string | undefined) =>

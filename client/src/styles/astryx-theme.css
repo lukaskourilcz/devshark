@@ -27,12 +27,16 @@
   --ss-type-page-title: 1.8125rem;
   --ss-type-title: clamp(2rem, 1.6rem + 1.7778vw, 3.2rem);
   --ss-type-display: clamp(2.6rem, 2.3rem + 1.3333vw, 3.5rem);
-  /* Four fixed steps for everything smaller than body text (design audit
-     P1.8): labels, meta lines, compact controls and large lead text. */
+  /* The whole text scale. Every font size in the app is one of these steps
+     (or the page-title, title and display sizes above): 11.5, 12.8, 14, 16,
+     18, 20 and 24px. A size between two steps is not a design decision, it
+     is drift; pick the nearer step. */
   --ss-type-label: .72rem;
   --ss-type-meta: .8rem;
   --ss-type-compact: .875rem;
   --ss-type-large: 1.125rem;
+  --ss-type-heading-sm: 1.25rem;
+  --ss-type-heading: 1.5rem;
   --ss-space-gutter: clamp(1rem, 0.6667rem + 1.4815vw, 2rem);
   --ss-page-gutter: 26px;
   --ss-focus-inset: 24px;
@@ -508,7 +512,7 @@ dialog.astryx-dialog .astryx-layout-footer {
   width: 100%;
   text-align: left;
   font-family: var(--font-family-body);
-  font-size: 1rem;
+  font-size: var(--ss-type-body);
   color: var(--color-text-primary);
   background: var(--color-background-surface);
   border: 1px solid var(--color-border);

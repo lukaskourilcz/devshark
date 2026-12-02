@@ -110,7 +110,7 @@ export default function XpToaster() {
                   <TrophyIcon size={22} />
                 </span>
                 <div style={{ minWidth: 0 }}>
-                  <span style={{ display: 'block', fontWeight: 800, fontSize: '0.7rem', letterSpacing: 1, textTransform: 'uppercase', opacity: 0.8 }}>
+                  <span style={{ display: 'block', fontWeight: 800, fontSize: 'var(--ss-type-label)', letterSpacing: 1, textTransform: 'uppercase', opacity: 0.8 }}>
                     {t('xp.rankUpKicker')}
                   </span>
                   <Text as="div" color="inherit" weight="bold">

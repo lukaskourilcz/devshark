@@ -9,7 +9,7 @@
 .ss-info-page:has(> .ss-billing-card) .ss-info-page__header p { max-width: var(--ss-width-task); text-wrap: pretty; }
 .ss-info-card .ss-billing-card__label {
   margin: 0;
-  font: 750 0.72rem/1.4 var(--font-family-body);
+  font: 700 var(--ss-type-label)/1.4 var(--font-family-body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-text-secondary);
@@ -39,7 +39,7 @@
 .ss-info-card.ss-checkout-card p { margin: 0; }
 /* The plan summary is the /premium plan card's markup (.ss-premium-plan in
    PremiumPage.css) without a card of its own: the h2 is its name. */
-.ss-checkout-plan h2 { margin: 0; font: 750 1.05rem var(--font-family-heading); }
+.ss-checkout-plan h2 { margin: 0; font: 700 var(--ss-type-body) var(--font-family-heading); }
 /* One footer row: the ghost Back to plans on the left, the step's primary on
    the right at its own width. Below 600px the primary stacks full width
    above the ghost. */
@@ -70,7 +70,7 @@
 .ss-billing-form .ss-info-actions,
 .ss-billing-card .ss-info-actions { margin-top: 0.25rem; }
 .ss-billing-confirm { display: flex; flex-direction: column; gap: 0.75rem; }
-.ss-billing-confirm h2 { margin: 0; font: 750 1.15rem/1.3 var(--font-family-heading); }
+.ss-billing-confirm h2 { margin: 0; font: 700 var(--ss-type-large)/1.3 var(--font-family-heading); }
 .ss-billing-confirm h2:focus { outline: none; }
 .ss-billing-confirm h2:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 3px; }
 .ss-billing-confirm p { margin: 0; color: var(--color-text-secondary); line-height: 1.6; overflow-wrap: anywhere; }

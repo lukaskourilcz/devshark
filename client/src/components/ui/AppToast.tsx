@@ -89,7 +89,7 @@ export function AppToast({
             color: 'var(--color-text-primary)',
             fontFamily: 'var(--font-family-body)',
             fontWeight: 700,
-            fontSize: '0.9rem',
+            fontSize: 'var(--ss-type-compact)',
             boxShadow: '0 14px 44px rgba(var(--ss-ink-rgb), .2)',
             border: '1px solid var(--color-border)',
             borderLeft: `4px solid ${s.accent}`,

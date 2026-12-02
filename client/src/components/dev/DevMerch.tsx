@@ -306,7 +306,7 @@ function QuoteCard({ sku, draft, onChange }: { sku: MerchSku; draft: QuoteDraft;
   return (
     <div style={cardStyle}>
       <div style={{ ...rowStyle, alignItems: 'center', marginBottom: draft.priced ? 12 : 0 }}>
-        <h3 style={{ margin: 0, fontSize: '1rem' }}>{t(`shop.merch.${sku}.name` as TranslationKey)}</h3>
+        <h3 style={{ margin: 0, fontSize: 'var(--ss-type-body)' }}>{t(`shop.merch.${sku}.name` as TranslationKey)}</h3>
         <Switch label="Priced" value={draft.priced} onChange={(value) => onChange({ priced: value })} />
         {!draft.priced && <Badge variant="neutral" label="Not on sale yet" />}
         {draft.priced && 'pricing' in priced && (
@@ -352,7 +352,7 @@ function Caps({ onDone }: { onDone: (message: string) => void }) {
       {query.isPending && <span style={captionStyle}>Loading caps…</span>}
       {query.isError && <ErrorRetry message={friendlyError(query.error)} onRetry={() => query.refetch()} />}
       {query.data && (
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--ss-type-compact)' }}>
           <thead>
             <tr style={{ textAlign: 'left' }}>
               <th scope="col" style={{ padding: '6px 8px' }}>Item</th>
@@ -463,7 +463,7 @@ function Queue({ onDone }: { onDone: (message: string) => void }) {
         this queue once a week. Addresses are here only to post the parcel; do not copy them anywhere else.
       </span>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-        <label htmlFor={selectId} style={{ fontSize: '0.8rem', fontWeight: 600 }}>Show</label>
+        <label htmlFor={selectId} style={{ fontSize: 'var(--ss-type-meta)', fontWeight: 600 }}>Show</label>
         <select
           id={selectId}
           value={view}
@@ -533,7 +533,7 @@ function OrderCard({ order, items, onDone }: {
     <article style={cardStyle} aria-label={`Order ${order.order_id}`}>
       <div style={{ ...rowStyle, alignItems: 'center', marginBottom: 8 }}>
         <strong>{new Date(order.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</strong>
-        <code style={{ fontSize: '0.75rem' }}>{order.order_id.slice(0, 12)}…</code>
+        <code style={{ fontSize: 'var(--ss-type-meta)' }}>{order.order_id.slice(0, 12)}…</code>
         {order.package ? <Badge variant="neutral" label="Learning-path package" /> : <Badge variant="neutral" label={`${order.token_total ?? 0} coins`} />}
         {order.test_mode && <Badge variant="neutral" label="Test" />}
       </div>
@@ -544,7 +544,7 @@ function OrderCard({ order, items, onDone }: {
           </li>
         ))}
       </ul>
-      <address style={{ fontStyle: 'normal', fontSize: '0.88rem', lineHeight: 1.5, marginBottom: 10 }}>
+      <address style={{ fontStyle: 'normal', fontSize: 'var(--ss-type-compact)', lineHeight: 1.5, marginBottom: 10 }}>
         {order.ship_name}<br />
         {order.ship_line1}<br />
         {order.ship_line2 && <>{order.ship_line2}<br /></>}

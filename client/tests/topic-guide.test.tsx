@@ -66,7 +66,7 @@ it('draws the practice link as the page action and the questions as details', ()
   const rules = [...addSheet('appShell').cssRules].filter((rule): rule is CSSStyleRule => rule instanceof CSSStyleRule);
   expect(declared(rules, '.ss-topic-cta', 'min-height')).toBe('var(--ss-control-height)');
   expect(declared(rules, '.ss-topic-cta', 'border-radius')).toBe('999px');
-  expect(declared(rules, '.ss-topic-cta', 'font-size')).toBe('1rem');
+  expect(declared(rules, '.ss-topic-cta', 'font-size')).toBe('var(--ss-type-body)');
   expect(declared(rules, '.ss-topic-cta', 'font-weight')).toBe('600');
   expect(declared(rules, '.ss-topic-cta:hover', 'background')).toBe('color-mix(in srgb, var(--brand-accent) 85%, var(--ss-ink))');
 });

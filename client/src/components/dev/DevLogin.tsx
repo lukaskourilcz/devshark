@@ -35,10 +35,10 @@ export default function DevLogin({ onSuccess }: { onSuccess: () => void }) {
       <div className="dev-login-card">
         <span className="dev-brand-fin" aria-hidden="true" />
         <span className="dev-eyebrow">Shark platform control room</span>
-        <h1 style={{ fontSize: '1.25rem', fontWeight: 700, margin: '0 0 4px', color: 'var(--color-text-primary)' }}>
+        <h1 style={{ fontSize: 'var(--ss-type-heading-sm)', fontWeight: 700, margin: '0 0 4px', color: 'var(--color-text-primary)' }}>
           Welcome back
         </h1>
-        <p style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', margin: '0 0 24px' }}>
+        <p style={{ fontSize: 'var(--ss-type-compact)', color: 'var(--color-text-secondary)', margin: '0 0 24px' }}>
           Continue with an approved admin account.
         </p>
 

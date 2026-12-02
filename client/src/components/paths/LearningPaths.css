@@ -21,10 +21,10 @@
   gap: 24px;
 }
 .lp-page h1 { margin: 0; font-family: var(--font-family-heading); letter-spacing: -0.015em; }
-.lp-page h2 { margin: 0; font-family: var(--font-family-heading); font-size: 1.25rem; }
-.lp-page h3 { margin: 0; font-family: var(--font-family-heading); font-size: 1.05rem; }
+.lp-page h2 { margin: 0; font-family: var(--font-family-heading); font-size: var(--ss-type-heading-sm); }
+.lp-page h3 { margin: 0; font-family: var(--font-family-heading); font-size: var(--ss-type-body); }
 .lp-lead { margin: 8px 0 0; color: var(--color-text-secondary); max-width: 66ch; line-height: 1.6; }
-.lp-note { margin: 12px 0 0; color: var(--color-text-secondary); max-width: 66ch; line-height: 1.6; font-size: 0.9rem; }
+.lp-note { margin: 12px 0 0; color: var(--color-text-secondary); max-width: 66ch; line-height: 1.6; font-size: var(--ss-type-compact); }
 .lp-note a { color: var(--brand-accent); text-underline-offset: 3px; }
 .lp-page a { color: var(--color-text-accent); }
 
@@ -63,7 +63,7 @@
   padding: 1px 8px;
   border-radius: 999px;
   border: 1px solid var(--ss-card-line);
-  font-size: 0.78rem;
+  font-size: var(--ss-type-meta);
   font-weight: 600;
   color: var(--color-text-secondary);
   font-variant-numeric: tabular-nums;
@@ -86,7 +86,7 @@
   margin: 14px 0 0;
   padding: 0;
   list-style: none;
-  font-size: 0.9rem;
+  font-size: var(--ss-type-compact);
   color: var(--color-text-secondary);
 }
 .lp-inventory li { display: flex; align-items: baseline; gap: 6px; }
@@ -120,7 +120,7 @@
   border: 1px solid var(--ss-card-line);
   background: var(--color-background-muted);
   color: var(--color-text-secondary);
-  font-size: 0.92rem;
+  font-size: var(--ss-type-compact);
   line-height: 1.55;
 }
 .lp-notice--warning { border-color: var(--ss-warning); background: var(--ss-warning-soft); }
@@ -156,11 +156,11 @@
 .lp-module__index {
   font-variant-numeric: tabular-nums;
   color: var(--color-text-secondary);
-  font-size: 0.85rem;
+  font-size: var(--ss-type-compact);
   letter-spacing: 0.06em;
 }
-.lp-module__meta { font-size: 0.85rem; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
-.lp-module__outcomes { margin: 0; padding-left: 1.15em; color: var(--color-text-secondary); font-size: 0.92rem; line-height: 1.55; }
+.lp-module__meta { font-size: var(--ss-type-compact); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.lp-module__outcomes { margin: 0; padding-left: 1.15em; color: var(--color-text-secondary); font-size: var(--ss-type-compact); line-height: 1.55; }
 
 /* ── activity rows ─────────────────────────────────────────────────────── */
 
@@ -186,17 +186,17 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
   flex: 0 1 auto;
   width: auto;
   min-width: 4.5rem;
-  font-size: 0.78rem;
+  font-size: var(--ss-type-meta);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-text-secondary);
 }
 .lp-activity__title { flex: 1 1 200px; min-width: 0; font-weight: 600; }
-.lp-activity__summary { flex: 1 1 100%; min-width: 0; overflow-wrap: anywhere; margin: 0; font-size: 0.88rem; color: var(--color-text-secondary); line-height: 1.5; }
-.lp-activity__minutes { flex: 0 1 auto; min-width: 0; font-size: 0.85rem; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.lp-activity__summary { flex: 1 1 100%; min-width: 0; overflow-wrap: anywhere; margin: 0; font-size: var(--ss-type-compact); color: var(--color-text-secondary); line-height: 1.5; }
+.lp-activity__minutes { flex: 0 1 auto; min-width: 0; font-size: var(--ss-type-compact); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
 /* A recorded state is one glyph beside the minutes; the words are for a
    screen reader, and the glyph's shape, not its colour, tells them apart. */
-.lp-activity__state { flex: none; display: inline-flex; justify-content: center; min-width: 1.25rem; font-size: 0.95rem; line-height: 1; color: var(--color-text-secondary); }
+.lp-activity__state { flex: none; display: inline-flex; justify-content: center; min-width: 1.25rem; font-size: var(--ss-type-body); line-height: 1; color: var(--color-text-secondary); }
 .lp-activity__state--verified_pass { color: var(--ss-success-strong); font-weight: 700; }
 /* The next activity pairs a quiet surface with an explicit Next label. */
 .lp-activity--next { background: color-mix(in srgb, var(--brand-accent) 10%, var(--ss-card-bg)); }
@@ -222,8 +222,8 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
 .lp-profile-choice__summary { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .lp-profile-choice__value { min-width: 0; overflow-wrap: anywhere; }
 .lp-profile-choice .astryx-button { flex: none; }
-.lp-profile-inventory { display: grid; grid-template-columns: minmax(7.5rem, 40%) minmax(0, 1fr); gap: 8px 16px; min-width: 0; margin: 2px 0; padding: 14px; border-radius: var(--radius-element); background: var(--color-background-muted); font-size: 0.9rem; }
-.lp-profile-inventory dt { min-width: 0; font-weight: 650; color: var(--color-text-secondary); }
+.lp-profile-inventory { display: grid; grid-template-columns: minmax(7.5rem, 40%) minmax(0, 1fr); gap: 8px 16px; min-width: 0; margin: 2px 0; padding: 14px; border-radius: var(--radius-element); background: var(--color-background-muted); font-size: var(--ss-type-compact); }
+.lp-profile-inventory dt { min-width: 0; font-weight: 600; color: var(--color-text-secondary); }
 .lp-profile-inventory dd { min-width: 0; margin: 0; overflow-wrap: anywhere; line-height: 1.5; }
 
 /* ── evidence state ────────────────────────────────────────────────────── */
@@ -294,7 +294,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
 .lp-actions--end { justify-content: flex-end; }
 .lp-actions__status {
   margin-right: auto;
-  font-size: 0.88rem;
+  font-size: var(--ss-type-compact);
   color: var(--color-text-secondary);
   display: inline-flex;
   align-items: center;
@@ -303,7 +303,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
 
 /* ── lesson body ───────────────────────────────────────────────────────── */
 
-.lp-lesson { display: flex; flex-direction: column; gap: 15px; max-width: 72ch; font-size: .85rem; }
+.lp-lesson { display: flex; flex-direction: column; gap: 15px; max-width: 72ch; font-size: var(--ss-type-compact); }
 /* The Learn reading page (LearnLesson, UX audit learn-05): .lp-page is a
    stretching flex column, so Back keeps its own width at the top-left and the
    closing note and the one primary share a wrapping row inside the article's
@@ -335,15 +335,15 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
   border: 1px solid var(--ss-card-line);
   overflow-x: auto;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: .75rem;
+  font-size: var(--ss-type-meta);
   line-height: 1.6;
 }
 .lp-figure { display: flex; flex-direction: column; gap: 8px; margin: 0; }
-.lp-figure figcaption { font-size: 0.86rem; color: var(--color-text-secondary); line-height: 1.5; }
+.lp-figure figcaption { font-size: var(--ss-type-compact); color: var(--color-text-secondary); line-height: 1.5; }
 
 .lp-table-wrap { overflow-x: auto; border-radius: var(--radius-element); border: 1px solid var(--ss-card-line); }
 .lp-scroll-region:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 2px; }
-.lp-table { border-collapse: collapse; width: 100%; min-width: 32rem; font-size: 0.9rem; }
+.lp-table { border-collapse: collapse; width: 100%; min-width: 32rem; font-size: var(--ss-type-compact); }
 .lp-table th, .lp-table td { padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.5; }
 .lp-table thead th { background: var(--color-background-muted); font-weight: 600; }
 .lp-table tbody tr + tr td { border-top: 1px solid var(--ss-card-line); }
@@ -360,9 +360,9 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
 }
 .lp-callout--warning { border-left-color: var(--ss-warning); background: var(--ss-warning-soft); }
 .lp-callout > :last-child { flex: 1 1 14rem; min-width: 0; }
-.lp-callout__label { flex: none; font-weight: 600; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.lp-callout__label { flex: none; font-weight: 600; font-size: var(--ss-type-meta); letter-spacing: 0.06em; text-transform: uppercase; }
 
-.lp-sources { margin: 0; padding-left: 1.15em; font-size: 0.88rem; color: var(--color-text-secondary); }
+.lp-sources { margin: 0; padding-left: 1.15em; font-size: var(--ss-type-compact); color: var(--color-text-secondary); }
 .lp-sources li + li { margin-top: 4px; }
 
 /* ── trace player ──────────────────────────────────────────────────────── */
@@ -388,7 +388,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
   border: 1px solid var(--ss-card-line);
   background: var(--color-background-surface);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.9rem;
+  font-size: var(--ss-type-compact);
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -398,12 +398,12 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
 .lp-trace__cell--compare { border-color: var(--ss-info); border-style: dashed; }
 .lp-trace__cell--settled { border-color: var(--ss-success); background: var(--ss-success-soft); }
 .lp-trace__cell--excluded { color: var(--color-text-secondary); text-decoration: line-through; }
-.lp-trace__role { display: block; font-size: 0.66rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-text-secondary); }
+.lp-trace__role { display: block; font-size: var(--ss-type-label); letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-text-secondary); }
 .lp-trace__note { margin: 0; line-height: 1.6; min-height: 3.2em; }
 .lp-trace__counter { font-variant-numeric: tabular-nums; font-weight: 600; }
 .lp-trace__controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.lp-trace__step { font-size: 0.86rem; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
-.lp-trace__steps { margin: 0; padding-left: 1.3em; font-size: 0.9rem; line-height: 1.6; color: var(--color-text-secondary); }
+.lp-trace__step { font-size: var(--ss-type-compact); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.lp-trace__steps { margin: 0; padding-left: 1.3em; font-size: var(--ss-type-compact); line-height: 1.6; color: var(--color-text-secondary); }
 .lp-trace__steps li + li { margin-top: 4px; }
 .lp-trace__cell, .lp-trace__note { transition: border-color 140ms ease, background-color 140ms ease; }
 @media (prefers-reduced-motion: reduce) {
@@ -415,7 +415,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
 /* A check activity's container. It once shared .lp-check with the picker's
    checkbox label and took its dimming; the label is now .lp-toggle. */
 .lp-check-view { display: flex; flex-direction: column; gap: 17px; }
-.lp-question { display: flex; flex-direction: column; gap: 10px; font-size: .85rem; }
+.lp-question { display: flex; flex-direction: column; gap: 10px; font-size: var(--ss-type-compact); }
 .lp-question__prompt { margin: 0; font-weight: 600; line-height: 1.6; }
 .lp-question__context {
   margin: 0;
@@ -425,7 +425,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
   border: 1px solid var(--ss-card-line);
   overflow-x: auto;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: .731rem;
+  font-size: var(--ss-type-label);
   line-height: 1.6;
 }
 .lp-options { display: flex; flex-direction: column; gap: 7px; }
@@ -467,7 +467,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
   background: var(--color-background-muted);
   border-left: 3px solid var(--ss-info);
   line-height: 1.65;
-  font-size: 0.94rem;
+  font-size: var(--ss-type-body);
 }
 
 /* ── criteria and verdicts ─────────────────────────────────────────────── */
@@ -482,7 +482,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
   border: 1px solid var(--ss-card-line);
   background: var(--color-background-surface);
   line-height: 1.55;
-  font-size: 0.92rem;
+  font-size: var(--ss-type-compact);
 }
 .lp-criterion--passed { border-color: var(--ss-success); }
 .lp-criterion--failed { border-color: var(--ss-warning); }
@@ -490,7 +490,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
 .lp-criterion__body { min-width: 0; overflow-wrap: anywhere; }
 .lp-criterion__label { font-weight: 600; }
 .lp-criterion__critical {
-  font-size: 0.78rem;
+  font-size: var(--ss-type-meta);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--color-text-secondary);
@@ -498,7 +498,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
 }
 .lp-criterion__detail { margin: 4px 0 0; color: var(--color-text-secondary); }
 
-.lp-results { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; }
+.lp-results { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: var(--ss-type-compact); }
 .lp-result { display: flex; gap: 8px; align-items: baseline; }
 .lp-result__mark { flex: none; font-weight: 700; }
 .lp-result code { min-width: 0; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
@@ -510,7 +510,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
   border: 1px solid var(--ss-card-line);
   overflow-x: auto;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.85rem;
+  font-size: var(--ss-type-compact);
   line-height: 1.6;
   max-height: 18rem;
   overflow-y: auto;
@@ -521,7 +521,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
 .lp-fields { display: flex; flex-direction: column; gap: 18px; }
 .lp-field { display: flex; flex-direction: column; gap: 6px; }
 .lp-field__label { font-weight: 600; }
-.lp-field__help { margin: 0; font-size: 0.88rem; color: var(--color-text-secondary); line-height: 1.55; }
+.lp-field__help { margin: 0; font-size: var(--ss-type-compact); color: var(--color-text-secondary); line-height: 1.55; }
 .lp-field input, .lp-field textarea {
   font: inherit;
   padding: 10px 12px;
@@ -534,14 +534,14 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
 }
 .lp-field textarea { min-height: 8rem; resize: vertical; line-height: 1.6; }
 .lp-field input:focus-visible, .lp-field textarea:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 1px; }
-.lp-field__count { font-size: 0.82rem; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; align-self: flex-end; }
+.lp-field__count { font-size: var(--ss-type-meta); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; align-self: flex-end; }
 .lp-field__count--over { color: var(--ss-error); font-weight: 600; }
 
 /* ── rubric ────────────────────────────────────────────────────────────── */
 
 .lp-rubric { display: flex; flex-direction: column; gap: 12px; }
 .lp-rubric__dimension { display: flex; flex-direction: column; gap: 6px; }
-.lp-rubric__levels { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); overflow-wrap: anywhere; gap: 4px 12px; font-size: 0.9rem; line-height: 1.55; }
+.lp-rubric__levels { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); overflow-wrap: anywhere; gap: 4px 12px; font-size: var(--ss-type-compact); line-height: 1.55; }
 .lp-rubric__levels dt { font-weight: 600; color: var(--color-text-secondary); }
 .lp-rubric__levels dd { margin: 0; }
 
@@ -555,7 +555,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
 .lp-completion { display: flex; flex-direction: column; gap: 10px; }
 .lp-completion__line { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
 .lp-completion__label { font-weight: 600; }
-.lp-completion__note { margin: 0; font-size: 0.9rem; color: var(--color-text-secondary); line-height: 1.6; }
+.lp-completion__note { margin: 0; font-size: var(--ss-type-compact); color: var(--color-text-secondary); line-height: 1.6; }
 
 @media (max-width: 30rem) {
   .lp-inventory { gap: 6px 14px; }
@@ -579,7 +579,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
 }
 .lp-fieldset legend {
   padding: 0;
-  font: 600 0.95rem var(--font-family-body);
+  font: 600 var(--ss-type-body) var(--font-family-body);
   color: var(--color-text-primary);
 }
 .lp-checks {
@@ -670,7 +670,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
 }
 .lp-sections__blurb { display: flex; flex-direction: column; gap: 4px; }
 .lp-sections__legend {
-  font: 600 0.95rem var(--font-family-body);
+  font: 600 var(--ss-type-body) var(--font-family-body);
   color: var(--color-text-primary);
 }
 
@@ -685,7 +685,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
   border-radius: 10px;
   background: var(--color-background-surface);
   color: var(--color-text-primary);
-  font: 0.85rem/1.5 var(--font-family-mono, ui-monospace, monospace);
+  font: var(--ss-type-compact)/1.5 var(--font-family-mono, ui-monospace, monospace);
   resize: vertical;
   tab-size: 2;
 }
@@ -696,18 +696,18 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
   padding: 10px;
   border-radius: 10px;
   background: var(--color-background-muted);
-  font: 0.82rem/1.5 var(--font-family-mono, ui-monospace, monospace);
+  font: var(--ss-type-meta)/1.5 var(--font-family-mono, ui-monospace, monospace);
   white-space: pre-wrap;
   overflow-x: auto;
 }
-.lp-example__note { margin: 0; font-size: 0.78rem; color: var(--color-text-secondary); }
+.lp-example__note { margin: 0; font-size: var(--ss-type-meta); color: var(--color-text-secondary); }
 
 /* The package a finished path earns. Kept quiet: it appears only once the path
    is done, so it never competes with the work still to do. */
 .lp-reward { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: var(--radius-container); border: 1px solid var(--ss-card-line); background: var(--color-background-muted); }
-.lp-reward__lead { display: flex; flex-direction: column; gap: 2px; margin: 0; font-size: .9rem; }
+.lp-reward__lead { display: flex; flex-direction: column; gap: 2px; margin: 0; font-size: var(--ss-type-compact); }
 .lp-reward__lead span { color: var(--color-text-secondary); }
-.lp-reward__note { margin: 0; font-size: .82rem; color: var(--color-text-secondary); }
+.lp-reward__note { margin: 0; font-size: var(--ss-type-meta); color: var(--color-text-secondary); }
 .lp-reward__form { display: flex; flex-direction: column; gap: 10px; }
 .lp-reward__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .lp-input { min-height: 44px; padding: 8px 12px; border-radius: var(--radius-element); border: 1px solid var(--color-border-strong); background: var(--color-background-surface); color: var(--color-text-primary); font: inherit; width: 100%; }
@@ -726,7 +726,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
 .lp-loop { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 16px 8px; margin: 0; padding: 0; list-style: none; }
 .lp-loop > li { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; border-top: 3px solid var(--ss-card-line); padding-top: 12px; min-width: 0; overflow-wrap: break-word; }
 .lp-loop > li[aria-current='step'] { border-color: var(--brand-accent); }
-.lp-loop h3 { font-size: 0.95rem; line-height: 1.35; }
+.lp-loop h3 { font-size: var(--ss-type-body); line-height: 1.35; }
 .lp-loop__count { color: var(--color-text-secondary); font-size: var(--ss-type-compact); font-variant-numeric: tabular-nums; }
 /* Competency evidence (UX audit learn-11): one 56px disclosure below the
    modules, closed by default, with one 56px row per competency inside. Each
@@ -743,7 +743,7 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
 .lp-disclosure__summary::-webkit-details-marker,
 .lp-evidence__row::-webkit-details-marker { display: none; }
 .lp-disclosure__summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 8px 0; }
-.lp-disclosure__meta { color: var(--color-text-secondary); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.lp-disclosure__meta { color: var(--color-text-secondary); font-size: var(--ss-type-body); font-variant-numeric: tabular-nums; }
 .lp-disclosure__meta::before { content: '· '; content: '· ' / ''; }
 .lp-disclosure__chevron {
   flex: none;
@@ -771,7 +771,7 @@ details[open] > summary > .lp-disclosure__chevron { transform: rotate(45deg); }
   padding: 8px 0;
 }
 .lp-evidence__row > .lp-disclosure__chevron { grid-area: chevron; }
-.lp-evidence__row > h3 { grid-area: title; font-size: 1rem; line-height: 1.35; min-width: 0; overflow-wrap: anywhere; }
+.lp-evidence__row > h3 { grid-area: title; font-size: var(--ss-type-body); line-height: 1.35; min-width: 0; overflow-wrap: anywhere; }
 /* One line while closed; the whole sentence once the row is open. */
 .lp-evidence__summary {
   grid-area: summary;
@@ -779,7 +779,7 @@ details[open] > summary > .lp-disclosure__chevron { transform: rotate(45deg); }
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: 0.85rem;
+  font-size: var(--ss-type-compact);
   line-height: 1.45;
   color: var(--color-text-secondary);
 }

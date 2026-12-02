@@ -55,7 +55,7 @@
 .challenge-setup__error:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .challenge-setup__start { display: flex; align-items: center; }
 .challenge-setup__board { display: flex; flex-direction: column; gap: 8px; margin-top: 24px; padding: 0 4px; }
-.challenge-setup__board-title { margin: 0; font-family: var(--font-family-heading); font-size: 1rem; font-weight: 700; }
+.challenge-setup__board-title { margin: 0; font-family: var(--font-family-heading); font-size: var(--ss-type-body); font-weight: 700; }
 @media (max-width: 559px) {
   .challenge-setup__panel { padding: 16px; }
 }

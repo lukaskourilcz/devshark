@@ -1000,7 +1000,7 @@ const CodeBadge = ({ code }: { code: string }) => {
     >
       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
         <span style={{ fontFamily: 'monospace', letterSpacing: '0.2em', fontWeight: 700 }}>{code}</span>
-        <span style={{ fontSize: '0.75rem', opacity: 0.8 }}>{status}</span>
+        <span style={{ fontSize: 'var(--ss-type-meta)', opacity: 0.8 }}>{status}</span>
       </span>
     </Button>
     <CopyAnnouncement status={copyState} />
@@ -1293,7 +1293,7 @@ function RunningQuestion({
               gap: 4,
               fontFamily: 'monospace',
               fontWeight: 700,
-              fontSize: '0.95rem',
+              fontSize: 'var(--ss-type-body)',
               padding: '4px 11px',
               borderRadius: 999,
               color: timerColor,
@@ -1459,7 +1459,7 @@ function ScoreboardList({ scoreboard, note }: { scoreboard: ScoreboardEntry[]; n
                 width: 24,
                 textAlign: 'center',
                 fontWeight: 700,
-                fontSize: i < 3 ? '1rem' : '0.8rem',
+                fontSize: i < 3 ? 'var(--ss-type-body)' : 'var(--ss-type-meta)',
                 color: i === 0 ? 'var(--brand-accent)' : 'inherit',
               }}
             >
@@ -1469,7 +1469,7 @@ function ScoreboardList({ scoreboard, note }: { scoreboard: ScoreboardEntry[]; n
               <Text weight="medium">{s.display_name}</Text>
             </div>
             <span style={{ fontWeight: 700 }}>{s.score ?? s.correct}</span>
-            <span style={{ fontSize: '0.75rem', opacity: 0.65, whiteSpace: 'nowrap', flexShrink: 0 }}>
+            <span style={{ fontSize: 'var(--ss-type-meta)', opacity: 0.65, whiteSpace: 'nowrap', flexShrink: 0 }}>
               {s.score != null ? `${s.correct} ${t('play.correctShort')} · ` : ''}{(s.total_ms / 1000).toFixed(1)} s
             </span>
           </li>
@@ -1511,7 +1511,7 @@ function DistributionChart({
                 style={{
                   width: 18,
                   fontWeight: 700,
-                  fontSize: '0.8rem',
+                  fontSize: 'var(--ss-type-meta)',
                   color: isCorrect ? 'var(--brand-accent)' : 'inherit',
                   flexShrink: 0,
                 }}
@@ -1531,7 +1531,7 @@ function DistributionChart({
                   />
                 </VStack>
               </div>
-              <span style={{ width: 36, textAlign: 'right', fontVariantNumeric: 'tabular-nums', fontSize: '0.8rem' }}>
+              <span style={{ width: 36, textAlign: 'right', fontVariantNumeric: 'tabular-nums', fontSize: 'var(--ss-type-meta)' }}>
                 {count}
               </span>
             </HStack>
