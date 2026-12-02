@@ -91,18 +91,14 @@ export function checkServedBuild(timeoutMs = BUILD_CHECK_TIMEOUT_MS): Promise<Bu
 
 async function readServedBuild(timeoutMs: number): Promise<BuildCheck> {
   const running = entryScript(document);
-  const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const response = await fetch('/', { cache: 'no-store', credentials: 'same-origin', signal: controller.signal });
+    const response = await fetch('/', { cache: 'no-store', credentials: 'same-origin', signal: AbortSignal.timeout(timeoutMs) });
     if (!response.ok) return 'unreachable';
     const served = entryScript(new DOMParser().parseFromString(await response.text(), 'text/html'));
     if (!running || !served) return 'unreachable';
     return served !== running ? 'newer' : 'same';
   } catch {
     return 'unreachable';
-  } finally {
-    window.clearTimeout(timer);
   }
 }
 
