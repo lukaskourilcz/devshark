@@ -292,7 +292,7 @@ function Leaderboard() {
     body = (
       <div className="lb-board ss-panel" aria-busy={refreshing || undefined}>
         {isMobile ? (
-          <MobileBoard rows={rows} pinned={pinned} caption={caption} />
+          <MobileBoard rows={rows} pinned={pinned} caption={caption} scoreHeader={headers[0]} />
         ) : (
           <TableBoard rows={rows} pinned={pinned} caption={caption} headers={headers} />
         )}
@@ -528,7 +528,7 @@ function TableBoard({ rows, pinned, caption, headers }: { rows: Row[]; pinned: R
   );
 }
 
-function MobileBoard({ rows, pinned, caption }: { rows: Row[]; pinned: Row | null; caption: string }) {
+function MobileBoard({ rows, pinned, caption, scoreHeader }: { rows: Row[]; pinned: Row | null; caption: string; scoreHeader?: string }) {
   const t = useT();
   const card = (row: Row) => (
     <li key={row.key} className={`lb-card${row.isViewer ? ' is-viewer' : ''}`} aria-current={row.isViewer ? 'true' : undefined}>
@@ -543,6 +543,8 @@ function MobileBoard({ rows, pinned, caption }: { rows: Row[]; pinned: Row | nul
         <span className="lb-card__detail">{row.detail}</span>
       </span>
       <span className="lb-card__score">
+        {/* The stacked row has no column header; say what the figure is. */}
+        {scoreHeader && <span className="ss-sr-only">{scoreHeader}: </span>}
         <span className="lb-score">{row.first}</span>
       </span>
     </li>
