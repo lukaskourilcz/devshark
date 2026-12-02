@@ -1,5 +1,5 @@
 import { createPortal } from 'react-dom';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useT } from '../../i18n/LanguageContext';
 import { CloseIcon } from './icons';
 import { ToastMotion } from './ToastMotion';
@@ -32,11 +32,15 @@ export function AppToast({
   autoHideDuration?: number | null;
 }) {
   const t = useT();
+  // A toast someone is reading stays: the countdown waits while the pointer
+  // is over it or focus is inside it, and starts again when they leave.
+  const [held, setHeld] = useState(false);
+  useEffect(() => { if (!open) setHeld(false); }, [open]);
   useEffect(() => {
-    if (!open || autoHideDuration == null) return;
+    if (!open || autoHideDuration == null || held) return;
     const id = window.setTimeout(onClose, autoHideDuration);
     return () => window.clearTimeout(id);
-  }, [open, autoHideDuration, onClose]);
+  }, [open, autoHideDuration, onClose, held]);
 
   if (typeof document === 'undefined') return null;
   const s = STYLES[severity];
@@ -65,6 +69,10 @@ export function AppToast({
         role={open ? (severity === 'error' ? 'alert' : 'status') : undefined}
         aria-live={severity === 'error' ? 'assertive' : 'polite'}
         style={{ display: 'flex', justifyContent: 'center', minWidth: 0 }}
+        onMouseEnter={() => setHeld(true)}
+        onMouseLeave={() => setHeld(false)}
+        onFocus={() => setHeld(true)}
+        onBlur={() => setHeld(false)}
       >
         <ToastMotion
           open={open}
