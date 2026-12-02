@@ -18,6 +18,7 @@
 // Nothing downstream — the item note, the coverage sentence, the methodology
 // page, the admin view — is allowed to say more than the registry supports.
 
+import { REVIEWED_MEDIUM } from './coding/difficulty-review';
 import { createHash } from 'node:crypto';
 import { createLogger } from './http';
 import { stableAttemptId } from './quiz-tokens';
@@ -111,7 +112,9 @@ export function taskHash(task: CodingTask, solution: CodingSolution | undefined)
     topic: task.topic,
     level: task.level,
     tier: task.tier,
-    difficulty: task.difficulty ?? null,
+    // The review of 2 December 2026 relabels only tasks with no authored label;
+    // it is that review, so the hash keeps the label the task was authored with.
+    difficulty: Object.hasOwn(REVIEWED_MEDIUM, task.id) ? null : task.difficulty ?? null,
     estimatedMinutes: task.estimatedMinutes,
     focus: task.focus,
     verify: task.verify,

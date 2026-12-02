@@ -53,6 +53,7 @@ import { buildFullStackTasks } from './tasks/fullstack';
 import { expandEvolvingTasks } from './tasks/evolving-checkpoints';
 import { DEBUG_EVOLVING } from './tasks/evolving-debug';
 import { PATH_SPECS } from './tasks/paths';
+import { REVIEWED_MEDIUM } from './difficulty-review';
 import { buildFullStackPathTasks } from './tasks/paths-fullstack';
 
 /** The Easy-band waves of #226, one file per track and wave
@@ -121,7 +122,8 @@ export const CODING_TASKS: readonly CodingTask[] = sources
   .flatMap((tasks) => tasks.map((task, order) => ({ task: mergeTask(task), order })))
   .concat(expandEvolvingTasks([...buildEvolvingTasks({ ...extendSpecs({ ...SPECS, ...TYPESCRIPT_EVOLVING, ...REACT_EVOLVING }), ...DEBUG_EVOLVING, ...PATH_SPECS }), ...buildFullStackTasks(), ...buildFullStackPathTasks()]).map((task, order) => ({ task, order })))
   .sort((a, b) => (TRACK_ORDER[a.task.track] - TRACK_ORDER[b.task.track]) || (a.task.level - b.task.level) || (a.task.tier - b.task.tier) || (a.order - b.order))
-  .map(({ task }) => task);
+  // The difficulty review of 2 December 2026 relabels some Easy tasks Medium.
+  .map(({ task }) => (Object.prototype.hasOwnProperty.call(REVIEWED_MEDIUM, task.id) && !task.difficulty ? { ...task, difficulty: 'medium' as const } : task));
 
 const ALL_BY_ID = new Map(CODING_TASKS.map((task) => [task.id, task]));
 const BY_LEGACY = new Map(CODING_TASKS.filter((task) => task.legacyId).map((task) => [task.legacyId!, task]));
