@@ -69,7 +69,7 @@ function useCollectionFirstData(tab: Tab) {
 
 export default function Collection() {
   const { t } = useLanguage();
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
   const tabs = ['questions', 'challenges'] as const;
   const selected: Tab = tabs.find(tab => tab === params.get('tab')) ?? 'questions';
   useCollectionFirstData(selected);
@@ -84,7 +84,7 @@ export default function Collection() {
         a filled tab would be a second primary beside the shelf's own action,
         the gate's Sign in or the empty shelf's Take a quiz (one primary per
         screen). */}
-    <nav className="cd-actions" aria-label={t('collection.heading')}>{tabs.map(tab => <Button key={tab} variant={selected === tab ? 'secondary' : 'ghost'} aria-current={selected === tab ? 'page' : undefined} onClick={() => setParams({ tab })} label={t(`collection.${tab}`)} />)}</nav>
+    <nav className="cd-actions" aria-label={t('collection.heading')}>{tabs.map(tab => <Button key={tab} variant={selected === tab ? 'secondary' : 'ghost'} aria-current={selected === tab ? 'page' : undefined} as={Link} href={`?tab=${tab}`} label={t(`collection.${tab}`)} />)}</nav>
     {selected === 'questions' ? <Flashcards embedded /> : <SavedChallenges />}
   </div>;
 }
