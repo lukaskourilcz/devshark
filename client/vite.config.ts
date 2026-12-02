@@ -320,10 +320,41 @@ function productMetadata(env: Record<string, string>): Plugin {
           .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*(" \/>)/g, (_, start, end) => start + escape(metaDescription(page.description)) + end)
           .replace(/(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]*(" \/>)/g, (_, start, end) => start + escape(page.title) + end)
           .replace('</head>', page.url ? `<link rel="canonical" href="${page.url}" /><meta property="og:url" content="${page.url}" /></head>` : '</head>');
+      // The page's own code, named in its HTML. The route chunk and what it
+      // imports were found only once main.js had downloaded and run
+      // (main.tsx preloadPath), one round trip after the document. Named
+      // here, the browser fetches them beside main.js. `data-route-preload`
+      // marks them: they are this page's route, not the shell every page
+      // pays for, so the initial-bundle budget leaves them out
+      // (scripts/check-bundle.mjs).
+      const routePreloads = (route: string): string => {
+        const start = Object.values(bundle).find((one) => one.type === 'chunk' && one.facadeModuleId?.endsWith(route));
+        if (!start || start.type !== 'chunk') throw new Error(`No chunk for the route module ${route}`);
+        const scripts = new Set<string>();
+        const styles = new Set<string>();
+        const walk = (fileName: string) => {
+          const chunk = bundle[fileName];
+          if (scripts.has(fileName) || !chunk || chunk.type !== 'chunk') return;
+          scripts.add(fileName);
+          chunk.viteMetadata?.importedCss.forEach((file) => styles.add(file));
+          chunk.imports.forEach(walk);
+        };
+        walk(start.fileName);
+        const fresh = (file: string) => !indexHtml.includes(`/${file}"`);
+        return [...scripts].filter(fresh).map((file) => `<link rel="modulepreload" crossorigin href="/${file}" data-route-preload />`).join('')
+          + [...styles].filter(fresh).map((file) => `<link rel="preload" as="style" crossorigin href="/${file}" data-route-preload />`).join('');
+      };
+      const withRoute = (html: string, route: string) => html.replace('</head>', `${routePreloads(route)}</head>`);
+      const ROUTE_OF_PAGE: readonly (readonly [RegExp, string])[] = [
+        [/^\/coding(?:\/|$)/, '/src/components/coding/CodingSection.tsx'],
+        [/^\/learn\/[^/]+$/, '/src/components/Roadmap.tsx'],
+        [/^\/premium$/, '/src/components/PremiumPage.tsx'],
+      ];
       const writePage = async (pagePath: string, html: string) => {
         const dir = path.join(outDir, pagePath);
         await mkdir(dir, { recursive: true });
-        await writeFile(path.join(dir, 'index.html'), html);
+        const route = ROUTE_OF_PAGE.find(([pattern]) => pattern.test(pagePath))?.[1];
+        await writeFile(path.join(dir, 'index.html'), route ? withRoute(html, route) : html);
       };
       for (const topic of topics) {
         const topicTitle = `${topic.title} · ${product.brand}`;
@@ -366,7 +397,8 @@ function productMetadata(env: Record<string, string>): Plugin {
           .replace('<div id="root"></div>', `<div id="root"><main class="ss-public-fallback">${body}</main></div>`);
         const pageDir = path.join(outDir, page.path);
         await mkdir(pageDir, { recursive: true });
-        await writeFile(path.join(pageDir, 'index.html'), html);
+        const pageRoute = ROUTE_OF_PAGE.find(([pattern]) => pattern.test(page.path))?.[1];
+        await writeFile(path.join(pageDir, 'index.html'), pageRoute ? withRoute(html, pageRoute) : html);
         urls.push(page.path === '/daily' ? { loc: url, lastmod: today } : { loc: url });
       }
       // F15-11: app routes with public content get a head of their own: a
@@ -473,7 +505,7 @@ function productMetadata(env: Record<string, string>): Plugin {
       const homeUrl = origin + '/';
       const schema = JSON.stringify(siteSchema(product.brand)).replace(/</g, '\\u003c');
       const home = shell.replace('</head>', `<link rel="canonical" href="${homeUrl}" /><meta property="og:url" content="${homeUrl}" /><script id="site-schema" type="application/ld+json">${schema}</script></head>`);
-      await writeFile(path.join(outDir, 'index.html'), home);
+      await writeFile(path.join(outDir, 'index.html'), withRoute(home, '/src/components/Home.tsx'));
       await writeFile(path.join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(({ loc, lastmod }) => `<url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`).join('')}</urlset>`);
       // Crawlers stay out of the API, the React sandbox, /dev, the admin
       // workspace and the PostHog proxy. /admin keeps its X-Robots-Tag
