@@ -798,6 +798,14 @@
    only their focus inset. Auto margins become zero when content is taller. */
 :root[data-design='apple'] .ss-app-root:has(.ss-question, .ss-focus-page, .cd-workbench:not(.cd-workbench--landing), [data-activity='active']) #main-content { padding-top: var(--ss-focus-inset) !important; }
 
+/* One heading voice. Page titles came in three weights (400 on operational
+   pages, 600 on the landing page, 800 on Learn, tracks, Premium and the legal
+   pages). They all take the landing page's: semibold with tight tracking. */
+:root[data-design='apple'] :is(.ss-page-header h1, .ss-info-page__header h1, .ss-section-title, .ss-kicker.ss-section-title) {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
 /* A question's code block scrolls and takes keyboard focus (CodeBlock.tsx). */
 .ss-code-block:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 2px; }
 
