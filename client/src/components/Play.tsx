@@ -964,31 +964,47 @@ function PlayRoom() {
   );
 }
 
+/** Copy with a result that shows for a moment. One timer: a second press
+ * restarts it, so the first press's timeout cannot cut the new message short. */
+function useCopyStatus(): ['idle' | 'copied' | 'failed', (text: string) => void] {
+  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const timer = useRef(0);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const copy = useCallback((text: string) => {
+    void copyText(text).then((ok) => {
+      window.clearTimeout(timer.current);
+      setStatus(ok ? 'copied' : 'failed');
+      timer.current = window.setTimeout(() => setStatus('idle'), 1600);
+    });
+  }, []);
+  return [status, copy];
+}
+
+/** The copy result for screen readers: a button's own changing label is not
+ * announced, so the words arrive in a status line that is always on the page. */
+function CopyAnnouncement({ status }: { status: 'idle' | 'copied' | 'failed' }) {
+  const t = useT(playEn);
+  return <span className="ss-sr-only" role="status">{status === 'copied' ? t('play.copied') : status === 'failed' ? t('play.copyFailed') : ''}</span>;
+}
+
 const CodeBadge = ({ code }: { code: string }) => {
   const t = useT(playEn);
-  const [copied, setCopied] = useState(false);
-  const [copyFailed, setCopyFailed] = useState(false);
-  const status = copyFailed ? t('play.copyFailed') : copied ? t('play.copied') : t('play.copy');
+  const [copyState, copy] = useCopyStatus();
+  const status = copyState === 'failed' ? t('play.copyFailed') : copyState === 'copied' ? t('play.copied') : t('play.copy');
   return (
+    <>
     <Button
       variant="secondary"
       label={`${code} — ${status}`}
-      onClick={() => {
-        void copyText(code).then((ok) => {
-          setCopied(ok);
-          setCopyFailed(!ok);
-          setTimeout(() => {
-            setCopied(false);
-            setCopyFailed(false);
-          }, 1600);
-        });
-      }}
+      onClick={() => copy(code)}
     >
       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
         <span style={{ fontFamily: 'monospace', letterSpacing: '0.2em', fontWeight: 700 }}>{code}</span>
         <span style={{ fontSize: '0.75rem', opacity: 0.8 }}>{status}</span>
       </span>
     </Button>
+    <CopyAnnouncement status={copyState} />
+    </>
   );
 };
 
@@ -1010,7 +1026,7 @@ function Lobby({
   // The QR's box is held while the code draws, so the share text beside it
   // does not jump; a QR that cannot be drawn leaves the URL and the buttons.
   const [qrUrl, setQrUrl] = useState<string | null>('');
-  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const [copyStatus, copyLink] = useCopyStatus();
   useEffect(() => {
     let active = true;
     void import('qrcode')
@@ -1052,13 +1068,9 @@ function Lobby({
             <Button
               variant="secondary"
               label={copyStatus === 'copied' ? t('play.copied') : copyStatus === 'failed' ? t('play.copyFailed') : t('play.copyLink')}
-              onClick={() => {
-                void copyText(shareUrl).then((ok) => {
-                  setCopyStatus(ok ? 'copied' : 'failed');
-                  setTimeout(() => setCopyStatus('idle'), 1600);
-                });
-              }}
+              onClick={() => copyLink(shareUrl)}
             />
+            <CopyAnnouncement status={copyStatus} />
             <Button variant="ghost" label={t('play.printInvite')} onClick={() => window.print()} />
           </div>
         </div>
