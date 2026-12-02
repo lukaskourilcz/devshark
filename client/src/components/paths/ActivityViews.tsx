@@ -723,8 +723,9 @@ export function ArtifactActivity({
             const value = values[field.id] ?? '';
             const used = artifactFieldLength(field.kind, value);
             const over = used > field.maxLength;
-            const describedBy = `lp-help-${field.id} lp-count-${field.id}`;
             const failed = result?.criteria.find((one) => one.id === `field:${field.id}` && !one.passed);
+            const describedBy = `lp-help-${field.id} lp-count-${field.id}${failed?.detail ? ` lp-fail-${field.id}` : ''}`;
+            const invalid = over || Boolean(failed) || undefined;
             return (
               <div key={field.id} className="lp-field">
                 <label className="lp-field__label" htmlFor={`lp-field-${field.id}`}>
@@ -738,7 +739,8 @@ export function ArtifactActivity({
                   <textarea
                     id={`lp-field-${field.id}`}
                     aria-describedby={describedBy}
-                    aria-invalid={over || undefined}
+                    aria-invalid={invalid}
+                    aria-required={field.required || undefined}
                     value={value}
                     onChange={(event) => change(field.id, event.target.value)}
                     rows={field.kind === 'list' ? 6 : 10}
@@ -748,7 +750,8 @@ export function ArtifactActivity({
                   <input
                     id={`lp-field-${field.id}`}
                     aria-describedby={describedBy}
-                    aria-invalid={over || undefined}
+                    aria-invalid={invalid}
+                    aria-required={field.required || undefined}
                     type={field.kind === 'url' ? 'url' : 'text'}
                     value={value}
                     onChange={(event) => change(field.id, event.target.value)}
@@ -758,7 +761,7 @@ export function ArtifactActivity({
                 <span id={`lp-count-${field.id}`} className={`lp-field__count${over ? ' lp-field__count--over' : ''}`}>
                   {t('paths.artifact.count', { used, max: field.maxLength })}
                 </span>
-                {failed?.detail && <p className="lp-field__help">{failed.detail}</p>}
+                {failed?.detail && <p id={`lp-fail-${field.id}`} className="lp-field__help">{failed.detail}</p>}
               </div>
             );
           })}
