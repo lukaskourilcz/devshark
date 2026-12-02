@@ -451,7 +451,6 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
   min-height: 1rem;
   margin-top: 0.15em;
   flex: none;
-  accent-color: var(--brand-accent);
 }
 .lp-option--chosen { border-color: var(--brand-accent); background: var(--brand-accent-soft); }
 .lp-option--correct { border-color: var(--ss-success); background: var(--ss-success-soft); }
@@ -609,7 +608,6 @@ a.lp-activity:focus-visible { outline: 3px solid var(--ss-focus); outline-offset
   width: 20px;
   height: 20px;
   margin-top: 2px;
-  accent-color: var(--brand-accent);
   flex: none;
 }
 .lp-toggle:hover { background: var(--color-background-muted); }
