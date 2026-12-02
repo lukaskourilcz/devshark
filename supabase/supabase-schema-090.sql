@@ -202,8 +202,11 @@ BEGIN
           IF v_xp_awarded THEN v_xp_kind := 'first'; END IF;
         END IF;
       -- 090: every later verified pass pays the task's XP again (owner,
-      -- 2 December 2026). No reset and no hour are needed any more. A reveal
-      -- recorded since an open reset still forfeits that attempt's XP.
+      -- 2 December 2026). No reset and no hour are needed any more. A first
+      -- verified pass of an account paid for it before 058 stays unpaid, and
+      -- a reveal recorded since an open reset still forfeits that attempt's XP.
+      ELSIF v_first_verified THEN
+        NULL;
       ELSIF v_reset_revealed THEN
         v_settles := TRUE;
         v_xp_forfeited := TRUE;
