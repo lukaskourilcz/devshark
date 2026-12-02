@@ -131,7 +131,7 @@ export type XpHold =
 
 /** An ISO time as the learner's own clock shows it ("14:32"). */
 export const clockTime = (iso: string): string =>
-  new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', numberingSystem: 'latn' });
 
 const toastListeners = new Set<(t: XpToast) => void>();
 
