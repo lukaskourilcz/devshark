@@ -53,12 +53,12 @@ BEGIN
   ASSERT v_row.passes = 2 AND v_row.verified AND v_row.status = 'passed',
     format('both passes count and the task is now verified: %s passes, verified %s', v_row.passes, v_row.verified);
 
-  -- 3. A replay, then another verified pass: nothing more.
+  -- 3. A replay pays nothing; another verified pass pays the repeat XP (090).
   v_result := public.record_coding_verdict(v_learner, 'legacypass000000002', v_task, 'react', 'passed', TRUE, 120);
   ASSERT NOT (v_result ->> 'applied')::BOOLEAN AND NOT (v_result ->> 'xpAwarded')::BOOLEAN, format('a replay pays nothing: %s', v_result);
   v_result := public.record_coding_verdict(v_learner, 'legacypass000000003', v_task, 'react', 'passed', TRUE, 120);
-  ASSERT (v_result ->> 'applied')::BOOLEAN AND NOT (v_result ->> 'firstPass')::BOOLEAN AND NOT (v_result ->> 'xpAwarded')::BOOLEAN,
-    format('a second verified pass is review and pays nothing: %s', v_result);
+  ASSERT (v_result ->> 'applied')::BOOLEAN AND NOT (v_result ->> 'firstPass')::BOOLEAN AND (v_result ->> 'xpAwarded')::BOOLEAN,
+    format('a second verified pass pays again: %s', v_result);
   -- Two Submits racing: the second waits on the row lock, then reads the
   -- row the first wrote, so it is this case. scripts in the owner's scratch
   -- folder rehearse the race itself on two connections.
@@ -66,7 +66,7 @@ BEGIN
   ASSERT NOT (v_result ->> 'xpAwarded')::BOOLEAN, format('an unverified pass after it pays nothing: %s', v_result);
   SELECT quest_xp INTO v_xp FROM public.user_xp WHERE user_id = v_learner;
   SELECT COUNT(*)::INT INTO v_awards FROM public.verified_activity_awards WHERE user_id = v_learner;
-  ASSERT v_xp = 120 AND v_awards = 1, format('the task paid once: %s XP, %s awards', v_xp, v_awards);
+  ASSERT v_xp = 240 AND v_awards = 2, format('the first pass and one repeat: %s XP, %s awards', v_xp, v_awards);
 END;
 $$;
 

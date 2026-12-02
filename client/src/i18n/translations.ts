@@ -1775,7 +1775,6 @@ export const shellEn = {
   'consent.marketing.purpose': 'Google Analytics and the Meta Pixel would measure our ads. Not in use yet: we will ask again before they start.',
   'consent.marketing.link': 'About marketing tags',
   'consent.save': 'Save choices',
-  'consent.saved': 'Your cookie choice is saved.',
   'consent.notStored': 'This browser will not keep your choice, so analytics stays off and devShark asks again next visit.',
   'footer.cookieSettings': 'Cookie settings',
   'roadmap.topicCompleted': 'Learning path completed',

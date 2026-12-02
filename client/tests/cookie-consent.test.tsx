@@ -94,7 +94,9 @@ describe('the cookie banner', () => {
     expect(banner()).toBeNull();
     expect(getConsent()).toMatchObject({ analytics: false, marketing: false });
     expect(document.activeElement).toBe(document.getElementById('main-content'));
-    expect(await screen.findByRole('status')).toHaveTextContent('Your cookie choice is saved.');
+    // A saved choice says nothing (owner, 2 December 2026).
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(screen.queryByRole('status')).toBeNull();
   });
 
   it('records Accept all', () => {

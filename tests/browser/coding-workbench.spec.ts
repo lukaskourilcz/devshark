@@ -244,6 +244,19 @@ test('the authored complexity info link opens the Big O guide through the real r
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Big O, simply explained');
 });
 
+test('the complexity hover card links to the Big O path, underlined, and stays open to be clicked', async ({ page }) => {
+  await prepare(page);
+  await openTask(page, '/coding/algorithms/alg-valid-palindrome');
+  await page.getByRole('link', { name: 'About Big O complexity', exact: true }).hover();
+  const learn = page.getByRole('link', { name: 'Learn how Big O works', exact: true });
+  await expect(learn).toBeVisible();
+  await expect(learn).toHaveAttribute('href', '/learn/big-o');
+  expect(await learn.evaluate((node) => getComputedStyle(node).textDecorationLine)).toContain('underline');
+  await learn.hover();
+  await learn.click();
+  await expect(page).toHaveURL(/\/learn\/big-o$/);
+});
+
 test('React: a cold preview never replays Run after readiness, and a fresh Run can focus its fields', async ({ page }) => {
   await prepare(page);
   let release!: () => void;

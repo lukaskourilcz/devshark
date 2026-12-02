@@ -127,14 +127,16 @@ function ConsentBanner({ onDecided }: { onDecided: (record: ConsentRecord) => vo
 /**
  * The shell's consent surface: the banner while the visitor has not decided,
  * the settings dialog when the banner, the footer or the privacy policy asks
- * for it, and a short confirmation once a choice is saved. `showBanner` is
+ * for it, and a warning when the browser cannot keep the choice. A choice
+ * that was saved says nothing (owner, 2 December 2026). `showBanner` is
  * false where the shell hides its chrome (the /dev console, a running quiz).
  */
 export default function CookieConsent({ showBanner = true }: { showBanner?: boolean }) {
   const t = useT();
   const consent = useConsent();
   const open = useConsentSettingsOpen();
-  const [saved, setSaved] = useState<ConsentRecord | null>(null);
+  const [notStored, setNotStored] = useState(false);
+  const onDecided = (record: ConsentRecord) => { if (record.stored === false) setNotStored(true); };
   const [failure, setFailure] = useState<TranslationKey | null>(null);
   const [SettingsDialog, setSettingsDialog] = useState<DialogModule['default'] | null>(null);
   const bannerShown = showBanner && consent === null;
@@ -170,14 +172,14 @@ export default function CookieConsent({ showBanner = true }: { showBanner?: bool
 
   return (
     <>
-      {bannerShown && <ConsentBanner onDecided={setSaved} />}
-      {SettingsDialog && <SettingsDialog open={open} onClose={closeConsentSettings} onDecided={setSaved} />}
+      {bannerShown && <ConsentBanner onDecided={onDecided} />}
+      {SettingsDialog && <SettingsDialog open={open} onClose={closeConsentSettings} onDecided={onDecided} />}
       <AppToast
-        open={saved !== null}
-        onClose={() => setSaved(null)}
+        open={notStored}
+        onClose={() => setNotStored(false)}
         severity="info"
-        autoHideDuration={saved?.stored === false ? 8000 : 4000}
-        message={saved ? t(saved.stored ? 'consent.saved' : 'consent.notStored') : null}
+        autoHideDuration={8000}
+        message={notStored ? t('consent.notStored') : null}
       />
       <AppToast open={failure !== null} onClose={() => setFailure(null)} severity="error" autoHideDuration={8000} message={failure ? t(failure) : null} />
     </>
