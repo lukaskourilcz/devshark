@@ -375,7 +375,13 @@ export function LessonRunner({
   }, [playable.sessionId, codingPhase, codingTasks, complete, reportError]);
   useEffect(() => {
     if (!user || codingTasks.length === 0 || finished) return;
-    const refresh = () => { if (document.visibilityState === 'visible') void checkCoding(); };
+    // Coming back to the tab fires both events: one check answers both.
+    let checking = false;
+    const refresh = () => {
+      if (document.visibilityState !== 'visible' || checking) return;
+      checking = true;
+      void checkCoding().finally(() => { checking = false; });
+    };
     window.addEventListener('focus', refresh);
     document.addEventListener('visibilitychange', refresh);
     return () => { window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh); };
