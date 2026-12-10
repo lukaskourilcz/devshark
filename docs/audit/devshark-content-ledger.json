@@ -299462,10 +299462,10 @@
    "level": 25,
    "objective": "Classify each raw bad-line occurrence in order and report only retained good lines.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "f7bdf84289a0001e",
+   "revision": 2,
+   "contentHash": "3266036000603fbc",
    "hashSchema": "task-hash:v2",
-   "previousHash": "f793b469e1b95b0d",
+   "previousHash": "f7bdf84289a0001e",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -299502,7 +299502,8 @@
    "defects": [
     "Primitive/string/input/numeric grammar and validation precedence needed explicit bounds.",
     "Duplicate identical bad lines were not covered.",
-    "Fresh mutable problem records and arrays were unstated."
+    "Fresh mutable problem records and arrays were unstated.",
+    "The prompt assumed the first attempt throws; with the parseOrder the earlier stages ask for, report returns NaN totals without throwing."
    ],
    "rationale": "Keep correct three validators and earlier report helpers. Define dense readonly2000primitive lines/20000units; ECMAScript trimmed empty precedes exact-three-field count, then blank/nonfinite whole-field Number checks. Signed/exponent/prefixed finite fields and empty item names are valid. Do not invent sign validation; retained good groups are guaranteed in report domain. Preserve every raw bad-line occurrence, duplicates included, with empty/fields/number precedence and fresh mutable output/problem records. Inherit literal sorting and costO(n+u*w*log(u))/O(n+u*w). Add own hints/method, visible duplicate bad lines and three hidden assertions:32explicit mixed validation models with raw/Unicode/prototype/negative-pair data, duplicate/fresh mutable ownership and2000mixed occurrences/20000unit valid line. Single-pass alternative passes; deduplication passed originals and now fails.",
    "evidence": [
@@ -299515,7 +299516,7 @@
     "cases": [
      {
       "id": "js-evolving-debug-5",
-      "contentHash": "f7bdf84289a0001e",
+      "contentHash": "3266036000603fbc",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -299524,7 +299525,7 @@
      },
      {
       "id": "js-evolving-debug-5",
-      "contentHash": "f7bdf84289a0001e",
+      "contentHash": "3266036000603fbc",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -299533,7 +299534,7 @@
      },
      {
       "id": "js-evolving-debug-5",
-      "contentHash": "f7bdf84289a0001e",
+      "contentHash": "3266036000603fbc",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -299542,7 +299543,7 @@
      },
      {
       "id": "js-evolving-debug-5",
-      "contentHash": "f7bdf84289a0001e",
+      "contentHash": "3266036000603fbc",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -299551,7 +299552,7 @@
      },
      {
       "id": "js-evolving-debug-5",
-      "contentHash": "f7bdf84289a0001e",
+      "contentHash": "3266036000603fbc",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -299560,7 +299561,7 @@
      },
      {
       "id": "js-evolving-debug-5",
-      "contentHash": "f7bdf84289a0001e",
+      "contentHash": "3266036000603fbc",
       "label": "wrong-deduplicates-bad-lines",
       "expected": "failed",
       "verdict": "failed",
@@ -299580,23 +299581,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-16, sequential five-item batch b092; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-16",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isFinite",
-     "run: 26/26 selected final-hash QuickJS verdicts across five items (16 valid, 5 starters, 5 wrong).",
-     "run: baseline matched 21/26 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 16 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt assumed the first attempt throws; with the parseOrder the earlier stages ask for, report returns NaN totals without throwing."
     ],
-    "notes": "Read every full board, whole original validation suite and all new cases. A zero-width-space-only line is fields rather than empty, while FEFF/NBSP trim to empty. Comma-count errors win before number validation; empty item is distinct from blank numeric fields. Explicit classified input vectors avoid using the candidate predicate as its own oracle. Negative valid fields are accepted in a paired nonnegative total, and invalid lines never reach report. Senior validation twice is still linear preprocessing; no timing or unnecessary rewrite claim. Type suites do not apply. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
