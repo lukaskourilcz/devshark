@@ -324564,10 +324564,10 @@
    "level": 24,
    "objective": "Keep independent optimistic drafts in submission order, updating or rolling back only the identity belonging to each POST.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "3a782a50b38145a1",
+   "revision": 2,
+   "contentHash": "7ee0d8b7e466f569",
    "hashSchema": "task-hash:v2",
-   "previousHash": "9b844b3675fb35ec",
+   "previousHash": "3a782a50b38145a1",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -324604,7 +324604,8 @@
    "defects": [
     "Timestamp identity can collide for pending submissions; the original reference diagnostic shows duplicate temp keys and an incorrect settled-row state.",
     "Reference/junior replace client keys with a practice API id that may repeat.",
-    "The original hint advises restoring a previous array, which can erase unrelated concurrent updates; only two public single-item tests exist."
+    "The original hint advises restoring a previous array, which can erase unrelated concurrent updates; only two public single-item tests exist.",
+    "A hidden case requires the POST to go to https://jsonplaceholder.typicode.com/todos, which only the skeleton named."
    ],
    "rationale": "Keep stable client keys after successful responses and store server ids separately; reference uses UUID, junior retains its per-form counter/explicit loops and senior remains byte-identical. Preserve literal trimmed submitted titles, optionally indicate pending, ignore blank input and clear the labelled field. Test four pending submissions, fixed-clock identity, duplicate server ids, reversed success/failure, checked HTTP/JSON failure and isolated/fresh forms. Remove only the failed draft, not an entire captured array. The original first-sentence empty-list wording is clarified for the expanded concurrent scope. Both selected wrong controls pass frozen single-item suites.",
    "evidence": [
@@ -324623,7 +324624,7 @@
     "cases": [
      {
       "id": "react-optimistic-todo",
-      "contentHash": "3a782a50b38145a1",
+      "contentHash": "7ee0d8b7e466f569",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -324632,7 +324633,7 @@
      },
      {
       "id": "react-optimistic-todo",
-      "contentHash": "3a782a50b38145a1",
+      "contentHash": "7ee0d8b7e466f569",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -324641,7 +324642,7 @@
      },
      {
       "id": "react-optimistic-todo",
-      "contentHash": "3a782a50b38145a1",
+      "contentHash": "7ee0d8b7e466f569",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -324650,7 +324651,7 @@
      },
      {
       "id": "react-optimistic-todo",
-      "contentHash": "3a782a50b38145a1",
+      "contentHash": "7ee0d8b7e466f569",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -324659,7 +324660,7 @@
      },
      {
       "id": "react-optimistic-todo",
-      "contentHash": "3a782a50b38145a1",
+      "contentHash": "7ee0d8b7e466f569",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -324668,7 +324669,7 @@
      },
      {
       "id": "react-optimistic-todo",
-      "contentHash": "3a782a50b38145a1",
+      "contentHash": "7ee0d8b7e466f569",
       "label": "wrong-uses-clock-as-identity",
       "expected": "failed",
       "verdict": "failed",
@@ -324677,7 +324678,7 @@
      },
      {
       "id": "react-optimistic-todo",
-      "contentHash": "3a782a50b38145a1",
+      "contentHash": "7ee0d8b7e466f569",
       "label": "wrong-caps-optimistic-items-at-three",
       "expected": "failed",
       "verdict": "failed",
@@ -324697,29 +324698,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-16, sequential five-item batch b124; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-16",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/reference/react/useEffect",
-     "https://react.dev/learn/rendering-lists",
-     "https://react.dev/learn/queueing-a-series-of-state-updates",
-     "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/create",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map",
-     "Installed React19.2.8/TypeScript5.9.3/QuickJS0.32; current primary React docs identify19.3. No dependency upgrade is performed.",
-     "run: 35/35 selected final-hash QuickJS verdicts across five items (20 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 25/35 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 20 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "A hidden case requires the POST to go to https://jsonplaceholder.typicode.com/todos, which only the skeleton named."
     ],
-    "notes": "Read all original async code and id generation, the partial UUID scaffold and contradictory previous-array hint, then the final fifteen candidate/read-through material. Separately reread final reference/junior changes, unchanged senior helpers/notice, label, explicit scope and new guide. Clock-based diagnostics are finite, not a proof that timestamps can never differ in ordinary traffic. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
