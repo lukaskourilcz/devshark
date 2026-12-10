@@ -21519,9 +21519,9 @@
    "levelTitle": "Bitwise Logic",
    "objective": "Convert a decimal number to binary by subtracting powers of two: 13 = 8 + 4 + 1 = 1101.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "00f9d52a0e3e9c62",
-   "previousHash": "eecac30d3b250fb8",
+   "revision": 3,
+   "contentHash": "d3ca6686f6aab5aa",
+   "previousHash": "00f9d52a0e3e9c62",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 3,
@@ -21569,36 +21569,43 @@
    "retireReason": null,
    "defects": [
     "hint is the generic fallback",
-    "explanation gives the decomposition but never states the method or why the one-bit-off distractors are wrong"
+    "explanation gives the decomposition but never states the method or why the one-bit-off distractors are wrong",
+    "The explanation says each wrong option is one bit away from 1101. Only 1001 is; 1011 and 1110 each differ from 1101 in two bits."
    ],
    "rationale": "Correct, and the reverse direction of rm-algorithms-49 rather than a repeat of it. The distractors are all one bit away, which makes converting back a real verification habit worth naming.",
    "evidence": [
     "node: (13).toString(2)=1101",
-    "node: 0b1011=11, 0b1110=14, 0b1001=9"
+    "node: 0b1011=11, 0b1110=14, 0b1001=9",
+    "Python: bin(0b1011^0b1101).count('1') = 2, bin(0b1110^0b1101).count('1') = 2, bin(0b1001^0b1101).count('1') = 1."
    ],
    "cs": {
     "status": "rewritten",
     "notes": "Anglická explanation se v průběhu překladu upravila (near misses / convert back to decimal); česká verze podle finálního znění."
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "node: (13).toString(2) -> 1101",
-     "node: 0b1011, 0b1110, 0b1001 -> 11, 14, 9, matching the one-bit-off claims"
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "The explanation says each wrong option is one bit away from 1101. Only 1001 is; 1011 and 1110 each differ from 1101 in two bits."
     ],
-    "notes": "Options are all four-bit patterns of the same shape, so no format cue reveals the key."
+    "evidence": [
+     "Python: bin(0b1011^0b1101).count('1') = 2, bin(0b1110^0b1101).count('1') = 2, bin(0b1001^0b1101).count('1') = 1."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-algorithms-51",
