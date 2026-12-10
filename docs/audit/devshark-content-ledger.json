@@ -52592,9 +52592,9 @@
    "levelTitle": "Deploying to the Cloud",
    "objective": "Define a serverless cold start and identify what the added latency is spent on.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "558fca173956588c",
-   "previousHash": "9f3e6f53d331c7c7",
+   "revision": 3,
+   "contentHash": "da37b23d8710a1c1",
+   "previousHash": "558fca173956588c",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -52644,40 +52644,42 @@
     "A database backup and A cache hit are non-sequiturs",
     "hint is the generic shape-based fallback",
     "key is markedly longer than the distractors",
-    "explanation names the symptom but not what the platform is doing during the delay"
+    "explanation names the symptom but not what the platform is doing during the delay",
+    "The explanation says AWS puts cold starts on \"well under 1%\" of invocations. AWS says \"under 1%\"; the \"well\" overstates the source."
    ],
    "rationale": "Cold starts drive real latency and timeout decisions, so the objective is strong; only the options, hint and depth of the explanation fall short.",
    "evidence": [
-    "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html - downloading the code and setting up the execution environment are frequently referred to as a cold start; duration varies from under 100 ms to over 1 second; cold starts typically occur in under 1% of invocations"
+    "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html - downloading the code and setting up the execution environment are frequently referred to as a cold start; duration varies from under 100 ms to over 1 second; cold starts typically occur in under 1% of invocations",
+    "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html (fetched with curl): \"Cold starts typically occur in under 1% of invocations. The duration of a cold start varies from under 100 ms to over 1 second.\""
    ],
    "cs": {
     "status": "rewritten",
     "notes": "Procentní údaj 1% ponechán v anglickém zápisu bez mezery podle pravidla o nezměněných číslech; česká typografie by psala 1 %."
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "hint contrasts a request that finds an environment waiting with one that does not, which is the key restated"
+     "The explanation says AWS puts cold starts on \"well under 1%\" of invocations. AWS says \"under 1%\"; the \"well\" overstates the source."
     ],
     "evidence": [
-     "url: https://aws.amazon.com/blogs/compute/operating-lambda-performance-optimization-part-1/ (fetched) - cold starts typically occur in under 1% of invocations and the duration of a cold start varies from under 100 ms to over 1 second",
-     "knowledge: the cold-start interval covers downloading code, starting the runtime and running module-level initialization before the handler runs"
+     "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html (fetched with curl): \"Cold starts typically occur in under 1% of invocations. The duration of a cold start varies from under 100 ms to over 1 second.\""
     ],
-    "notes": "The explanation's AWS figures match the cited page exactly, so only the hint needed changing.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-devops-76",
