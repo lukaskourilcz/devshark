@@ -107627,9 +107627,9 @@
    "levelTitle": "Async / Await",
    "objective": "An async function runs synchronously until its first await; the continuation resumes as a microtask after the current synchronous code.",
    "intendedLevel": "advanced",
-   "revision": 2,
-   "contentHash": "2da0325e394f5738",
-   "previousHash": "bec9d06ddfa6290a",
+   "revision": 3,
+   "contentHash": "01509213b90d11e6",
+   "previousHash": "2da0325e394f5738",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 5,
@@ -107677,36 +107677,43 @@
    "retireReason": null,
    "defects": [
     "hint is the generic fallback",
-    "explanation does not say why 1 4 2 3 (whole body deferred) is wrong"
+    "explanation does not say why 1 4 2 3 (whole body deferred) is wrong",
+    "The explanation says calling the async arrow logs 1 and then 2. The 1 is logged by the console.log(1) statement before the arrow exists; calling the arrow logs only 2 before it suspends."
    ],
    "rationale": "The strongest item in the batch: correct, and each distractor is a named misconception about when async bodies run. Complementary to rm-js-171, not a duplicate.",
    "evidence": [
     "node: logged order 1 2 4 3",
-    "node: same code without the await → 1 2 3 4"
+    "node: same code without the await → 1 2 3 4",
+    "Executed (Node 24) order174.cjs, the snippet verbatim: prints 1 2 4 3. console.log(1) is the first top-level statement, outside the async arrow's body."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "node: logged order 1 2 4 3",
-     "node: same code without the await → 1 2 3 4"
+    "pass": "independent-evidence-check",
+    "verdict": "amend",
+    "problems": [
+     "The explanation says calling the async arrow logs 1 and then 2. The 1 is logged by the console.log(1) statement before the arrow exists; calling the arrow logs only 2 before it suspends."
     ],
-    "notes": "Ordering is identical in module and script context, so no assumption needs stating; the hint leaves the 1 2 3 4 reading (await on a non-promise does not yield) open for the learner to reject."
+    "evidence": [
+     "Executed (Node 24) order174.cjs, the snippet verbatim: prints 1 2 4 3. console.log(1) is the first top-level statement, outside the async arrow's body."
+    ],
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-js-175",
