@@ -155567,9 +155567,9 @@
    "levelTitle": "Lifting State Up",
    "objective": "Read which component owns state when the value and setter are passed down as props.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "ab0f23b6a635edeb",
-   "previousHash": "52cd368d24a4f831",
+   "revision": 3,
+   "contentHash": "c24f756ba5e00289",
+   "previousHash": "ab0f23b6a635edeb",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -155618,36 +155618,43 @@
    "defects": [
     "hint is the generic shape-based fallback",
     "'Nowhere' is a filler option and the options are bare labels",
-    "explanation restates the code without addressing 'In both', the one real misconception here"
+    "explanation restates the code without addressing 'In both', the one real misconception here",
+    "Option 3 (\"in React itself, outside either component\") is close to what react.dev literally says about where state is held, so a well-read learner can defend it against the key (Parent)."
    ],
    "rationale": "Correct and appropriate for the level, but as printed it is a one-glance read with a throwaway option. Giving the options reasons turns it into a question about ownership rather than about where useState is typed.",
    "evidence": [
     "node (React 19.2.8, jsdom): with state in App and Nav/Content as children, the child rendered the parent's value ('<p>home</p>') and had none of its own",
-    "knowledge: props are read-only and are not copies of state"
+    "knowledge: props are read-only and are not copies of state",
+    "https://react.dev/learn/preserving-and-resetting-state : \"You might think the state 'lives' inside the component. But the state is actually held inside React.\""
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "node (React 19.2.8, jsdom): state in App with Nav and Content as children - the child rendered the parent's value, '<button>about</button><p>home</p>' before the click",
-     "knowledge: props are read-only and a child re-renders with whatever the parent passes next"
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "Option 3 (\"in React itself, outside either component\") is close to what react.dev literally says about where state is held, so a well-read learner can defend it against the key (Parent)."
     ],
-    "notes": "'in React itself' is a weaker distractor than the copy one, but react.dev's own framing is that the declaring component owns the state, so the key stays single."
+    "evidence": [
+     "https://react.dev/learn/preserving-and-resetting-state : \"You might think the state 'lives' inside the component. But the state is actually held inside React.\""
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "options"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-react-122",
