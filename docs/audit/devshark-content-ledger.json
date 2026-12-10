@@ -1192,9 +1192,9 @@
    "levelTitle": "Using AI APIs",
    "objective": "Separate standing instructions (system) from the current request (user) in a chat API call.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "a446318fb9ec08cb",
-   "previousHash": "bb1da6259204e55b",
+   "revision": 3,
+   "contentHash": "f88bd6fe0c6156cc",
+   "previousHash": "a446318fb9ec08cb",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -1243,37 +1243,43 @@
    "defects": [
     "hint is the generic shape-based fallback",
     "stem assumes every chat API exposes a system message role; Anthropic's Messages API has no system role for input messages and takes a top-level system parameter, and OpenAI's Responses API uses a developer role",
-    "explanation restates the key and never addresses the reversed-roles distractor or the token-cost distractor"
+    "explanation restates the key and never addresses the reversed-roles distractor or the token-cost distractor",
+    "The explanation says Anthropic's Messages API 'has no system role'. Current Claude models accept role \"system\" messages mid-conversation in the messages array, in addition to the top-level system parameter. Key is unaffected."
    ],
    "rationale": "The key is the only defensible answer and the objective is central to calling any model API, but the stem keys a message shape one major vendor no longer has and the hint is filler. Naming both shapes keeps the item accurate as APIs move.",
    "evidence": [
     "https://platform.claude.com/docs/en/api/messages - \"there is no \\\"system\\\" role for input messages in the Messages API\"; system is a top-level parameter",
-    "https://developers.openai.com/api/docs/api-reference/chat/create - ChatCompletionDeveloperMessageParam: \"With o1 models and newer, developer messages replace the previous system messages\""
+    "https://developers.openai.com/api/docs/api-reference/chat/create - ChatCompletionDeveloperMessageParam: \"With o1 models and newer, developer messages replace the previous system messages\"",
+    "claude-api skill reference bundled with Claude Code 2.1.341 (cached 2026-11-03), sections 'Mid-Conversation System Messages' and typescript/claude-api/README.md: mid-conversation system messages are GA without a beta header on current models; unsupported models return 400 \"role 'system' is not supported on this model\". Read, not executed against the API."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "https://platform.claude.com/docs/en/api/messages - \"there is no \\\"system\\\" role for input messages in the Messages API\"; top-level `system` parameter",
-     "https://developers.openai.com/api/docs/api-reference/chat/create - \"With o1 models and newer, `developer` messages replace the previous `system` messages\"",
-     "knowledge: the stem now says 'system instructions' and hedges with 'In most chat model APIs', so it no longer keys a role Anthropic does not expose"
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "The explanation says Anthropic's Messages API 'has no system role'. Current Claude models accept role \"system\" messages mid-conversation in the messages array, in addition to the top-level system parameter. Key is unaffected."
     ],
-    "notes": "Rewrite drops the stale 'system message' role framing and the explanation names both vendor shapes, both of which I confirmed against the primary docs."
+    "evidence": [
+     "claude-api skill reference bundled with Claude Code 2.1.341 (cached 2026-11-03), sections 'Mid-Conversation System Messages' and typescript/claude-api/README.md: mid-conversation system messages are GA without a beta header on current models; unsupported models return 400 \"role 'system' is not supported on this model\". Read, not executed against the API."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-ai-11",
