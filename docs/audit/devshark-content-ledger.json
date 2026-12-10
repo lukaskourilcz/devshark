@@ -64674,9 +64674,9 @@
    "levelTitle": "Binary Search Trees",
    "objective": "Carry ancestor bounds into the entire subtree.",
    "intendedLevel": "beginner",
-   "revision": 4,
-   "contentHash": "347fa5f06e8c700e",
-   "previousHash": "3111490f9b4f2033",
+   "revision": 5,
+   "contentHash": "6c76488794491974",
+   "previousHash": "347fa5f06e8c700e",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 5,
@@ -64702,35 +64702,42 @@
    "correctnessBlocker": null,
    "decision": "rewrite",
    "retireReason": null,
-   "defects": [],
+   "defects": [
+    "The hint states the fix ('ancestor bounds into the entire subtree'), which matches only the keyed option ('the rule covers the whole subtree rather than the immediate children')."
+   ],
    "rationale": "The included node 10 violates the root’s bound despite satisfying its immediate parent’s comparison.",
    "evidence": [
     "E3 source: native:d09-q2; plan section 12.2 authorises the DSA-only re-sequencing.",
     "Read current stem, all options, key, hint and explanation for rm-dsa-97; current key: No — 10 sits inside the left subtree of 8, and the rule covers the whole subtree rather than the immediate children.",
     "The included node 10 violates the root’s bound despite satisfying its immediate parent’s comparison.",
-    "Final explanation shortened without changing the accepted answer or assumptions."
+    "Final explanation shortened without changing the accepted answer or assumptions.",
+    "Hint: 'Carry ancestor bounds into the entire subtree.' Key option 0 is the only option that mentions the whole subtree."
    ],
    "cs": null,
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
-    "problems": [],
-    "evidence": [
-     "The included node 10 violates the root’s bound despite satisfying its immediate parent’s comparison.",
-     "Concise final explanation reviewed: The 10 is in 8's left subtree, violating the ancestor bound even though 10 exceeds its immediate parent 3. A search for 10 goes right at 8 and misses it. Two-child shape defines a binary tree, not a BST. Checking only immediate children misses this violation. Missing children are valid and do not break the search property."
+    "problems": [
+     "The hint states the fix ('ancestor bounds into the entire subtree'), which matches only the keyed option ('the rule covers the whole subtree rather than the immediate children')."
     ],
-    "notes": "Second reading by the same Codex model session after shortening the explanation below 100 words. Rechecked the key and each distractor against the shown algorithm and cost model; no independent reviewer or execution proof is claimed."
+    "evidence": [
+     "Hint: 'Carry ancestor bounds into the entire subtree.' Key option 0 is the only option that mentions the whole subtree."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "hint"
+    ]
    },
    "reviewer": {
     "kind": "model",
-    "independent": false,
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "Codex root, 2026-10-22"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-22"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-dsa-98",
