@@ -305013,10 +305013,10 @@
    "level": 25,
    "objective": "Validate exact-length tuples including sparse values while retaining stable union diagnostics.",
    "intendedLevel": "advanced",
-   "revision": 2,
-   "contentHash": "decbcbdd303d1eb6",
+   "revision": 3,
+   "contentHash": "a85b5db90e2b1e82",
    "hashSchema": "task-hash:v2",
-   "previousHash": "88f7a5b32acfa267",
+   "previousHash": "decbcbdd303d1eb6",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -305052,7 +305052,8 @@
    "retireReason": null,
    "defects": [
     "4 inherited runtime rows were redundant under complete row equality. The earlier published order and each differently labelled case remain.",
-    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 16 to 27 assertions and preserves metadata and order."
+    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 16 to 27 assertions and preserves metadata and order.",
+    "The complexity sentence referred to 'the senior stable sort', an internal name for a reference solution the learner never sees."
    ],
    "rationale": "Validate exact-length tuples including sparse values while retaining stable union diagnostics. Carried missing type assertions into subsequent stages.",
    "evidence": [
@@ -305071,7 +305072,7 @@
     "cases": [
      {
       "id": "ts-evolving-schema-5",
-      "contentHash": "decbcbdd303d1eb6",
+      "contentHash": "a85b5db90e2b1e82",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -305080,7 +305081,7 @@
      },
      {
       "id": "ts-evolving-schema-5",
-      "contentHash": "decbcbdd303d1eb6",
+      "contentHash": "a85b5db90e2b1e82",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -305089,7 +305090,7 @@
      },
      {
       "id": "ts-evolving-schema-5",
-      "contentHash": "decbcbdd303d1eb6",
+      "contentHash": "a85b5db90e2b1e82",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -305098,7 +305099,7 @@
      },
      {
       "id": "ts-evolving-schema-5",
-      "contentHash": "decbcbdd303d1eb6",
+      "contentHash": "a85b5db90e2b1e82",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -305123,18 +305124,22 @@
     "kind": "model",
     "passes": [
      "individual-item-source-review",
-     "independent-agent-source-review"
+     "independent-agent-source-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex model-assisted catalog review on 2026-11-24. Each final change was read by an agent other than its author."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Independent model-assisted source reader",
-    "contentHash": "decbcbdd303d1eb6",
-    "scope": "Published brief, starter, grading criteria, reference and available comparison boards.",
-    "problems": [],
-    "executionContentHash": "decbcbdd303d1eb6"
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The complexity sentence referred to 'the senior stable sort', an internal name for a reference solution the learner never sees."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
