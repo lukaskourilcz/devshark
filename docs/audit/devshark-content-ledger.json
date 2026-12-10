@@ -104230,9 +104230,9 @@
    "levelTitle": "Truthy / Falsy",
    "objective": "Know that undefined is one of the falsy values.",
    "intendedLevel": "advanced",
-   "revision": 2,
-   "contentHash": "5a3f2458916800af",
-   "previousHash": "3f220d1bc5564d9c",
+   "revision": 3,
+   "contentHash": "60af636e481b85e2",
+   "previousHash": "5a3f2458916800af",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 3,
@@ -104281,35 +104281,42 @@
    "defects": [
     "hint is the generic fallback",
     "explanation restates the key; the least informative item in the level (rm-js-140 already covers the nullish case with null)",
-    "options are true/false plus the raw value and undefined; the distractor pool for a Boolean() question is inherently small, so 3 is the ceiling"
+    "options are true/false plus the raw value and undefined; the distractor pool for a Boolean() question is inherently small, so 3 is the ceiling",
+    "The explanation calls the eight listed values the complete falsy list. MDN's falsy table has a ninth entry, document.all, a browser object that is falsy."
    ],
    "rationale": "Correct but the most obvious member of the falsy list and close in spirit to rm-js-140; it passes both gates on its own, so it is kept with the full list in the explanation rather than retired.",
    "evidence": [
-    "node: Boolean(undefined) → false"
+    "node: Boolean(undefined) → false",
+    "https://developer.mozilla.org/en-US/docs/Glossary/Falsy lists null, undefined, false, NaN, 0, -0, 0n, \"\" and then 'document.all | Object | The only falsy object in JavaScript is the built-in document.all'. Executed (Node 24): Boolean(undefined) => false."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "node: Boolean(undefined) → false; Boolean(null) → false; Boolean(\"\") → false",
-     "https://developer.mozilla.org/en-US/docs/Glossary/Falsy — table lists null, undefined, false, NaN, 0, -0, 0n, \"\" and document.all"
+    "pass": "independent-evidence-check",
+    "verdict": "amend",
+    "problems": [
+     "The explanation calls the eight listed values the complete falsy list. MDN's falsy table has a ninth entry, document.all, a browser object that is falsy."
     ],
-    "notes": "\"The complete falsy list\" holds for ECMAScript values but omits the browser-only document.all, and rm-js-137 already ships the same sentence."
+    "evidence": [
+     "https://developer.mozilla.org/en-US/docs/Glossary/Falsy lists null, undefined, false, NaN, 0, -0, 0n, \"\" and then 'document.all | Object | The only falsy object in JavaScript is the built-in document.all'. Executed (Node 24): Boolean(undefined) => false."
+    ],
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-js-145",
