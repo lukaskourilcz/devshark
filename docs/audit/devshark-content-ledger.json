@@ -93275,9 +93275,9 @@
    "levelTitle": "Rebasing",
    "objective": "Know git rebase --abort cancels an in-progress rebase and restores the branch to its pre-rebase state.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "920bafc2e92818dd",
-   "previousHash": "cc2dc8b8154c9f10",
+   "revision": 3,
+   "contentHash": "ab9b2594db853152",
+   "previousHash": "920bafc2e92818dd",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -93327,34 +93327,42 @@
     "hint is the generic shape-based fallback",
     "'Squashes commits' and 'Force-pushes' are unrelated stubs; --skip, the sibling that learners actually confuse with --abort, is missing",
     "explanation does not mention that already-replayed commits are discarded too",
-    "shares wording with rm-git-54 in another batch"
+    "shares wording with rm-git-54 in another batch",
+    "The explanation says stopping while keeping the already replayed commits 'is not on offer'. git rebase --quit does that: it ends the rebase and leaves HEAD (detached) on the replayed commits. The key itself is correct."
    ],
    "rationale": "The escape hatch every learner needs, keyed correctly; the option set just does not include the two commands it should be contrasted with.",
    "evidence": [
-    "run: git 2.43.0 — feature tip was 209c1b3 before the rebase; mid-conflict status showed `UU c.txt`, and after `git rebase --abort` the tip was 209c1b3 again with c.txt back to 'feature-line'"
+    "run: git 2.43.0 — feature tip was 209c1b3 before the rebase; mid-conflict status showed `UU c.txt`, and after `git rebase --abort` the tip was 209c1b3 again with c.txt back to 'feature-line'",
+    "git 2.45.2, throwaway repo: rebase of two commits stopped on a conflict in the second; `git rebase --quit` then `git log --format=%s -2` showed the replayed commit K on top of the new base, with the branch ref unchanged. `git help rebase`: '--quit  Abort the rebase operation but HEAD is not reset back to the original branch.'"
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "run: git 2.43.0 — feature was 306b8d9 before the rebase; mid-conflict status showed `UU c.txt`, and after `git rebase --abort` feature was 306b8d9 again with c.txt back to 'feature-line'"
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "The explanation says stopping while keeping the already replayed commits 'is not on offer'. git rebase --quit does that: it ends the rebase and leaves HEAD (detached) on the replayed commits. The key itself is correct."
     ],
-    "notes": "Hint asks about the already-replayed commits, which is what separates the key from the 'keeps them and stops' distractor."
+    "evidence": [
+     "git 2.45.2, throwaway repo: rebase of two commits stopped on a conflict in the second; `git rebase --quit` then `git log --format=%s -2` showed the replayed commit K on top of the new base, with the branch ref unchanged. `git help rebase`: '--quit  Abort the rebase operation but HEAD is not reset back to the original branch.'"
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-git-95",
