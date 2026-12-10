@@ -183075,9 +183075,9 @@
    "levelTitle": "OWASP Top 10",
    "objective": "Know which risk category the OWASP Top 10 ranks first and why authorization dominates the data.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "559200161d44a7ad",
-   "previousHash": "9d8e06c82aeddaef",
+   "revision": 3,
+   "contentHash": "714219730f3092cb",
+   "previousHash": "559200161d44a7ad",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -183127,32 +183127,30 @@
     "stale version reference: the item is pinned to the 2021 edition, but OWASP Top 10:2025 is the current release",
     "distractors (memory leaks, slow queries, CSS bugs) are not security risk categories at all, so no ranking knowledge is needed",
     "hint is the generic shape-based fallback",
-    "key sits at index 0 here but at index 1 in 57 of the 60 items in this batch, an unintended position pattern across the topic"
+    "key sits at index 0 here but at index 1 in 57 of the 60 items in this batch, an unintended position pattern across the topic",
+    "The explanation attributes Injection's drop to A05 to parameterized queries becoming the framework default. OWASP gives no such cause: it says Injection fell two spots while keeping its position relative to Cryptographic Failures and Insecure Design, i.e. Misconfiguration and Supply Chain moved above it, and it still has the most CVEs."
    ],
    "rationale": "The 2021 claim is factually correct and Broken Access Control is still first, but citing a superseded edition and pitting it against non-security distractors wastes the item. Repointing it at the 2025 edition with real sibling categories fixes both.",
    "evidence": [
     "https://owasp.org/Top10/2021/ — A01:2021 Broken Access Control, A02 Cryptographic Failures, A03 Injection, A05 Security Misconfiguration",
-    "https://owasp.org/Top10/2025/ — A01:2025 Broken Access Control, A02 Security Misconfiguration, A03 Software Supply Chain Failures, A04 Cryptographic Failures, A05 Injection"
+    "https://owasp.org/Top10/2025/ — A01:2025 Broken Access Control, A02 Security Misconfiguration, A03 Software Supply Chain Failures, A04 Cryptographic Failures, A05 Injection",
+    "https://raw.githubusercontent.com/OWASP/Top10/master/2025/docs/en/0x00_2025-Introduction.md : A01 \"maintains its position at #1 ... 40 CWEs\"; A02 \"moved up from #5\"; A04 Cryptographic Failures; A05 Injection \"falls two spots from #3 to #5 ... maintaining its position relative to Cryptographic Failures and Insecure Design\", \"greatest number of CVEs\"; risk equation weights incidence by CVE exploit/impact. No OWASP text attributes the drop to parameterized queries."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-evidence-check",
     "verdict": "amend",
     "problems": [
-     "explanation claimed access control failures are the ones most often missing in tested applications, but the 2025 data gives A01 a 3.73% average incidence against 3.80% for A04 Cryptographic Failures, so prevalence alone does not explain the rank",
-     "hint repeated that same unsupported prevalence claim and pointed at the word control"
+     "The explanation attributes Injection's drop to A05 to parameterized queries becoming the framework default. OWASP gives no such cause: it says Injection fell two spots while keeping its position relative to Cryptographic Failures and Insecure Design, i.e. Misconfiguration and Supply Chain moved above it, and it still has the most CVEs."
     ],
     "evidence": [
-     "https://top10.owasp.org/2025/0x00_2025-Introduction/ - on average, 3.73% of applications tested had one or more of the 40 CWEs in this category; A04 Cryptographic Failures: on average, 3.80% of applications",
-     "https://top10.owasp.org/2025/0x00_2025-Introduction/ - we leveraged CVE data for Exploitability and (Technical) Impact ... for the other half of the risk equation",
-     "https://top10.owasp.org/2025/ - A01:2025 Broken Access Control, A02 Security Misconfiguration, A04 Cryptographic Failures, A05 Injection"
+     "https://raw.githubusercontent.com/OWASP/Top10/master/2025/docs/en/0x00_2025-Introduction.md : A01 \"maintains its position at #1 ... 40 CWEs\"; A02 \"moved up from #5\"; A04 Cryptographic Failures; A05 Injection \"falls two spots from #3 to #5 ... maintaining its position relative to Cryptographic Failures and Insecure Design\", \"greatest number of CVEs\"; risk equation weights incidence by CVE exploit/impact. No OWASP text attributes the drop to parameterized queries."
     ],
-    "notes": "Key is right and the edition is current; the ranks quoted for the three distractors all check out against the 2025 list.",
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint",
      "explanation"
     ]
    },
@@ -183160,11 +183158,12 @@
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-security-75",
