@@ -329028,10 +329028,10 @@
    "level": 25,
    "objective": "Validate the prescribed two-non-whitespace Name rule and show trimmed literal summaries with both fields preserved through Back.",
    "intendedLevel": "foundation",
-   "revision": 2,
-   "contentHash": "bd5fdade9b3f4181",
+   "revision": 3,
+   "contentHash": "115e6566f608e310",
    "hashSchema": "task-hash:v2",
-   "previousHash": "68d853a006f78d7d",
+   "previousHash": "bd5fdade9b3f4181",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -329068,7 +329068,8 @@
    "defects": [
     "Requiring three characters still passes the original single-letter/Ada examples.",
     "Omitting name trimming passes default normalized getByText assertions and the old value.trim comparison.",
-    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
+    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails.",
+    "A hidden case requires the Name input to hold the trimmed name after Back from the summary. The prompt says Back \"preserves both fields\" and trims only for the summary, and the visible test compares screen.getByLabelText('Name').value.trim(), which accepts an untrimmed field. A page that keeps the typed name fails."
    ],
    "rationale": "Preserve all three published programs. Test unambiguous two-character BMP names,blank/one-character whitespace cases,identity-normalized exact summary text,long literal rendering and editable error recovery. Back through summary/Name/Email and edited values must update the next summary without cross-root state. The hint makes the existing replace(/\\s/g,'').length operation explicit;this finite review does not impose Unicode codepoint/grapheme semantics absent from the brief. Wording remains3/5 because the prompt itself could state character representation more clearly;no ambiguous supplementary-character input is used to penalize a different reasonable interpretation.",
    "evidence": [
@@ -329084,7 +329085,7 @@
     "cases": [
      {
       "id": "react-evolving-form-2",
-      "contentHash": "bd5fdade9b3f4181",
+      "contentHash": "115e6566f608e310",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -329093,7 +329094,7 @@
      },
      {
       "id": "react-evolving-form-2",
-      "contentHash": "bd5fdade9b3f4181",
+      "contentHash": "115e6566f608e310",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -329102,7 +329103,7 @@
      },
      {
       "id": "react-evolving-form-2",
-      "contentHash": "bd5fdade9b3f4181",
+      "contentHash": "115e6566f608e310",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -329111,7 +329112,7 @@
      },
      {
       "id": "react-evolving-form-2",
-      "contentHash": "bd5fdade9b3f4181",
+      "contentHash": "115e6566f608e310",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -329120,7 +329121,7 @@
      },
      {
       "id": "react-evolving-form-2",
-      "contentHash": "bd5fdade9b3f4181",
+      "contentHash": "115e6566f608e310",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -329129,7 +329130,7 @@
      },
      {
       "id": "react-evolving-form-2",
-      "contentHash": "bd5fdade9b3f4181",
+      "contentHash": "115e6566f608e310",
       "label": "wrong-name-requires-three-characters",
       "expected": "failed",
       "verdict": "failed",
@@ -329138,7 +329139,7 @@
      },
      {
       "id": "react-evolving-form-2",
-      "contentHash": "bd5fdade9b3f4181",
+      "contentHash": "115e6566f608e310",
       "label": "wrong-summary-retains-name-edge-whitespace",
       "expected": "failed",
       "verdict": "failed",
@@ -329168,7 +329169,7 @@
     "pass": "independent-blind-solve",
     "verdict": "amend",
     "problems": [
-     "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
+     "A hidden case requires the Name input to hold the trimmed name after Back from the summary. The prompt says Back \"preserves both fields\" and trims only for the summary, and the visible test compares screen.getByLabelText('Name').value.trim(), which accepts an untrimmed field. A page that keeps the typed name fails."
     ],
     "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
     "changed": [
@@ -329190,10 +329191,10 @@
    "level": 25,
    "objective": "Require fresh reversible consent for each summary after any Back navigation.",
    "intendedLevel": "foundation",
-   "revision": 2,
-   "contentHash": "3807bd0ac2f1658b",
+   "revision": 3,
+   "contentHash": "16fb106c7817558b",
    "hashSchema": "task-hash:v2",
-   "previousHash": "d3c28d348dfcf019",
+   "previousHash": "3807bd0ac2f1658b",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -329229,7 +329230,8 @@
    "retireReason": null,
    "defects": [
     "Original checkpoint only checks once;consent that can only turn on or survives Back passes.",
-    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
+    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails.",
+    "A hidden case requires the Name input to hold the trimmed name after Back from the summary. The prompt says Back \"preserves both fields\" and trims only for the summary, and the visible test compares screen.getByLabelText('Name').value.trim(), which accepts an untrimmed field. A page that keeps the typed name fails."
    ],
    "rationale": "Preserve the reference-only checkpoint. Check repeated check/uncheck and disabled Submit in both directions,Back through edited or unchanged summaries,parent retention,independent roots and fresh consent. Submit need not create a receipt at this checkpoint;terminal submission is introduced next.",
    "evidence": [
@@ -329245,7 +329247,7 @@
     "cases": [
      {
       "id": "react-evolving-form-3-start",
-      "contentHash": "3807bd0ac2f1658b",
+      "contentHash": "16fb106c7817558b",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -329254,7 +329256,7 @@
      },
      {
       "id": "react-evolving-form-3-start",
-      "contentHash": "3807bd0ac2f1658b",
+      "contentHash": "16fb106c7817558b",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -329263,7 +329265,7 @@
      },
      {
       "id": "react-evolving-form-3-start",
-      "contentHash": "3807bd0ac2f1658b",
+      "contentHash": "16fb106c7817558b",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -329272,7 +329274,7 @@
      },
      {
       "id": "react-evolving-form-3-start",
-      "contentHash": "3807bd0ac2f1658b",
+      "contentHash": "16fb106c7817558b",
       "label": "wrong-consent-can-only-turn-on",
       "expected": "failed",
       "verdict": "failed",
@@ -329281,7 +329283,7 @@
      },
      {
       "id": "react-evolving-form-3-start",
-      "contentHash": "3807bd0ac2f1658b",
+      "contentHash": "16fb106c7817558b",
       "label": "wrong-back-retains-consent",
       "expected": "failed",
       "verdict": "failed",
@@ -329311,7 +329313,7 @@
     "pass": "independent-blind-solve",
     "verdict": "amend",
     "problems": [
-     "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
+     "A hidden case requires the Name input to hold the trimmed name after Back from the summary. The prompt says Back \"preserves both fields\" and trims only for the summary, and the visible test compares screen.getByLabelText('Name').value.trim(), which accepts an untrimmed field. A page that keeps the typed name fails."
     ],
     "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
     "changed": [
@@ -329333,10 +329335,10 @@
    "level": 25,
    "objective": "Freeze the accepted fields in a terminal receipt and reset every earlier field and consent on Start over.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "5a02e5bc5ea08482",
+   "revision": 3,
+   "contentHash": "8e4f7fae5e1dbc05",
    "hashSchema": "task-hash:v2",
-   "previousHash": "a4308badfeb37014",
+   "previousHash": "5a02e5bc5ea08482",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -329372,7 +329374,8 @@
    "retireReason": null,
    "defects": [
     "Original receipt only uses Ada,allowing a hardcoded name. Start over only checks Email,allowing stale Name to survive.",
-    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
+    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails.",
+    "A hidden case requires the Name input to hold the trimmed name after Back from the summary. The prompt says Back \"preserves both fields\" and trims only for the summary, and the visible test compares screen.getByLabelText('Name').value.trim(), which accepts an untrimmed field. A page that keeps the typed name fails."
    ],
    "rationale": "Preserve compact snapshot reference,junior separate submitted fields and senior receipt-copy styles byte-for-byte. Check different literal trimmed values,disabled submission,absence of editable controls after submission,parent/independent snapshots,repeated complete resets and fresh attempts after validation errors. No unasked programmatic submit of a summary form is imposed.",
    "evidence": [
@@ -329388,7 +329391,7 @@
     "cases": [
      {
       "id": "react-evolving-form-3",
-      "contentHash": "5a02e5bc5ea08482",
+      "contentHash": "8e4f7fae5e1dbc05",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -329397,7 +329400,7 @@
      },
      {
       "id": "react-evolving-form-3",
-      "contentHash": "5a02e5bc5ea08482",
+      "contentHash": "8e4f7fae5e1dbc05",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -329406,7 +329409,7 @@
      },
      {
       "id": "react-evolving-form-3",
-      "contentHash": "5a02e5bc5ea08482",
+      "contentHash": "8e4f7fae5e1dbc05",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -329415,7 +329418,7 @@
      },
      {
       "id": "react-evolving-form-3",
-      "contentHash": "5a02e5bc5ea08482",
+      "contentHash": "8e4f7fae5e1dbc05",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -329424,7 +329427,7 @@
      },
      {
       "id": "react-evolving-form-3",
-      "contentHash": "5a02e5bc5ea08482",
+      "contentHash": "8e4f7fae5e1dbc05",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -329433,7 +329436,7 @@
      },
      {
       "id": "react-evolving-form-3",
-      "contentHash": "5a02e5bc5ea08482",
+      "contentHash": "8e4f7fae5e1dbc05",
       "label": "wrong-receipt-name-hardcoded-to-ada",
       "expected": "failed",
       "verdict": "failed",
@@ -329442,7 +329445,7 @@
      },
      {
       "id": "react-evolving-form-3",
-      "contentHash": "5a02e5bc5ea08482",
+      "contentHash": "8e4f7fae5e1dbc05",
       "label": "wrong-restart-retains-name",
       "expected": "failed",
       "verdict": "failed",
@@ -329472,7 +329475,7 @@
     "pass": "independent-blind-solve",
     "verdict": "amend",
     "problems": [
-     "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
+     "A hidden case requires the Name input to hold the trimmed name after Back from the summary. The prompt says Back \"preserves both fields\" and trims only for the summary, and the visible test compares screen.getByLabelText('Name').value.trim(), which accepts an untrimmed field. A page that keeps the typed name fails."
     ],
     "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
     "changed": [
@@ -329494,10 +329497,10 @@
    "level": 25,
    "objective": "Keep controlled Company state across account-type switches and reset the new branch fields on inherited Start over.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "baf4e42d14de4056",
+   "revision": 3,
+   "contentHash": "c28ab382e3b02a75",
    "hashSchema": "task-hash:v2",
-   "previousHash": "1454d1c2654c8921",
+   "previousHash": "baf4e42d14de4056",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -329534,7 +329537,8 @@
    "defects": [
     "Published checkpoint reference adds account/company state but its inherited Start over handler only resets older fields. Native new reset check fails with business rather than personal.",
     "Original cases only type Sharks once;cap-at-six and an uncontrolled Company input pass.",
-    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
+    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails.",
+    "A hidden case requires the Name input to hold the trimmed name after Back from the summary. The prompt says Back \"preserves both fields\" and trims only for the summary, and the visible test compares screen.getByLabelText('Name').value.trim(), which accepts an untrimmed field. A page that keeps the typed name fails."
    ],
    "rationale": "Repair only this reference by extending its existing Start over transition with setAccount(personal) and setCompany(empty). This follows the inherited reset-all-fields contract;it is not a new policy. Original new native suite fails only this published reference;the repaired reference and all other programs then pass25expected native verdicts. Keep the other eight published programs byte-identical. Test controlled long/literal Company state,external DOM write/rerender,type switches,three submitted/restarted cycles and independent/fresh defaults. Do not impose next-milestone Company validation or branch receipts early. Preserve the old broken reference as an extra negative control.",
    "evidence": [
@@ -329550,7 +329554,7 @@
     "cases": [
      {
       "id": "react-evolving-form-4-start",
-      "contentHash": "baf4e42d14de4056",
+      "contentHash": "c28ab382e3b02a75",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -329559,7 +329563,7 @@
      },
      {
       "id": "react-evolving-form-4-start",
-      "contentHash": "baf4e42d14de4056",
+      "contentHash": "c28ab382e3b02a75",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -329568,7 +329572,7 @@
      },
      {
       "id": "react-evolving-form-4-start",
-      "contentHash": "baf4e42d14de4056",
+      "contentHash": "c28ab382e3b02a75",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -329577,7 +329581,7 @@
      },
      {
       "id": "react-evolving-form-4-start",
-      "contentHash": "baf4e42d14de4056",
+      "contentHash": "c28ab382e3b02a75",
       "label": "wrong-company-capped-at-six",
       "expected": "failed",
       "verdict": "failed",
@@ -329586,7 +329590,7 @@
      },
      {
       "id": "react-evolving-form-4-start",
-      "contentHash": "baf4e42d14de4056",
+      "contentHash": "c28ab382e3b02a75",
       "label": "wrong-company-is-uncontrolled",
       "expected": "failed",
       "verdict": "failed",
@@ -329595,7 +329599,7 @@
      },
      {
       "id": "react-evolving-form-4-start",
-      "contentHash": "baf4e42d14de4056",
+      "contentHash": "c28ab382e3b02a75",
       "label": "wrong-original-checkpoint-reference",
       "expected": "failed",
       "verdict": "failed",
@@ -329625,7 +329629,7 @@
     "pass": "independent-blind-solve",
     "verdict": "amend",
     "problems": [
-     "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
+     "A hidden case requires the Name input to hold the trimmed name after Back from the summary. The prompt says Back \"preserves both fields\" and trims only for the summary, and the visible test compares screen.getByLabelText('Name').value.trim(), which accepts an untrimmed field. A page that keeps the typed name fails."
     ],
     "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
     "changed": [
@@ -329647,10 +329651,10 @@
    "level": 25,
    "objective": "Validate Company only for business,retain branch state and omit personal Company from both review and receipt.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "24733a44fa60f367",
+   "revision": 3,
+   "contentHash": "fb7e4dc5eb7c01d1",
    "hashSchema": "task-hash:v2",
-   "previousHash": "2fb28e59bb9027ce",
+   "previousHash": "24733a44fa60f367",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -329686,7 +329690,8 @@
    "retireReason": null,
    "defects": [
     "Original Company validation observes only empty and Sharks,allowing minimum-one or minimum-three policies to pass.",
-    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
+    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails.",
+    "A hidden case requires the Name input to hold the trimmed name after Back from the summary. The prompt says Back \"preserves both fields\" and trims only for the summary, and the visible test compares screen.getByLabelText('Name').value.trim(), which accepts an untrimmed field. A page that keeps the typed name fails."
    ],
    "rationale": "Preserve all three published programs. Reject blank/one-character whitespace inputs and accept exact two-character BMP values;test recovery,personal hidden invalid Company without validation,returning to business,re-consent after Back,trimmed business receipts,personal omission and reset defaults. Parent/independent/fresh state remains isolated. Wording is3/5 because character representation is not explicit;do not impose an unstated supplementary-codepoint/grapheme policy.",
    "evidence": [
@@ -329702,7 +329707,7 @@
     "cases": [
      {
       "id": "react-evolving-form-4",
-      "contentHash": "24733a44fa60f367",
+      "contentHash": "fb7e4dc5eb7c01d1",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -329711,7 +329716,7 @@
      },
      {
       "id": "react-evolving-form-4",
-      "contentHash": "24733a44fa60f367",
+      "contentHash": "fb7e4dc5eb7c01d1",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -329720,7 +329725,7 @@
      },
      {
       "id": "react-evolving-form-4",
-      "contentHash": "24733a44fa60f367",
+      "contentHash": "fb7e4dc5eb7c01d1",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -329729,7 +329734,7 @@
      },
      {
       "id": "react-evolving-form-4",
-      "contentHash": "24733a44fa60f367",
+      "contentHash": "fb7e4dc5eb7c01d1",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -329738,7 +329743,7 @@
      },
      {
       "id": "react-evolving-form-4",
-      "contentHash": "24733a44fa60f367",
+      "contentHash": "fb7e4dc5eb7c01d1",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -329747,7 +329752,7 @@
      },
      {
       "id": "react-evolving-form-4",
-      "contentHash": "24733a44fa60f367",
+      "contentHash": "fb7e4dc5eb7c01d1",
       "label": "wrong-company-allows-one-character",
       "expected": "failed",
       "verdict": "failed",
@@ -329756,7 +329761,7 @@
      },
      {
       "id": "react-evolving-form-4",
-      "contentHash": "24733a44fa60f367",
+      "contentHash": "fb7e4dc5eb7c01d1",
       "label": "wrong-company-requires-three-characters",
       "expected": "failed",
       "verdict": "failed",
@@ -329786,7 +329791,7 @@
     "pass": "independent-blind-solve",
     "verdict": "amend",
     "problems": [
-     "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
+     "A hidden case requires the Name input to hold the trimmed name after Back from the summary. The prompt says Back \"preserves both fields\" and trims only for the summary, and the visible test compares screen.getByLabelText('Name').value.trim(), which accepts an untrimmed field. A page that keeps the typed name fails."
     ],
     "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
     "changed": [
@@ -329808,10 +329813,10 @@
    "level": 25,
    "objective": "Save exactly the current five-field draft schema before submission without persisting consent or advancing the form.",
    "intendedLevel": "foundation",
-   "revision": 2,
-   "contentHash": "8d4f3d5a5e1dbaeb",
+   "revision": 3,
+   "contentHash": "4e6ba6350771e54e",
    "hashSchema": "task-hash:v2",
-   "previousHash": "1917da2eb2a5af8a",
+   "previousHash": "8d4f3d5a5e1dbaeb",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -329847,7 +329852,8 @@
    "retireReason": null,
    "defects": [
     "Original draft test only checks version/email and absence of consent. Dropping Company or adding step still passes.",
-    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
+    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails.",
+    "A hidden case requires the Name input to hold the trimmed name after Back from the summary. The prompt says Back \"preserves both fields\" and trims only for the summary, and the visible test compares screen.getByLabelText('Name').value.trim(), which accepts an untrimmed field. A page that keeps the typed name fails."
    ],
    "rationale": "Preserve the reference-only checkpoint and all public prerequisites. Check version plus four exact string fields from initial,invalid Email,Name/business,personal-with-retained-Company and summary states. Repeated saves overwrite only the target key,leave the wizard step/consent unchanged and remain unavailable after the receipt. Other keys and separate roots keep ownership;new mounts start empty because Restore is introduced next. Do not add storage-quota/error or restore policies absent from this step.",
    "evidence": [
@@ -329863,7 +329869,7 @@
     "cases": [
      {
       "id": "react-evolving-form-5-start",
-      "contentHash": "8d4f3d5a5e1dbaeb",
+      "contentHash": "4e6ba6350771e54e",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -329872,7 +329878,7 @@
      },
      {
       "id": "react-evolving-form-5-start",
-      "contentHash": "8d4f3d5a5e1dbaeb",
+      "contentHash": "4e6ba6350771e54e",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -329881,7 +329887,7 @@
      },
      {
       "id": "react-evolving-form-5-start",
-      "contentHash": "8d4f3d5a5e1dbaeb",
+      "contentHash": "4e6ba6350771e54e",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -329890,7 +329896,7 @@
      },
      {
       "id": "react-evolving-form-5-start",
-      "contentHash": "8d4f3d5a5e1dbaeb",
+      "contentHash": "4e6ba6350771e54e",
       "label": "wrong-draft-drops-company",
       "expected": "failed",
       "verdict": "failed",
@@ -329899,7 +329905,7 @@
      },
      {
       "id": "react-evolving-form-5-start",
-      "contentHash": "8d4f3d5a5e1dbaeb",
+      "contentHash": "4e6ba6350771e54e",
       "label": "wrong-draft-includes-step",
       "expected": "failed",
       "verdict": "failed",
@@ -329929,7 +329935,7 @@
     "pass": "independent-blind-solve",
     "verdict": "amend",
     "problems": [
-     "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
+     "A hidden case requires the Name input to hold the trimmed name after Back from the summary. The prompt says Back \"preserves both fields\" and trims only for the summary, and the visible test compares screen.getByLabelText('Name').value.trim(), which accepts an untrimmed field. A page that keeps the typed name fails."
     ],
     "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
     "changed": [
@@ -329951,10 +329957,10 @@
    "level": 25,
    "objective": "Restore only a complete typed draft atomically, resume at Email, and clear only saved data on Clear.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "230afa2deb41ef08",
+   "revision": 3,
+   "contentHash": "1eadd200eb65bd46",
    "hashSchema": "task-hash:v2",
-   "previousHash": "13554f6c3dc320e3",
+   "previousHash": "230afa2deb41ef08",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -329990,7 +329996,8 @@
    "retireReason": null,
    "defects": [
     "Original Restore checks validate Email but do not verify restoration of Company; clearing live Email also passes.",
-    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
+    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails.",
+    "A hidden case requires the Name input to hold the trimmed name after Back from the summary. The prompt says Back \"preserves both fields\" and trims only for the summary, and the visible test compares screen.getByLabelText('Name').value.trim(), which accepts an untrimmed field. A page that keeps the typed name fails."
    ],
    "rationale": "Validate missing, null, numeric and malformed fields plus versions and account values before state changes. Check all four live fields survive invalid restore, valid unfinished drafts return to normal validation, business restore resets consent and errors, exact Save keys, terminal action removal, Clear ownership, separate roots and explicit fresh restores. Storage exceptions are handled in all three inspected programs; the new execution cases exercise invalid/missing data, not monkey-patched storage failures.",
    "evidence": [
@@ -330007,7 +330014,7 @@
     "cases": [
      {
       "id": "react-evolving-form-5",
-      "contentHash": "230afa2deb41ef08",
+      "contentHash": "1eadd200eb65bd46",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -330016,7 +330023,7 @@
      },
      {
       "id": "react-evolving-form-5",
-      "contentHash": "230afa2deb41ef08",
+      "contentHash": "1eadd200eb65bd46",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -330025,7 +330032,7 @@
      },
      {
       "id": "react-evolving-form-5",
-      "contentHash": "230afa2deb41ef08",
+      "contentHash": "1eadd200eb65bd46",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -330034,7 +330041,7 @@
      },
      {
       "id": "react-evolving-form-5",
-      "contentHash": "230afa2deb41ef08",
+      "contentHash": "1eadd200eb65bd46",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -330043,7 +330050,7 @@
      },
      {
       "id": "react-evolving-form-5",
-      "contentHash": "230afa2deb41ef08",
+      "contentHash": "1eadd200eb65bd46",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -330052,7 +330059,7 @@
      },
      {
       "id": "react-evolving-form-5",
-      "contentHash": "230afa2deb41ef08",
+      "contentHash": "1eadd200eb65bd46",
       "label": "wrong-restore-drops-company",
       "expected": "failed",
       "verdict": "failed",
@@ -330061,7 +330068,7 @@
      },
      {
       "id": "react-evolving-form-5",
-      "contentHash": "230afa2deb41ef08",
+      "contentHash": "1eadd200eb65bd46",
       "label": "wrong-clear-erases-live-email",
       "expected": "failed",
       "verdict": "failed",
@@ -330091,7 +330098,7 @@
     "pass": "independent-blind-solve",
     "verdict": "amend",
     "problems": [
-     "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
+     "A hidden case requires the Name input to hold the trimmed name after Back from the summary. The prompt says Back \"preserves both fields\" and trims only for the summary, and the visible test compares screen.getByLabelText('Name').value.trim(), which accepts an untrimmed field. A page that keeps the typed name fails."
     ],
     "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
     "changed": [
