@@ -1,5 +1,5 @@
 import { FDE_SECTION_VISIBLE } from '../../shared/learn-section-ids';
-import { test, expect } from './console-clean';
+import { test, expect, isMonitoringEnvelope } from './console-clean';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { pathCatalog, roadmapStructure } from '../../scripts/responsive-fixtures';
@@ -21,7 +21,7 @@ for (const theme of ['light', 'dark'] as const) {
     page.on('pageerror', error => errors.push(error.message));
     await page.route('**/api/**', route => {
       const request = route.request(); const url = new URL(request.url());
-      if (request.method() !== 'GET') writes.push(request.method() + ' ' + url.pathname);
+      if (request.method() !== 'GET' && !isMonitoringEnvelope(url)) writes.push(request.method() + ' ' + url.pathname);
       if (url.pathname === '/api/settings') return route.fulfill({ json: settings });
       if (url.searchParams.get('resource') === 'learning-path-catalog') return route.fulfill({ json: catalog });
       return route.fulfill({ status: 503, json: { error: { code: 'fixture', message: 'Local test fixture' } } });
@@ -74,7 +74,7 @@ for (const [theme, width] of [['light', 360], ['dark', 1280]] as const) {
       const request = route.request(), url = new URL(request.url());
       const resource = url.searchParams.get('resource');
       const op = url.searchParams.get('op') ?? (url.pathname.startsWith('/api/user/') ? url.pathname.split('/').pop() : null);
-      if (request.method() !== 'GET') writes.push(request.method() + ' ' + url.pathname);
+      if (request.method() !== 'GET' && !isMonitoringEnvelope(url)) writes.push(request.method() + ' ' + url.pathname);
       if (resource === 'learning-path-catalog' || op?.startsWith('learning-path-')) pathReads.push(resource ?? op!);
       // Even stale settings that advertise FDE cannot reopen its UI.
       if (url.pathname === '/api/settings') return route.fulfill({ json: { ...settings, learningPaths: { paths: { fde: { enabled: true, availability: 'available', version: 1 } } } } });

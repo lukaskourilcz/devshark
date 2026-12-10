@@ -245,7 +245,7 @@ const cancel = () => {
     approach: [
       'Create `const timeoutRef = useRef(null)` in App.',
       'In `remind`, first call `clearTimeout(timeoutRef.current)`, then store the id of a new 300 ms timeout that sets the message.',
-      'In `cancel`, call `clearTimeout(timeoutRef.current)`.',
+      'In `cancel`, call `clearTimeout(timeoutRef.current)`. Also return a cleanup from a `useEffect` with an empty dependency array that calls `clearTimeout(timeoutRef.current)`, so a reminder still waiting is cleared when the page unmounts.',
     ],
     verify: 'tests',
     estimatedMinutes: 8,
@@ -1694,7 +1694,7 @@ test('cards beyond the fifth position can be drawn with their whole name',()=>{c
     tier: 2,
     focus: ['splice', 'forms'],
     title: 'Insert at a position',
-    prompt: `The form has a Name field and a Position field, where 1 is the top of the queue. "Add" inserts the name at that position: copy the queue and call \`splice(position - 1, 0, name)\` on the copy. A position past the end adds the name at the end, which \`splice\` does by itself. A position below 1 puts the name at the top: a negative start would make \`splice\` count from the end. The Position input contains an integer from-10000 to 10000, or is empty (use the top). Name is a nonblank single-line string up to 500 characters; preserve its literal spaces, punctuation and case. Repeated ordinary submissions use the current growing queue and must prevent form navigation. The controlled fields start empty and at 1 respectively. Parent renders retain each queue; separate Apps and fresh mounts are independent. This lesson demonstrates splice on a copy; equivalent immutable insertion is accepted.`,
+    prompt: `The form has a Name field and a Position field, where 1 is the top of the queue. "Add" inserts the name at that position: copy the queue and call \`splice(position - 1, 0, name)\` on the copy. A position past the end adds the name at the end, which \`splice\` does by itself. A position below 1 puts the name at the top: a negative start would make \`splice\` count from the end. The Position input contains an integer from -10000 to 10000, or is empty (use the top). Name is a nonblank single-line string up to 500 characters; preserve its literal spaces, punctuation and case. Repeated ordinary submissions use the current growing queue and must prevent form navigation. The controlled fields start empty and at 1 respectively. Parent renders retain each queue; separate Apps and fresh mounts are independent. This lesson demonstrates splice on a copy; equivalent immutable insertion is accepted.`,
     starter: `import React, { useState } from 'react';
 
 const startingQueue = ['Ana', 'Ben', 'Cleo'];

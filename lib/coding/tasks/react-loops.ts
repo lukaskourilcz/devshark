@@ -747,7 +747,7 @@ return <main>
   <p>Picked: {picked}</p>
   {flavours.map(label => <Button key={label} label={label} onPick={onPick} />)}
 </main>;`,
-    hints: ["A function created in the component body is new on every render, while useCallback with no dependencies hands back the same one each time."],
+    hints: ["A function created in the component body is new on every render, while useCallback with an empty dependency array hands back the same one each time."],
     approach: [
       "Keep the picked label in useState starting as none, and render the paragraph from it.",
       "Wrap the handler in useCallback with an empty dependency array; it only calls the setter with the label it receives.",

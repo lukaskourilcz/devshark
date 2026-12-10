@@ -26,10 +26,10 @@ export default function App() {
     focus: ['useState', 'lists-keys', 'forms'],
     prompts: [
       'Build a guest list in the default-exported `App`. Start with no guests. Give it an input labelled "Name" and a button "Add". Add trims the name, ignores a blank one, adds the guest to a list as an `li`, and clears the input. Keep the input controlled: its value lives in state.',
-      'Show how many guests there are in an `output` labelled "Guests". Give every guest a button named "Remove NAME", for example "Remove Ada", that removes that guest only. Give each guest a stable id when you add them and use it as the `key`, not the array index.',
+      'Show how many guests there are in an `output` labelled "Guests". Give every guest a button whose visible text is "Remove NAME", for example "Remove Ada", that removes that guest only. Give each guest a stable id when you add them and use it as the `key`, not the array index.',
       'Give every guest a checkbox labelled with their name that marks them as arrived. Show "ARRIVED of TOTAL" in an `output` labelled "Arrived", for example "1 of 3". Update a guest with a new object, `{ ...guest, arrived: !guest.arrived }`, instead of changing the old one.',
       'Add a select labelled "Show" with the options "all", "arrived" and "waiting"; "all" is the default. It decides which guests are listed. Work out the visible guests while rendering rather than keeping a second list in state. "Guests" and "Arrived" still count everyone.',
-      'Refuse a name that is already on the list, compared trimmed and without case: "ada" matches "Ada". Show "Already on the list" in an element with `role="alert"`, leave the typed text in the input, and add nothing. The next successful add removes the message. A blank name still does nothing and shows no message.',
+      'Refuse a name that is already on the list, compared trimmed and without case: "ada" matches "Ada". Show "Already on the list" in an element with `role="alert"`, leave the typed text in the input, and add nothing. The next successful add removes the message. A blank name still adds nothing and shows no message; it also removes a message that is already showing.',
     ],
     hints: [
       "Keep the input text and guest list in state. Add trims both ends, ignores whitespace-only input, appends the complete literal name and clears the field. Keep separate mounted lists independent. Duplicate-name validation is introduced in a later level.",

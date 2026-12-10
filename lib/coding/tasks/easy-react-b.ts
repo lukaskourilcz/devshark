@@ -70,7 +70,7 @@ const sendLater = () => {
     approach: [
       'Create `const draftRef = useRef("")` in App.',
       'In `change`, set `draftRef.current = event.target.value` beside the `setDraft` call.',
-      'In the timeout, call `setSent(draftRef.current)` instead of `setSent(draft)`.',
+      'In the timeout, call `setSent(draftRef.current)` instead of `setSent(draft)`. Keep the id of every pending timeout in a ref-backed Set, remove it when it fires, and clear them all in an effect cleanup, so an unmounted page leaves no timer behind.',
     ],
     verify: 'tests',
     estimatedMinutes: 7,
@@ -1585,7 +1585,7 @@ export default App;
     approach: [
       'Work out `left` as `LIMIT - text.length` in the body of App.',
       'Render "Characters left: <left>" when `left` is 0 or more, and "Too long by <-left>" when it is negative.',
-      'Pass `disabled={text.length === 0 || left < 0}` to the Post button.',
+      'Pass `disabled={text.length === 0 || left < 0}` to the Post button. In `post`, return straight after `preventDefault()` when that same condition holds, so a form submitted directly adds no post and keeps the draft.',
     ],
     verify: 'tests',
     estimatedMinutes: 6,

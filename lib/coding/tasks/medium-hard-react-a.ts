@@ -1346,7 +1346,7 @@ const onMenuKeyDown = (event) => {
       'Give the button its ARIA attributes and a ref. Clicking toggles the menu; ArrowDown on it opens the menu at the first item.',
       'Render the menu with the roles and `tabIndex={-1}`, a ref per item, and an effect that focuses the active item while it is open.',
       'Handle the keys on the menu: move the active index with the arrows, Home and End, choose on Enter, and close on Escape with the focus back on the button.',
-      'While open, listen for `mousedown` on `document` and close on one outside both refs; return the cleanup that removes the listener.',
+      'While open, listen for `mousedown` on `document` and close on one outside both refs; return the cleanup that removes the listener. Also give the `ul` an `onBlur` that closes the menu, without moving the focus, when `event.relatedTarget` is outside it, so Tab can leave; leave the default action of Tab alone.',
     ],
     verify: 'tests',
     estimatedMinutes: 35,
@@ -1814,7 +1814,7 @@ test('autoplay waits the full 200 ms',()=>withClock(async clock=>{
     tier: 5,
     focus: ['fetch', 'abort', 'timers', 'effect-cleanup'],
     title: 'Search as you type',
-    prompt: 'A book search asks the server as you type, without asking on every key. An input labelled "Search books" holds the text. 100 milliseconds after the typing stops, fetch `/api/books?q=<text>`, with the text trimmed and passed through `encodeURIComponent`; the answer is a list of `{ id, title }`. A real search box might wait a little longer; the short wait keeps the checks quick. Text shorter than 2 characters once trimmed asks nothing and clears the results. Give every request an `AbortController` signal, and abort the request still on its way when a newer one starts or the page closes; an aborted request never shows an error. While a request is on its way, show "Searching…", and only then. Afterwards show the titles, one `li` each, or "No books match “<text>”" for an empty answer. A failed request shows "Search failed" in an element with `role="alert"` and a "Try again" button, which repeats the same search at once. Keep every answer in a `Map` in a ref, keyed by the trimmed text, so a search answered before shows its results with no request. Build it from two effects: one copies the text into a second piece of state 100 ms after the last change and clears its timeout in the cleanup; the other fetches when that state, or a retry count, changes, and aborts in its cleanup.',
+    prompt: 'A book search asks the server as you type, without asking on every key. An input labelled "Search books" holds the text. 100 milliseconds after the typing stops, fetch `/api/books?q=<text>`, with the text trimmed and passed through `encodeURIComponent`; the answer is a list of `{ id, title }`. A real search box might wait a little longer; the short wait keeps the checks quick. Text shorter than 2 characters once trimmed asks nothing and clears the results. Give every request an `AbortController` signal, and abort the request still on its way when a newer one starts or the page closes; an aborted request never shows an error. While a request is on its way, show "Searching…", and only then. Afterwards show the titles, one `li` each, or "No books match “<text>”" for an empty answer. A failed request, a network error or an answer that is not \`ok\`, shows "Search failed" in an element with `role="alert"` and a "Try again" button, which repeats the same search at once. Keep every answer in a `Map` in a ref, keyed by the trimmed text, so a search answered before shows its results with no request. Build it from two effects: one copies the text into a second piece of state 100 ms after the last change and clears its timeout in the cleanup; the other fetches when that state, or a retry count, changes, and aborts in its cleanup.',
     starter: `import React, { useEffect, useRef, useState } from 'react';
 
 const App = () => {
@@ -1855,8 +1855,11 @@ useEffect(() => {
   const controller = new AbortController();
   setResult({ status: 'searching', books: [] });
   fetch('/api/books?q=' + encodeURIComponent(query), { signal: controller.signal })
-    .then((response) => response.json())
-    .then((books) => { /* remember and show */ })
+    .then((response) => {
+      if (!response.ok) throw new Error('Request failed');
+      return response.json();
+    })
+    .then((books) => { /* unless controller.signal.aborted: remember and show */ })
     .catch((error) => { /* an AbortError is not a failure */ });
   return () => controller.abort();
 }, [query, attempt]);`,
@@ -2003,7 +2006,8 @@ useEffect(() => {
 }, [text]);
 
 useEffect(() => () => {
-  // closing: unsaved text goes out at once
+  // closing: PUT the newest text at once when it differs from what the server will hold:
+  // the text of the save on its way (keep it in a ref) if there is one, else the text last saved
 }, []);`,
     hints: [
       'Callbacks and the initial-render cleanup read the newest and last saved text from refs. While a write is pending, returning to the previously saved text still needs a debounce timer: that pending write may store a different value. Queue the newest value, save it after success, and let Retry use the latest text after failure.',
@@ -2013,7 +2017,7 @@ useEffect(() => () => {
       'Keep the text, the text last saved and the saving and failed flags in state, and mirror the newest and the saved text in refs.',
       'Write `save()`: while busy, only note that another save is wanted. Otherwise PUT the newest text, treat a rejection or an answer that is not `ok` as a failure, and when done, save again if one was wanted.',
       'An effect on the text waits 150 ms and calls `save`, clearing the timeout in its cleanup; Retry calls `save` straight away. Keep that timer when a different value is being saved, even if the newest text matches the previous saved value.',
-      'An effect with `[]` returns a cleanup that PUTs the newest text when it differs from the text last saved.',
+      'An effect with `[]` returns a cleanup that PUTs the newest text when it differs from what the server will hold: the text of the save on its way if there is one (keep it in a ref), otherwise the text last saved.',
     ],
     verify: 'tests',
     estimatedMinutes: 45,

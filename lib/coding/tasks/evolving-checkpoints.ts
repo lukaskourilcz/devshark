@@ -418,7 +418,7 @@ const CHECKPOINTS: Record<string, Checkpoint[]> = {
       `render(<App/>);add('A');add('B');fireEvent.click(screen.getByRole('checkbox',{name:'A'}));fireEvent.click(screen.getByRole('button',{name:'Active',exact:true}));expect(screen.queryByRole('checkbox',{name:'A'})).toBeNull();expect(screen.getByRole('checkbox',{name:'B'})).toBeTruthy();fireEvent.click(screen.getByRole('button',{name:'All',exact:true}));expect(screen.getAllByRole('checkbox').length).toBe(2);`,
     ),
     ui(
-      'Add "Undo" for task mutations. Disable it initially; one undo restores the complete task list before the latest add, delete or toggle.',
+      'Add "Undo" for task mutations. Disable it initially; each undo restores the complete task list before the latest add, delete or toggle that is not yet undone, so repeated undos step back through every earlier change until Undo is disabled again.',
       `render(<App/>);expect(screen.getByRole('button',{name:'Undo',exact:true}).disabled).toBe(true);add('A');fireEvent.click(screen.getByRole('button',{name:'Undo',exact:true}));expect(screen.queryByRole('checkbox',{name:'A'})).toBeNull();`,
     ),
     ui(
@@ -458,7 +458,7 @@ const CHECKPOINTS: Record<string, Checkpoint[]> = {
       `render(<App/>);const input=screen.getByLabelText('Email');expect(input.value).toBe('');fireEvent.change(input,{target:{value:'a@b.cz'}});expect(input.value).toBe('a@b.cz');fireEvent.click(screen.getByRole('button',{name:'Next',exact:true}));`,
     ),
     ui(
-      'After email acceptance show a second step with a controlled "Name" input and "Back" / "Next" buttons. Keep "Email accepted" visible and preserve email when going Back.',
+      'After email acceptance show a second step with a controlled "Name" input and "Back" / "Next" buttons. Keep "Email accepted" visible. Going Back shows the accepted email, trimmed, in the Email input.',
       `render(<App/>);fill('Email','a@b.cz');next();expect(screen.getByLabelText('Name')).toBeTruthy();fireEvent.click(screen.getByRole('button',{name:'Back',exact:true}));expect(screen.getByLabelText('Email').value).toBe('a@b.cz');`,
     ),
     ui(
@@ -513,7 +513,7 @@ function fullstackCheckpoints(slug: string): Record<string, Checkpoint> {
       `render(<App/>);await settle();fireEvent.change(screen.getByLabelText('Name'),{target:{value:'New'}});fireEvent.change(screen.getByLabelText('${amount}',{exact:true}),{target:{value:'3'}});expect(screen.getByLabelText('Name').value).toBe('New');expect(screen.getByLabelText('${amount}',{exact:true}).value).toBe('3');await require('@testing-library/react').act(async()=>{fireEvent.click(screen.getByRole('button',{name:'Create',exact:true}));});`,
     ),
     '8': ui(
-      `Add client-side 'Search' and 'Available only' filters. Search uses trimmed case-insensitive name substrings; available means ${amount}>0. Combine filters without changing API records.`,
+      `Add client-side 'Search' and 'Available only' filters. Search uses trimmed case-insensitive name substrings; available means ${amount}>0. Combine filters without changing API records. When the filters match no record, show 'No items', as for an empty response.`,
       `const api=createApi(seed);render(<App fetcher={createLocalFetch(api)}/>);await settle();fireEvent.change(screen.getByLabelText('Search'),{target:{value:' ${app.first.toUpperCase()} '}});expect(screen.getAllByRole('listitem').length).toBe(1);expect(screen.getByRole('listitem').textContent).toContain('${app.first}');expect(api({method:'GET',path:endpoint}).body.length).toBe(3);`,
     ),
   };

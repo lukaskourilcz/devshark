@@ -442,7 +442,7 @@ test('appends trimmed duplicate text as distinct rows',()=>{const {container}=re
     tier: 1,
     focus: ["filter", "useState"],
     title: "Remove a todo",
-    prompt: "Render the three starter initialTodos in order,each as an LI with its exact text and one button whose visible label is Remove and accessible name is `Remove <todo text>`. Clicking deletes only that id,even when removing the middle or last row or after earlier removals. Use stable ids as keys so surviving LI nodes keep their identity and relative order. Never mutate initialTodos or earlier state. After removing all three,no todo row or Remove button remains;an empty UL or the existing All done message are both fine. Ordinary parent re-renders do not restore removed rows;simultaneous and fresh mounts have independent initial lists. Use filter,a loop building a new array or an equivalent immutable operation.",
+    prompt: "Render the three starter initialTodos in order,each as an LI with its exact text and one button whose visible label is Remove and accessible name is `Remove <todo text>`. Clicking deletes only that id,even when removing the middle or last row or after earlier removals. Use stable ids as keys so surviving LI nodes keep their identity and relative order. Never mutate initialTodos or earlier state. After removing all three,no todo row or Remove button remains;an empty UL or a message of your choice are both fine. Ordinary parent re-renders do not restore removed rows;simultaneous and fresh mounts have independent initial lists. Use filter,a loop building a new array or an equivalent immutable operation.",
     starter: `import React, { useEffect, useState } from 'react';
 
 const initialTodos = [
@@ -513,7 +513,7 @@ test('removing the middle todo preserves the others in order',()=>{const {contai
     tier: 1,
     focus: ["derived-state", "filter"],
     title: "Search a list",
-    prompt: "Filter the fixed starter names with a controlled native text/search input named `Search names`. Start with all three exact LI texts in starter order. Match a literal substring after query.trim().toLowerCase() against each name.toLowerCase();preserve the raw query in the input. Thus `an` or ` AN ` shows Ana and Daniel. Treat punctuation literally,not as a regular expression. Queries may have up to 2000 UTF16 units. Empty/whitespace query restores all names;no match gives zero LI rows,with either an empty UL or the existing No matches message. Derive matches from the unchanged source on every render. Surviving visible LI nodes keep their identity as the query changes;previously removed rows may mount again when restored. Ordinary parent re-renders preserve the query;separate and fresh mounts start with an empty query and all names. No extra data prop or CSS style is required.",
+    prompt: "Filter the fixed starter names with a controlled native text/search input named `Search names`. Start with all three exact LI texts in starter order. Match a literal substring after query.trim().toLowerCase() against each name.toLowerCase();preserve the raw query in the input. Thus `an` or ` AN ` shows Ana and Daniel. Treat punctuation literally,not as a regular expression. Queries may have up to 2000 UTF16 units. Empty/whitespace query restores all names;no match gives zero LI rows,with either an empty UL or a message of your choice outside any LI. Derive matches from the unchanged source on every render. Surviving visible LI nodes keep their identity as the query changes;previously removed rows may mount again when restored. Ordinary parent re-renders preserve the query;separate and fresh mounts start with an empty query and all names. No extra data prop or CSS style is required.",
     starter: `import React, { useEffect, useState } from 'react';
 
 const names = ['Ana', 'Daniel', 'John'];
@@ -801,7 +801,7 @@ test('shows the message once the timeout fires', async () => {
     tier: 2,
     focus: ["fetch", "useEffect"],
     title: "GET one user",
-    prompt: "GET https://jsonplaceholder.typicode.com/users/1 once per normal mounted instance and display that response's exact name and email as literal text. A single paragraph,separate paragraphs or the existing email link are all fine. A successful JSON body is an ordinary record with id:1 and plain string name/email values up to 2000 UTF16 units. While the request or JSON body is pending,show an element with role status reading `Loading\u2026`;do not show user data yet. Check response.ok before awaiting response.json(). On HTTP,network or JSON failure,finish loading,show `Could not load user.` as an alert,and render no failed response data. No retry control is required. Ordinary parent re-renders do not fetch again. Clean up so a removed instance ignores late responses;independent/fresh mounts own their request and initial state. Development Strict Mode may deliberately repeat effect setup/cleanup. The API stub is local;no key or production user data is needed.",
+    prompt: "GET https://jsonplaceholder.typicode.com/users/1 once per normal mounted instance and display that response's exact name and email as literal text. A single paragraph,separate paragraphs or an email link are all fine. A successful JSON body is an ordinary record with id:1 and plain string name/email values up to 2000 UTF16 units. While the request or JSON body is pending,show an element with role status reading `Loading\u2026`;do not show user data yet. Check response.ok before awaiting response.json(). On HTTP,network or JSON failure,finish loading,show `Could not load user.` as an alert,and render no failed response data. No retry control is required. Ordinary parent re-renders do not fetch again. Clean up so a removed instance ignores late responses;independent/fresh mounts own their request and initial state. Development Strict Mode may deliberately repeat effect setup/cleanup. The API stub is local;no key or production user data is needed.",
     starter: `import React, { useEffect, useState } from 'react';
 
 const App = () => {
@@ -842,7 +842,7 @@ useEffect(() => {
       "Start the user state as null so the component can tell a not-yet-loaded record from a loaded one.",
       "Fetch the single user inside a useEffect with an empty dependency array for the normal mounted lifetime,with cleanup and HTTP/JSON failure handling.",
       "Await the parsed JSON body and store the whole object in state, then read the name and email fields off it.",
-      "Guard the render so a fallback shows while the user state is still null.",
+      "Show the Loading… status only while the loading flag is true, the alert when the request failed, and the name and email once the user state is no longer null.",
     ],
     verify: "tests",
     estimatedMinutes: 10,
@@ -1005,7 +1005,7 @@ useEffect(() => {
 }, []);
 const visibleItems = items;
 
-if (loading) return /* a paragraph reading Loading… */;
+if (loading) return /* a paragraph with role="status" reading Loading… */;
 
 <ul>
   {visibleItems.map(item => (
@@ -1463,7 +1463,7 @@ const App = () => {
 export default App;
 `,
     skeleton: `const API_URL = 'https://jsonplaceholder.typicode.com/posts';
-const [items, setItems] = useState([]);
+const [created, setCreated] = useState(null);
 
 const createItem = async newItem => {
   const response = await fetch(API_URL, {
@@ -1473,7 +1473,7 @@ const createItem = async newItem => {
   });
   if (!response.ok) throw new Error('Request failed');
   const createdItem = await response.json();
-  setItems(currentItems => [...currentItems, createdItem]);
+  setCreated(createdItem);
 };`,
     hints: ["Use method POST, a JSON content-type header, and JSON.stringify for the body."],
     approach: [
@@ -2106,7 +2106,7 @@ test('maps returned titles rather than synthesizing records from count',()=>with
     tier: 4,
     focus: ["useState", "fetch"],
     title: "Optimistic todo",
-    prompt: `Render a form with a title input. On submit, add the todo to the list straight away — before the POST resolves — then send it. If the request fails, remove only that draft from the list. Label the input New todo. Trim its title with JavaScript trim(); ignore an empty result without sending a request, and clear the input after adding a valid draft. Allow up to 20 independent submissions per mount, with single-line titles up to 500 characters. A pending marker is optional. Several POSTs may be in flight and finish in any order: a failure removes only its own draft, keeping the others in their original submission order. Reject non-success HTTP and failed JSON just like network errors. Keep each draft's stable client id after success and store the returned server id separately; the practice API may reuse an id, and timestamps alone are not unique. Preserve the submitted title rather than replacing it with server copy. Parent renders retain the list, separate forms are independent, and a fresh mount starts empty.`,
+    prompt: `Render a form with a title input. On submit, add the todo to the list straight away — before the POST resolves — then send it as a JSON POST to https://jsonplaceholder.typicode.com/todos. If the request fails, remove only that draft from the list. Label the input New todo. Trim its title with JavaScript trim(); ignore an empty result without sending a request, and clear the input after adding a valid draft. Allow up to 20 independent submissions per mount, with single-line titles up to 500 characters. A pending marker is optional. Several POSTs may be in flight and finish in any order: a failure removes only its own draft, keeping the others in their original submission order. Reject non-success HTTP and failed JSON just like network errors. Keep each draft's stable client id after success and store the returned server id separately; the practice API may reuse an id, and timestamps alone are not unique. Preserve the submitted title rather than replacing it with server copy. Parent renders retain the list, separate forms are independent, and a fresh mount starts empty.`,
     starter: `import React, { useEffect, useState } from 'react';
 
 const App = () => {
@@ -4299,14 +4299,13 @@ export default App;
   '&longitude=' + city.longitude + '&current=temperature_2m';
 
 const [readings, setReadings] = useState([]);       // [{ name, temperature }], newest first
-const [lastCity, setLastCity] = useState(CITIES[0]); // what Retry asks for
-const [loading, setLoading] = useState(true);
+const [lastCity, setLastCity] = useState(CITIES[0]); // the city whose request failed: what Retry asks for
+const [pending, setPending] = useState(0);            // requests on their way; Loading… shows while above 0
 const [error, setError] = useState('');
 
 const loadWeather = async city => {
-  setLastCity(city);
   setError('');
-  setLoading(true);
+  setPending(count => count + 1);
   try {
     const response = await fetch(forecastUrl(city));
     if (!response.ok) throw new Error('Request failed');
@@ -4314,9 +4313,10 @@ const loadWeather = async city => {
     // the new { name: city.name, temperature: data.current.temperature_2m } first,
     // the older reading of the same city filtered out, three at most
   } catch (requestError) {
+    setLastCity(city);
     setError('Could not load the weather');
   } finally {
-    setLoading(false);
+    setPending(count => count - 1);
   }
 };
 
