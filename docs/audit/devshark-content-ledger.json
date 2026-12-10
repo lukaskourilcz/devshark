@@ -145921,9 +145921,9 @@
    "levelTitle": "The Event Loop",
    "objective": "Know that Node drains the process.nextTick queue before the promise microtask queue, regardless of scheduling order.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "0e4617db7dfd70a7",
-   "previousHash": "ac6438b372ee5b8f",
+   "revision": 3,
+   "contentHash": "83309785159a9351",
+   "previousHash": "0e4617db7dfd70a7",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -145972,36 +145972,44 @@
    "defects": [
     "hint is the generic fallback",
     "\"They run together\" describes nothing Node does and is dead weight",
-    "explanation states the rule but does not rule out the strongest distractor, that scheduling order decides"
+    "explanation states the rule but does not rule out the strongest distractor, that scheduling order decides",
+    "The question and explanation state unconditionally that the nextTick queue is drained before promise callbacks and that scheduling order does not matter. That holds in CommonJS, but at the top level of an ES module (which runs inside a microtask) the promise callbacks run first, so the explanation's own example prints the opposite order in a .mjs file."
    ],
    "rationale": "Correct and verified by execution, with \"whichever was scheduled first\" as a genuinely tempting distractor; the filler hint, one dead option and a bare explanation are the defects. Practical utility is limited — the ordering matters mostly when debugging subtle async sequencing.",
    "evidence": [
     "node (v22.22.2): scheduling then1, tick1, then2, tick2 in that source order produced [\"tick1\",\"tick2\",\"then1\",\"then2\"]",
-    "node: full order across queues was sync, nextTick, promise.then, setTimeout(0), setImmediate"
+    "node: full order across queues was sync, nextTick, promise.then, setTimeout(0), setImmediate",
+    "Node v24.24.0, same four-line file (then1, tick1, then2, tick2 in source order): as o.cjs prints `tick1 tick2 then1 then2`; as o.mjs prints `then1 then2 tick1 tick2`. Docs: https://nodejs.org/api/process.html#when-to-use-queuemicrotask-vs-processnexttick shows the ESM ordering difference."
    ],
    "cs": {
     "status": "rewritten",
     "notes": "English options were rewritten; the Czech options are new."
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "node v22.22.2: scheduling then1, tick1, then2, tick2 in that source order ran tick1, tick2, then1, then2",
-     "node v22.22.2: full main-script order was sync, nextTick, promise.then, then the loop callbacks, so neither queue waits for the timers phase"
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "The question and explanation state unconditionally that the nextTick queue is drained before promise callbacks and that scheduling order does not matter. That holds in CommonJS, but at the top level of an ES module (which runs inside a microtask) the promise callbacks run first, so the explanation's own example prints the opposite order in a .mjs file."
     ],
-    "notes": "Hint removes the two dead readings and leaves the nextTick-versus-then discrimination, which is the item."
+    "evidence": [
+     "Node v24.24.0, same four-line file (then1, tick1, then2, tick2 in source order): as o.cjs prints `tick1 tick2 then1 then2`; as o.mjs prints `then1 then2 tick1 tick2`. Docs: https://nodejs.org/api/process.html#when-to-use-queuemicrotask-vs-processnexttick shows the ESM ordering difference."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation",
+     "question"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-node-39",
