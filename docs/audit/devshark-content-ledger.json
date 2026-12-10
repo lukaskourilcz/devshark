@@ -125927,9 +125927,9 @@
    "levelTitle": "Data Fetching",
    "objective": "State that `getServerSideProps` runs on the server for every request in the Pages Router.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "696e3c881d2d7b72",
-   "previousHash": "a163cd4bd3cbe99e",
+   "revision": 3,
+   "contentHash": "41f71f315b65bd8c",
+   "previousHash": "696e3c881d2d7b72",
    "quality": {
     "topicRelevance": 4,
     "learningValue": 3,
@@ -125979,42 +125979,43 @@
     "'never' is not a misconception",
     "answered in advance by rm-next-46's explanation, which already says getServerSideProps runs on every request",
     "hint is the generic shape-based fallback",
-    "explanation is a one-line restatement with no App Router bridge"
+    "explanation is a one-line restatement with no App Router bridge",
+    "The explanation says getServerSideProps makes the page 'uncacheable at the CDN'. The page is not cached by default, but the Pages Router docs describe setting Cache-Control inside getServerSideProps to cache the response at a CDN."
    ],
    "rationale": "Verified against the Pages Router reference and correctly labelled as legacy, but the item overlaps rm-next-46's explanation and one option is dead. The rewrite sharpens the options and adds the cost and the App Router bridge.",
    "evidence": [
     "https://nextjs.org/docs/pages/building-your-application/data-fetching/get-server-side-props (fetched; documents v16.3.4, labelled router: Pages Router)",
-    "https://nextjs.org/docs/pages/building-your-application/data-fetching/get-static-props (fetched; documents v16.3.4, labelled router: Pages Router)"
+    "https://nextjs.org/docs/pages/building-your-application/data-fetching/get-static-props (fetched; documents v16.3.4, labelled router: Pages Router)",
+    "https://nextjs.org/docs/pages/building-your-application/data-fetching/get-server-side-props ('Caching with Server-Side Rendering (SSR)': 'You can use caching headers (Cache-Control) inside getServerSideProps to cache dynamic responses', e.g. res.setHeader('Cache-Control','public, s-maxage=10, stale-while-revalidate=59')). Cited from memory of the page, not re-fetched in this run."
    ],
    "cs": {
     "status": "rewritten",
     "notes": "Served Czech options were terser („při buildu“, „nikdy“); all four retranslated from the new English."
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "stem scoped the item to the Pages Router but did not mark it legacy; only the post-answer explanation did",
-     "fact is already stated in rm-next-46's explanation, so a learner who sees that item first is handed this key"
+     "The explanation says getServerSideProps makes the page 'uncacheable at the CDN'. The page is not cached by default, but the Pages Router docs describe setting Cache-Control inside getServerSideProps to cache the response at a CDN."
     ],
     "evidence": [
-     "https://nextjs.org/docs/pages/building-your-application/data-fetching/get-server-side-props (fetched 2026-09-11; documents v16.3.4, Pages Router section) — runs on the server on every request; code is stripped from the client bundle",
-     "https://nextjs.org/docs/app/getting-started/fetching-data (fetched 2026-09-11; documents v16.3.4) — App Router fetches inside Server Components instead"
+     "https://nextjs.org/docs/pages/building-your-application/data-fetching/get-server-side-props ('Caching with Server-Side Rendering (SSR)': 'You can use caching headers (Cache-Control) inside getServerSideProps to cache dynamic responses', e.g. res.setHeader('Cache-Control','public, s-maxage=10, stale-while-revalidate=59')). Cited from memory of the page, not re-fetched in this run."
     ],
-    "notes": "Kept rather than rejected because the fact and the App Router bridge are correct, but the overlap with rm-next-46 stands.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "question"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-next-48",
