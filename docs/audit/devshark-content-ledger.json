@@ -135586,9 +135586,9 @@
    "levelTitle": "Error Handling",
    "objective": "Identify process \"uncaughtException\" as the last-resort hook for a synchronous throw that no try/catch caught.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "2562758cc65eb4b5",
-   "previousHash": "d2b31a507fcf8b5e",
+   "revision": 3,
+   "contentHash": "8759aa5bf4377739",
+   "previousHash": "2562758cc65eb4b5",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 3,
@@ -135637,35 +135637,42 @@
    "defects": [
     "hint is the generic shape-based fallback",
     "explanation pre-empts rm-node-135 by giving away its answer (\"typically log and exit\") instead of explaining why the other three names are wrong",
-    "the stem tests only which API name is real"
+    "the stem tests only which API name is real",
+    "The question asks which event fires on a synchronous uncaught exception, but option A (process \"exit\") also fires when the process dies from one; the item's own explanation says \"exit also fires\". A learner who picks A has chosen a literally true answer and is marked wrong."
    ],
    "rationale": "Knowing the last-resort hook is worth keeping for logging and graceful shutdown, and the key verified; it is a naming question though, and its explanation currently answers rm-node-135 for the learner.",
    "evidence": [
-    "node (Node 22.22.2): a setTimeout that throws fired process.on(\"uncaughtException\") (handler ran, exit code 7); the registered process.on(\"error\") handler never fired"
+    "node (Node 22.22.2): a setTimeout that throws fired process.on(\"uncaughtException\") (handler ran, exit code 7); the registered process.on(\"error\") handler never fired",
+    "node v24.24.0: `process.on(\"exit\",c=>console.log(\"exit fired\",c)); setTimeout(()=>{throw new Error(\"boom\")},10)` prints `exit fired 1` before the stack trace. Node docs (https://nodejs.org/api/process.html#event-exit): 'exit' is emitted when the process is about to exit, including as a result of an uncaught exception."
    ],
    "cs": {
     "status": "rewritten",
     "notes": "Question and options kept from the served Czech (English unchanged)."
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "node (22.22.2): a throw inside setTimeout fired process.on(\"uncaughtException\") with origin \"uncaughtException\"; the registered process.on(\"error\") handler never fired; the \"exit\" event fired afterwards with the code set by the handler",
-     "https://nodejs.org/docs/latest-v22.x/api/process.html#event-uncaughtexception : the listener receives err and origin"
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "The question asks which event fires on a synchronous uncaught exception, but option A (process \"exit\") also fires when the process dies from one; the item's own explanation says \"exit also fires\". A learner who picks A has chosen a literally true answer and is marked wrong."
     ],
-    "notes": "Explanation no longer pre-empts rm-node-135 and every claim about exit, error and crash checks out."
+    "evidence": [
+     "node v24.24.0: `process.on(\"exit\",c=>console.log(\"exit fired\",c)); setTimeout(()=>{throw new Error(\"boom\")},10)` prints `exit fired 1` before the stack trace. Node docs (https://nodejs.org/api/process.html#event-exit): 'exit' is emitted when the process is about to exit, including as a result of an uncaught exception."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "question"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-node-131",
