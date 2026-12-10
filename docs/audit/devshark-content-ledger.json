@@ -328885,10 +328885,10 @@
    "level": 25,
    "objective": "Open a controlled Name step after accepted email and retain the accepted email through Back navigation.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "d48e75e740543f4f",
+   "revision": 2,
+   "contentHash": "8979be2ff966f3ae",
    "hashSchema": "task-hash:v2",
-   "previousHash": "4a73e432814460b6",
+   "previousHash": "d48e75e740543f4f",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -328923,7 +328923,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "The checkpoint never types Name. A three-character cap and an uncontrolled defaultValue field both pass."
+    "The checkpoint never types Name. A three-character cap and an uncontrolled defaultValue field both pass.",
+    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
    ],
    "rationale": "Keep the reference-only checkpoint. Long/literal/BMP Name edits,parent rerenders and an external DOM write distinguish controlled state from a DOM-owned default. Back restores trimmed email and permits email-error recovery;independent/fresh roots keep their own fields. Name validation/summary and Name persistence through backward navigation belong to the next milestone and are not required early. Name Next need only prevent navigation here.",
    "evidence": [
@@ -328939,7 +328940,7 @@
     "cases": [
      {
       "id": "react-evolving-form-2-start",
-      "contentHash": "d48e75e740543f4f",
+      "contentHash": "8979be2ff966f3ae",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -328948,7 +328949,7 @@
      },
      {
       "id": "react-evolving-form-2-start",
-      "contentHash": "d48e75e740543f4f",
+      "contentHash": "8979be2ff966f3ae",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -328957,7 +328958,7 @@
      },
      {
       "id": "react-evolving-form-2-start",
-      "contentHash": "d48e75e740543f4f",
+      "contentHash": "8979be2ff966f3ae",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -328966,7 +328967,7 @@
      },
      {
       "id": "react-evolving-form-2-start",
-      "contentHash": "d48e75e740543f4f",
+      "contentHash": "8979be2ff966f3ae",
       "label": "wrong-caps-controlled-name-at-three",
       "expected": "failed",
       "verdict": "failed",
@@ -328975,7 +328976,7 @@
      },
      {
       "id": "react-evolving-form-2-start",
-      "contentHash": "d48e75e740543f4f",
+      "contentHash": "8979be2ff966f3ae",
       "label": "wrong-name-is-uncontrolled",
       "expected": "failed",
       "verdict": "failed",
@@ -328995,26 +328996,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-17, sequential five-item batch b129; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/learn/updating-arrays-in-state",
-     "https://react.dev/learn/rendering-lists",
-     "https://react.dev/reference/react-dom/components/input",
-     "https://testing-library.com/docs/queries/byrole/",
-     "run: 32/32 selected final-hash QuickJS verdicts across five items (16 valid, 5 starters, 11 wrong).",
-     "run: baseline matched 22/32 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 16 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
     ],
-    "notes": "Read original English,all previous requirements,hints,starters,public/hidden suites,the existing cart negative QA and all eleven whole programs. Two checkpoints publish only a reference;partial/complete hints are absent. Draft native suites pass before repository changes,and all five final combined suites are byte-identical to those captured drafts. Final English,20hidden cases and unchanged whole programs are separately reread. Same-session finite model review,not independent reading. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -329031,10 +329028,10 @@
    "level": 25,
    "objective": "Validate the prescribed two-non-whitespace Name rule and show trimmed literal summaries with both fields preserved through Back.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "68d853a006f78d7d",
+   "revision": 2,
+   "contentHash": "bd5fdade9b3f4181",
    "hashSchema": "task-hash:v2",
-   "previousHash": "2a98a32f627ff729",
+   "previousHash": "68d853a006f78d7d",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -329070,7 +329067,8 @@
    "retireReason": null,
    "defects": [
     "Requiring three characters still passes the original single-letter/Ada examples.",
-    "Omitting name trimming passes default normalized getByText assertions and the old value.trim comparison."
+    "Omitting name trimming passes default normalized getByText assertions and the old value.trim comparison.",
+    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
    ],
    "rationale": "Preserve all three published programs. Test unambiguous two-character BMP names,blank/one-character whitespace cases,identity-normalized exact summary text,long literal rendering and editable error recovery. Back through summary/Name/Email and edited values must update the next summary without cross-root state. The hint makes the existing replace(/\\s/g,'').length operation explicit;this finite review does not impose Unicode codepoint/grapheme semantics absent from the brief. Wording remains3/5 because the prompt itself could state character representation more clearly;no ambiguous supplementary-character input is used to penalize a different reasonable interpretation.",
    "evidence": [
@@ -329086,7 +329084,7 @@
     "cases": [
      {
       "id": "react-evolving-form-2",
-      "contentHash": "68d853a006f78d7d",
+      "contentHash": "bd5fdade9b3f4181",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -329095,7 +329093,7 @@
      },
      {
       "id": "react-evolving-form-2",
-      "contentHash": "68d853a006f78d7d",
+      "contentHash": "bd5fdade9b3f4181",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -329104,7 +329102,7 @@
      },
      {
       "id": "react-evolving-form-2",
-      "contentHash": "68d853a006f78d7d",
+      "contentHash": "bd5fdade9b3f4181",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -329113,7 +329111,7 @@
      },
      {
       "id": "react-evolving-form-2",
-      "contentHash": "68d853a006f78d7d",
+      "contentHash": "bd5fdade9b3f4181",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -329122,7 +329120,7 @@
      },
      {
       "id": "react-evolving-form-2",
-      "contentHash": "68d853a006f78d7d",
+      "contentHash": "bd5fdade9b3f4181",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -329131,7 +329129,7 @@
      },
      {
       "id": "react-evolving-form-2",
-      "contentHash": "68d853a006f78d7d",
+      "contentHash": "bd5fdade9b3f4181",
       "label": "wrong-name-requires-three-characters",
       "expected": "failed",
       "verdict": "failed",
@@ -329140,7 +329138,7 @@
      },
      {
       "id": "react-evolving-form-2",
-      "contentHash": "68d853a006f78d7d",
+      "contentHash": "bd5fdade9b3f4181",
       "label": "wrong-summary-retains-name-edge-whitespace",
       "expected": "failed",
       "verdict": "failed",
@@ -329160,26 +329158,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-17, sequential five-item batch b129; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/learn/updating-arrays-in-state",
-     "https://react.dev/learn/rendering-lists",
-     "https://react.dev/reference/react-dom/components/input",
-     "https://testing-library.com/docs/queries/byrole/",
-     "run: 32/32 selected final-hash QuickJS verdicts across five items (16 valid, 5 starters, 11 wrong).",
-     "run: baseline matched 22/32 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 16 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
     ],
-    "notes": "Read original English,all previous requirements,hints,starters,public/hidden suites,the existing cart negative QA and all eleven whole programs. Two checkpoints publish only a reference;partial/complete hints are absent. Draft native suites pass before repository changes,and all five final combined suites are byte-identical to those captured drafts. Final English,20hidden cases and unchanged whole programs are separately reread. Same-session finite model review,not independent reading. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -329196,10 +329190,10 @@
    "level": 25,
    "objective": "Require fresh reversible consent for each summary after any Back navigation.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "d3c28d348dfcf019",
+   "revision": 2,
+   "contentHash": "3807bd0ac2f1658b",
    "hashSchema": "task-hash:v2",
-   "previousHash": "a9b1cc1f6c8a6281",
+   "previousHash": "d3c28d348dfcf019",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -329234,7 +329228,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Original checkpoint only checks once;consent that can only turn on or survives Back passes."
+    "Original checkpoint only checks once;consent that can only turn on or survives Back passes.",
+    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
    ],
    "rationale": "Preserve the reference-only checkpoint. Check repeated check/uncheck and disabled Submit in both directions,Back through edited or unchanged summaries,parent retention,independent roots and fresh consent. Submit need not create a receipt at this checkpoint;terminal submission is introduced next.",
    "evidence": [
@@ -329250,7 +329245,7 @@
     "cases": [
      {
       "id": "react-evolving-form-3-start",
-      "contentHash": "d3c28d348dfcf019",
+      "contentHash": "3807bd0ac2f1658b",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -329259,7 +329254,7 @@
      },
      {
       "id": "react-evolving-form-3-start",
-      "contentHash": "d3c28d348dfcf019",
+      "contentHash": "3807bd0ac2f1658b",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -329268,7 +329263,7 @@
      },
      {
       "id": "react-evolving-form-3-start",
-      "contentHash": "d3c28d348dfcf019",
+      "contentHash": "3807bd0ac2f1658b",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -329277,7 +329272,7 @@
      },
      {
       "id": "react-evolving-form-3-start",
-      "contentHash": "d3c28d348dfcf019",
+      "contentHash": "3807bd0ac2f1658b",
       "label": "wrong-consent-can-only-turn-on",
       "expected": "failed",
       "verdict": "failed",
@@ -329286,7 +329281,7 @@
      },
      {
       "id": "react-evolving-form-3-start",
-      "contentHash": "d3c28d348dfcf019",
+      "contentHash": "3807bd0ac2f1658b",
       "label": "wrong-back-retains-consent",
       "expected": "failed",
       "verdict": "failed",
@@ -329306,26 +329301,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-17, sequential five-item batch b130; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/reference/react-dom/components/input",
-     "https://react.dev/reference/react/useState",
-     "https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem",
-     "https://testing-library.com/docs/queries/byrole/",
-     "run: 30/30 selected final-hash QuickJS verdicts across five items (14 valid, 5 starters, 11 wrong).",
-     "run: baseline matched 19/30 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 14 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
     ],
-    "notes": "Read original English,all prior requirements,hints,starters,public/hidden suites and all nine published programs. Three checkpoints intentionally publish only a reference;partial/complete hints and QA variants are absent. Read the checkpoint builder to locate the reset omission. Native draft suites prove the old reference failure;repaired native boards then pass. Final combined suites and all nine final programs are byte-equal to those tested native captures. Final English and20hidden cases are separately reread. Same-session finite model evidence,not independent reading. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -329342,10 +329333,10 @@
    "level": 25,
    "objective": "Freeze the accepted fields in a terminal receipt and reset every earlier field and consent on Start over.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "a4308badfeb37014",
+   "revision": 2,
+   "contentHash": "5a02e5bc5ea08482",
    "hashSchema": "task-hash:v2",
-   "previousHash": "0a50126bef32bce6",
+   "previousHash": "a4308badfeb37014",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -329380,7 +329371,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Original receipt only uses Ada,allowing a hardcoded name. Start over only checks Email,allowing stale Name to survive."
+    "Original receipt only uses Ada,allowing a hardcoded name. Start over only checks Email,allowing stale Name to survive.",
+    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
    ],
    "rationale": "Preserve compact snapshot reference,junior separate submitted fields and senior receipt-copy styles byte-for-byte. Check different literal trimmed values,disabled submission,absence of editable controls after submission,parent/independent snapshots,repeated complete resets and fresh attempts after validation errors. No unasked programmatic submit of a summary form is imposed.",
    "evidence": [
@@ -329396,7 +329388,7 @@
     "cases": [
      {
       "id": "react-evolving-form-3",
-      "contentHash": "a4308badfeb37014",
+      "contentHash": "5a02e5bc5ea08482",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -329405,7 +329397,7 @@
      },
      {
       "id": "react-evolving-form-3",
-      "contentHash": "a4308badfeb37014",
+      "contentHash": "5a02e5bc5ea08482",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -329414,7 +329406,7 @@
      },
      {
       "id": "react-evolving-form-3",
-      "contentHash": "a4308badfeb37014",
+      "contentHash": "5a02e5bc5ea08482",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -329423,7 +329415,7 @@
      },
      {
       "id": "react-evolving-form-3",
-      "contentHash": "a4308badfeb37014",
+      "contentHash": "5a02e5bc5ea08482",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -329432,7 +329424,7 @@
      },
      {
       "id": "react-evolving-form-3",
-      "contentHash": "a4308badfeb37014",
+      "contentHash": "5a02e5bc5ea08482",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -329441,7 +329433,7 @@
      },
      {
       "id": "react-evolving-form-3",
-      "contentHash": "a4308badfeb37014",
+      "contentHash": "5a02e5bc5ea08482",
       "label": "wrong-receipt-name-hardcoded-to-ada",
       "expected": "failed",
       "verdict": "failed",
@@ -329450,7 +329442,7 @@
      },
      {
       "id": "react-evolving-form-3",
-      "contentHash": "a4308badfeb37014",
+      "contentHash": "5a02e5bc5ea08482",
       "label": "wrong-restart-retains-name",
       "expected": "failed",
       "verdict": "failed",
@@ -329470,26 +329462,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-17, sequential five-item batch b130; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/reference/react-dom/components/input",
-     "https://react.dev/reference/react/useState",
-     "https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem",
-     "https://testing-library.com/docs/queries/byrole/",
-     "run: 30/30 selected final-hash QuickJS verdicts across five items (14 valid, 5 starters, 11 wrong).",
-     "run: baseline matched 19/30 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 14 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
     ],
-    "notes": "Read original English,all prior requirements,hints,starters,public/hidden suites and all nine published programs. Three checkpoints intentionally publish only a reference;partial/complete hints and QA variants are absent. Read the checkpoint builder to locate the reset omission. Native draft suites prove the old reference failure;repaired native boards then pass. Final combined suites and all nine final programs are byte-equal to those tested native captures. Final English and20hidden cases are separately reread. Same-session finite model evidence,not independent reading. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -329506,10 +329494,10 @@
    "level": 25,
    "objective": "Keep controlled Company state across account-type switches and reset the new branch fields on inherited Start over.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "1454d1c2654c8921",
+   "revision": 2,
+   "contentHash": "baf4e42d14de4056",
    "hashSchema": "task-hash:v2",
-   "previousHash": "9b15e345a90b98e7",
+   "previousHash": "1454d1c2654c8921",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -329545,7 +329533,8 @@
    "retireReason": null,
    "defects": [
     "Published checkpoint reference adds account/company state but its inherited Start over handler only resets older fields. Native new reset check fails with business rather than personal.",
-    "Original cases only type Sharks once;cap-at-six and an uncontrolled Company input pass."
+    "Original cases only type Sharks once;cap-at-six and an uncontrolled Company input pass.",
+    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
    ],
    "rationale": "Repair only this reference by extending its existing Start over transition with setAccount(personal) and setCompany(empty). This follows the inherited reset-all-fields contract;it is not a new policy. Original new native suite fails only this published reference;the repaired reference and all other programs then pass25expected native verdicts. Keep the other eight published programs byte-identical. Test controlled long/literal Company state,external DOM write/rerender,type switches,three submitted/restarted cycles and independent/fresh defaults. Do not impose next-milestone Company validation or branch receipts early. Preserve the old broken reference as an extra negative control.",
    "evidence": [
@@ -329561,7 +329550,7 @@
     "cases": [
      {
       "id": "react-evolving-form-4-start",
-      "contentHash": "1454d1c2654c8921",
+      "contentHash": "baf4e42d14de4056",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -329570,7 +329559,7 @@
      },
      {
       "id": "react-evolving-form-4-start",
-      "contentHash": "1454d1c2654c8921",
+      "contentHash": "baf4e42d14de4056",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -329579,7 +329568,7 @@
      },
      {
       "id": "react-evolving-form-4-start",
-      "contentHash": "1454d1c2654c8921",
+      "contentHash": "baf4e42d14de4056",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -329588,7 +329577,7 @@
      },
      {
       "id": "react-evolving-form-4-start",
-      "contentHash": "1454d1c2654c8921",
+      "contentHash": "baf4e42d14de4056",
       "label": "wrong-company-capped-at-six",
       "expected": "failed",
       "verdict": "failed",
@@ -329597,7 +329586,7 @@
      },
      {
       "id": "react-evolving-form-4-start",
-      "contentHash": "1454d1c2654c8921",
+      "contentHash": "baf4e42d14de4056",
       "label": "wrong-company-is-uncontrolled",
       "expected": "failed",
       "verdict": "failed",
@@ -329606,7 +329595,7 @@
      },
      {
       "id": "react-evolving-form-4-start",
-      "contentHash": "1454d1c2654c8921",
+      "contentHash": "baf4e42d14de4056",
       "label": "wrong-original-checkpoint-reference",
       "expected": "failed",
       "verdict": "failed",
@@ -329626,26 +329615,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-17, sequential five-item batch b130; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/reference/react-dom/components/input",
-     "https://react.dev/reference/react/useState",
-     "https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem",
-     "https://testing-library.com/docs/queries/byrole/",
-     "run: 30/30 selected final-hash QuickJS verdicts across five items (14 valid, 5 starters, 11 wrong).",
-     "run: baseline matched 19/30 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 14 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
     ],
-    "notes": "Read original English,all prior requirements,hints,starters,public/hidden suites and all nine published programs. Three checkpoints intentionally publish only a reference;partial/complete hints and QA variants are absent. Read the checkpoint builder to locate the reset omission. Native draft suites prove the old reference failure;repaired native boards then pass. Final combined suites and all nine final programs are byte-equal to those tested native captures. Final English and20hidden cases are separately reread. Same-session finite model evidence,not independent reading. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -329662,10 +329647,10 @@
    "level": 25,
    "objective": "Validate Company only for business,retain branch state and omit personal Company from both review and receipt.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "2fb28e59bb9027ce",
+   "revision": 2,
+   "contentHash": "24733a44fa60f367",
    "hashSchema": "task-hash:v2",
-   "previousHash": "4e95fbc3ec7e12fa",
+   "previousHash": "2fb28e59bb9027ce",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -329700,7 +329685,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Original Company validation observes only empty and Sharks,allowing minimum-one or minimum-three policies to pass."
+    "Original Company validation observes only empty and Sharks,allowing minimum-one or minimum-three policies to pass.",
+    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
    ],
    "rationale": "Preserve all three published programs. Reject blank/one-character whitespace inputs and accept exact two-character BMP values;test recovery,personal hidden invalid Company without validation,returning to business,re-consent after Back,trimmed business receipts,personal omission and reset defaults. Parent/independent/fresh state remains isolated. Wording is3/5 because character representation is not explicit;do not impose an unstated supplementary-codepoint/grapheme policy.",
    "evidence": [
@@ -329716,7 +329702,7 @@
     "cases": [
      {
       "id": "react-evolving-form-4",
-      "contentHash": "2fb28e59bb9027ce",
+      "contentHash": "24733a44fa60f367",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -329725,7 +329711,7 @@
      },
      {
       "id": "react-evolving-form-4",
-      "contentHash": "2fb28e59bb9027ce",
+      "contentHash": "24733a44fa60f367",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -329734,7 +329720,7 @@
      },
      {
       "id": "react-evolving-form-4",
-      "contentHash": "2fb28e59bb9027ce",
+      "contentHash": "24733a44fa60f367",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -329743,7 +329729,7 @@
      },
      {
       "id": "react-evolving-form-4",
-      "contentHash": "2fb28e59bb9027ce",
+      "contentHash": "24733a44fa60f367",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -329752,7 +329738,7 @@
      },
      {
       "id": "react-evolving-form-4",
-      "contentHash": "2fb28e59bb9027ce",
+      "contentHash": "24733a44fa60f367",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -329761,7 +329747,7 @@
      },
      {
       "id": "react-evolving-form-4",
-      "contentHash": "2fb28e59bb9027ce",
+      "contentHash": "24733a44fa60f367",
       "label": "wrong-company-allows-one-character",
       "expected": "failed",
       "verdict": "failed",
@@ -329770,7 +329756,7 @@
      },
      {
       "id": "react-evolving-form-4",
-      "contentHash": "2fb28e59bb9027ce",
+      "contentHash": "24733a44fa60f367",
       "label": "wrong-company-requires-three-characters",
       "expected": "failed",
       "verdict": "failed",
@@ -329790,26 +329776,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-17, sequential five-item batch b130; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/reference/react-dom/components/input",
-     "https://react.dev/reference/react/useState",
-     "https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem",
-     "https://testing-library.com/docs/queries/byrole/",
-     "run: 30/30 selected final-hash QuickJS verdicts across five items (14 valid, 5 starters, 11 wrong).",
-     "run: baseline matched 19/30 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 14 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
     ],
-    "notes": "Read original English,all prior requirements,hints,starters,public/hidden suites and all nine published programs. Three checkpoints intentionally publish only a reference;partial/complete hints and QA variants are absent. Read the checkpoint builder to locate the reset omission. Native draft suites prove the old reference failure;repaired native boards then pass. Final combined suites and all nine final programs are byte-equal to those tested native captures. Final English and20hidden cases are separately reread. Same-session finite model evidence,not independent reading. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -329826,10 +329808,10 @@
    "level": 25,
    "objective": "Save exactly the current five-field draft schema before submission without persisting consent or advancing the form.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "1917da2eb2a5af8a",
+   "revision": 2,
+   "contentHash": "8d4f3d5a5e1dbaeb",
    "hashSchema": "task-hash:v2",
-   "previousHash": "cdebc4eeb509f042",
+   "previousHash": "1917da2eb2a5af8a",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -329864,7 +329846,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Original draft test only checks version/email and absence of consent. Dropping Company or adding step still passes."
+    "Original draft test only checks version/email and absence of consent. Dropping Company or adding step still passes.",
+    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
    ],
    "rationale": "Preserve the reference-only checkpoint and all public prerequisites. Check version plus four exact string fields from initial,invalid Email,Name/business,personal-with-retained-Company and summary states. Repeated saves overwrite only the target key,leave the wizard step/consent unchanged and remain unavailable after the receipt. Other keys and separate roots keep ownership;new mounts start empty because Restore is introduced next. Do not add storage-quota/error or restore policies absent from this step.",
    "evidence": [
@@ -329880,7 +329863,7 @@
     "cases": [
      {
       "id": "react-evolving-form-5-start",
-      "contentHash": "1917da2eb2a5af8a",
+      "contentHash": "8d4f3d5a5e1dbaeb",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -329889,7 +329872,7 @@
      },
      {
       "id": "react-evolving-form-5-start",
-      "contentHash": "1917da2eb2a5af8a",
+      "contentHash": "8d4f3d5a5e1dbaeb",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -329898,7 +329881,7 @@
      },
      {
       "id": "react-evolving-form-5-start",
-      "contentHash": "1917da2eb2a5af8a",
+      "contentHash": "8d4f3d5a5e1dbaeb",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -329907,7 +329890,7 @@
      },
      {
       "id": "react-evolving-form-5-start",
-      "contentHash": "1917da2eb2a5af8a",
+      "contentHash": "8d4f3d5a5e1dbaeb",
       "label": "wrong-draft-drops-company",
       "expected": "failed",
       "verdict": "failed",
@@ -329916,7 +329899,7 @@
      },
      {
       "id": "react-evolving-form-5-start",
-      "contentHash": "1917da2eb2a5af8a",
+      "contentHash": "8d4f3d5a5e1dbaeb",
       "label": "wrong-draft-includes-step",
       "expected": "failed",
       "verdict": "failed",
@@ -329936,26 +329919,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-17, sequential five-item batch b130; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/reference/react-dom/components/input",
-     "https://react.dev/reference/react/useState",
-     "https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem",
-     "https://testing-library.com/docs/queries/byrole/",
-     "run: 30/30 selected final-hash QuickJS verdicts across five items (14 valid, 5 starters, 11 wrong).",
-     "run: baseline matched 19/30 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 14 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
     ],
-    "notes": "Read original English,all prior requirements,hints,starters,public/hidden suites and all nine published programs. Three checkpoints intentionally publish only a reference;partial/complete hints and QA variants are absent. Read the checkpoint builder to locate the reset omission. Native draft suites prove the old reference failure;repaired native boards then pass. Final combined suites and all nine final programs are byte-equal to those tested native captures. Final English and20hidden cases are separately reread. Same-session finite model evidence,not independent reading. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -329972,10 +329951,10 @@
    "level": 25,
    "objective": "Restore only a complete typed draft atomically, resume at Email, and clear only saved data on Clear.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "13554f6c3dc320e3",
+   "revision": 2,
+   "contentHash": "230afa2deb41ef08",
    "hashSchema": "task-hash:v2",
-   "previousHash": "4076065e62f31f72",
+   "previousHash": "13554f6c3dc320e3",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -330010,7 +329989,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Original Restore checks validate Email but do not verify restoration of Company; clearing live Email also passes."
+    "Original Restore checks validate Email but do not verify restoration of Company; clearing live Email also passes.",
+    "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
    ],
    "rationale": "Validate missing, null, numeric and malformed fields plus versions and account values before state changes. Check all four live fields survive invalid restore, valid unfinished drafts return to normal validation, business restore resets consent and errors, exact Save keys, terminal action removal, Clear ownership, separate roots and explicit fresh restores. Storage exceptions are handled in all three inspected programs; the new execution cases exercise invalid/missing data, not monkey-patched storage failures.",
    "evidence": [
@@ -330027,7 +330007,7 @@
     "cases": [
      {
       "id": "react-evolving-form-5",
-      "contentHash": "13554f6c3dc320e3",
+      "contentHash": "230afa2deb41ef08",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -330036,7 +330016,7 @@
      },
      {
       "id": "react-evolving-form-5",
-      "contentHash": "13554f6c3dc320e3",
+      "contentHash": "230afa2deb41ef08",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -330045,7 +330025,7 @@
      },
      {
       "id": "react-evolving-form-5",
-      "contentHash": "13554f6c3dc320e3",
+      "contentHash": "230afa2deb41ef08",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -330054,7 +330034,7 @@
      },
      {
       "id": "react-evolving-form-5",
-      "contentHash": "13554f6c3dc320e3",
+      "contentHash": "230afa2deb41ef08",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -330063,7 +330043,7 @@
      },
      {
       "id": "react-evolving-form-5",
-      "contentHash": "13554f6c3dc320e3",
+      "contentHash": "230afa2deb41ef08",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -330072,7 +330052,7 @@
      },
      {
       "id": "react-evolving-form-5",
-      "contentHash": "13554f6c3dc320e3",
+      "contentHash": "230afa2deb41ef08",
       "label": "wrong-restore-drops-company",
       "expected": "failed",
       "verdict": "failed",
@@ -330081,7 +330061,7 @@
      },
      {
       "id": "react-evolving-form-5",
-      "contentHash": "13554f6c3dc320e3",
+      "contentHash": "230afa2deb41ef08",
       "label": "wrong-clear-erases-live-email",
       "expected": "failed",
       "verdict": "failed",
@@ -330101,27 +330081,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-17, sequential five-item batch b131; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/learn/rendering-lists#keeping-list-items-in-order-with-key",
-     "https://react.dev/learn/updating-arrays-in-state",
-     "https://react.dev/learn/choosing-the-state-structure#avoid-redundant-state",
-     "https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem",
-     "https://testing-library.com/docs/queries/byrole/",
-     "run: 35/35 selected final-hash QuickJS verdicts across five items (20 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 25/35 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 20 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "A hidden case requires the Email input to show the trimmed address after Back. The prompt only says to \"preserve email when going Back\", which a learner reads as leaving the typed value alone; a page that keeps the typed value (padding included) fails."
     ],
-    "notes": "Read all original English prompts, prior requirements, hints, approaches, starters, public/hidden suites and all fifteen whole published programs. No skeletons, QA variants or supplementary approaches exist in these five tasks. Final English and all26 new ID-specific tests separately reread. All five final combined suites and fifteen programs byte-equal the native-validated captures. Same-session finite model evidence only. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {

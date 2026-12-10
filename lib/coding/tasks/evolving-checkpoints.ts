@@ -458,7 +458,7 @@ const CHECKPOINTS: Record<string, Checkpoint[]> = {
       `render(<App/>);const input=screen.getByLabelText('Email');expect(input.value).toBe('');fireEvent.change(input,{target:{value:'a@b.cz'}});expect(input.value).toBe('a@b.cz');fireEvent.click(screen.getByRole('button',{name:'Next',exact:true}));`,
     ),
     ui(
-      'After email acceptance show a second step with a controlled "Name" input and "Back" / "Next" buttons. Keep "Email accepted" visible and preserve email when going Back.',
+      'After email acceptance show a second step with a controlled "Name" input and "Back" / "Next" buttons. Keep "Email accepted" visible. Going Back shows the accepted email, trimmed, in the Email input.',
       `render(<App/>);fill('Email','a@b.cz');next();expect(screen.getByLabelText('Name')).toBeTruthy();fireEvent.click(screen.getByRole('button',{name:'Back',exact:true}));expect(screen.getByLabelText('Email').value).toBe('a@b.cz');`,
     ),
     ui(
