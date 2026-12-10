@@ -182850,9 +182850,9 @@
    "levelTitle": "CSRF",
    "objective": "Use Origin/Referer verification as a supporting CSRF check, and know why it cannot stand alone.",
    "intendedLevel": "intermediate",
-   "revision": 3,
-   "contentHash": "603cd2e8d7ae4abc",
-   "previousHash": "246e66e54a609ce0",
+   "revision": 4,
+   "contentHash": "b15015a66ec2263f",
+   "previousHash": "603cd2e8d7ae4abc",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 5,
@@ -182903,11 +182903,13 @@
     "'Encrypting requests', 'Hashing tokens' and 'Disabling cookies' are unrelated filler",
     "the key is the only long option",
     "explanation correctly calls it defense alongside tokens but never says why the check can fail: both headers are absent on a small share of legitimate traffic",
-    "The explanation says page script cannot change Origin or Referer. MDN notes Referer can be modified programmatically via fetch's referrer option (to a same-origin URL or omitted); what script cannot do is make either header name another site."
+    "The explanation says page script cannot change Origin or Referer. MDN notes Referer can be modified programmatically via fetch's referrer option (to a same-origin URL or omitted); what script cannot do is make either header name another site.",
+    "The hint repeats that page script cannot override these headers, which MDN contradicts for Referer (settable to a same-origin URL or omitted via fetch's referrer option)."
    ],
    "rationale": "Accurate and correctly framed as one layer among several, so only the filler hint and options and the missing failure mode need work. The rewrite adds the omitted-header caveat that decides how you implement the check.",
    "evidence": [
     "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html — Origin and Referer are forbidden headers set by the browser; they are sometimes omitted for privacy in roughly 1-2% of traffic, so treat the check as defense in depth",
+    "https://raw.githubusercontent.com/mdn/content/main/files/en-us/glossary/forbidden_request_header/index.md: Origin and Referer are listed, but \"the user agent does not retain full control over [Referer] and the header can be programmatically modified ... via the referrer option\"; https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/requestinit/index.md: referrer may be \"A same-origin relative or absolute URL\" or empty (omit). CSRF sheet: missing headers for privacy reasons, supporting check. Node fetch outside a browser sends any Origin/Referer (exec1.mjs).",
     "https://raw.githubusercontent.com/mdn/content/main/files/en-us/glossary/forbidden_request_header/index.md: Origin and Referer are listed, but \"the user agent does not retain full control over [Referer] and the header can be programmatically modified ... via the referrer option\"; https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/requestinit/index.md: referrer may be \"A same-origin relative or absolute URL\" or empty (omit). CSRF sheet: missing headers for privacy reasons, supporting check. Node fetch outside a browser sends any Origin/Referer (exec1.mjs)."
    ],
    "cs": {
@@ -182918,14 +182920,14 @@
     "pass": "independent-evidence-check",
     "verdict": "amend",
     "problems": [
-     "The explanation says page script cannot change Origin or Referer. MDN notes Referer can be modified programmatically via fetch's referrer option (to a same-origin URL or omitted); what script cannot do is make either header name another site."
+     "The hint repeats that page script cannot override these headers, which MDN contradicts for Referer (settable to a same-origin URL or omitted via fetch's referrer option)."
     ],
     "evidence": [
      "https://raw.githubusercontent.com/mdn/content/main/files/en-us/glossary/forbidden_request_header/index.md: Origin and Referer are listed, but \"the user agent does not retain full control over [Referer] and the header can be programmatically modified ... via the referrer option\"; https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/api/requestinit/index.md: referrer may be \"A same-origin relative or absolute URL\" or empty (omit). CSRF sheet: missing headers for privacy reasons, supporting check. Node fetch outside a browser sends any Origin/Referer (exec1.mjs)."
     ],
     "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
     "changed": [
-     "explanation"
+     "hint"
     ]
    },
    "reviewer": {
