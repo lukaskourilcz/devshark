@@ -185102,9 +185102,9 @@
    "levelTitle": "Secure Defaults & Headers",
    "objective": "State what X-Content-Type-Options: nosniff enforces: the declared Content-Type, especially for script and style.",
    "intendedLevel": "advanced",
-   "revision": 2,
-   "contentHash": "517ede850cf539e8",
-   "previousHash": "2260f614c9b615a6",
+   "revision": 3,
+   "contentHash": "b280749da99b707e",
+   "previousHash": "517ede850cf539e8",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 5,
@@ -185154,40 +185154,42 @@
     "hint is the generic shape-based fallback",
     "'CSRF', 'SQLi' and 'Slow loads' are bare one-word filler options of a different shape from the key",
     "the key is the only descriptive option",
-    "explanation gives one example but never names the case that matters, user-uploaded files"
+    "explanation gives one example but never names the case that matters, user-uploaded files",
+    "The explanation says a text/plain upload would otherwise be sniffed into HTML. The WHATWG MIME Sniffing spec only ever sniffs text/plain to text/plain or application/octet-stream and never to a scriptable type; the real no-nosniff risk is a script tag executing a text/plain response as JavaScript, which nosniff blocks."
    ],
    "rationale": "The key matches MDN exactly and the header is still standard hardening, so the objective holds. Only the filler options, filler hint and thin explanation keep it under the gate.",
    "evidence": [
-    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options — for script destinations the response is blocked unless the MIME type is a JavaScript type, and for style unless it is text/css; other responses are used as declared without sniffing"
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options — for script destinations the response is blocked unless the MIME type is a JavaScript type, and for style unless it is text/css; other responses are used as declared without sniffing",
+    "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/http/reference/headers/x-content-type-options/index.md: \"Blocks a request if the request destination is of type style and the MIME type is not text/css, or of type script and the MIME type is not a JavaScript MIME type\". https://mimesniff.spec.whatwg.org/ 7.2: text/plain is only sniffed to text/plain or application/octet-stream; \"rules for distinguishing if a resource is text or binary never determine the computed MIME type to be a scriptable MIME type\"."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-evidence-check",
     "verdict": "amend",
     "problems": [
-     "hint asks what the header stops the browser inferring, which is the key (the browser guessing a response's type) reworded"
+     "The explanation says a text/plain upload would otherwise be sniffed into HTML. The WHATWG MIME Sniffing spec only ever sniffs text/plain to text/plain or application/octet-stream and never to a scriptable type; the real no-nosniff risk is a script tag executing a text/plain response as JavaScript, which nosniff blocks."
     ],
     "evidence": [
-     "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options - Blocks a request if the request destination is of type style and the MIME type is not text/css, or of type script and the MIME type is not a JavaScript MIME type",
-     "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options - This prevents XSS-attacks where user-uploaded content is executed as an HTML document"
+     "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/http/reference/headers/x-content-type-options/index.md: \"Blocks a request if the request destination is of type style and the MIME type is not text/css, or of type script and the MIME type is not a JavaScript MIME type\". https://mimesniff.spec.whatwg.org/ 7.2: text/plain is only sniffed to text/plain or application/octet-stream; \"rules for distinguishing if a resource is text or binary never determine the computed MIME type to be a scriptable MIME type\"."
     ],
-    "notes": "Key and both explanation claims, including the user-upload case and the CORS/CSP boundary, match MDN.",
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-security-92",
