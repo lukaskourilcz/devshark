@@ -261219,10 +261219,10 @@
    "level": 16,
    "objective": "Build fresh parent/child heading trees with a bounded depth stack and explicit simplified fence/title grammar.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "b6f8cac49234ea0a",
+   "revision": 2,
+   "contentHash": "59d291dbdcb18be3",
    "hashSchema": "task-hash:v2",
-   "previousHash": "f606e07e85377450",
+   "previousHash": "b6f8cac49234ea0a",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -261259,7 +261259,8 @@
    "defects": [
     "Whitespace-only titles could create empty nodes and alter later parentage.",
     "Dot capture omitted internal Unicode line-separator characters.",
-    "The introduction implied general Markdown support despite a deliberately simplified fence rule."
+    "The introduction implied general Markdown support despite a deliberately simplified fence rule.",
+    "A hidden check has a title containing U+2028; the natural (.*) capture drops that heading because . does not match U+2028, and only the approach mentioned it."
    ],
    "rationale": "Use an all-character title capture and ignore trimmed-empty titles before modifying the stack in all boards. Define column-zero ASCII-space headings, retained internal Unicode/trailing hashes, LF splitting and literal three-backtick toggle rules, with no full-Markdown claim. Replace the over-prescriptive regex hint with capture/stack guidance. Explain linear total text work, bounded six-level depth and fresh independent nodes/children. Add empty intermediate headings, internal U+2028, indentation/tab/seven-hash rejection, longer/open-ended fences, fresh repeated results and 5000 headings in 20000 code units.",
    "evidence": [
@@ -261273,7 +261274,7 @@
     "cases": [
      {
       "id": "js-mh2-table-of-contents",
-      "contentHash": "b6f8cac49234ea0a",
+      "contentHash": "59d291dbdcb18be3",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -261282,7 +261283,7 @@
      },
      {
       "id": "js-mh2-table-of-contents",
-      "contentHash": "b6f8cac49234ea0a",
+      "contentHash": "59d291dbdcb18be3",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -261291,7 +261292,7 @@
      },
      {
       "id": "js-mh2-table-of-contents",
-      "contentHash": "b6f8cac49234ea0a",
+      "contentHash": "59d291dbdcb18be3",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -261300,7 +261301,7 @@
      },
      {
       "id": "js-mh2-table-of-contents",
-      "contentHash": "b6f8cac49234ea0a",
+      "contentHash": "59d291dbdcb18be3",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -261309,7 +261310,7 @@
      },
      {
       "id": "js-mh2-table-of-contents",
-      "contentHash": "b6f8cac49234ea0a",
+      "contentHash": "59d291dbdcb18be3",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -261318,7 +261319,7 @@
      },
      {
       "id": "js-mh2-table-of-contents",
-      "contentHash": "b6f8cac49234ea0a",
+      "contentHash": "59d291dbdcb18be3",
       "label": "wrong-empty-titles",
       "expected": "failed",
       "verdict": "failed",
@@ -261338,24 +261339,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-15, sequential five-item batch b041; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-15",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim",
-     "run: 30/30 selected final-hash QuickJS verdicts across five items (20 valid, 5 starters, 5 wrong).",
-     "run: baseline matched 25/30 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: twenty selected authored-target/base-25-XP checks pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "A hidden check has a title containing U+2028; the natural (.*) capture drops that heading because . does not match U+2028, and only the approach mentioned it."
     ],
-    "notes": "Read every final English field, three boards and all cases. Ignoring a title happens before pops, so a blank shallower line cannot detach the next deeper heading. Named-group senior’s closing-fence line cannot match a heading and needs no separate special node. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "hints"
+    ]
    }
   },
   {
