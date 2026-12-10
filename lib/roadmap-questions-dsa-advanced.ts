@@ -90,7 +90,7 @@ export const dsaAdvancedSeeds: Seed[] = [
       "A heap"
     ],
     "a": 3,
-    "e": "A binary heap supports O(log n) worst-case insertion and root removal. An unsorted array makes minimum removal linear; a sorted array makes insertion linear. A plain FIFO queue does not implement arbitrary priorities.",
+    "e": "A binary heap supports O(log n) worst-case insertion and root removal. An unsorted array or linked list makes highest-priority removal linear; keeping either sorted makes insertion linear. A hash table keeps no priority order, so finding the highest priority needs a scan.",
     "intro": "Compare the costs of both required operations.",
     "tags": [
       "DSA Advanced",

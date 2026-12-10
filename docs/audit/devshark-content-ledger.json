@@ -340933,8 +340933,8 @@
    "level": 1,
    "objective": "A priority queue must repeatedly insert values and remove the highest-priority one. Which structure keeps both operations efficient as n grows?",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "2fd64cdc313aff9b",
+   "revision": 2,
+   "contentHash": "e7b4245b632086e0",
    "quality": {
     "topicRelevance": 4,
     "learningValue": 3,
@@ -340958,31 +340958,43 @@
     "relevance": true
    },
    "correctnessBlocker": null,
-   "decision": "retain",
+   "decision": "rewrite",
    "retireReason": null,
-   "defects": [],
+   "defects": [
+    "The explanation rules out \"a plain FIFO queue\", which is not an option, and says nothing about the hash table and singly linked list distractors that are."
+   ],
    "rationale": "The unique key is A heap. A binary heap supports O(log n) worst-case insertion and root removal. An unsorted array makes minimum removal linear; a sorted array makes insertion linear. A plain FIFO queue does not implement arbitrary priorities. This is a bounded concept-recognition or direct boundary item; its learning-value/options floor is 3 rather than a broader application score.",
    "evidence": [
-    "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec8/"
+    "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec8/",
+    "Read only. Options: plain array, hash table, singly linked list, heap. Explanation text: \"A plain FIFO queue does not implement arbitrary priorities.\""
    ],
    "cs": null,
    "verification": {
-    "pass": "author-self-review",
-    "verdict": "accept",
-    "problems": [],
-    "notes": "Author self-reading of this item, its complete domain and alternatives. This is not an independent review."
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "The explanation rules out \"a plain FIFO queue\", which is not an option, and says nothing about the hash table and singly linked list distractors that are."
+    ],
+    "evidence": [
+     "Read only. Options: plain array, hash table, singly linked list, heap. Explanation text: \"A plain FIFO queue does not implement arbitrary priorities.\""
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
-    "independent": false,
     "passes": [
      "author-item-review",
-     "self-second-reading"
+     "self-second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "Codex E4, 2026-10-22"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-22",
-   "levelTitle": null
+   "reviewedAt": "2026-12-10",
+   "levelTitle": null,
+   "previousHash": "2fd64cdc313aff9b"
   },
   {
    "id": "rm-dsaa-7",
