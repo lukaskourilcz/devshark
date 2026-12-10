@@ -64829,9 +64829,9 @@
    "levelTitle": "Binary Search Trees",
    "objective": "Apply the subtree ordering rule to the traversal’s visit order.",
    "intendedLevel": "beginner",
-   "revision": 3,
-   "contentHash": "2f8eca2a0bc707d6",
-   "previousHash": "2be238f3c9411f8c",
+   "revision": 4,
+   "contentHash": "3c3b6eed112be1d6",
+   "previousHash": "2f8eca2a0bc707d6",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -64857,33 +64857,41 @@
    "correctnessBlocker": null,
    "decision": "rewrite",
    "retireReason": null,
-   "defects": [],
+   "defects": [
+    "The explanation cites 'the illustrated tree' and values 8,3 and 1,4,7,6, but the question shows no tree at all, so the learner cannot follow or verify the counterexample."
+   ],
    "rationale": "The duplicate-right rule is now in the question, and inorder supplies nondecreasing rather than strictly increasing output.",
    "evidence": [
     "E3 source: native:d09-q4; plan section 12.2 authorises the DSA-only re-sequencing.",
     "Read current stem, all options, key, hint and explanation for rm-dsa-99; current key: Inorder: the whole left subtree, then the node, then the whole right subtree.",
-    "The duplicate-right rule is now in the question, and inorder supplies nondecreasing rather than strictly increasing output."
+    "The duplicate-right rule is now in the question, and inorder supplies nondecreasing rather than strictly increasing output.",
+    "Blind item rm-dsa-99 has no code block or tree; the explanation says 'On the illustrated tree preorder and level-order start 8,3, while postorder reaches 1,4,7,6 and decreases.'"
    ],
    "cs": null,
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
-    "problems": [],
-    "evidence": [
-     "The duplicate-right rule is now in the question, and inorder supplies nondecreasing rather than strictly increasing output."
+    "problems": [
+     "The explanation cites 'the illustrated tree' and values 8,3 and 1,4,7,6, but the question shows no tree at all, so the learner cannot follow or verify the counterexample."
     ],
-    "notes": "Second reading by the same Codex model session; no independent reviewer or execution proof is claimed."
+    "evidence": [
+     "Blind item rm-dsa-99 has no code block or tree; the explanation says 'On the illustrated tree preorder and level-order start 8,3, while postorder reaches 1,4,7,6 and decreases.'"
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
-    "independent": false,
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "Codex root, 2026-10-22"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-22"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-general-1",
