@@ -52439,9 +52439,9 @@
    "levelTitle": "Deploying to the Cloud",
    "objective": "Match a managed frontend platform to the workloads it is built for, and to the workload shape it cannot host.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "6121a00e6cd5eb18",
-   "previousHash": "81a4aede3b944b70",
+   "revision": 3,
+   "contentHash": "027034ea08279be1",
+   "previousHash": "6121a00e6cd5eb18",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -52491,39 +52491,42 @@
     "Mainframes is a non-sequitur and Bare-metal databases is barely a candidate",
     "hint is the generic shape-based fallback",
     "key is markedly longer than the distractors",
-    "never tests the limitation that actually bites: no long-lived processes"
+    "never tests the limitation that actually bites: no long-lived processes",
+    "The explanation says a worker that keeps a queue connection open needs a process outliving requests and so belongs on your own compute. Vercel now runs always-on queue workers (BullMQ, Celery, Sidekiq) as Vercel Daemons, so that statement is outdated for one of the two named platforms. The key is still the workload these platforms are built around."
    ],
    "rationale": "Vendor names are current and the platform choice is a real decision, so the objective holds; the option set is what fails.",
    "evidence": [
-    "knowledge: Vercel and Netlify build static output to a CDN and run request-scoped serverless functions, not long-lived processes"
+    "knowledge: Vercel and Netlify build static output to a CDN and run request-scoped serverless functions, not long-lived processes",
+    "https://vercel.com/docs/background-workers: \"Can I run an always-on process on Vercel? Yes. Vercel Daemons keep your configured worker instances running and restart them if they exit or crash. Daemons pull work through outbound connections.\" and \"Daemons run workers such as Celery, BullMQ, and Sidekiq alongside your application.\""
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-evidence-check",
     "verdict": "amend",
     "problems": [
-     "hint states the platform model (a build step plus short-lived request handlers) and then tells the learner to look for a process that never exits, which is the whole discrimination"
+     "The explanation says a worker that keeps a queue connection open needs a process outliving requests and so belongs on your own compute. Vercel now runs always-on queue workers (BullMQ, Celery, Sidekiq) as Vercel Daemons, so that statement is outdated for one of the two named platforms. The key is still the workload these platforms are built around."
     ],
     "evidence": [
-     "knowledge: Vercel and Netlify build a repository to static assets on a CDN and run request handlers as short-lived functions; databases, queue workers and control planes need processes that outlive a request"
+     "https://vercel.com/docs/background-workers: \"Can I run an always-on process on Vercel? Yes. Vercel Daemons keep your configured worker instances running and restart them if they exit or crash. Daemons pull work through outbound connections.\" and \"Daemons run workers such as Celery, BullMQ, and Sidekiq alongside your application.\""
     ],
-    "notes": "New hint asks what persists between requests without first supplying the platform's model.",
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-devops-74",
