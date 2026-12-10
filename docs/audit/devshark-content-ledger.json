@@ -11598,9 +11598,9 @@
    "levelTitle": "Transformers & Attention",
    "objective": "Explain multi-head attention as several attention computations run in parallel over the same tokens, each able to learn a different relationship.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "861246582742a103",
-   "previousHash": "d0680db5c4b7d2ec",
+   "revision": 3,
+   "contentHash": "e6b6b23d6f1b3756",
+   "previousHash": "861246582742a103",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -11650,39 +11650,42 @@
     "hint is the generic shape-based fallback",
     "correct option is much longer and more detailed than the three distractors",
     "two distractors (separate computers, multiple users) are jokes rather than misconceptions",
-    "explanation restates the key and never says what a single head would miss"
+    "explanation restates the key and never says what a single head would miss",
+    "The explanation labels the distractor \"Splitting the input across several GPUs so training finishes faster\" as model parallelism and a deployment choice. Splitting the input across devices is data parallelism, and the option is about training."
    ],
    "rationale": "Correct and central to the level objective, but the key is given away by length and the explanation never contrasts one head with many. Balanced options and a mechanism-level explanation fix it.",
    "evidence": [
-    "knowledge: multi-head attention concatenates parallel scaled dot-product heads (Vaswani et al., Attention Is All You Need)"
+    "knowledge: multi-head attention concatenates parallel scaled dot-product heads (Vaswani et al., Attention Is All You Need)",
+    "PyTorch source https://raw.githubusercontent.com/pytorch/pytorch/main/torch/nn/parallel/data_parallel.py, DataParallel docstring: \"Implements data parallelism at the module level. This container parallelizes the application of the given module by splitting the input across the specified devices by chunking in the batch dimension\"."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-evidence-check",
     "verdict": "amend",
     "problems": [
-     "hint paraphrases the key: running several over the same tokens, each following a different kind of relation"
+     "The explanation labels the distractor \"Splitting the input across several GPUs so training finishes faster\" as model parallelism and a deployment choice. Splitting the input across devices is data parallelism, and the option is about training."
     ],
     "evidence": [
-     "knowledge: multi-head attention runs h parallel scaled dot-product heads with separate Q/K/V projections, concatenated and projected by W^O (Vaswani et al. 2017)"
+     "PyTorch source https://raw.githubusercontent.com/pytorch/pytorch/main/torch/nn/parallel/data_parallel.py, DataParallel docstring: \"Implements data parallelism at the module level. This container parallelizes the application of the given module by splitting the input across the specified devices by chunking in the batch dimension\"."
     ],
-    "notes": "Options, key and explanation are sound; only the hint concludes for the learner.",
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-ai-56",
