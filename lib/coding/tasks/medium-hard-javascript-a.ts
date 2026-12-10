@@ -412,7 +412,7 @@ console.log(spiral([[1, 2, 3], [4, 5, 6], [7, 8, 9]]));
 };`,
     hints: [
       'After each side, move its bound one step inwards: `top++` after the top row, `right--` after the right column, and so on. The next side then starts one cell further along, so no corner is read twice.',
-      'Try a grid of one row, `[[1, 2, 3]]`. After the top row, `top` is past `bottom`, and without a second check the bottom row would add `3, 2, 1` again.',
+      'Try a grid of one row, `[[1, 2, 3]]`. After the top row, `top` is past `bottom`, and without a second check the bottom row would add `2, 1` again.',
     ],
     approach: [
       'Set the four bounds from the grid’s size. An empty grid has no rows, so give `right` a value that stops the loop at once.',
@@ -887,7 +887,7 @@ console.log(diffLines(["a", "b", "c"], ["a", "c", "d"]));
     tier: 4,
     focus: ['recursion', 'nested-loops', 'some'],
     title: 'Find a word in a letter grid',
-    prompt: 'In a word search, a word is traced through a grid of letters by stepping from each letter to the next one up, down, left or right, never diagonally, and without using any cell twice. Write `findWord(grid, word)`, where `grid` is an array of equal-length strings, one per row. Return the `[row, column]` cells that spell the word, in order, or `null` if it cannot be traced. Try every cell as a start with two nested loops, row by row from the top left. From each start, follow the word with a recursive function that marks its cell as used, tries the neighbours in the order up, right, down, left with `some`, and unmarks the cell again if no path from it works, so that another path can use it. Return the first path found in that order. An empty word gives `[]`. Inputs are a dense, possibly readonly array of at most 8 rows and 8 columns, with equal row lengths, and a primitive word of at most 8 UTF16 code units. Empty grids or zero columns have no nonempty path. A cell is one UTF16 code unit (including a surrogate half); comparisons are literal and case-sensitive, without Unicode normalization. Do not modify grid. Return a fresh mutable outer array and distinct mutable coordinate pairs on each successful call, including a fresh [] for an empty word. The recursive/some approach is a teaching suggestion; equivalent code that returns the same first path is accepted. Target: O(r*c*4^L*L) time and O(r*c+L^2) space, where r and c are row and column counts plus one and L is word length plus one. This conservative bound includes four-way search and path copying/scanning in the senior board. Marked-cell implementations can avoid the L time factor and use O(r*c+L) space.',
+    prompt: 'In a word search, a word is traced through a grid of letters by stepping from each letter to the next one up, down, left or right, never diagonally, and without using any cell twice. Write `findWord(grid, word)`, where `grid` is an array of equal-length strings, one per row. Return the `[row, column]` cells that spell the word, in order, or `null` if it cannot be traced. Try every cell as a start with two nested loops, row by row from the top left. From each start, follow the word with a recursive function that marks its cell as used, tries the neighbours in the order up, right, down, left with `some`, and unmarks the cell again if no path from it works, so that another path can use it. Return the first path found in that order. An empty word gives `[]`. Inputs are a dense, possibly readonly array of at most 8 rows and 8 columns, with equal row lengths, and a primitive word of at most 8 UTF16 code units. Empty grids or zero columns have no nonempty path. A cell is one UTF16 code unit (including a surrogate half); comparisons are literal and case-sensitive, without Unicode normalization. Do not modify grid. Return a fresh mutable outer array and distinct mutable coordinate pairs on each successful call, including a fresh [] for an empty word. The recursive/some approach is a teaching suggestion; equivalent code that returns the same first path is accepted. Target: O(r*c*4^L*L) time and O(r*c+L^2) space, where r and c are row and column counts plus one and L is word length plus one. This conservative bound includes the four-way search and the cost of copying or scanning the path at each step. Marked-cell implementations can avoid the L time factor and use O(r*c+L) space.',
 
     starter: `const findWord = (grid, word) => {
 
@@ -1127,7 +1127,7 @@ const diffSettings = (before, after) => {
       'Two helpers keep this short. One reports every leaf under a value with a single kind of change; the other walks two objects side by side and calls the first one wherever only one side has something.',
     ],
     approach: [
-      'For each key of `before`: if `after` does not have it as its own property, report every leaf under it as removed.',
+      'For each key of `before`: if `after` does not list it in `Object.keys(after)`, report every leaf under it as removed.',
       'If both values are plain objects, recurse with the longer path. If exactly one is, report its leaves as removed or added and the other side’s leaf as added or removed.',
       'If both are leaves and differ, arrays compared item by item, report `"changed"`.',
       'Then report every leaf under a key only `after` has as added. Sort the list by `path` and return it.',

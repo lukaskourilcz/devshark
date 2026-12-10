@@ -16,11 +16,11 @@ export const DSA_ADVANCED_TASKS: CodingTaskSource[] = [
     "starter": "const drainHeap = (heap) => {\n\n};\n",
     "skeleton": "const drainHeap = (heap) => {\n  // Define the state that preserves the stated invariant.\n  // Handle the empty boundary before processing the remaining input.\n};",
     "hints": [
-      "After removing the root, move the last element to index0 and compare both children before exchanging.",
+      "After removing the root, move the last element to index 0 and compare both children before exchanging.",
       "The output keeps repeated priorities. Work on a copy so the caller still owns the original heap."
     ],
     "approach": [
-      "After removing the root, move the last element to index0 and compare both children before exchanging.",
+      "After removing the root, move the last element to index 0 and compare both children before exchanging.",
       "The output keeps repeated priorities. Work on a copy so the caller still owns the original heap.",
       "Verify the stated empty boundary and preserve all caller-owned input."
     ],
@@ -701,7 +701,7 @@ export const DSA_ADVANCED_TASKS: CodingTaskSource[] = [
       "recursion"
     ],
     "title": "Count obstacle-avoiding grid paths",
-    "prompt": "Return the number of paths from the top-left to bottom-right cell, moving only one cell right or down. A 0 cell is open and a 1 cell is blocked. Empty grid or zero columns returns 0; a blocked endpoint yields0. Otherwise grid is rectangular with at most 15 rows and 15 columns. Preserve possibly frozen rows and outer array. The maximum count fits an exact JavaScript integer. Target: O(r*c) time and O(c) extra space using rolling rows, where r and c are dimensions; a full-table solution is also accepted.",
+    "prompt": "Return the number of paths from the top-left to bottom-right cell, moving only one cell right or down. A 0 cell is open and a 1 cell is blocked. Empty grid or zero columns returns 0; a blocked top-left or bottom-right cell yields 0. Otherwise grid is rectangular with at most 15 rows and 15 columns. Preserve possibly frozen rows and outer array. The maximum count fits an exact JavaScript integer. Target: O(r*c) time and O(c) extra space using rolling rows, where r and c are dimensions; a full-table solution is also accepted.",
     "starter": "const gridPaths = (grid) => {\n\n};\n",
     "skeleton": "const gridPaths = (grid) => {\n  // Define the state that preserves the stated invariant.\n  // Handle the empty boundary before processing the remaining input.\n};",
     "hints": [
@@ -800,7 +800,7 @@ export const DSA_ADVANCED_TASKS: CodingTaskSource[] = [
       "sort"
     ],
     "title": "Preserve ties while sorting records",
-    "prompt": "Return a fresh mutable array of the original record objects sorted by ascending numeric key. Equal-key records keep their input order. Each record is {id:string,key:number}; ids are distinct and nonempty and keys are finite integers in[-1000,1000]. There are at most128 records. Never change the input array or objects, which may be frozen; preserve object identity and multiplicity rather than cloning records. Empty input returns[]. A stable merge sort illustrates the proof, and an equivalent stable sort is valid. Target: O(n log n) time and O(n) auxiliary space, where n is records.length.",
+    "prompt": "Return a fresh mutable array of the original record objects sorted by ascending numeric key. Equal-key records keep their input order. Each record is {id:string,key:number}; ids are distinct and nonempty and keys are finite integers in [-1000, 1000]. There are at most 128 records. Never change the input array or objects, which may be frozen; preserve object identity and multiplicity rather than cloning records. Empty input returns []. A stable merge sort illustrates the proof, and an equivalent stable sort is valid. Target: O(n log n) time and O(n) auxiliary space, where n is records.length.",
     "starter": "const stableRecords = (records) => {\n\n};\n",
     "skeleton": "const stableRecords = (records) => {\n  // Define the state that preserves the stated invariant.\n  // Handle the empty boundary before processing the remaining input.\n};",
     "hints": [
@@ -862,7 +862,7 @@ export const DSA_ADVANCED_TASKS: CodingTaskSource[] = [
       "for"
     ],
     "title": "Choose a maximum-reward schedule",
-    "prompt": "Return the greatest total reward of nonoverlapping meetings, choosing any subset, including empty. A meeting is[start,end,reward], occupies the nonempty half-open interval[start,end), and can follow another ending exactly at its start. Endpoints are integers in[-1000,1000], start<end, rewards integers 0..1000, and at most 80 meetings are supplied. Duplicate meetings are separate alternatives but cannot overlap with themselves in the chosen schedule. Preserve possibly frozen inputs and triples. Target: O(n log n) time and O(n) extra space using sorted ends, binary predecessor search and DP, where n is intervals.length. Equivalent correct algorithms are accepted; an earliest-finish count rule does not optimize reward.",
+    "prompt": "Return the greatest total reward of nonoverlapping meetings, choosing any subset, including empty. A meeting is [start, end, reward], occupies the nonempty half-open interval [start, end), and can follow another ending exactly at its start. Endpoints are integers in [-1000, 1000], start<end, rewards integers 0..1000, and at most 80 meetings are supplied. Duplicate meetings are separate alternatives but cannot overlap with themselves in the chosen schedule. Preserve possibly frozen inputs and triples. Target: O(n log n) time and O(n) extra space using sorted ends, binary predecessor search and DP, where n is intervals.length. Equivalent correct algorithms are accepted; an earliest-finish count rule does not optimize reward.",
     "starter": "const scheduleReward = (intervals) => {\n\n};\n",
     "skeleton": "const scheduleReward = (intervals) => {\n  // Define the state that preserves the stated invariant.\n  // Handle the empty boundary before processing the remaining input.\n};",
     "hints": [

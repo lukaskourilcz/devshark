@@ -150,7 +150,7 @@ console.log(halvingSteps(10));
     tier: 2,
     focus: ['for-of'],
     title: 'A pass instead of every pair',
-    prompt: 'Write `maxGap(values)` for an array of finite numbers, without changing it. Return the largest minus the smallest value; `[3, 9, 1]` gives 8. Empty or single-element input gives 0. The array can be long, a hundred thousand values or more. Target: O(n) time, where n is the input length.\n\nThe checks allow at most 2n indexed reads of the original input in total on their inputs. A scan of every input pair goes over that budget. Work you do on a copy is not counted by this check.',
+    prompt: 'Write `maxGap(values)` for an array of finite numbers, without changing it. Return the largest minus the smallest value; `[3, 9, 1]` gives 8. Empty or single-element input gives 0. The array can be long, a hundred thousand values or more. Target: O(n) time, where n is the input length.\n\nThe checks allow at most 2n indexed reads of the original input in total on their inputs. A scan of every input pair goes over that budget, and so does a loop that writes `values[i]` three times for one element: every `values[i]` is a read, so read each element once into a variable (or use `for...of`) and compare the variable. Work you do on a copy is not counted by this check.',
     starter: `const maxGap = values => {
 
 };

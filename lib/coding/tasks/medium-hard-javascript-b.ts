@@ -109,7 +109,7 @@ console.log(JSON.stringify(tableOfContents("# Guide\\n## Install\\n## Use"), nul
   }
   return top;
 };`,
-    hints: ["Capture the opening hashes separately from the rest of the line. The depth is the hash count; trim the captured title and ignore it when nothing remains.", "The stack holds the chain of headings the next heading could belong to. A real new heading closes everything at its own depth or deeper; an ignored line must leave that chain intact."],
+    hints: ["Capture the opening hashes separately from the rest of the line. In a regular expression `.` stops at the Unicode line separators U+2028 and U+2029, which a title may contain, so capture the rest with `[^]*` or the `s` flag. The depth is the hash count; trim the captured title and ignore it when nothing remains.", "The stack holds the chain of headings the next heading could belong to. A real new heading closes everything at its own depth or deeper; an ignored line must leave that chain intact."],
     approach: ["Split on LF and walk with for...of. A column-zero line starting with three backticks toggles the code flag; skip fence lines and everything inside.", "Match one to six leading hashes, ASCII spaces and the rest of the line (including Unicode line-separator characters). Trim the title and ignore empty titles before touching the stack.", "Create a fresh title/children object. Pop headings at least as deep, append it to the remaining parent or roots, then push its depth and object.", "Return the roots. This deliberately implements only the heading/fence rules in the brief."],
     verify: 'tests',
     estimatedMinutes: 20,
