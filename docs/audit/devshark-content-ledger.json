@@ -168859,9 +168859,9 @@
    "levelTitle": "JSX Basics",
    "objective": "Know that boolean children are ignored by React, so {true} renders nothing.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "90593e92c5746746",
-   "previousHash": "ac6cee7ad91d22e1",
+   "revision": 3,
+   "contentHash": "5a54755f0b7f7b01",
+   "previousHash": "90593e92c5746746",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 3,
@@ -168909,35 +168909,42 @@
    "retireReason": null,
    "defects": [
     "hint is the generic fallback",
-    "explanation is a bare restatement; it does not connect the rule to the && idiom or say why \"true\" is wrong"
+    "explanation is a bare restatement; it does not connect the rule to the && idiom or say why \"true\" is wrong",
+    "The explanation says only strings and numbers become text. In React 19 a bigint child is rendered as text too, so \"only\" is false."
    ],
    "rationale": "Correct and a prerequisite for the level-5 && items. It overlaps with rm-react-7 (null) but each states a distinct rule a learner needs, so both are kept with explanations that name the full set of skipped values.",
    "evidence": [
-    "node (react-dom/server 19.2.8): renderToString(<p>{true}</p>) → \"<p></p>\""
+    "node (react-dom/server 19.2.8): renderToString(<p>{true}</p>) → \"<p></p>\"",
+    "node run.js a.jsx (react-dom 19.3.1, jsdom): <p>{false}{undefined}{10n}{\"s\"}{3}</p> rendered <p>10s3</p>; the bigint 10n became the text \"10\"."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "node (react-dom/server 19.2.8): renderToStaticMarkup(<p>{true}</p>) → \"<p></p>\"",
-     "node: renderToStaticMarkup(<p>{0}{\"s\"}{false}{undefined}</p>) → \"<p>0s</p>\" (numbers and strings become text; false and undefined are skipped)"
+    "pass": "independent-evidence-check",
+    "verdict": "amend",
+    "problems": [
+     "The explanation says only strings and numbers become text. In React 19 a bigint child is rendered as text too, so \"only\" is false."
     ],
-    "notes": ""
+    "evidence": [
+     "node run.js a.jsx (react-dom 19.3.1, jsdom): <p>{false}{undefined}{10n}{\"s\"}{3}</p> rendered <p>10s3</p>; the bigint 10n became the text \"10\"."
+    ],
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-react-60",
