@@ -303050,10 +303050,10 @@
    "level": 25,
    "objective": "Traverse undo and redo history without losing references or a valid redo branch.",
    "intendedLevel": "advanced",
-   "revision": 2,
-   "contentHash": "89e0bb4127277c92",
+   "revision": 3,
+   "contentHash": "84575dc598d8f471",
    "hashSchema": "task-hash:v2",
-   "previousHash": "9f490343dcad510b",
+   "previousHash": "89e0bb4127277c92",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -303089,7 +303089,8 @@
    "retireReason": null,
    "defects": [
     "2 inherited runtime rows were redundant under complete row equality. The earlier published order and each differently labelled case remain.",
-    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 11 to 15 assertions and preserves metadata and order."
+    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 11 to 15 assertions and preserves metadata and order.",
+    "The complexity sentence referred to 'the senior timeline', an internal name for a reference solution the learner never sees."
    ],
    "rationale": "Traverse undo and redo history without losing references or a valid redo branch. Carried missing type assertions into subsequent stages.",
    "evidence": [
@@ -303108,7 +303109,7 @@
     "cases": [
      {
       "id": "ts-evolving-store-3",
-      "contentHash": "89e0bb4127277c92",
+      "contentHash": "84575dc598d8f471",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -303117,7 +303118,7 @@
      },
      {
       "id": "ts-evolving-store-3",
-      "contentHash": "89e0bb4127277c92",
+      "contentHash": "84575dc598d8f471",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -303126,7 +303127,7 @@
      },
      {
       "id": "ts-evolving-store-3",
-      "contentHash": "89e0bb4127277c92",
+      "contentHash": "84575dc598d8f471",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -303135,7 +303136,7 @@
      },
      {
       "id": "ts-evolving-store-3",
-      "contentHash": "89e0bb4127277c92",
+      "contentHash": "84575dc598d8f471",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -303160,18 +303161,22 @@
     "kind": "model",
     "passes": [
      "individual-item-source-review",
-     "independent-agent-source-review"
+     "independent-agent-source-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex model-assisted catalog review on 2026-11-24. Each final change was read by an agent other than its author."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Independent model-assisted source reader",
-    "contentHash": "89e0bb4127277c92",
-    "scope": "Published brief, starter, grading criteria, reference and available comparison boards.",
-    "problems": [],
-    "executionContentHash": "89e0bb4127277c92"
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The complexity sentence referred to 'the senior timeline', an internal name for a reference solution the learner never sees."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -303196,10 +303201,10 @@
    "level": 25,
    "objective": "Cache a typed selected value from the minimal subscribable source.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "6b292216ffa0eb24",
+   "revision": 3,
+   "contentHash": "70dd33c1d747a96f",
    "hashSchema": "task-hash:v2",
-   "previousHash": "8598f09b8755f59f",
+   "previousHash": "6b292216ffa0eb24",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -303235,7 +303240,8 @@
    "retireReason": null,
    "defects": [
     "2 inherited runtime rows were redundant under complete row equality. The earlier published order and each differently labelled case remain.",
-    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 13 to 17 assertions and preserves metadata and order."
+    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 13 to 17 assertions and preserves metadata and order.",
+    "The complexity sentence referred to 'the senior timeline', an internal name for a reference solution the learner never sees."
    ],
    "rationale": "Cache a typed selected value from the minimal subscribable source. Carried missing type assertions into subsequent stages.",
    "evidence": [
@@ -303254,7 +303260,7 @@
     "cases": [
      {
       "id": "ts-evolving-store-4-start",
-      "contentHash": "6b292216ffa0eb24",
+      "contentHash": "70dd33c1d747a96f",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -303263,7 +303269,7 @@
      },
      {
       "id": "ts-evolving-store-4-start",
-      "contentHash": "6b292216ffa0eb24",
+      "contentHash": "70dd33c1d747a96f",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -303288,18 +303294,22 @@
     "kind": "model",
     "passes": [
      "individual-item-source-review",
-     "independent-agent-source-review"
+     "independent-agent-source-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex model-assisted catalog review on 2026-11-24. Each final change was read by an agent other than its author."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Independent model-assisted source reader",
-    "contentHash": "6b292216ffa0eb24",
-    "scope": "Published brief, starter, grading criteria, reference and available comparison boards.",
-    "problems": [],
-    "executionContentHash": "6b292216ffa0eb24"
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The complexity sentence referred to 'the senior timeline', an internal name for a reference solution the learner never sees."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -303324,10 +303334,10 @@
    "level": 25,
    "objective": "Dispose derived subscriptions without later queued updates while retaining exact selected values.",
    "intendedLevel": "advanced",
-   "revision": 2,
-   "contentHash": "3e9b4d5b32ff5094",
+   "revision": 3,
+   "contentHash": "fdfe9d4414d265bb",
    "hashSchema": "task-hash:v2",
-   "previousHash": "21c233211bda027a",
+   "previousHash": "3e9b4d5b32ff5094",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -303363,7 +303373,8 @@
    "retireReason": null,
    "defects": [
     "2 inherited runtime rows were redundant under complete row equality. The earlier published order and each differently labelled case remain.",
-    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 16 to 22 assertions and preserves metadata and order."
+    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 16 to 22 assertions and preserves metadata and order.",
+    "The complexity sentence referred to 'the senior timeline', an internal name for a reference solution the learner never sees."
    ],
    "rationale": "Dispose derived subscriptions without later queued updates while retaining exact selected values. Restore inherited compile-time assertions from earlier stages. The visible suite increases from 16 to 22 assertions and preserves metadata and order.",
    "evidence": [
@@ -303382,7 +303393,7 @@
     "cases": [
      {
       "id": "ts-evolving-store-4",
-      "contentHash": "3e9b4d5b32ff5094",
+      "contentHash": "fdfe9d4414d265bb",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -303391,7 +303402,7 @@
      },
      {
       "id": "ts-evolving-store-4",
-      "contentHash": "3e9b4d5b32ff5094",
+      "contentHash": "fdfe9d4414d265bb",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -303400,7 +303411,7 @@
      },
      {
       "id": "ts-evolving-store-4",
-      "contentHash": "3e9b4d5b32ff5094",
+      "contentHash": "fdfe9d4414d265bb",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -303409,7 +303420,7 @@
      },
      {
       "id": "ts-evolving-store-4",
-      "contentHash": "3e9b4d5b32ff5094",
+      "contentHash": "fdfe9d4414d265bb",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -303434,18 +303445,22 @@
     "kind": "model",
     "passes": [
      "individual-item-source-review",
-     "independent-agent-source-review"
+     "independent-agent-source-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex model-assisted catalog review on 2026-11-24. Each final change was read by an agent other than its author."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Independent model-assisted source reader",
-    "contentHash": "3e9b4d5b32ff5094",
-    "scope": "Published brief, starter, grading criteria, reference and available comparison boards.",
-    "problems": [],
-    "executionContentHash": "3e9b4d5b32ff5094"
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The complexity sentence referred to 'the senior timeline', an internal name for a reference solution the learner never sees."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -303470,10 +303485,10 @@
    "level": 25,
    "objective": "Stage pure synchronous steps over exact references and commit once through a minimal source.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "37952f74c52c03d4",
+   "revision": 3,
+   "contentHash": "3717178e93cae151",
    "hashSchema": "task-hash:v2",
-   "previousHash": "b4ae81052b3e874a",
+   "previousHash": "37952f74c52c03d4",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -303509,7 +303524,8 @@
    "retireReason": null,
    "defects": [
     "2 inherited runtime rows were redundant under complete row equality. The earlier published order and each differently labelled case remain.",
-    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 19 to 25 assertions and preserves metadata and order."
+    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 19 to 25 assertions and preserves metadata and order.",
+    "The complexity sentence referred to 'the senior timeline', an internal name for a reference solution the learner never sees."
    ],
    "rationale": "Stage pure synchronous steps over exact references and commit once through a minimal source. Carried missing type assertions into subsequent stages.",
    "evidence": [
@@ -303528,7 +303544,7 @@
     "cases": [
      {
       "id": "ts-evolving-store-5-start",
-      "contentHash": "37952f74c52c03d4",
+      "contentHash": "3717178e93cae151",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -303537,7 +303553,7 @@
      },
      {
       "id": "ts-evolving-store-5-start",
-      "contentHash": "37952f74c52c03d4",
+      "contentHash": "3717178e93cae151",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -303562,18 +303578,22 @@
     "kind": "model",
     "passes": [
      "individual-item-source-review",
-     "independent-agent-source-review"
+     "independent-agent-source-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex model-assisted catalog review on 2026-11-24. Each final change was read by an agent other than its author."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Independent model-assisted source reader",
-    "contentHash": "37952f74c52c03d4",
-    "scope": "Published brief, starter, grading criteria, reference and available comparison boards.",
-    "problems": [],
-    "executionContentHash": "37952f74c52c03d4"
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The complexity sentence referred to 'the senior timeline', an internal name for a reference solution the learner never sees."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -303598,10 +303618,10 @@
    "level": 25,
    "objective": "Abort staged transactions on every thrown value without altering source state or history.",
    "intendedLevel": "advanced",
-   "revision": 2,
-   "contentHash": "0e88510632b7ffd3",
+   "revision": 3,
+   "contentHash": "cbb835ffd77ae243",
    "hashSchema": "task-hash:v2",
-   "previousHash": "245f1af7c113a444",
+   "previousHash": "0e88510632b7ffd3",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -303637,7 +303657,8 @@
    "retireReason": null,
    "defects": [
     "2 inherited runtime rows were redundant under complete row equality. The earlier published order and each differently labelled case remain.",
-    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 19 to 27 assertions and preserves metadata and order."
+    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 19 to 27 assertions and preserves metadata and order.",
+    "The complexity sentence referred to 'the senior timeline', an internal name for a reference solution the learner never sees."
    ],
    "rationale": "Abort staged transactions on every thrown value without altering source state or history. Carried missing type assertions into subsequent stages.",
    "evidence": [
@@ -303656,7 +303677,7 @@
     "cases": [
      {
       "id": "ts-evolving-store-5",
-      "contentHash": "0e88510632b7ffd3",
+      "contentHash": "cbb835ffd77ae243",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -303665,7 +303686,7 @@
      },
      {
       "id": "ts-evolving-store-5",
-      "contentHash": "0e88510632b7ffd3",
+      "contentHash": "cbb835ffd77ae243",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -303674,7 +303695,7 @@
      },
      {
       "id": "ts-evolving-store-5",
-      "contentHash": "0e88510632b7ffd3",
+      "contentHash": "cbb835ffd77ae243",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -303683,7 +303704,7 @@
      },
      {
       "id": "ts-evolving-store-5",
-      "contentHash": "0e88510632b7ffd3",
+      "contentHash": "cbb835ffd77ae243",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -303708,18 +303729,22 @@
     "kind": "model",
     "passes": [
      "individual-item-source-review",
-     "independent-agent-source-review"
+     "independent-agent-source-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex model-assisted catalog review on 2026-11-24. Each final change was read by an agent other than its author."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Independent model-assisted source reader",
-    "contentHash": "0e88510632b7ffd3",
-    "scope": "Published brief, starter, grading criteria, reference and available comparison boards.",
-    "problems": [],
-    "executionContentHash": "0e88510632b7ffd3"
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The complexity sentence referred to 'the senior timeline', an internal name for a reference solution the learner never sees."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
