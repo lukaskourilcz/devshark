@@ -79473,9 +79473,9 @@
    "levelTitle": "Caching & CDNs",
    "objective": "Interpret 304 Not Modified as the answer to a conditional request: reuse the stored copy, no body sent.",
    "intendedLevel": "advanced",
-   "revision": 2,
-   "contentHash": "3af8dd2f2f058488",
-   "previousHash": "07abccf054e0d6e6",
+   "revision": 3,
+   "contentHash": "68422480ee6e329e",
+   "previousHash": "3af8dd2f2f058488",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -79524,40 +79524,43 @@
    "defects": [
     "hint is the generic fallback",
     "the stem hides the conditional request that produces a 304, so the mechanism is invisible",
-    "options are bare quoted phrases of uneven length"
+    "options are bare quoted phrases of uneven length",
+    "Option 0 ('refuses the request until the client authenticates') describes 401 Unauthorized, but the hint and the explanation both map it to 403. 403 means the server refuses regardless of authentication."
    ],
    "rationale": "Correct against RFC 9110, with distractors drawn from real status codes; the stem just omits the conditional request that causes a 304. The automated Czech drift flags are a quotation-mark artifact, not drift.",
    "evidence": [
-    "https://www.rfc-editor.org/rfc/rfc9110.txt §15.4.5 — '304 (Not Modified) ... indicates that a conditional GET or HEAD request has been received and would have resulted in a 200 (OK) response if ... the condition [had not] evaluated to false'"
+    "https://www.rfc-editor.org/rfc/rfc9110.txt §15.4.5 — '304 (Not Modified) ... indicates that a conditional GET or HEAD request has been received and would have resulted in a 200 (OK) response if ... the condition [had not] evaluated to false'",
+    "RFC 9110 section 15.5.2 (https://www.rfc-editor.org/rfc/rfc9110#name-401-unauthorized): 401 = request 'lacks valid authentication credentials'; section 15.5.4: 403 = server 'understood the request but refuses to fulfill it', and re-authenticating is not expected to help."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "hint points at the key's distinguishing clause ('what the response body contains, and why the server was able to leave it out'); only the key mentions the missing body"
+     "Option 0 ('refuses the request until the client authenticates') describes 401 Unauthorized, but the hint and the explanation both map it to 403. 403 means the server refuses regardless of authentication."
     ],
     "evidence": [
-     "run: curl https://www.rfc-editor.org/rfc/rfc9110.txt §15.4.5 — '304 (Not Modified) ... there is no need for the server to transfer a representation ... A 304 response is terminated by the end of the header section; it cannot contain content or trailers'",
-     "run: same file §15.5.4 403 'refuses to fulfill it', §15.5.11 410 'no longer available ... likely to be permanent', §15.6.4 503 'temporary overload or scheduled maintenance' — the three distractors map to real codes"
+     "RFC 9110 section 15.5.2 (https://www.rfc-editor.org/rfc/rfc9110#name-401-unauthorized): 401 = request 'lacks valid authentication credentials'; section 15.5.4: 403 = server 'understood the request but refuses to fulfill it', and re-authenticating is not expected to help."
     ],
-    "notes": "Naming If-None-Match in the stem makes the mechanism visible, which the original hid.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "hint",
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-general-86",
