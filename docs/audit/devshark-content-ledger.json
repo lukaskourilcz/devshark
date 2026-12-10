@@ -235289,10 +235289,10 @@
    "level": 6,
    "objective": "Compare reversed dense arrays by strict identity while preserving both lists.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "4ac2700884079165",
+   "revision": 2,
+   "contentHash": "8e3b5ffedf08d9ae",
    "hashSchema": "task-hash:v2",
-   "previousHash": "c915acfd0796e13d",
+   "previousHash": "4ac2700884079165",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -235329,7 +235329,8 @@
    "defects": [
     "Object.is and JSON equality both passed the original simple-value fixtures.",
     "Mutating a successful longer b after comparison escaped the two-item preservation check.",
-    "Frozen arrays and nested reference semantics were unspecified."
+    "Frozen arrays and nested reference semantics were unspecified.",
+    "The hint said a shorter b can match every compared pair; with the loop the skeleton gives, b[j] becomes undefined for a shorter b and the pair differs. It is a longer b that slips through."
    ],
    "rationale": "State strict equality, NaN nonmatching, signed-zero equivalence and reference identity. Cover distinct versus shared object references, frozen sources and successful longer comparisons with unchanged order. All original revealed variants already match these rules; a copied-reverse/every alternative is accepted behaviorally. The original direct pointer hint remains sound but basic and receives 3/5. Finite checks do not claim to prove every early-exit property of arbitrary learner code.",
    "evidence": [
@@ -235343,7 +235344,7 @@
     "cases": [
      {
       "id": "js-easy4-mirror-lists",
-      "contentHash": "4ac2700884079165",
+      "contentHash": "8e3b5ffedf08d9ae",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -235352,7 +235353,7 @@
      },
      {
       "id": "js-easy4-mirror-lists",
-      "contentHash": "4ac2700884079165",
+      "contentHash": "8e3b5ffedf08d9ae",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -235361,7 +235362,7 @@
      },
      {
       "id": "js-easy4-mirror-lists",
-      "contentHash": "4ac2700884079165",
+      "contentHash": "8e3b5ffedf08d9ae",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -235370,7 +235371,7 @@
      },
      {
       "id": "js-easy4-mirror-lists",
-      "contentHash": "4ac2700884079165",
+      "contentHash": "8e3b5ffedf08d9ae",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -235379,7 +235380,7 @@
      },
      {
       "id": "js-easy4-mirror-lists",
-      "contentHash": "4ac2700884079165",
+      "contentHash": "8e3b5ffedf08d9ae",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -235388,7 +235389,7 @@
      },
      {
       "id": "js-easy4-mirror-lists",
-      "contentHash": "4ac2700884079165",
+      "contentHash": "8e3b5ffedf08d9ae",
       "label": "wrong-object-is",
       "expected": "failed",
       "verdict": "failed",
@@ -235397,7 +235398,7 @@
      },
      {
       "id": "js-easy4-mirror-lists",
-      "contentHash": "4ac2700884079165",
+      "contentHash": "8e3b5ffedf08d9ae",
       "label": "wrong-json",
       "expected": "failed",
       "verdict": "failed",
@@ -235406,7 +235407,7 @@
      },
      {
       "id": "js-easy4-mirror-lists",
-      "contentHash": "4ac2700884079165",
+      "contentHash": "8e3b5ffedf08d9ae",
       "label": "wrong-mutates-on-success",
       "expected": "failed",
       "verdict": "failed",
@@ -235426,24 +235427,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-15, sequential five-item batch b009; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-15",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every",
-     "run: 40/40 selected final-hash QuickJS verdicts across five items (20 valid, 5 starters, 15 wrong).",
-     "run: baseline matched 27/40 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: twenty selected authored-target/base-25-XP checks pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The hint said a shorter b can match every compared pair; with the loop the skeleton gives, b[j] becomes undefined for a shorter b and the pair differs. It is a longer b that slips through."
     ],
-    "notes": "Reread length mismatch separately from pair comparison. Structurally equal fresh objects differ, a shared reference matches, NaN does not match itself and signed zeros do. Source preservation is checked after a three-item successful result. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "hints"
+    ]
    }
   },
   {

@@ -509,7 +509,7 @@ console.log(isMirror([1, 2, 3], [3, 2, 1]));
   }
   return true;
 };`,
-    hints: ['Start `i` at 0 and `j` at `b.length - 1`, then move them in opposite directions. Check the lengths first: a shorter `b` can match every pair you compare and still not be a mirror.'],
+    hints: ['Start `i` at 0 and `j` at `b.length - 1`, then move them in opposite directions. Check the lengths first: a longer `b`, such as `[0, 2, 1]` against `[1, 2]`, can match every pair you compare and still not be a mirror.'],
     approach: [
       'Return `false` when `a.length !== b.length`.',
       'Walk `i` forwards from 0 and `j` backwards from `b.length - 1` together.',
