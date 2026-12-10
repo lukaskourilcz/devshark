@@ -538,7 +538,9 @@ console.log(importRows("name\\tprice\\nTea\\t3.5\\nCake\\t12", { name: String, p
     for (const key of keys) {
       const cell = /* the cell under this key's column, trimmed, or "" */;
       try {
-        row[key] = schema[key](cell);
+        // read the parser into a variable first, so it is called without \`this\`
+        const parse = schema[key];
+        row[key] = parse(cell);
       } catch (error) {
         // narrow error: Error has a message, anything else goes through String
       }

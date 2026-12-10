@@ -277736,10 +277736,10 @@
    "level": 19,
    "objective": "Import bounded TSV records with honest mapped parser results, safe row keys and exact ordered callback/error behavior.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "c355a56f8b8ebe40",
+   "revision": 2,
+   "contentHash": "9f865ecf95df2ebd",
    "hashSchema": "task-hash:v2",
-   "previousHash": "3bb04fbce97b7ac9",
+   "previousHash": "c355a56f8b8ebe40",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -277777,7 +277777,8 @@
     "Reference/junior assigned parsed __proto__ values into ordinary objects, losing own data.",
     "Parser receiver differed between direct schema method calls and junior local functions.",
     "Junior/senior repeatedly searched header positions per record despite the once-per-column guidance.",
-    "Duplicate headers, empty schema, blank trimming, opaque parser outputs and callback lifetime were incomplete."
+    "Duplicate headers, empty schema, blank trimming, opaque parser outputs and callback lifetime were incomplete.",
+    "The skeleton line row[key] = schema[key](cell) calls the parser with schema as this, while the prompt asks for a call without a receiver and two hidden checks assert this === undefined, so a learner who filled in the skeleton as given failed."
    ],
    "rationale": "Use safe row dictionaries in reference/junior and keep fromEntries senior. Precompute all header positions and invoke local parser functions consistently. Define own enumerable string schema keys/order, first duplicate-header selection, trim-blank physical line handling, no parser calls on missing headers, exactly one plain argument per parser, continued schema checks after a rejected cell, exact Error/String messages and opaque returned values/undefined without awaiting. Five runtime assertions inspect literal prototype keys/strict receiver, every-cell rejection ordering with blank-line numbers, missing preflight/duplicate headers/empty schema, independent opaque results and1000 rows by20 fields. Add a constructor/__proto__ mapped-return static check and retain existing error/narrowing tests. Target O(L+k*h+r*k+E), explicitly including input/error text and excluding parser work; unsupported dimensions hide the estimate and keep25 XP under419. The final fromEntries alternative was prepared before baseline and remains valid.",
    "evidence": [
@@ -277793,7 +277794,7 @@
     "cases": [
      {
       "id": "ts-mh-import-rows",
-      "contentHash": "c355a56f8b8ebe40",
+      "contentHash": "9f865ecf95df2ebd",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -277802,7 +277803,7 @@
      },
      {
       "id": "ts-mh-import-rows",
-      "contentHash": "c355a56f8b8ebe40",
+      "contentHash": "9f865ecf95df2ebd",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -277811,7 +277812,7 @@
      },
      {
       "id": "ts-mh-import-rows",
-      "contentHash": "c355a56f8b8ebe40",
+      "contentHash": "9f865ecf95df2ebd",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -277820,7 +277821,7 @@
      },
      {
       "id": "ts-mh-import-rows",
-      "contentHash": "c355a56f8b8ebe40",
+      "contentHash": "9f865ecf95df2ebd",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -277829,7 +277830,7 @@
      },
      {
       "id": "ts-mh-import-rows",
-      "contentHash": "c355a56f8b8ebe40",
+      "contentHash": "9f865ecf95df2ebd",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -277838,7 +277839,7 @@
      },
      {
       "id": "ts-mh-import-rows",
-      "contentHash": "c355a56f8b8ebe40",
+      "contentHash": "9f865ecf95df2ebd",
       "label": "wrong-original-row-assignment",
       "expected": "failed",
       "verdict": "failed",
@@ -277858,26 +277859,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-15, sequential five-item batch b062; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-15",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://www.typescriptlang.org/docs/handbook/utility-types.html#returntypetype",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/fromEntries",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim",
-     "run: 30/30 selected final-hash QuickJS verdicts across five items (20 valid, 5 starters, 5 wrong).",
-     "run: baseline matched 25/30 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: twenty selected authored-target/base-25-XP checks pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The skeleton line row[key] = schema[key](cell) calls the parser with schema as this, while the prompt asks for a call without a receiver and two hidden checks assert this === undefined, so a learner who filled in the skeleton as given failed."
     ],
-    "notes": "Read full TSV rules, every parser board/scaffold and public/hidden case. Schema is explicitly own enumerable string-key data, not arbitrary Symbol/nonenumerable schema typing. This is in-memory TSV without quoting/embedded-cell line breaks, not a real uploaded spreadsheet or new external integration. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "skeleton"
+    ]
    }
   },
   {
