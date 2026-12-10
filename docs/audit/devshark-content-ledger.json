@@ -57444,9 +57444,9 @@
    "levelTitle": "Big O and Growth",
    "objective": "Pick one large n, work out all four values, and read the order off the numbers.",
    "intendedLevel": "beginner",
-   "revision": 3,
-   "contentHash": "7d4b15bcbbd40fd5",
-   "previousHash": "f0a0620980b52136",
+   "revision": 4,
+   "contentHash": "df3197e6809049f7",
+   "previousHash": "7d4b15bcbbd40fd5",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -57472,33 +57472,41 @@
    "correctnessBlocker": null,
    "decision": "rewrite",
    "retireReason": null,
-   "defects": [],
+   "defects": [
+    "\"From slowest to fastest\" can be read as slowest-growing first (the key) or as slowest-running algorithm first, and option 0 is exactly the order for the second reading."
+   ],
    "rationale": "The comparison is explicitly about representative tight growth classes for large input, not arbitrary upper-bound sets.",
    "evidence": [
     "E3 source: old:2:6; plan section 12.2 authorises the DSA-only re-sequencing.",
     "Read current stem, all options, key, hint and explanation for rm-dsa-14; current key: O(1), O(log n), O(n), O(n²)",
-    "The comparison is explicitly about representative tight growth classes for large input, not arbitrary upper-bound sets."
+    "The comparison is explicitly about representative tight growth classes for large input, not arbitrary upper-bound sets.",
+    "Key is option 1, \"O(1), O(log n), O(n), O(n²)\"; option 0 is \"O(n²), O(n), O(log n), O(1)\", the exact reverse, i.e. the order from slowest-running to fastest-running. The explanation itself says the functions \"grow in that order\", confirming the intended reading is growth rate."
    ],
    "cs": null,
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
-    "problems": [],
-    "evidence": [
-     "The comparison is explicitly about representative tight growth classes for large input, not arbitrary upper-bound sets."
+    "problems": [
+     "\"From slowest to fastest\" can be read as slowest-growing first (the key) or as slowest-running algorithm first, and option 0 is exactly the order for the second reading."
     ],
-    "notes": "Second reading by the same Codex model session; no independent reviewer or execution proof is claimed."
+    "evidence": [
+     "Key is option 1, \"O(1), O(log n), O(n), O(n²)\"; option 0 is \"O(n²), O(n), O(log n), O(1)\", the exact reverse, i.e. the order from slowest-running to fastest-running. The explanation itself says the functions \"grow in that order\", confirming the intended reading is growth rate."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "question"
+    ]
    },
    "reviewer": {
     "kind": "model",
-    "independent": false,
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "Codex root, 2026-10-22"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-22"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-dsa-15",
