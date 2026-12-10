@@ -83,7 +83,7 @@ export const LEVEL_INTROS: Partial<Record<RoadmapTopic, string[]>> = {
     "Build forms with controlled inputs, where state holds the value and onChange updates it. React stays the single source of truth for form data.",
     "When two components need the same state, move it up to their closest common parent. The parent owns it and passes it down through props.",
     "useMemo caches an expensive calculation between renders. It recomputes only when its dependencies change, saving needless work.",
-    "useCallback caches a function definition between renders. It keeps the same reference so child components do not re-render needlessly.",
+    "useCallback caches a function definition between renders. It keeps the same reference so children wrapped in memo can skip re-rendering.",
     "Manage complex state with useReducer and a reducer function. You dispatch actions, and the reducer returns the next state based on them.",
     "useContext reads shared data from a Context provider. It avoids passing props through many layers just to reach deep components.",
     "Custom hooks are functions starting with use that bundle reusable logic. They let you share stateful behavior between components cleanly.",
