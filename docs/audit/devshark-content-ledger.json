@@ -66422,9 +66422,9 @@
    "levelTitle": "Deployment & Hosting",
    "objective": "Define an environment variable: configuration supplied by the environment at process start, read as a string, kept out of the source.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "339d6e4fa2b0a262",
-   "previousHash": "6eebaf53b74021d4",
+   "revision": 3,
+   "contentHash": "2cc2987a2b6bed4d",
+   "previousHash": "339d6e4fa2b0a262",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -66472,39 +66472,42 @@
    "retireReason": null,
    "defects": [
     "\"A new programming concept\" is not an answer; \"A CSS variable\" and \"A DNS record\" are unrelated",
-    "generic fallback hint"
+    "generic fallback hint",
+    "The explanation says an assignment to process.env 'does not reach ... other processes'. A child process started afterwards inherits the changed value, which is how the mechanism is routinely used; only the parent shell and already-running processes are unaffected. The key and options are not affected."
    ],
    "rationale": "A correct, load-bearing definition let down by unrelated distractors and a filler hint. The build-time-inlined and browser-visible options are the two real confusions worth testing.",
    "evidence": [
-    "https://nodejs.org/api/process.html — process.env is the user environment; assigned values are coerced to strings and \"such modifications will not be reflected outside the Node.js process\""
+    "https://nodejs.org/api/process.html — process.env is the user environment; assigned values are coerced to strings and \"such modifications will not be reflected outside the Node.js process\"",
+    "node v24.24.0, work/general-2/env.mjs: process.env.SET_BY_NODE='yes'; execSync('echo ${SET_BY_NODE:-unset}') -> 'yes'; after node exits the parent shell prints 'unset'. Node's own docs use the same shorthand ('will not be reflected outside the Node.js process'), so this is a precision fix."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-evidence-check",
     "verdict": "amend",
     "problems": [
-     "hint asks who supplies the value and when the process receives it, which is the key's wording almost verbatim"
+     "The explanation says an assignment to process.env 'does not reach ... other processes'. A child process started afterwards inherits the changed value, which is how the mechanism is routinely used; only the parent shell and already-running processes are unaffected. The key and options are not affected."
     ],
     "evidence": [
-     "https://nodejs.org/api/process.html — 'Assigning a property on process.env will implicitly convert the value to a string'; 'such modifications will not be reflected outside the Node.js process'"
+     "node v24.24.0, work/general-2/env.mjs: process.env.SET_BY_NODE='yes'; execSync('echo ${SET_BY_NODE:-unset}') -> 'yes'; after node exits the parent shell prints 'unset'. Node's own docs use the same shorthand ('will not be reflected outside the Node.js process'), so this is a precision fix."
     ],
-    "notes": "Explanation's claims about process.env strings and process-local modification both check out against the Node 22 docs.",
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-general-111",
