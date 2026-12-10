@@ -1,4 +1,4 @@
-import { test, expect } from './console-clean';
+import { test, expect, isMonitoringEnvelope } from './console-clean';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { roadmapStructure } from '../../scripts/responsive-fixtures';
@@ -17,7 +17,7 @@ for(const theme of ['light','dark'] as const){
     page.on('pageerror',error=>errors.push(error.message));
     await page.route('**/api/**',route=>{
       const request=route.request(),url=new URL(request.url()),resource=url.searchParams.get('resource'),op=url.searchParams.get('op');
-      if(request.method()!=='GET')writes.push(request.method()+' '+url.pathname);
+      if(request.method()!=='GET'&&!isMonitoringEnvelope(url))writes.push(request.method()+' '+url.pathname);
       if(url.pathname==='/api/settings')return route.fulfill({json:settings});
       if(op==='entitlement')return route.fulfill({json:{tier:premium?'premium':'free',source:premium?'manual':null,currentPeriodEnd:null,cancelAtPeriodEnd:false,inGrace:false,validUntil:null}});
       if(url.pathname==='/api/quiz/roadmap'){

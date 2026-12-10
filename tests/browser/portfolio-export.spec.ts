@@ -1,5 +1,5 @@
 import { FDE_SECTION_VISIBLE } from '../../shared/learn-section-ids';
-import { test, expect } from './console-clean';
+import { test, expect, isMonitoringEnvelope } from './console-clean';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { storeFakeSession, localAuth } from './fake-session';
@@ -22,7 +22,7 @@ for (const theme of ['light', 'dark'] as const) {
     page.on('pageerror', error => errors.push(error.message));
     await page.route('**/api/**', route => {
       const request = route.request(); const url = new URL(request.url());
-      if (request.method() !== 'GET') writes.push(request.method() + ' ' + url.pathname);
+      if (request.method() !== 'GET' && !isMonitoringEnvelope(url)) writes.push(request.method() + ' ' + url.pathname);
       const op = url.searchParams.get('op') ?? url.pathname.split('/').pop();
       if (url.searchParams.get('resource') === 'learning-path-catalog') return route.fulfill({ json: { paths: [{ manifest, availability: 'available', inventory }] } });
       if (op === 'entitlement') return route.fulfill({ json: { tier: 'premium', source: 'manual', currentPeriodEnd: null, cancelAtPeriodEnd: false, inGrace: false, validUntil: null } });

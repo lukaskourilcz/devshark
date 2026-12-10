@@ -1,5 +1,5 @@
 import { FDE_SECTION_VISIBLE } from '../../shared/learn-section-ids';
-import { test, expect } from './console-clean';
+import { test, expect, isMonitoringEnvelope } from './console-clean';
 import AxeBuilder from '@axe-core/playwright';
 import { storeFakeSession, localAuth } from './fake-session';
 import { pathById, publicManifest, activitySummary } from '../../lib/learning-paths/catalog';
@@ -28,7 +28,7 @@ for (const theme of ['light', 'dark'] as const) {
     page.on('pageerror',error=>errors.push(error.message));
     await page.route('**/api/**',route=>{
       const request=route.request();const url=new URL(request.url());const op=url.searchParams.get('op')??url.pathname.split('/').pop();const resource=url.searchParams.get('resource');
-      if(request.method()!=='GET')writes.push(resource??op??'unknown');
+      if(request.method()!=='GET'&&!isMonitoringEnvelope(url))writes.push(resource??op??'unknown');
       if(resource==='learning-path-catalog')return route.fulfill({json:{versions:{fde:1},paths:[{manifest,availability:'available',inventory:pathInventory(manifest)}]}});
       if(op==='entitlement')return route.fulfill({json:{tier:'premium',source:'manual',currentPeriodEnd:null,cancelAtPeriodEnd:false,inGrace:false,validUntil:null}});
       if(op==='learning-path-enrollment')return route.fulfill({json:{enrollments:[enrollment]}});

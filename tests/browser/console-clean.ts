@@ -98,3 +98,13 @@ export const test = base.extend<{ consoleClean: void }>({
     throw new Error(`${summary}\n\nFix the cause, or name the expected message with allowConsoleErrors(page, pattern).`);
   }, { auto: true }],
 });
+
+/**
+ * True for the error-monitoring tunnel (`/api/<project id>/envelope/`). The SDK
+ * samples one page load in ten for tracing and posts an envelope for it, so a
+ * spec that lists a page's writes must leave this request out: it is not a
+ * product write, and counting it fails the spec at random.
+ */
+export function isMonitoringEnvelope(url: URL): boolean {
+  return /^\/api\/\d+\/envelope\/$/.test(url.pathname);
+}
