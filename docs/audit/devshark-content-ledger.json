@@ -55445,9 +55445,9 @@
    "levelTitle": "Big O and Growth",
    "objective": "Separate the chosen cost function from the notation used to bound it.",
    "intendedLevel": "beginner",
-   "revision": 3,
-   "contentHash": "871db9e0fdebc837",
-   "previousHash": "a83040412877b83e",
+   "revision": 4,
+   "contentHash": "856ec1418d4fa038",
+   "previousHash": "871db9e0fdebc837",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -55473,33 +55473,41 @@
    "correctnessBlocker": null,
    "decision": "rewrite",
    "retireReason": null,
-   "defects": [],
+   "defects": [
+    "The hint reuses the distinctive phrase \"chosen cost function\" together with \"bound\", which appear only in the keyed option (\"Big O bounds the chosen cost function; ...\"). A learner can match the wording without understanding the point."
+   ],
    "rationale": "The question separates selecting a best/average/worst cost function from bounding that function with Big O.",
    "evidence": [
     "E3 source: native:d01-q4; plan section 12.2 authorises the DSA-only re-sequencing.",
     "Read current stem, all options, key, hint and explanation for rm-dsa-10; current key: Big O bounds the chosen cost function; it need not describe worst-case cost.",
-    "The question separates selecting a best/average/worst cost function from bounding that function with Big O."
+    "The question separates selecting a best/average/worst cost function from bounding that function with Big O.",
+    "Hint: \"Separate the chosen cost function from the notation used to bound it.\" Option 0 (key): \"Big O bounds the chosen cost function; it need not describe worst-case cost.\" No other option contains \"cost function\"."
    ],
    "cs": null,
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
-    "problems": [],
-    "evidence": [
-     "The question separates selecting a best/average/worst cost function from bounding that function with Big O."
+    "problems": [
+     "The hint reuses the distinctive phrase \"chosen cost function\" together with \"bound\", which appear only in the keyed option (\"Big O bounds the chosen cost function; ...\"). A learner can match the wording without understanding the point."
     ],
-    "notes": "Second reading by the same Codex model session; no independent reviewer or execution proof is claimed."
+    "evidence": [
+     "Hint: \"Separate the chosen cost function from the notation used to bound it.\" Option 0 (key): \"Big O bounds the chosen cost function; it need not describe worst-case cost.\" No other option contains \"cost function\"."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "hint"
+    ]
    },
    "reviewer": {
     "kind": "model",
-    "independent": false,
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "Codex root, 2026-10-22"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-22"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-dsa-100",
