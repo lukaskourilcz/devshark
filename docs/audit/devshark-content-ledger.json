@@ -151383,9 +151383,9 @@
    "levelTitle": "Buffers",
    "objective": "Know that Buffer.alloc(n) returns an n-byte buffer whose bytes are zero-filled before you touch it.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "51cf5c9acd846374",
-   "previousHash": "005f866e5811e551",
+   "revision": 3,
+   "contentHash": "c803e4f854fe4fca",
+   "previousHash": "51cf5c9acd846374",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -151434,35 +151434,42 @@
    "defects": [
     "hint is the generic fallback",
     "\"Ten buffers\" is a nonsense option and \"An empty array\" is close to it",
-    "explanation restates the key; the fixed length and the fill argument go unmentioned"
+    "explanation restates the key; the fixed length and the fill argument go unmentioned",
+    "\"a write past the end is ignored\" is only true for indexed assignment; buf.write() truncates and the writeUInt8-style methods throw ERR_OUT_OF_RANGE."
    ],
    "rationale": "Correct and the necessary setup for the allocUnsafe item; the filler hint and two dead options are the defects. The \"time-sensitive wording\" flag is a false positive — alloc's behaviour is unchanged in Node 22.",
    "evidence": [
-    "node 22.22.2: Buffer.alloc(10) → <Buffer 00 00 00 00 00 00 00 00 00 00>, length 10, every byte 0 → true; Buffer.alloc(4, 1) → <Buffer 01 01 01 01>"
+    "node 22.22.2: Buffer.alloc(10) → <Buffer 00 00 00 00 00 00 00 00 00 00>, length 10, every byte 0 → true; Buffer.alloc(4, 1) → <Buffer 01 01 01 01>",
+    "Node v24.24.0: `const b=Buffer.alloc(2); b[5]=1` is ignored; `b.write(\"abcd\")` returns 2 and stores `61 62`; `b.writeUInt8(1,5)` throws ERR_OUT_OF_RANGE."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "node v22.22.2: Buffer.alloc(10) -> <Buffer 00 00 00 00 00 00 00 00 00 00>, length 10, every byte 0; Buffer.alloc(4,1) -> <Buffer 01 01 01 01>",
-     "node v22.22.2: writing b[10]=255 on a 4-byte buffer left the contents [0,0,0,0] and the length 4, so the ignored out-of-range write is real"
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "\"a write past the end is ignored\" is only true for indexed assignment; buf.write() truncates and the writeUInt8-style methods throw ERR_OUT_OF_RANGE."
     ],
-    "notes": "Hint points at the fill state without naming it, and the learner still has to know what alloc guarantees."
+    "evidence": [
+     "Node v24.24.0: `const b=Buffer.alloc(2); b[5]=1` is ignored; `b.write(\"abcd\")` returns 2 and stores `61 62`; `b.writeUInt8(1,5)` throws ERR_OUT_OF_RANGE."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-node-86",
