@@ -341225,8 +341225,8 @@
    "level": 2,
    "objective": "In a directed graph, an edge:",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "ce0dc46a0bc4f989",
+   "revision": 2,
+   "contentHash": "33e759731771d100",
    "quality": {
     "topicRelevance": 4,
     "learningValue": 3,
@@ -341250,31 +341250,44 @@
     "relevance": true
    },
    "correctnessBlocker": null,
-   "decision": "retain",
+   "decision": "rewrite",
    "retireReason": null,
-   "defects": [],
+   "defects": [
+    "The hint \"An arrow has a source and a destination\" restates the keyed option \"runs one way, from a source to a target\" in synonyms, so it all but names the answer. The explanation's last sentence also refers to \"equality\", which is not among the options, and never addresses the weight distractor."
+   ],
    "rationale": "The unique key is runs one way, from a source to a target. A directed edge has an ordered source and destination. It permits traversal in that direction; a reverse edge is a separate relationship. Neither equality nor an undirected connection captures that order. This is a bounded concept-recognition or direct boundary item; its learning-value/options floor is 3 rather than a broader application score.",
    "evidence": [
-    "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec9/"
+    "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec9/",
+    "Read only (no code in the item). Hint text vs. option index 3: \"source and a destination\" vs. \"from a source to a target\". Options are: either endpoint / matching reverse edge / carries a weight / runs one way; none mentions equality."
    ],
    "cs": null,
    "verification": {
-    "pass": "author-self-review",
-    "verdict": "accept",
-    "problems": [],
-    "notes": "Author self-reading of this item, its complete domain and alternatives. This is not an independent review."
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "The hint \"An arrow has a source and a destination\" restates the keyed option \"runs one way, from a source to a target\" in synonyms, so it all but names the answer. The explanation's last sentence also refers to \"equality\", which is not among the options, and never addresses the weight distractor."
+    ],
+    "evidence": [
+     "Read only (no code in the item). Hint text vs. option index 3: \"source and a destination\" vs. \"from a source to a target\". Options are: either endpoint / matching reverse edge / carries a weight / runs one way; none mentions equality."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "hint",
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
-    "independent": false,
     "passes": [
      "author-item-review",
-     "self-second-reading"
+     "self-second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "Codex E4, 2026-10-22"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-22",
-   "levelTitle": null
+   "reviewedAt": "2026-12-10",
+   "levelTitle": null,
+   "previousHash": "ce0dc46a0bc4f989"
   },
   {
    "id": "rm-dsaa-11",

@@ -154,8 +154,8 @@ export const dsaAdvancedSeeds: Seed[] = [
       "runs one way, from a source to a target"
     ],
     "a": 3,
-    "e": "A directed edge has an ordered source and destination. It permits traversal in that direction; a reverse edge is a separate relationship. Neither equality nor an undirected connection captures that order.",
-    "intro": "An arrow has a source and a destination.",
+    "e": "A directed edge has an ordered source and destination. It permits traversal in that direction; a reverse edge is a separate relationship. A weight is optional, and an undirected connection does not capture that order.",
+    "intro": "Think about what the word \"directed\" adds to a plain connection.",
     "tags": [
       "DSA Advanced",
       "2"
