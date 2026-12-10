@@ -14910,9 +14910,9 @@
    "levelTitle": "Sampling & Temperature",
    "objective": "State the top-p (nucleus) rule: keep the smallest set of highest-probability tokens whose probabilities sum to at least p.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "8680136ce4134143",
-   "previousHash": "9d65a7f5feb8c7af",
+   "revision": 3,
+   "contentHash": "c9c54ec3972f3c7c",
+   "previousHash": "8680136ce4134143",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -14962,40 +14962,43 @@
     "the key says cumulative probability 'exceeds p' while the explanation says 'at least p' - the two rules give different nucleus sizes when the running total lands exactly on p",
     "hint is the generic shape-based fallback with a 'Focus on top-p' tag appended",
     "'It removes the p most likely tokens' and 'It multiplies every probability by p' are filler rather than misconceptions",
-    "explanation does not say that a fixed count is top-k"
+    "explanation does not say that a fixed count is top-k",
+    "The explanation calls option 3 (drop every token whose own probability is below p) min-p. Min-p drops tokens whose probability is below p times the top token's probability, a relative cutoff; a fixed absolute cutoff is epsilon sampling. Key is unaffected."
    ],
    "rationale": "The rule is right in substance but the key and the explanation state two different cutoffs, which matters exactly when the cumulative total hits p. Repairing the wording and replacing two filler options fixes it.",
    "evidence": [
     "node: probs [0.5,0.25,0.15,0.07,0.03] cumulative [0.5,0.75,0.9,0.97,1]; smallest set with cum >= 0.9 has size 3, with cum strictly > 0.9 has size 4 (node v22.22.2)",
-    "knowledge: nucleus sampling (Holtzman et al.) defines the nucleus by cumulative mass at least p"
+    "knowledge: nucleus sampling (Holtzman et al.) defines the nucleus by cumulative mass at least p",
+    "Min-p paper (Nguyen et al., 'Turning Up the Heat: Min-p Sampling', arXiv 2407.01082) and Hugging Face MinPLogitsWarper docs: the threshold is min_p scaled by the probability of the most likely token. From memory of the sources, not fetched in this run."
    ],
    "cs": {
     "status": "rewritten",
     "notes": "The English 'sum to at least p' / 'reaches p' is load-bearing (the worked example sums to exactly 0.9), so the Czech uses 'sečtou alespoň na p' and 'dosáhne p', never 'překročí p' as the served Czech had it."
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "hint walks the algorithm (p is a share, walk the sorted probabilities, decide when to stop), which is the key restated"
+     "The explanation calls option 3 (drop every token whose own probability is below p) min-p. Min-p drops tokens whose probability is below p times the top token's probability, a relative cutoff; a fixed absolute cutoff is epsilon sampling. Key is unaffected."
     ],
     "evidence": [
-     "node v22.22.2: probabilities [0.5,0.25,0.15,0.07,0.03] have cumulative [0.5,0.75,0.9,0.97,1]; the smallest set with cumulative >= 0.9 is 3 tokens, with cumulative > 0.9 it is 4"
+     "Min-p paper (Nguyen et al., 'Turning Up the Heat: Min-p Sampling', arXiv 2407.01082) and Hugging Face MinPLogitsWarper docs: the threshold is min_p scaled by the probability of the most likely token. From memory of the sources, not fetched in this run."
     ],
-    "notes": "The exceeds-p versus at-least-p mismatch flagged in the first pass is fixed: key and explanation now both say the running total reaches p, and the worked example lands exactly on 0.9.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-ai-84",
