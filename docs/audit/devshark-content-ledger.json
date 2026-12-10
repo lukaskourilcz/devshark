@@ -5963,9 +5963,9 @@
    "levelTitle": "AI Agents & Tool Use",
    "objective": "Know that tools are declared per request as name, description and parameter schema.",
    "intendedLevel": "advanced",
-   "revision": 3,
-   "contentHash": "8f778102c86cc393",
-   "previousHash": "9d9a4c753abd24e1",
+   "revision": 4,
+   "contentHash": "f450a83e21b1403b",
+   "previousHash": "8f778102c86cc393",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -6015,27 +6015,29 @@
     "hint is the generic shape-based fallback",
     "'It guesses them randomly' and 'It downloads them from the internet automatically' are jokes; only the hard-coded-in-weights option is a real confusion",
     "explanation omits that tool definitions are billed as input tokens on every request, which is the practical consequence",
-    "The explanation states flatly that there is no server-side registry of tools. Hosted agent products now store agent configurations, tools included, on the provider side (Anthropic Managed Agents: POST /v1/agents, created once and referenced by id), so the absolute is false and it is the only thing rebutting option 3. The key holds because the stem says 'typically'."
+    "The explanation states flatly that there is no server-side registry of tools. Hosted agent products now store agent configurations, tools included, on the provider side (Anthropic Managed Agents: POST /v1/agents, created once and referenced by id), so the absolute is false and it is the only thing rebutting option 3. The key holds because the stem says 'typically'.",
+    "The explanation calls the tool description \"the only thing steering when a tool gets picked\". Vendor docs name other levers: the user request, the system prompt and tool_choice."
    ],
    "rationale": "Correct and it follows straight from the stateless-call model taught in rm-ai-114, but two options are jokes and the cost of a long tool list goes unmentioned. The 'registered with the provider' distractor is the belief people bring from webhook APIs.",
    "evidence": [
     "https://platform.claude.com/docs/en/api/messages - tools are supplied in the request and the model returns a tool_use block choosing among them",
-    "claude-api skill reference (cached 2026-11-03), section 'Managed Agents (Beta)': 'You create a persisted, versioned Agent config (POST /v1/agents)... model/system/tools live on the agent... create once, reference by ID'. Read, not executed."
+    "claude-api skill reference (cached 2026-11-03), section 'Managed Agents (Beta)': 'You create a persisted, versioned Agent config (POST /v1/agents)... model/system/tools live on the agent... create once, reference by ID'. Read, not executed.",
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview: \"Claude determines when to call a tool based on the user's request and the tool's description\"; \"This boundary is steerable through your system prompt\"; \"To require a tool call rather than rely on prompting, set tool_choice\". define-tools: descriptions are \"by far the most important factor in tool performance\"."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "independent-blind-recheck",
+    "pass": "independent-evidence-check",
     "verdict": "amend",
     "problems": [
-     "The explanation states flatly that there is no server-side registry of tools. Hosted agent products now store agent configurations, tools included, on the provider side (Anthropic Managed Agents: POST /v1/agents, created once and referenced by id), so the absolute is false and it is the only thing rebutting option 3. The key holds because the stem says 'typically'."
+     "The explanation calls the tool description \"the only thing steering when a tool gets picked\". Vendor docs name other levers: the user request, the system prompt and tool_choice."
     ],
     "evidence": [
-     "claude-api skill reference (cached 2026-11-03), section 'Managed Agents (Beta)': 'You create a persisted, versioned Agent config (POST /v1/agents)... model/system/tools live on the agent... create once, reference by ID'. Read, not executed."
+     "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview: \"Claude determines when to call a tool based on the user's request and the tool's description\"; \"This boundary is steerable through your system prompt\"; \"To require a tool call rather than rely on prompting, set tool_choice\". define-tools: descriptions are \"by far the most important factor in tool performance\"."
     ],
-    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
     "changed": [
      "explanation"
     ]
@@ -6045,7 +6047,8 @@
     "passes": [
      "item-review",
      "second-reading",
-     "independent-blind-recheck"
+     "independent-blind-recheck",
+     "independent-evidence-check"
     ],
     "run": "claude-code audit session, 2026-12-10"
    },
