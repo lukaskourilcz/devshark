@@ -332977,10 +332977,10 @@
    "level": 25,
    "objective": "Paginate filtered planner records and delete by identity without losing off-page data.",
    "intendedLevel": "intermediate",
-   "revision": 3,
-   "contentHash": "0a44e8998fd4b4b2",
+   "revision": 4,
+   "contentHash": "b7dc45d39d593639",
    "hashSchema": "task-hash:v2",
-   "previousHash": "35196c88bfbfec73",
+   "previousHash": "0a44e8998fd4b4b2",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -333016,7 +333016,8 @@
    "retireReason": null,
    "defects": [
     "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
-    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed.",
+    "Stage 8 said to show No items only for an empty response; a hidden case requires it when Search and Available only hide every loaded row, so a page built from the prompt failed."
    ],
    "rationale": "Paginate filtered planner records and delete by identity without losing off-page data. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
    "evidence": [
@@ -333047,7 +333048,7 @@
     "pass": "independent-blind-solve",
     "verdict": "amend",
     "problems": [
-     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+     "Stage 8 said to show No items only for an empty response; a hidden case requires it when Search and Available only hide every loaded row, so a page built from the prompt failed."
     ],
     "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
     "changed": [
@@ -333808,10 +333809,10 @@
    "level": 25,
    "objective": "Paginate filtered collections and preserve records on failed deletion.",
    "intendedLevel": "intermediate",
-   "revision": 3,
-   "contentHash": "1ff9ac35089c0581",
+   "revision": 4,
+   "contentHash": "c5a966f215d31ecd",
    "hashSchema": "task-hash:v2",
-   "previousHash": "6952b12b18134ad5",
+   "previousHash": "1ff9ac35089c0581",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -333847,7 +333848,8 @@
    "retireReason": null,
    "defects": [
     "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
-    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed.",
+    "Stage 8 said to show No items only for an empty response; a hidden case requires it when Search and Available only hide every loaded row, so a page built from the prompt failed."
    ],
    "rationale": "Paginate filtered collections and preserve records on failed deletion. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
    "evidence": [
@@ -333878,7 +333880,7 @@
     "pass": "independent-blind-solve",
     "verdict": "amend",
     "problems": [
-     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+     "Stage 8 said to show No items only for an empty response; a hidden case requires it when Search and Available only hide every loaded row, so a page built from the prompt failed."
     ],
     "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
     "changed": [
@@ -334639,10 +334641,10 @@
    "level": 25,
    "objective": "Paginate filtered collections and preserve records on failed deletion.",
    "intendedLevel": "intermediate",
-   "revision": 3,
-   "contentHash": "8bd97f824fefd081",
+   "revision": 4,
+   "contentHash": "7966f76195e45ff6",
    "hashSchema": "task-hash:v2",
-   "previousHash": "a0eaf7ade5f67c7c",
+   "previousHash": "8bd97f824fefd081",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -334678,7 +334680,8 @@
    "retireReason": null,
    "defects": [
     "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
-    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed.",
+    "Stage 8 said to show No items only for an empty response; a hidden case requires it when Search and Available only hide every loaded row, so a page built from the prompt failed."
    ],
    "rationale": "Paginate filtered collections and preserve records on failed deletion. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
    "evidence": [
@@ -334709,7 +334712,7 @@
     "pass": "independent-blind-solve",
     "verdict": "amend",
     "problems": [
-     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+     "Stage 8 said to show No items only for an empty response; a hidden case requires it when Search and Available only hide every loaded row, so a page built from the prompt failed."
     ],
     "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
     "changed": [
