@@ -211301,9 +211301,9 @@
    "levelTitle": "Object Types",
    "objective": "Every property of an object type is required unless marked optional; omitting y is a compile-time error.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "52ec91d399040285",
-   "previousHash": "9cea7747b900b6ec",
+   "revision": 3,
+   "contentHash": "07b430c454fe3af8",
+   "previousHash": "52ec91d399040285",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -211352,34 +211352,42 @@
    "defects": [
     "hint is the generic fallback",
     "stem 'What happens?' leaves compile time versus run time open",
-    "explanation does not address the 'y is undefined' distractor or how to make the omission legal"
+    "explanation does not address the 'y is undefined' distractor or how to make the omission legal",
+    "The explanation says nothing runs, so y is never observed as undefined. By default tsc still emits JavaScript when there are type errors, and the emitted code reads p.y as undefined."
    ],
    "rationale": "Verified and central to the level; pairs with rm-ts-35 on optional properties. Stem, hint and explanation need to be specific.",
    "evidence": [
-    "tsc: rm-ts-34 → TS2741 Property 'y' is missing in type '{ x: number; }' but required in type 'Point'"
+    "tsc: rm-ts-34 → TS2741 Property 'y' is missing in type '{ x: number; }' but required in type 'Point'",
+    "tsc 5.9.3 --strict --target es2022 --module commonjs --outDir (no --noEmit) on the snippet plus a console.log: error printed, exit code 2, but the .js file is written and `node` runs it; only --noEmitOnError (exit 1, no file) prevents emit. Output: 'y is undefined'."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "tsc (strict): rm-ts-34 → TS2741 Property 'y' is missing in type '{ x: number; }' but required in type 'Point'."
+    "pass": "independent-evidence-check",
+    "verdict": "amend",
+    "problems": [
+     "The explanation says nothing runs, so y is never observed as undefined. By default tsc still emits JavaScript when there are type errors, and the emitted code reads p.y as undefined."
     ],
-    "notes": ""
+    "evidence": [
+     "tsc 5.9.3 --strict --target es2022 --module commonjs --outDir (no --noEmit) on the snippet plus a console.log: error printed, exit code 2, but the .js file is written and `node` runs it; only --noEmitOnError (exit 1, no file) prevents emit. Output: 'y is undefined'."
+    ],
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-ts-35",
