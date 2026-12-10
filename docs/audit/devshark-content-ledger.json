@@ -93991,9 +93991,9 @@
    "levelTitle": "Structure & Semantics",
    "objective": "Choose page-level landmark elements over div soup so assistive technology exposes navigable regions.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "679a2889368b16db",
-   "previousHash": "51a601f382cff610",
+   "revision": 3,
+   "contentHash": "7d1147f9c1b000a4",
+   "previousHash": "679a2889368b16db",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -94041,35 +94041,42 @@
    "retireReason": null,
    "defects": [
     "hint is the generic shape-based fallback",
-    "explanation only refutes the class-name distractor and never says why a `section` per region fails, which is the interesting case"
+    "explanation only refutes the class-name distractor and never says why a `section` per region fails, which is the interesting case",
+    "The explanation says class names and ids are \"never exposed to assistive technology\". They carry no role or name, but both are exposed through every platform accessibility API. The key and the rest of the explanation are correct."
    ],
    "rationale": "Correct, well-pitched opener for the level objective; only the filler hint and the unaddressed `section` distractor fall short.",
    "evidence": [
-    "https://www.w3.org/TR/html-aria/ : header -> banner and footer -> contentinfo when not nested in article/aside/main/nav/section; nav -> navigation; main -> main; aside -> complementary; section -> region only with an accessible name, otherwise generic"
+    "https://www.w3.org/TR/html-aria/ : header -> banner and footer -> contentinfo when not nested in article/aside/main/nav/section; nav -> navigation; main -> main; aside -> complementary; section -> region only with an accessible name, otherwise generic",
+    "https://www.w3.org/TR/html-aam-1.0/ section 3.6.21 class: \"MSAA + IAccessible2: Object attributes: class: <value>; UIA: UIA_ClassNamePropertyId; ATK: Object attributes: class: <value>; AX: AXDOMClassList\" and section 3.6.66 id: \"Object attributes: id: <value>; UIA_AutomationIdPropertyId; AXDOMIdentifier\" (WAI-ARIA column: \"Not mapped\"). Run: div with a descriptive class -> role=generic name=\"\"."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "https://www.w3.org/TR/html-aria/ : \"section role=region if the section element has an accessible name. Otherwise, role=generic\"; header/footer -> banner/contentinfo when not a descendant of article, aside, main, nav or section; nav -> navigation; main -> main; aside -> complementary",
-     "knowledge: class names and id values are not exposed to assistive technology"
+    "pass": "independent-evidence-check",
+    "verdict": "amend",
+    "problems": [
+     "The explanation says class names and ids are \"never exposed to assistive technology\". They carry no role or name, but both are exposed through every platform accessibility API. The key and the rest of the explanation are correct."
     ],
-    "notes": "Key, distractor refutations and the added section/generic point all match the ARIA in HTML mapping table; hint points at landmark exposure without naming an option."
+    "evidence": [
+     "https://www.w3.org/TR/html-aam-1.0/ section 3.6.21 class: \"MSAA + IAccessible2: Object attributes: class: <value>; UIA: UIA_ClassNamePropertyId; ATK: Object attributes: class: <value>; AX: AXDOMClassList\" and section 3.6.66 id: \"Object attributes: id: <value>; UIA_AutomationIdPropertyId; AXDOMIdentifier\" (WAI-ARIA column: \"Not mapped\"). Run: div with a descriptive class -> role=generic name=\"\"."
+    ],
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-html-10",
