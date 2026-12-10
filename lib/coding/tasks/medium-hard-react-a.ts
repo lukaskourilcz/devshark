@@ -1346,7 +1346,7 @@ const onMenuKeyDown = (event) => {
       'Give the button its ARIA attributes and a ref. Clicking toggles the menu; ArrowDown on it opens the menu at the first item.',
       'Render the menu with the roles and `tabIndex={-1}`, a ref per item, and an effect that focuses the active item while it is open.',
       'Handle the keys on the menu: move the active index with the arrows, Home and End, choose on Enter, and close on Escape with the focus back on the button.',
-      'While open, listen for `mousedown` on `document` and close on one outside both refs; return the cleanup that removes the listener.',
+      'While open, listen for `mousedown` on `document` and close on one outside both refs; return the cleanup that removes the listener. Also give the `ul` an `onBlur` that closes the menu, without moving the focus, when `event.relatedTarget` is outside it, so Tab can leave; leave the default action of Tab alone.',
     ],
     verify: 'tests',
     estimatedMinutes: 35,
