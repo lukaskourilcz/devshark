@@ -20635,9 +20635,9 @@
    "levelTitle": "Algebraic Thinking",
    "objective": "Relate binary search to log2: 100 items need ceil(log2 100) = 7 halving comparisons in the worst case.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "d38c59201f6eb9ed",
-   "previousHash": "0645907b912079af",
+   "revision": 3,
+   "contentHash": "423e0b298b5aebe7",
+   "previousHash": "d38c59201f6eb9ed",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 5,
@@ -20685,43 +20685,44 @@
    "retireReason": null,
    "defects": [
     "hint is the generic 'Explain the term in your own words' fallback and does not fit a computation question",
-    "explanation gives the formula but does not say why 6 is too few or why 100 is the wrong quantity"
+    "explanation gives the formula but does not say why 6 is too few or why 100 is the wrong quantity",
+    "The hint tells the learner to count halvings until at most one candidate is left. For 100 items that count is 6 (100, 50, 25, 12, 6, 3, 1, as the explanation itself says), and 6 is a wrong option; the key is 7 because the last candidate still needs a comparison."
    ],
    "rationale": "Correct and one of the most useful items in the level: it ties a growth class to a concrete operation count. The stem states its model ('halves after each comparison'), so the worst case is unambiguous; only the hint and explanation need work.",
    "evidence": [
     "node: binary search over 100 items: worst-case comparisons=7 (worst target 1); ceil(log2(100))=7",
     "node: worst-case trace 100->50->25->12->6->3->1->0 = 7 comparisons",
-    "node: 2**6-1=63 items coverable in 6 comparisons"
+    "node: 2**6-1=63 items coverable in 6 comparisons",
+    "Python: n=100; halve with // until n<=1 gives 6 halvings. Node 24 worst-case binary search over 100 sorted items gives 7 comparisons. The item's own explanation: 'uses six comparisons to get down to one candidate, and a seventh is still needed'."
    ],
    "cs": {
     "status": "rewritten",
     "notes": "Drift: čeština byla úloha 3x = 21 s možností 18; přeloženo znovu, třetí možnost srovnána na 100."
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "the explanation's worst-case path has six arrows ending at one candidate, so counting it gives 6, which is an offered distractor; the seventh comparison that tests the last candidate is left implicit"
+     "The hint tells the learner to count halvings until at most one candidate is left. For 100 items that count is 6 (100, 50, 25, 12, 6, 3, 1, as the explanation itself says), and 6 is a wrong option; the key is 7 because the last candidate still needs a comparison."
     ],
     "evidence": [
-     "node: simulated binary search over 100 items -> worst case 7 comparisons (also 7 for an absent key)",
-     "node: floor-halving path 100->50->25->12->6->3->1 has 6 arrows",
-     "node: ceil(log2(100)) -> 7, 2**6-1 -> 63, 2**7-1 -> 127"
+     "Python: n=100; halve with // until n<=1 gives 6 halvings. Node 24 worst-case binary search over 100 sorted items gives 7 comparisons. The item's own explanation: 'uses six comparisons to get down to one candidate, and a seventh is still needed'."
     ],
-    "notes": "Key of 7 is right under every standard convention; only the illustration needed to be made to add up to 7.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "explanation"
+     "hint"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-algorithms-43",
