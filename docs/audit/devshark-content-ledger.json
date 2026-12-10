@@ -213827,9 +213827,9 @@
    "levelTitle": "Union Types",
    "objective": "Recognise that a value whose type is not a union member is rejected.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "2d9c68b3f95af657",
-   "previousHash": "b6d4344856aa7411",
+   "revision": 3,
+   "contentHash": "b871004615623923",
+   "previousHash": "2d9c68b3f95af657",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 3,
@@ -213877,34 +213877,42 @@
    "retireReason": null,
    "defects": [
     "hint is the generic fallback",
-    "explanation restates the key"
+    "explanation restates the key",
+    "The explanation says there is no runtime step in which r could become true. By default tsc still emits JavaScript when there are type errors, and the emitted code runs with r holding true."
    ],
    "rationale": "Verified and on-objective (primitive union membership, unlike the literal unions of rm-ts-51); hint and explanation are the only defects.",
    "evidence": [
-    "tsc: errors.ts(12,7): error TS2322: Type 'boolean' is not assignable to type 'R56'."
+    "tsc: errors.ts(12,7): error TS2322: Type 'boolean' is not assignable to type 'R56'.",
+    "tsc 5.9.3 --strict --target es2022 --module commonjs --outDir (no --noEmit) on the snippet plus a console.log: error printed, exit code 2, but the .js file is written and `node` runs it; only --noEmitOnError (exit 1, no file) prevents emit. Output: 'r is true'."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "tsc: i56.ts(3,7): error TS2322: Type 'boolean' is not assignable to type 'R'."
+    "pass": "independent-evidence-check",
+    "verdict": "amend",
+    "problems": [
+     "The explanation says there is no runtime step in which r could become true. By default tsc still emits JavaScript when there are type errors, and the emitted code runs with r holding true."
     ],
-    "notes": ""
+    "evidence": [
+     "tsc 5.9.3 --strict --target es2022 --module commonjs --outDir (no --noEmit) on the snippet plus a console.log: error printed, exit code 2, but the .js file is written and `node` runs it; only --noEmitOnError (exit 1, no file) prevents emit. Output: 'r is true'."
+    ],
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-ts-57",
