@@ -305506,10 +305506,10 @@
    "level": 25,
    "objective": "Port exact unknown-input normalization and declare numeric Item identity/version fields.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "fd61aac15d2e6151",
+   "revision": 2,
+   "contentHash": "ea641c3bb7b096fd",
    "hashSchema": "task-hash:v2",
-   "previousHash": "7c7a37e2618468bb",
+   "previousHash": "fd61aac15d2e6151",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -305545,7 +305545,8 @@
    "retireReason": null,
    "defects": [
     "Original port cases were ASCII and accepted name normalization.",
-    "Item id/version fields were declared but unused in the original type probes."
+    "Item id/version fields were declared but unused in the original type probes.",
+    "The reference titled 'Typed data contracts' pointed at the handbook's Generics page; these stages use no generics, they declare object and intersection types."
    ],
    "rationale": "Retain correct sole TypeScript normalizer and inherited exact trim/integer rules. Preserve case,Unicode representation/interior whitespace and signed zero as zero;ordinary inherited data fields allowed,extra getters ignored,required accessors/proxies excluded,raw names<=20000units. Fresh mutable Drafts never alias caller data. Explicitly keep numeric Item.id/version without requiring update/API behavior. Target O(n)time/space,n=raw name length+1,type declarations excluded. Three hidden assertions carry all three B093planner validators and add72name/amount combinations,frozen inherited Unicode/extra getter/fresh ownership and1000exact20000unit raw names. Visible decomposed Unicode and three Item/invalid-id/invalid-version probes extend the existing overriding checkpoint typeTests. Independent normalizer passes;NFC conversion and any version passed originals and now fail.",
    "evidence": [
@@ -305561,7 +305562,7 @@
     "cases": [
      {
       "id": "ts-fullstack-planner-2-start",
-      "contentHash": "fd61aac15d2e6151",
+      "contentHash": "ea641c3bb7b096fd",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -305570,7 +305571,7 @@
      },
      {
       "id": "ts-fullstack-planner-2-start",
-      "contentHash": "fd61aac15d2e6151",
+      "contentHash": "ea641c3bb7b096fd",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -305579,7 +305580,7 @@
      },
      {
       "id": "ts-fullstack-planner-2-start",
-      "contentHash": "fd61aac15d2e6151",
+      "contentHash": "ea641c3bb7b096fd",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -305588,7 +305589,7 @@
      },
      {
       "id": "ts-fullstack-planner-2-start",
-      "contentHash": "fd61aac15d2e6151",
+      "contentHash": "ea641c3bb7b096fd",
       "label": "wrong-normalizes-name-representation",
       "expected": "failed",
       "verdict": "failed",
@@ -305597,7 +305598,7 @@
      },
      {
       "id": "ts-fullstack-planner-2-start",
-      "contentHash": "fd61aac15d2e6151",
+      "contentHash": "ea641c3bb7b096fd",
       "label": "wrong-types-item-version-any",
       "expected": "failed",
       "verdict": "failed",
@@ -305617,26 +305618,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-16, sequential five-item batch b101; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-16",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
-     "https://www.typescriptlang.org/docs/handbook/2/objects.html",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger",
-     "run: 31/31 selected final-hash QuickJS verdicts across five items (16 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 21/31 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 16 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The reference titled 'Typed data contracts' pointed at the handbook's Generics page; these stages use no generics, they declare object and intersection types."
     ],
-    "notes": "Read sole complete reference and every original/final specification,starter,visible/type/hint/reference and inherited JS requirement. The Item type is part of the explicit checkpoint,so its version field deserves a compile-time check despite no runtime Item operation yet. Generic port metadata also improves the unreviewed workshops checkpoint without approving it. Erased version control compiles with zero source errors and passes runtime,then misses one own expected rejection. All530prior coding hashes remain current. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "references"
+    ]
    }
   },
   {
@@ -305653,10 +305650,10 @@
    "level": 25,
    "objective": "Apply optimistic typed updates with exact ownership and one version increment on every valid patch.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "74b2dcb9ed728792",
+   "revision": 3,
+   "contentHash": "ec15558773e984fa",
    "hashSchema": "task-hash:v2",
-   "previousHash": "23c0eaa593ce6677",
+   "previousHash": "74b2dcb9ed728792",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -305691,7 +305688,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 6 to 11 assertions and preserves metadata and order."
+    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 6 to 11 assertions and preserves metadata and order.",
+    "The reference titled 'Typed data contracts' pointed at the handbook's Generics page; these stages use no generics, they declare object and intersection types."
    ],
    "rationale": "Apply optimistic typed updates with exact ownership and one version increment on every valid patch. Carried missing type assertions into subsequent stages.",
    "evidence": [
@@ -305710,7 +305708,7 @@
     "cases": [
      {
       "id": "ts-fullstack-planner-2",
-      "contentHash": "74b2dcb9ed728792",
+      "contentHash": "ec15558773e984fa",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -305719,7 +305717,7 @@
      },
      {
       "id": "ts-fullstack-planner-2",
-      "contentHash": "74b2dcb9ed728792",
+      "contentHash": "ec15558773e984fa",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -305728,7 +305726,7 @@
      },
      {
       "id": "ts-fullstack-planner-2",
-      "contentHash": "74b2dcb9ed728792",
+      "contentHash": "ec15558773e984fa",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -305737,7 +305735,7 @@
      },
      {
       "id": "ts-fullstack-planner-2",
-      "contentHash": "74b2dcb9ed728792",
+      "contentHash": "ec15558773e984fa",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -305762,18 +305760,22 @@
     "kind": "model",
     "passes": [
      "individual-item-source-review",
-     "independent-agent-source-review"
+     "independent-agent-source-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex model-assisted catalog review on 2026-11-24. Each final change was read by an agent other than its author."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Independent model-assisted source reader",
-    "contentHash": "74b2dcb9ed728792",
-    "scope": "Published brief, starter, grading criteria, reference and available comparison boards.",
-    "problems": [],
-    "executionContentHash": "74b2dcb9ed728792"
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The reference titled 'Typed data contracts' pointed at the handbook's Generics page; these stages use no generics, they declare object and intersection types."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "references"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -306095,10 +306097,10 @@
    "level": 25,
    "objective": "Port exact stock normalization with numeric identity/version type relationships.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "abe830c18f7ef017",
+   "revision": 2,
+   "contentHash": "c0863fe3f868cff4",
    "hashSchema": "task-hash:v2",
-   "previousHash": "b8455eed653fcf8a",
+   "previousHash": "abe830c18f7ef017",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -306134,7 +306136,8 @@
    "retireReason": null,
    "defects": [
     "Original port only used ASCII names.",
-    "Numeric Item identity/version fields had no own rejection probes."
+    "Numeric Item identity/version fields had no own rejection probes.",
+    "The reference titled 'Typed data contracts' pointed at the handbook's Generics page; these stages use no generics, they declare object and intersection types."
    ],
    "rationale": "Keep the correct sole stock normalizer and inherited JS validation. Preserve exact Unicode/case/interior text,ECMAScript trim/UTF16 limits,integer stock0..1000and signed zero as zero without coercion. Allow ordinary inherited data fields and frozen inputs,ignore extra getters,exclude required accessors/proxies,raw names<=20000units and fresh mutable two-field results. Numeric Item.id/version remains required before update/API work. O(n)normalization time/space,n=raw name units+1,type declarations excluded. Three hidden assertions carry all B093stock validator vectors and add72name/amount combinations,frozen inherited decomposed-name ownership/unread extra getters and1000exact raw-bound inputs. Visible decomposed name and three own Item/invalid-id/version type probes extend existing checkpoint metadata. Independent stock port passes;NFC conversion and any Item version passed originals and fail the new runtime/type assertions.",
    "evidence": [
@@ -306150,7 +306153,7 @@
     "cases": [
      {
       "id": "ts-fullstack-stockroom-2-start",
-      "contentHash": "abe830c18f7ef017",
+      "contentHash": "c0863fe3f868cff4",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -306159,7 +306162,7 @@
      },
      {
       "id": "ts-fullstack-stockroom-2-start",
-      "contentHash": "abe830c18f7ef017",
+      "contentHash": "c0863fe3f868cff4",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -306168,7 +306171,7 @@
      },
      {
       "id": "ts-fullstack-stockroom-2-start",
-      "contentHash": "abe830c18f7ef017",
+      "contentHash": "c0863fe3f868cff4",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -306177,7 +306180,7 @@
      },
      {
       "id": "ts-fullstack-stockroom-2-start",
-      "contentHash": "abe830c18f7ef017",
+      "contentHash": "c0863fe3f868cff4",
       "label": "wrong-normalizes-name-representation",
       "expected": "failed",
       "verdict": "failed",
@@ -306186,7 +306189,7 @@
      },
      {
       "id": "ts-fullstack-stockroom-2-start",
-      "contentHash": "abe830c18f7ef017",
+      "contentHash": "c0863fe3f868cff4",
       "label": "wrong-types-item-version-any",
       "expected": "failed",
       "verdict": "failed",
@@ -306206,26 +306209,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-16, sequential five-item batch b101; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-16",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
-     "https://www.typescriptlang.org/docs/handbook/2/objects.html",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger",
-     "run: 31/31 selected final-hash QuickJS verdicts across five items (16 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 21/31 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 16 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The reference titled 'Typed data contracts' pointed at the handbook's Generics page; these stages use no generics, they declare object and intersection types."
     ],
-    "notes": "Read sole full reference and every original/final task field and inherited JS contract. Planner/stock share the same type-only identity requirement but each gets separate runtime input/ownership evidence and editorial reasoning. Negative zero compares as numeric zero,not a forced representational sign. No stock mutation/API is required at this checkpoint. Erased version control compiles without source errors,passes runtime and misses one required type rejection. Shared workshops metadata changes do not count as its individual review. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "references"
+    ]
    }
   },
   {
@@ -306242,10 +306241,10 @@
    "level": 25,
    "objective": "Update typed stock records with matching versions and one increment even for equal stock.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "abd65e31b1c8cfd0",
+   "revision": 3,
+   "contentHash": "08611204f9eb88bf",
    "hashSchema": "task-hash:v2",
-   "previousHash": "6fc322d8a0e9e2c1",
+   "previousHash": "abd65e31b1c8cfd0",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -306280,7 +306279,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 6 to 11 assertions and preserves metadata and order."
+    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 6 to 11 assertions and preserves metadata and order.",
+    "The reference titled 'Typed data contracts' pointed at the handbook's Generics page; these stages use no generics, they declare object and intersection types."
    ],
    "rationale": "Update typed stock records with matching versions and one increment even for equal stock. Carried missing type assertions into subsequent stages.",
    "evidence": [
@@ -306299,7 +306299,7 @@
     "cases": [
      {
       "id": "ts-fullstack-stockroom-2",
-      "contentHash": "abd65e31b1c8cfd0",
+      "contentHash": "08611204f9eb88bf",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -306308,7 +306308,7 @@
      },
      {
       "id": "ts-fullstack-stockroom-2",
-      "contentHash": "abd65e31b1c8cfd0",
+      "contentHash": "08611204f9eb88bf",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -306317,7 +306317,7 @@
      },
      {
       "id": "ts-fullstack-stockroom-2",
-      "contentHash": "abd65e31b1c8cfd0",
+      "contentHash": "08611204f9eb88bf",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -306326,7 +306326,7 @@
      },
      {
       "id": "ts-fullstack-stockroom-2",
-      "contentHash": "abd65e31b1c8cfd0",
+      "contentHash": "08611204f9eb88bf",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -306351,18 +306351,22 @@
     "kind": "model",
     "passes": [
      "individual-item-source-review",
-     "independent-agent-source-review"
+     "independent-agent-source-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex model-assisted catalog review on 2026-11-24. Each final change was read by an agent other than its author."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Independent model-assisted source reader",
-    "contentHash": "abd65e31b1c8cfd0",
-    "scope": "Published brief, starter, grading criteria, reference and available comparison boards.",
-    "problems": [],
-    "executionContentHash": "abd65e31b1c8cfd0"
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The reference titled 'Typed data contracts' pointed at the handbook's Generics page; these stages use no generics, they declare object and intersection types."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "references"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -306684,10 +306688,10 @@
    "level": 25,
    "objective": "Narrow unknown booking drafts while preserving Unicode whitespace and a primitive string name type.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "3b78edb588d20eda",
+   "revision": 2,
+   "contentHash": "2757ed7695f8e355",
    "hashSchema": "task-hash:v2",
-   "previousHash": "ae9872e0ce050304",
+   "previousHash": "3b78edb588d20eda",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -306723,7 +306727,8 @@
    "retireReason": null,
    "defects": [
     "Original port lacked non-ASCII/tab trimming and hidden normalizer coverage.",
-    "Name string precision was not used by original type probes."
+    "Name string precision was not used by original type probes.",
+    "The reference titled 'Typed data contracts' pointed at the handbook's Generics page; these stages use no generics, they declare object and intersection types."
    ],
    "rationale": "Retain correct sole port and previously added numeric Item identity/version checks. Make primitive Draft.name typing explicit,retain exact Unicode/case/interior text and ECMAScript trim rather than ASCII-only trimming;unknown input,integer seats0..1000/signed-zero-as-zero,ordinary inherited data/frozen input/unread extras,fresh mutable results/raw20000unit bounds remain. Earlier O(n)normalization target still defines raw name size;no update/API yet. Three hidden assertions carry all earlier booking/port-equivalent validators plus72name/amount models,inherited ownership and1000raw-bound inputs. Add visible tab/NBSP name and three positive/rejecting Draft-name probes on this exact checkpoint only;already-approved planner/stock ports stay unchanged. Independent booking port passes;ASCII-only trimming and any Draft.name passed originals and fail runtime/two type rejections.",
    "evidence": [
@@ -306739,7 +306744,7 @@
     "cases": [
      {
       "id": "ts-fullstack-workshops-2-start",
-      "contentHash": "3b78edb588d20eda",
+      "contentHash": "2757ed7695f8e355",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -306748,7 +306753,7 @@
      },
      {
       "id": "ts-fullstack-workshops-2-start",
-      "contentHash": "3b78edb588d20eda",
+      "contentHash": "2757ed7695f8e355",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -306757,7 +306762,7 @@
      },
      {
       "id": "ts-fullstack-workshops-2-start",
-      "contentHash": "3b78edb588d20eda",
+      "contentHash": "2757ed7695f8e355",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -306766,7 +306771,7 @@
      },
      {
       "id": "ts-fullstack-workshops-2-start",
-      "contentHash": "3b78edb588d20eda",
+      "contentHash": "2757ed7695f8e355",
       "label": "wrong-trims-ascii-space-only",
       "expected": "failed",
       "verdict": "failed",
@@ -306775,7 +306780,7 @@
      },
      {
       "id": "ts-fullstack-workshops-2-start",
-      "contentHash": "3b78edb588d20eda",
+      "contentHash": "2757ed7695f8e355",
       "label": "wrong-types-draft-name-any",
       "expected": "failed",
       "verdict": "failed",
@@ -306795,26 +306800,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-16, sequential five-item batch b102; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-16",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger",
-     "https://www.typescriptlang.org/docs/handbook/2/objects.html",
-     "run: 33/33 selected final-hash QuickJS verdicts across five items (18 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 23/33 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 18 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The reference titled 'Typed data contracts' pointed at the handbook's Generics page; these stages use no generics, they declare object and intersection types."
     ],
-    "notes": "Read sole reference,all original/final fields and current B101-propagated Unicode/Item probes. Do not recount those earlier version probes as new gaps:the new control erases name only,leaving numeric identity/version intact. Whole code matches the read planner checkpoint after explicit seats substitution. Body/string access stays guarded by unknown narrowing. Name-any control compiles without source errors,passes all runtime cases and misses two new expected rejections. No unrelated checkpoint approval is claimed. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "references"
+    ]
    }
   },
   {
@@ -306831,10 +306832,10 @@
    "level": 25,
    "objective": "Create fresh versioned workshop updates for both changed and equal seat counts.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "6d9ad0a920cd33dc",
+   "revision": 3,
+   "contentHash": "4654a17441036dfb",
    "hashSchema": "task-hash:v2",
-   "previousHash": "764eabfa0da5e934",
+   "previousHash": "6d9ad0a920cd33dc",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -306869,7 +306870,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 6 to 14 assertions and preserves metadata and order."
+    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 6 to 14 assertions and preserves metadata and order.",
+    "The reference titled 'Typed data contracts' pointed at the handbook's Generics page; these stages use no generics, they declare object and intersection types."
    ],
    "rationale": "Create fresh versioned workshop updates for both changed and equal seat counts. Carried missing type assertions into subsequent stages.",
    "evidence": [
@@ -306888,7 +306890,7 @@
     "cases": [
      {
       "id": "ts-fullstack-workshops-2",
-      "contentHash": "6d9ad0a920cd33dc",
+      "contentHash": "4654a17441036dfb",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -306897,7 +306899,7 @@
      },
      {
       "id": "ts-fullstack-workshops-2",
-      "contentHash": "6d9ad0a920cd33dc",
+      "contentHash": "4654a17441036dfb",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -306906,7 +306908,7 @@
      },
      {
       "id": "ts-fullstack-workshops-2",
-      "contentHash": "6d9ad0a920cd33dc",
+      "contentHash": "4654a17441036dfb",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -306915,7 +306917,7 @@
      },
      {
       "id": "ts-fullstack-workshops-2",
-      "contentHash": "6d9ad0a920cd33dc",
+      "contentHash": "4654a17441036dfb",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -306940,18 +306942,22 @@
     "kind": "model",
     "passes": [
      "individual-item-source-review",
-     "independent-agent-source-review"
+     "independent-agent-source-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex model-assisted catalog review on 2026-11-24. Each final change was read by an agent other than its author."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Independent model-assisted source reader",
-    "contentHash": "6d9ad0a920cd33dc",
-    "scope": "Published brief, starter, grading criteria, reference and available comparison boards.",
-    "problems": [],
-    "executionContentHash": "6d9ad0a920cd33dc"
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The reference titled 'Typed data contracts' pointed at the handbook's Generics page; these stages use no generics, they declare object and intersection types."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "references"
+    ]
    },
    "previousReview": {
     "revision": 1,
