@@ -322081,10 +322081,10 @@
    "level": 22,
    "objective": "Insert literal queue entries at a current one-based position without mutation or form navigation.",
    "intendedLevel": "foundation React controlled form and immutable insertion",
-   "revision": 1,
-   "contentHash": "169d7d50bbdcfe7d",
+   "revision": 2,
+   "contentHash": "be3048cacdeac6f5",
    "hashSchema": "task-hash:v2",
-   "previousHash": "d301c6e08fbc0499",
+   "previousHash": "169d7d50bbdcfe7d",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -322120,7 +322120,8 @@
    "retireReason": null,
    "defects": [
     "A cap at insertion index3 passes the fixed initial queue and original two-insert checks.",
-    "Trimming entered names silently passes all original fixtures."
+    "Trimming entered names silently passes all original fixtures.",
+    "Missing space makes the range read as \"from-10000\"."
    ],
    "rationale": "Keep all three full programs and skeleton/hints/approach untouched. Define nonblank single-line literal names,integer/empty positions,below-one and past-end behavior,ordinary growing-queue submissions,parent retention and fresh defaults. A24-step current-position model covers negative,zero,first,middle,far-end and empty inputs;direct cancellable form submission checks default prevention. Two Apps own their fields and queues. No whitespace normalization or arbitrary positional cap is allowed. An independent reducer insertion remains valid.",
    "evidence": [
@@ -322136,7 +322137,7 @@
     "cases": [
      {
       "id": "react-easy2-insert-at-position",
-      "contentHash": "169d7d50bbdcfe7d",
+      "contentHash": "be3048cacdeac6f5",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -322145,7 +322146,7 @@
      },
      {
       "id": "react-easy2-insert-at-position",
-      "contentHash": "169d7d50bbdcfe7d",
+      "contentHash": "be3048cacdeac6f5",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -322154,7 +322155,7 @@
      },
      {
       "id": "react-easy2-insert-at-position",
-      "contentHash": "169d7d50bbdcfe7d",
+      "contentHash": "be3048cacdeac6f5",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -322163,7 +322164,7 @@
      },
      {
       "id": "react-easy2-insert-at-position",
-      "contentHash": "169d7d50bbdcfe7d",
+      "contentHash": "be3048cacdeac6f5",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -322172,7 +322173,7 @@
      },
      {
       "id": "react-easy2-insert-at-position",
-      "contentHash": "169d7d50bbdcfe7d",
+      "contentHash": "be3048cacdeac6f5",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -322181,7 +322182,7 @@
      },
      {
       "id": "react-easy2-insert-at-position",
-      "contentHash": "169d7d50bbdcfe7d",
+      "contentHash": "be3048cacdeac6f5",
       "label": "wrong-caps-insertion-index-at-three",
       "expected": "failed",
       "verdict": "failed",
@@ -322190,7 +322191,7 @@
      },
      {
       "id": "react-easy2-insert-at-position",
-      "contentHash": "169d7d50bbdcfe7d",
+      "contentHash": "be3048cacdeac6f5",
       "label": "wrong-trims-the-name",
       "expected": "failed",
       "verdict": "failed",
@@ -322210,26 +322211,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-16, sequential five-item batch b121; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-16",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/learn/updating-arrays-in-state",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice",
-     "https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault",
-     "run: 35/35 selected final-hash QuickJS verdicts across five items (20 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 26/35 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 20 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized.",
-     "run: actual Chromium accepts four valid programs and rejects two semantic wrong programs for this item with its full visible/hidden suite;the five-item matrix has30/30expected verdicts and53harness/protocol assertions with exit0. All15published whole programs across the cohort are byte-identical to the originals."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "Missing space makes the range read as \"from-10000\"."
     ],
-    "notes": "The senior Number(position)||1 agrees with the stated integer-or-empty domain,including zero and negatives. Fractions,invalid number strings and artificial batched submission handlers are outside scope. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
