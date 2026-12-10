@@ -152320,9 +152320,9 @@
    "levelTitle": "HTTP Server",
    "objective": "Know that server.listen(port) binds the server to that port and starts accepting connections.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "3dc2c9ebe406937b",
-   "previousHash": "9887b3f4ae6568ed",
+   "revision": 3,
+   "contentHash": "abc279c4102a10f4",
+   "previousHash": "3dc2c9ebe406937b",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -152372,35 +152372,42 @@
     "hint is the generic fallback",
     "\"Reads a file\" and \"Sends a request\" are unrelated stubs rather than misconceptions",
     "explanation says nothing about listen being asynchronous or about the error you actually meet, EADDRINUSE",
-    "possibleDuplicates names rm-node-165 (outside this batch), which may cover the same fact"
+    "possibleDuplicates names rm-node-165 (outside this batch), which may cover the same fact",
+    "The explanation claims `server.listening` is still false on the line after `listen(3000)`. For a port-only listen the handle is bound synchronously and `server.listening` is already true; only the \"listening\" event/callback and the error report are deferred."
    ],
    "rationale": "Basic but necessary for the level, and the asynchrony of listen is the part learners get wrong; judged on its own even though rm-node-165 may repeat the fact.",
    "evidence": [
-    "node 22.22.2: before listen server.listening false and address() null; listen() returned the server and listening was still false on the next line; after the \"listening\" event address() → { address: '127.0.0.1', family: 'IPv4', port: 39743 }; after close, listening false"
+    "node 22.22.2: before listen server.listening false and address() null; listen() returned the server and listening was still false on the next line; after the \"listening\" event address() → { address: '127.0.0.1', family: 'IPv4', port: 39743 }; after close, listening false",
+    "Node v24.24.0: `const s=http.createServer(); s.listen(0); console.log(s.listening, s.address().port)` prints `true <port>` before the \"listening\" event fires. Listening on a port already in use: no synchronous throw, `listening=false`, then an \"error\" event with code EADDRINUSE."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "node v22.22.2: before listen, server.listening false and address() null; listen() returned the server and listening was still false on the next line; inside the listening callback address() -> {address:127.0.0.1, family:IPv4, port:44231}; after close, listening false",
-     "node v22.22.2: a second listen on the same port emitted EADDRINUSE from listen, not from createServer"
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "The explanation claims `server.listening` is still false on the line after `listen(3000)`. For a port-only listen the handle is bound synchronously and `server.listening` is already true; only the \"listening\" event/callback and the error report are deferred."
     ],
-    "notes": "Both claims the explanation adds, the asynchrony and EADDRINUSE, were executed."
+    "evidence": [
+     "Node v24.24.0: `const s=http.createServer(); s.listen(0); console.log(s.listening, s.address().port)` prints `true <port>` before the \"listening\" event fires. Listening on a port already in use: no synchronous throw, `listening=false`, then an \"error\" event with code EADDRINUSE."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-node-94",
