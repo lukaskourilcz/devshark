@@ -5441,9 +5441,9 @@
    "levelTitle": "AI Agents & Tool Use",
    "objective": "Distinguish an agent loop from a single model call.",
    "intendedLevel": "advanced",
-   "revision": 2,
-   "contentHash": "2c231a262e3061ee",
-   "previousHash": "89acfc5d0e912009",
+   "revision": 3,
+   "contentHash": "a23f07967ae5fbbb",
+   "previousHash": "2c231a262e3061ee",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -5493,43 +5493,42 @@
     "hint is the generic shape-based fallback",
     "distractors ('agents never use any model', 'only work at temperature 0', 'cannot call APIs') are jokes",
     "correct option is markedly longer than the distractors",
-    "explanation does not make clear that the loop is code you write, not a property of the model"
+    "explanation does not make clear that the loop is code you write, not a property of the model",
+    "The explanation says an agent is a control loop 'in your own code'. Providers now also host that loop (for example Anthropic Managed Agents), so the wording is narrower than reality; the rest of the explanation already says where the code runs is not the difference."
    ],
    "rationale": "The distinction is the one thing a developer needs before writing an agent, and the key is right; the options are not. Making 'the loop is your code' explicit is what stops learners treating 'agent' as a model capability.",
    "evidence": [
-    "knowledge: agent frameworks implement a caller-side loop over an ordinary stateless model endpoint; no model-side state persists between iterations"
+    "knowledge: agent frameworks implement a caller-side loop over an ordinary stateless model endpoint; no model-side state persists between iterations",
+    "claude-api skill reference (cached 2026-11-03): 'Managed Agents ... Anthropic runs the loop and hosts the tool-execution sandbox'. Read, not executed."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "key was 121 chars against a 79-char longest distractor (1.53x) and the only option with three clauses",
-     "hint ('count the model calls, and ask what sits between them') selects the only option describing repetition"
+     "The explanation says an agent is a control loop 'in your own code'. Providers now also host that loop (for example Anthropic Managed Agents), so the wording is narrower than reality; the rest of the explanation already says where the code runs is not the difference."
     ],
     "evidence": [
-     "knowledge: agent frameworks implement a caller-side loop over an ordinary stateless model endpoint, with no model-side state between iterations",
-     "knowledge: the stopping rule belongs to the caller's code, which the explanation states"
+     "claude-api skill reference (cached 2026-11-03): 'Managed Agents ... Anthropic runs the loop and hosts the tool-execution sandbox'. Read, not executed."
     ],
-    "notes": "Trimmed the trailing 'until a stop condition' clause, which the explanation already covers, and replaced the hint.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "options",
-     "correctAnswer",
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-ai-147",
