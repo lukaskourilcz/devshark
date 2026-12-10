@@ -94865,9 +94865,9 @@
    "levelTitle": "Forms",
    "objective": "Diagnose an empty submitted field: form data is serialised by name, so a control without one is not sent.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "e563c879107d3076",
-   "previousHash": "325f530977f17a44",
+   "revision": 3,
+   "contentHash": "0dbfbd2bbdea6eb4",
+   "previousHash": "e563c879107d3076",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 5,
@@ -94914,34 +94914,42 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "hint is the generic shape-based fallback"
+    "hint is the generic shape-based fallback",
+    "The question says the field \"is submitted but arrives empty\", while the explanation (correctly) says an input without a name is not submitted at all. A field that arrives with an empty value has a name; the missing-name symptom is a missing key, not an empty one."
    ],
    "rationale": "Framed as a debugging symptom rather than a definition, which is what makes it worth keeping, and it is verified. Only the hint fails.",
    "evidence": [
-    "node: jsdom, new FormData(form) for a form holding <input name=\"a\" value=\"1\"> and <input id=\"b\" value=\"2\"> produced [[\"a\",\"1\"]] — the unnamed control is not serialised"
+    "node: jsdom, new FormData(form) for a form holding <input name=\"a\" value=\"1\"> and <input id=\"b\" value=\"2\"> produced [[\"a\",\"1\"]] — the unnamed control is not serialised",
+    "HTML Standard, 'Constructing the entry list' (https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-form-data-set): a field whose name attribute is absent or empty is skipped, so no entry is sent for it. The item's own explanation says the same: 'An input without one is not submitted at all'."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "node: jsdom 30.0.1, new FormData(form) over <input name=\"a\" value=\"1\">, <input id=\"b\" value=\"2\">, <input name=\"c\" value=\"3\"> produced [[\"a\",\"1\"],[\"c\",\"3\"]] - the id-only control is not serialized"
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "The question says the field \"is submitted but arrives empty\", while the explanation (correctly) says an input without a name is not submitted at all. A field that arrives with an empty value has a name; the missing-name symptom is a missing key, not an empty one."
     ],
-    "notes": "Hint describes the role of the attribute without naming it, so the learner still has to know which one it is."
+    "evidence": [
+     "HTML Standard, 'Constructing the entry list' (https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-form-data-set): a field whose name attribute is absent or empty is skipped, so no entry is sent for it. The item's own explanation says the same: 'An input without one is not submitted at all'."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "question"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-html-2",
