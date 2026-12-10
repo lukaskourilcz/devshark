@@ -34573,9 +34573,9 @@
    "levelTitle": "Filtering & Sorting",
    "objective": "Test for missing values with IS NULL, because = NULL is never true.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "3a548888efb6a962",
-   "previousHash": "590e1f5ac8d6d9d0",
+   "revision": 3,
+   "contentHash": "50c61b5d53ce9b74",
+   "previousHash": "3a548888efb6a962",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 5,
@@ -34623,35 +34623,42 @@
    "retireReason": null,
    "defects": [
     "hint is the generic 'Name the requirement or behavior first' fallback",
-    "explanation is sound but does not say that the wrong form fails silently rather than erroring"
+    "explanation is sound but does not say that the wrong form fails silently rather than erroring",
+    "The explanation says SQL has no == operator, but SQLite accepts == as a synonym for =. (In SQLite, col == NULL is still unknown, so the key stays correct.)"
    ],
    "rationale": "One of the strongest items in the batch - a silent, common bug with a correct key and good distractors - held back only by the filler hint.",
    "evidence": [
-    "node: SELECT id FROM users WHERE age = NULL -> [] while SELECT id FROM users WHERE age IS NULL -> [{\"id\":3}]"
+    "node: SELECT id FROM users WHERE age = NULL -> [] while SELECT id FROM users WHERE age IS NULL -> [{\"id\":3}]",
+    "sqlite3 3.51.0: select 1 == 1 -> 1; sqlite.org/lang_expr.html: \"Equals can be either = or ==.\" PostgreSQL 17: email == null -> ERROR operator does not exist: text == unknown."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "node:sqlite WHERE age = NULL -> [] while WHERE age IS NULL -> [{\"id\":4}]",
-     "node:sqlite SELECT ('' IS NULL) -> 0, confirming an empty string is a value, not NULL"
+    "pass": "independent-evidence-check",
+    "verdict": "amend",
+    "problems": [
+     "The explanation says SQL has no == operator, but SQLite accepts == as a synonym for =. (In SQLite, col == NULL is still unknown, so the key stays correct.)"
     ],
-    "notes": "'SQL has no == operator' is true of standard SQL and Postgres; SQLite accepts == as an alias for =, but col == NULL is still never true there, so the key does not move."
+    "evidence": [
+     "sqlite3 3.51.0: select 1 == 1 -> 1; sqlite.org/lang_expr.html: \"Equals can be either = or ==.\" PostgreSQL 17: email == null -> ERROR operator does not exist: text == unknown."
+    ],
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-db-3",
