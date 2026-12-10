@@ -298,7 +298,7 @@ export const dsaAdvancedSeeds: Seed[] = [
       "A binary search tree"
     ],
     "a": 0,
-    "e": "BFS uses a FIFO queue so all vertices at one edge distance are processed before the next distance. A stack gives depth-first exploration; a priority queue orders by priority, and a set alone supplies no FIFO order.",
+    "e": "BFS uses a FIFO queue so all vertices at one edge distance are processed before the next distance. A stack gives depth-first exploration; a heap orders by priority, and a binary search tree orders by key, not by arrival.",
     "intro": "Which pending vertex must leave first to preserve layers?",
     "tags": [
       "DSA Advanced",

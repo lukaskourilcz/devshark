@@ -341907,8 +341907,8 @@
    "level": 3,
    "objective": "Which data structure does BFS use to manage which vertex to visit next?",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "e8c9ffcf58b522ba",
+   "revision": 2,
+   "contentHash": "a464c3922e6df1c7",
    "quality": {
     "topicRelevance": 4,
     "learningValue": 4,
@@ -341932,31 +341932,43 @@
     "relevance": true
    },
    "correctnessBlocker": null,
-   "decision": "retain",
+   "decision": "rewrite",
    "retireReason": null,
-   "defects": [],
+   "defects": [
+    "The explanation rules out \"a set alone\", which is not an option, and does not address the binary search tree distractor."
+   ],
    "rationale": "The unique key is A queue. BFS uses a FIFO queue so all vertices at one edge distance are processed before the next distance. A stack gives depth-first exploration; a priority queue orders by priority, and a set alone supplies no FIFO order.",
    "evidence": [
-    "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec10/"
+    "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec10/",
+    "Read only. Options: queue, stack, heap, binary search tree. Explanation text: \"a set alone supplies no FIFO order\"."
    ],
    "cs": null,
    "verification": {
-    "pass": "author-self-review",
-    "verdict": "accept",
-    "problems": [],
-    "notes": "Author self-reading of this item, its complete domain and alternatives. This is not an independent review."
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "The explanation rules out \"a set alone\", which is not an option, and does not address the binary search tree distractor."
+    ],
+    "evidence": [
+     "Read only. Options: queue, stack, heap, binary search tree. Explanation text: \"a set alone supplies no FIFO order\"."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
-    "independent": false,
     "passes": [
      "author-item-review",
-     "self-second-reading"
+     "self-second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "Codex E4, 2026-10-22"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-22",
-   "levelTitle": null
+   "reviewedAt": "2026-12-10",
+   "levelTitle": null,
+   "previousHash": "e8c9ffcf58b522ba"
   },
   {
    "id": "rm-dsaa-20",
