@@ -90,7 +90,7 @@ export const dsaAdvancedSeeds: Seed[] = [
       "A heap"
     ],
     "a": 3,
-    "e": "A binary heap supports O(log n) worst-case insertion and root removal. An unsorted array makes minimum removal linear; a sorted array makes insertion linear. A plain FIFO queue does not implement arbitrary priorities.",
+    "e": "A binary heap supports O(log n) worst-case insertion and root removal. An unsorted array or linked list makes highest-priority removal linear; keeping either sorted makes insertion linear. A hash table keeps no priority order, so finding the highest priority needs a scan.",
     "intro": "Compare the costs of both required operations.",
     "tags": [
       "DSA Advanced",
@@ -154,8 +154,8 @@ export const dsaAdvancedSeeds: Seed[] = [
       "runs one way, from a source to a target"
     ],
     "a": 3,
-    "e": "A directed edge has an ordered source and destination. It permits traversal in that direction; a reverse edge is a separate relationship. Neither equality nor an undirected connection captures that order.",
-    "intro": "An arrow has a source and a destination.",
+    "e": "A directed edge has an ordered source and destination. It permits traversal in that direction; a reverse edge is a separate relationship. A weight is optional, and an undirected connection does not capture that order.",
+    "intro": "Think about what the word \"directed\" adds to a plain connection.",
     "tags": [
       "DSA Advanced",
       "2"
@@ -298,7 +298,7 @@ export const dsaAdvancedSeeds: Seed[] = [
       "A binary search tree"
     ],
     "a": 0,
-    "e": "BFS uses a FIFO queue so all vertices at one edge distance are processed before the next distance. A stack gives depth-first exploration; a priority queue orders by priority, and a set alone supplies no FIFO order.",
+    "e": "BFS uses a FIFO queue so all vertices at one edge distance are processed before the next distance. A stack gives depth-first exploration; a heap orders by priority, and a binary search tree orders by key, not by arrival.",
     "intro": "Which pending vertex must leave first to preserve layers?",
     "tags": [
       "DSA Advanced",
@@ -962,7 +962,7 @@ export const dsaAdvancedSeeds: Seed[] = [
     ]
   },
   {
-    "q": "Why does the same density rule not generally solve zero-one knapsack?",
+    "q": "Why does the greedy value-per-weight rule that solves fractional knapsack not generally solve zero-one knapsack?",
     "opts": [
       "Items cannot be split, so a local choice can block a better combination",
       "All zero-one items have equal weight",
@@ -1387,7 +1387,7 @@ export const dsaAdvancedSeeds: Seed[] = [
     ],
     "a": 2,
     "e": "Zero may be a legitimate result but fails the truthiness condition. Check key presence instead; numeric indices, positive values and key order are not the issue.",
-    "intro": "Distinguish absence from a stored value of zero.",
+    "intro": "Ask which legitimate results the truthiness test would treat as missing.",
     "tags": [
       "DSA Advanced",
       "11"
@@ -1723,7 +1723,7 @@ export const dsaAdvancedSeeds: Seed[] = [
     ],
     "a": 1,
     "e": "Randomization makes consistently poor splits unlikely, yielding an expectation over choices. It does not eliminate every bad sequence, violate comparison lower bounds or ensure equal-key stability.",
-    "intro": "Expected over random choices is not a worst-case guarantee.",
+    "intro": "Ask what the randomness averages over, and what it cannot rule out.",
     "tags": [
       "DSA Advanced",
       "14"
@@ -1794,7 +1794,7 @@ export const dsaAdvancedSeeds: Seed[] = [
     ]
   },
   {
-    "q": "A dependency graph may contain a directed cycle. What is the appropriate topological-order outcome if one exists?",
+    "q": "A dependency graph may contain a directed cycle. What is the appropriate topological-order outcome if a cycle exists?",
     "opts": [
       "Report that no full topological order exists",
       "Return a partial order as if complete",
