@@ -335063,10 +335063,10 @@
    "level": 25,
    "objective": "Debounce raw typing while caching exact trimmed book queries and distinguishing aborts from failures.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "3926f4f5a2709882",
+   "revision": 3,
+   "contentHash": "24436e127d9f1c8c",
    "hashSchema": "task-hash:v2",
-   "previousHash": "3928d7f5766627d2",
+   "previousHash": "3926f4f5a2709882",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -335101,7 +335101,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Inspected the code paths after the network and body promises. Each board checks the effect lifetime before accepting off-screen results or caching responses. The deferred search fixture controls both phases."
+    "Inspected the code paths after the network and body promises. Each board checks the effect lifetime before accepting off-screen results or caching responses. The deferred search fixture controls both phases.",
+    "A hidden case treats an answer that is not ok as a failed search, but the prompt never says so (it only says \"A failed request\"), and the skeleton reads response.json() without checking response.ok. The skeleton's fetch chain cannot pass: it never checks response.ok, and it stores and shows a body that finishes decoding after its request was aborted, so an old answer replaces the newer search and enters the cache."
    ],
    "rationale": "Debounce raw typing while caching exact trimmed book queries and distinguishing aborts from failures. Revised source inspected; the regular grader covers the confirmed scope.",
    "evidence": [
@@ -335121,7 +335122,7 @@
     "cases": [
      {
       "id": "react-mh-search-as-you-type",
-      "contentHash": "3926f4f5a2709882",
+      "contentHash": "24436e127d9f1c8c",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -335130,7 +335131,7 @@
      },
      {
       "id": "react-mh-search-as-you-type",
-      "contentHash": "3926f4f5a2709882",
+      "contentHash": "24436e127d9f1c8c",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -335139,7 +335140,7 @@
      },
      {
       "id": "react-mh-search-as-you-type",
-      "contentHash": "3926f4f5a2709882",
+      "contentHash": "24436e127d9f1c8c",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -335148,7 +335149,7 @@
      },
      {
       "id": "react-mh-search-as-you-type",
-      "contentHash": "3926f4f5a2709882",
+      "contentHash": "24436e127d9f1c8c",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -335173,18 +335174,23 @@
     "kind": "model",
     "passes": [
      "individual-item-source-review",
-     "independent-agent-source-review"
+     "independent-agent-source-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex model-assisted catalog review on 2026-11-24. Each final change was read by an agent other than its author."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Independent model-assisted source reader",
-    "contentHash": "3926f4f5a2709882",
-    "scope": "Published brief, starter, grading criteria, reference and available comparison boards.",
-    "problems": [],
-    "executionContentHash": "3926f4f5a2709882"
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "A hidden case treats an answer that is not ok as a failed search, but the prompt never says so (it only says \"A failed request\"), and the skeleton reads response.json() without checking response.ok. The skeleton's fetch chain cannot pass: it never checks response.ok, and it stores and shows a body that finishes decoding after its request was aborted, so an old answer replaces the newer search and enters the cache."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt",
+     "skeleton"
+    ]
    },
    "previousReview": {
     "revision": 1,

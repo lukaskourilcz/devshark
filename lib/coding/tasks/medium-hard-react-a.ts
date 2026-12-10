@@ -1814,7 +1814,7 @@ test('autoplay waits the full 200 ms',()=>withClock(async clock=>{
     tier: 5,
     focus: ['fetch', 'abort', 'timers', 'effect-cleanup'],
     title: 'Search as you type',
-    prompt: 'A book search asks the server as you type, without asking on every key. An input labelled "Search books" holds the text. 100 milliseconds after the typing stops, fetch `/api/books?q=<text>`, with the text trimmed and passed through `encodeURIComponent`; the answer is a list of `{ id, title }`. A real search box might wait a little longer; the short wait keeps the checks quick. Text shorter than 2 characters once trimmed asks nothing and clears the results. Give every request an `AbortController` signal, and abort the request still on its way when a newer one starts or the page closes; an aborted request never shows an error. While a request is on its way, show "Searching…", and only then. Afterwards show the titles, one `li` each, or "No books match “<text>”" for an empty answer. A failed request shows "Search failed" in an element with `role="alert"` and a "Try again" button, which repeats the same search at once. Keep every answer in a `Map` in a ref, keyed by the trimmed text, so a search answered before shows its results with no request. Build it from two effects: one copies the text into a second piece of state 100 ms after the last change and clears its timeout in the cleanup; the other fetches when that state, or a retry count, changes, and aborts in its cleanup.',
+    prompt: 'A book search asks the server as you type, without asking on every key. An input labelled "Search books" holds the text. 100 milliseconds after the typing stops, fetch `/api/books?q=<text>`, with the text trimmed and passed through `encodeURIComponent`; the answer is a list of `{ id, title }`. A real search box might wait a little longer; the short wait keeps the checks quick. Text shorter than 2 characters once trimmed asks nothing and clears the results. Give every request an `AbortController` signal, and abort the request still on its way when a newer one starts or the page closes; an aborted request never shows an error. While a request is on its way, show "Searching…", and only then. Afterwards show the titles, one `li` each, or "No books match “<text>”" for an empty answer. A failed request, a network error or an answer that is not \`ok\`, shows "Search failed" in an element with `role="alert"` and a "Try again" button, which repeats the same search at once. Keep every answer in a `Map` in a ref, keyed by the trimmed text, so a search answered before shows its results with no request. Build it from two effects: one copies the text into a second piece of state 100 ms after the last change and clears its timeout in the cleanup; the other fetches when that state, or a retry count, changes, and aborts in its cleanup.',
     starter: `import React, { useEffect, useRef, useState } from 'react';
 
 const App = () => {
@@ -1855,8 +1855,11 @@ useEffect(() => {
   const controller = new AbortController();
   setResult({ status: 'searching', books: [] });
   fetch('/api/books?q=' + encodeURIComponent(query), { signal: controller.signal })
-    .then((response) => response.json())
-    .then((books) => { /* remember and show */ })
+    .then((response) => {
+      if (!response.ok) throw new Error('Request failed');
+      return response.json();
+    })
+    .then((books) => { /* unless controller.signal.aborted: remember and show */ })
     .catch((error) => { /* an AbortError is not a failure */ });
   return () => controller.abort();
 }, [query, attempt]);`,
