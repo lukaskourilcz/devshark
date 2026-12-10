@@ -64,6 +64,7 @@ The code for email and password sign-in is done (`client/src/lib/emailAuth.ts`).
 
 ## Product decisions
 
+- [ ] **Decide nine coding difficulty labels and one function name** — the 10 December content audit (`docs/audit/2026-12-10-speed-reliability-content-audit.md`, "Left unchanged") found nine labels its verifiers thought one step off, for example `js-lru-cache` and `alg-dsaa-stable-record-sort` labelled hard and `js-evolving-calculator-3` labelled medium, and `alg-dsa-frequency-index`, whose function is named `mostFrequent` but returns one count per query. Say which to change; an agent then edits the tasks and their ledger rows. [imp:2] [owner:me] [time:15m] [kind:content]
 - [x] **Review the third-round UX proposals** — Owner feedback from `devshark-ux-review-kolo3-komentare.json` was processed on 5 November 2026. Deferred implementation is tracked in #606–#613; R3-02 and R3-08 were rejected, and #607 replaces the rejected R3-03 proposal with the requested mobile Coding notice. Daily #606 follows the two-line description and removed-lead comment. Decision overrides and issue map: `docs/ux-review-round3-2026-11-05/REVIEW.md`. Issues only; implementation awaits the owner's later instruction. [imp:3] [owner:me] [time:30m] [kind:decision]
 - [ ] **Reopen Forward Deployed Engineer only after an owner decision** — FDE is temporarily hidden from discovery, public previews and direct app entry points; the production execution switch is off. Keep its curriculum and all saved preferences, enrollments, drafts and results. Reopening requires `FDE_SECTION_VISIBLE`, `LEARNING_PATH_FDE_ENABLED`, restoration of the public preview rewrite and the retained FDE acceptance checks; see `docs/product-architecture.md`, Learn sections. UX issue #612 remains deferred with the other third-round issues. [imp:2] [owner:me] [time:30m] [kind:decision]
 
@@ -222,6 +223,9 @@ Stripe resources, prices and every gate before sales open are in `STRIPE_INTEGRA
 
 ## Agent tasks
 
+- [ ] **Blind-solve the 183 React coding tasks** — the 10 December audit solved the 586 JavaScript, TypeScript and algorithm tasks from their descriptions and graded them against the hidden checks, but its grader does not run the React suite. Extend it with `runReactSuite` (`lib/coding/react-runner.ts`) and repeat the pass. [imp:3] [owner:ai] [time:3h] [kind:content]
+- [ ] **Check the FDE path content before it reopens** — give its 197 check questions and 38 lessons the same independent pass the question bank got on 10 December. [imp:3] [owner:ai] [time:2h] [kind:content]
+- [ ] **Put the level intros, glossary and concepts under a hash check** — `client/src/lib/levelIntros.ts`, `shared/glossary.ts` and `shared/concepts.ts` are outside the content ledger; four intros were wrong on 10 December. A check like `audit:native-reviews` would flag a later edit. [imp:2] [owner:ai] [time:1h] [kind:content]
 An agent can do these without you.
 
 - [x] **Apply migration 090 before the repeat-XP deploy** — `supabase/supabase-schema-090.sql` restates `record_coding_verdict` so every verified pass pays the task's XP again. Applied on 2 December 2026 before PR #707, after the `sql` job passed; the previous definition is 062's. [imp:4] [owner:ai] [time:done] [kind:deploy]
