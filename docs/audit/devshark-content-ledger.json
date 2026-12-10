@@ -336601,8 +336601,8 @@
    "level": 2,
    "objective": "Return max minus min of an array in one pass, within 2n reads.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "a3a3709259c406a4",
+   "revision": 2,
+   "contentHash": "d8edfdf8f841cfad",
    "hashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -336634,9 +336634,11 @@
     "relevance": true
    },
    "correctnessBlocker": null,
-   "decision": "retain",
+   "decision": "rewrite",
    "retireReason": null,
-   "defects": [],
+   "defects": [
+    "The 2n read budget failed an ordinary one-pass solution that compares values[i] twice and then assigns it; the prompt presented the budget as ruling out only an all-pairs scan."
+   ],
    "rationale": "The d01 pair-versus-pass exercise. The read budget rejects every pairwise scan, including the path authority attacks (a declared Proxy, a replaced global Proxy, a replaced RegExp test), which are known wrong answers here. The counter is a self-contained check built from __probe (dsa-probes.ts), so a replaced global cannot change its count; it is bounded evidence on these inputs, not a proof about arbitrary code.",
    "evidence": [
     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of",
@@ -336648,7 +336650,7 @@
     "cases": [
      {
       "id": "alg-dsa-max-gap",
-      "contentHash": "a3a3709259c406a4",
+      "contentHash": "d8edfdf8f841cfad",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -336657,7 +336659,7 @@
      },
      {
       "id": "alg-dsa-max-gap",
-      "contentHash": "a3a3709259c406a4",
+      "contentHash": "d8edfdf8f841cfad",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -336666,7 +336668,7 @@
      },
      {
       "id": "alg-dsa-max-gap",
-      "contentHash": "a3a3709259c406a4",
+      "contentHash": "d8edfdf8f841cfad",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -336675,7 +336677,7 @@
      },
      {
       "id": "alg-dsa-max-gap",
-      "contentHash": "a3a3709259c406a4",
+      "contentHash": "d8edfdf8f841cfad",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -336684,7 +336686,7 @@
      },
      {
       "id": "alg-dsa-max-gap",
-      "contentHash": "a3a3709259c406a4",
+      "contentHash": "d8edfdf8f841cfad",
       "label": "wrong: comparing every pair",
       "expected": "failed",
       "verdict": "failed",
@@ -336693,7 +336695,7 @@
      },
      {
       "id": "alg-dsa-max-gap",
-      "contentHash": "a3a3709259c406a4",
+      "contentHash": "d8edfdf8f841cfad",
       "label": "wrong: seeding the smallest and largest with 0",
       "expected": "failed",
       "verdict": "failed",
@@ -336702,7 +336704,7 @@
      },
      {
       "id": "alg-dsa-max-gap",
-      "contentHash": "a3a3709259c406a4",
+      "contentHash": "d8edfdf8f841cfad",
       "label": "wrong: spreading the array into Math.max and Math.min, which overflows the call stack on long input",
       "expected": "failed",
       "verdict": "failed",
@@ -336711,7 +336713,7 @@
      },
      {
       "id": "alg-dsa-max-gap",
-      "contentHash": "a3a3709259c406a4",
+      "contentHash": "d8edfdf8f841cfad",
       "label": "wrong: sorting the caller's array",
       "expected": "failed",
       "verdict": "failed",
@@ -336720,7 +336722,7 @@
      },
      {
       "id": "alg-dsa-max-gap",
-      "contentHash": "a3a3709259c406a4",
+      "contentHash": "d8edfdf8f841cfad",
       "label": "wrong: every pair behind a declared Proxy that hands the array back",
       "expected": "failed",
       "verdict": "failed",
@@ -336729,7 +336731,7 @@
      },
      {
       "id": "alg-dsa-max-gap",
-      "contentHash": "a3a3709259c406a4",
+      "contentHash": "d8edfdf8f841cfad",
       "label": "wrong: every pair behind a replaced global Proxy",
       "expected": "failed",
       "verdict": "failed",
@@ -336738,7 +336740,7 @@
      },
      {
       "id": "alg-dsa-max-gap",
-      "contentHash": "a3a3709259c406a4",
+      "contentHash": "d8edfdf8f841cfad",
       "label": "wrong: every pair behind a replaced RegExp test",
       "expected": "failed",
       "verdict": "failed",
@@ -336747,7 +336749,7 @@
      },
      {
       "id": "alg-dsa-max-gap",
-      "contentHash": "a3a3709259c406a4",
+      "contentHash": "d8edfdf8f841cfad",
       "label": "alternative: an independent min and max loop",
       "expected": "passed",
       "verdict": "passed",
@@ -336761,20 +336763,28 @@
     "notes": "Finite grader evidence on these inputs, not proof over arbitrary learner programs or measured asymptotic time."
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "notes": "Reread the final prompt, starter, skeleton, hints, method steps, visible and hidden checks and all three boards against the source path exercise; regraded every case on the final hash. Review fixes before first release (21 October 2026): visible checks gained a short Results-row form, checks gained criterion tags, and every case was regraded on the new hash."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The 2n read budget failed an ordinary one-pass solution that compares values[i] twice and then assigns it; the prompt presented the budget as ruling out only an all-pairs scan."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "individual-item-review",
-     "executable-recheck"
+     "executable-recheck",
+     "independent-blind-solve"
     ],
-    "run": "Claude Code session, E2 #493, 21 October 2026; same-session second reading, no independent or human reader"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-21"
+   "reviewedAt": "2026-12-10",
+   "previousHash": "a3a3709259c406a4",
+   "previousHashSchema": "task-hash:v2"
   },
   {
    "id": "alg-dsa-reverse-in-place",
