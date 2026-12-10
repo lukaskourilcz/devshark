@@ -330801,10 +330801,10 @@
    "level": 25,
    "objective": "Reject whole-list duplicate names and keep alert state aligned with blank or successful attempts.",
    "intendedLevel": "foundation",
-   "revision": 2,
-   "contentHash": "d18bfb9a8e3fdd90",
+   "revision": 3,
+   "contentHash": "4ac9f0ff4a136353",
    "hashSchema": "task-hash:v2",
-   "previousHash": "c31ca16b0541cb72",
+   "previousHash": "d18bfb9a8e3fdd90",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -330841,7 +330841,8 @@
    "defects": [
     "All three published programs retain the previous duplicate alert after a whitespace-only attempt, contrary to the no-message rule.",
     "Original duplicate cases do not cover hidden originals or prefix-distinct names.",
-    "The prompt asked for a button named Remove NAME; a hidden case compares the visible text, so a button with the label in aria-label and the text Remove failed."
+    "The prompt asked for a button named Remove NAME; a hidden case compares the visible text, so a button with the label in aria-label and the text Remove failed.",
+    "The prompt said a blank name does nothing; a hidden case requires a blank attempt to clear an Already on the list message that is showing."
    ],
    "rationale": "Repair only state5 blank transitions in all three templates; earlier state1–4 outputs remain byte-identical. Original native draft fails exactly these three published styles on that one transition. Preserve the old reference as a negative control. Check case/trim normalization across hidden guests, exact-name rather than prefix rejection, re-add after removal, whitespace clearing, separate roots and filtered state.",
    "evidence": [
@@ -330857,7 +330858,7 @@
     "cases": [
      {
       "id": "react-path-state-5",
-      "contentHash": "d18bfb9a8e3fdd90",
+      "contentHash": "4ac9f0ff4a136353",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -330866,7 +330867,7 @@
      },
      {
       "id": "react-path-state-5",
-      "contentHash": "d18bfb9a8e3fdd90",
+      "contentHash": "4ac9f0ff4a136353",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -330875,7 +330876,7 @@
      },
      {
       "id": "react-path-state-5",
-      "contentHash": "d18bfb9a8e3fdd90",
+      "contentHash": "4ac9f0ff4a136353",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -330884,7 +330885,7 @@
      },
      {
       "id": "react-path-state-5",
-      "contentHash": "d18bfb9a8e3fdd90",
+      "contentHash": "4ac9f0ff4a136353",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -330893,7 +330894,7 @@
      },
      {
       "id": "react-path-state-5",
-      "contentHash": "d18bfb9a8e3fdd90",
+      "contentHash": "4ac9f0ff4a136353",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -330902,7 +330903,7 @@
      },
      {
       "id": "react-path-state-5",
-      "contentHash": "d18bfb9a8e3fdd90",
+      "contentHash": "4ac9f0ff4a136353",
       "label": "wrong-duplicate-prefix",
       "expected": "failed",
       "verdict": "failed",
@@ -330911,7 +330912,7 @@
      },
      {
       "id": "react-path-state-5",
-      "contentHash": "d18bfb9a8e3fdd90",
+      "contentHash": "4ac9f0ff4a136353",
       "label": "wrong-duplicates-check-only-visible",
       "expected": "failed",
       "verdict": "failed",
@@ -330920,7 +330921,7 @@
      },
      {
       "id": "react-path-state-5",
-      "contentHash": "d18bfb9a8e3fdd90",
+      "contentHash": "4ac9f0ff4a136353",
       "label": "wrong-original-blank-retains-alert",
       "expected": "failed",
       "verdict": "failed",
@@ -330950,7 +330951,7 @@
     "pass": "independent-blind-solve",
     "verdict": "amend",
     "problems": [
-     "The prompt asked for a button named Remove NAME; a hidden case compares the visible text, so a button with the label in aria-label and the text Remove failed."
+     "The prompt said a blank name does nothing; a hidden case requires a blank attempt to clear an Already on the list message that is showing."
     ],
     "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
     "changed": [
