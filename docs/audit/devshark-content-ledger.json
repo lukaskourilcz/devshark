@@ -131394,9 +131394,9 @@
    "levelTitle": "Styling",
    "objective": "Know how Tailwind CSS is wired into a Next.js project.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "4a8eaa7b26a4a840",
-   "previousHash": "a6f5b99e6ba5d2f3",
+   "revision": 3,
+   "contentHash": "fdb3a34e3abd550d",
+   "previousHash": "4a8eaa7b26a4a840",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -131446,34 +131446,42 @@
     "the key, 'configuring Tailwind/PostCSS (supported via setup)', is not a sentence and says nothing a learner could act on",
     "'it cannot' and 'only globally' are not misconceptions, so the key is identifiable by shape alone",
     "hint is the generic shape-based fallback",
-    "explanation gives no concrete step"
+    "explanation gives no concrete step",
+    "The explanation presents the PostCSS plugin as the way Tailwind is added. The current Next.js 16 docs install the `@tailwindcss/turbopack` loader in `turbopack.rules` by default, and keep `@tailwindcss/postcss` in `postcss.config.mjs` only for webpack or Rspack builds. The key itself still describes a documented setup, so options and answer stay."
    ],
    "rationale": "The objective is worth keeping - Tailwind is the first styling choice most projects make - but the item as written asks nothing answerable. Replacing the vague key with the actual steps makes it teachable.",
    "evidence": [
-    "https://nextjs.org/docs/app/getting-started/css (16.3.4): install 'tailwindcss @tailwindcss/postcss', add the plugin to postcss.config.mjs, '@import \"tailwindcss\"' in app/global.css, then import that file in the root layout"
+    "https://nextjs.org/docs/app/getting-started/css (16.3.4): install 'tailwindcss @tailwindcss/postcss', add the plugin to postcss.config.mjs, '@import \"tailwindcss\"' in app/global.css, then import that file in the root layout",
+    "nextjs.org/docs/app/getting-started/css (doc-version 16.5.1): \"Install Tailwind CSS and its Turbopack loader: npm install -D tailwindcss @tailwindcss/turbopack\" ... \"If you build with webpack (--webpack) or Rspack, install @tailwindcss/postcss instead ... add the PostCSS plugin to a postcss.config.mjs file\" ... \"create-next-app generates the Turbopack setup by default, and the PostCSS setup when you choose Rspack.\""
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "https://nextjs.org/docs/app/getting-started/css (docs version 16.3.4): install 'tailwindcss @tailwindcss/postcss', add '@tailwindcss/postcss' to postcss.config.mjs, '@import \"tailwindcss\"' in the global CSS file, then import that file in the root layout"
+    "pass": "independent-evidence-check",
+    "verdict": "amend",
+    "problems": [
+     "The explanation presents the PostCSS plugin as the way Tailwind is added. The current Next.js 16 docs install the `@tailwindcss/turbopack` loader in `turbopack.rules` by default, and keep `@tailwindcss/postcss` in `postcss.config.mjs` only for webpack or Rspack builds. The key itself still describes a documented setup, so options and answer stay."
     ],
-    "notes": "Every step in the explanation matches the current Tailwind v4 setup on the docs page, and the hint names PostCSS only by role."
+    "evidence": [
+     "nextjs.org/docs/app/getting-started/css (doc-version 16.5.1): \"Install Tailwind CSS and its Turbopack loader: npm install -D tailwindcss @tailwindcss/turbopack\" ... \"If you build with webpack (--webpack) or Rspack, install @tailwindcss/postcss instead ... add the PostCSS plugin to a postcss.config.mjs file\" ... \"create-next-app generates the Turbopack setup by default, and the PostCSS setup when you choose Rspack.\""
+    ],
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-next-94",
