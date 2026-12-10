@@ -747,9 +747,9 @@
    "levelTitle": "Using AI APIs",
    "objective": "Explain what a message role expresses in a chat API: the source of the message, which sets how much authority its instructions carry.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "f05c217cafde718d",
-   "previousHash": "ce9637d0aa139551",
+   "revision": 3,
+   "contentHash": "f426d4fd66a80665",
+   "previousHash": "f05c217cafde718d",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -800,41 +800,43 @@
     "the explanation gives the stale role list a second time as fact, so the item teaches a name a learner will not find in either provider's current API",
     "'Pricing tiers', 'Token compression methods' and 'The model's temperature levels' are filler",
     "hint is the generic shape-based fallback with a 'Focus on messages' tag appended",
-    "the key never says what the role is for - instruction precedence - which is the reason the field exists"
+    "the key never says what the role is for - instruction precedence - which is the reason the field exists",
+    "The explanation says Anthropic's Messages API accepts only user and assistant roles. Current Claude models also accept {role: \"system\"} entries inside the messages array (mid-conversation system messages), so the sentence is no longer true. Key is unaffected."
    ],
    "rationale": "The concept is right and the key is still the only defensible option, but the role names inside it are out of date at both vendors a learner would call, which is exactly the claim that must be checked against current docs. Rewriting the key around instruction precedence keeps the objective and makes the vendor-specific names an explicitly dated detail in the explanation.",
    "evidence": [
     "https://platform.claude.com/docs/en/api/messages - 'you can use the top-level system parameter - there is no \"system\" role for input messages in the Messages API'",
-    "https://developers.openai.com/api/docs/guides/text - documents developer ('instructions provided by the application developer, prioritized ahead of user messages'), user and assistant; no system role appears"
+    "https://developers.openai.com/api/docs/guides/text - documents developer ('instructions provided by the application developer, prioritized ahead of user messages'), user and assistant; no system role appears",
+    "claude-api skill reference bundled with Claude Code 2.1.341 (cached 2026-11-03), sections 'Mid-Conversation System Messages' and typescript/claude-api/README.md: 'append {\"role\": \"system\", \"content\": \"...\"} to the messages array (not the top-level system field)... no beta header', supported on Opus 4.8/5/5.5, Fable 5.x, Sonnet 5.5, Haiku 5.5. Read, not executed against the API."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "hint says two messages with identical text can carry different weight, which is the key's authority clause stated before the options are read"
+     "The explanation says Anthropic's Messages API accepts only user and assistant roles. Current Claude models also accept {role: \"system\"} entries inside the messages array (mid-conversation system messages), so the sentence is no longer true. Key is unaffected."
     ],
     "evidence": [
-     "fetched https://platform.claude.com/docs/en/api/messages : there is no system role for input messages in the Messages API; the system prompt is a top-level system parameter",
-     "fetched https://developers.openai.com/api/docs/guides/text : roles are developer (instructions from the application developer, prioritized ahead of user messages), user and assistant"
+     "claude-api skill reference bundled with Claude Code 2.1.341 (cached 2026-11-03), sections 'Mid-Conversation System Messages' and typescript/claude-api/README.md: 'append {\"role\": \"system\", \"content\": \"...\"} to the messages array (not the top-level system field)... no beta header', supported on Opus 4.8/5/5.5, Fable 5.x, Sonnet 5.5, Haiku 5.5. Read, not executed against the API."
     ],
-    "notes": "The dated system-user-assistant claim flagged in the first pass is fixed: the key no longer names roles and the explanation gives each vendor's current shape, both of which match the docs I fetched today.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-ai-106",
