@@ -27552,9 +27552,9 @@
    "levelTitle": "Grid & Responsive Layout",
    "objective": "Explain what container queries add over media queries: styling a component by its container's size.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "37b573025585dd02",
-   "previousHash": "2e72b6706da2d4f4",
+   "revision": 3,
+   "contentHash": "9edbb4ff38fb29fa",
+   "previousHash": "37b573025585dd02",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 5,
@@ -27603,36 +27603,44 @@
    "defects": [
     "hint is the generic fallback",
     "key is markedly longer than the distractors (automated flag confirmed)",
-    "explanation omits the `container-type` prerequisite"
+    "explanation omits the `container-type` prerequisite",
+    "Option 3 (\"Apply styles depending on the scroll position\") is partly true of container queries today: scroll-state container queries (`container-type: scroll-state`, `@container scroll-state(scrollable: top)`, `stuck`, `snapped`) style by scroll state, which a media query cannot do. The key (option 1) is still clearly the intended answer, but a learner who knows scroll-state queries can defend option 3. The feature ships in Chromium only, so this is a narrow case."
    ],
    "rationale": "Key verified; @container has been Baseline since February 2023, so this is current recommended practice. Balanced options and the container-type prerequisite added.",
    "evidence": [
     "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries — \"Container queries are an alternative to media queries, which apply styles to elements based on viewport size\"; requires container-type size or inline-size",
-    "https://developer.mozilla.org/en-US/docs/Web/CSS/@container — Baseline \"Widely available … since February 2023\""
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/@container — Baseline \"Widely available … since February 2023\"",
+    "Headless Chrome 159: `CSS.supports('container-type','scroll-state')` returns true (script: /private/tmp/claude-501/s/627514789353/scratchpad/q/work/css/t2.html). MDN, Container scroll-state queries: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_conditional_rules/Container_scroll-state_queries (not re-fetched in this run; cited from memory)."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "https://developer.mozilla.org/en-US/docs/Web/CSS/@container — Baseline widely available: 'It's been available across browsers since February 2023'",
-     "https://developer.mozilla.org/en-US/docs/Web/CSS/container-type — values inline-size, size and scroll-state; the default 'normal' is not a size query container"
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "Option 3 (\"Apply styles depending on the scroll position\") is partly true of container queries today: scroll-state container queries (`container-type: scroll-state`, `@container scroll-state(scrollable: top)`, `stuck`, `snapped`) style by scroll state, which a media query cannot do. The key (option 1) is still clearly the intended answer, but a learner who knows scroll-state queries can defend option 3. The feature ships in Chromium only, so this is a narrow case."
     ],
-    "notes": "Checked the scroll distractor against scroll-state container queries: those report stuck/snapped/scrollable state, not scroll position, so it stays false."
+    "evidence": [
+     "Headless Chrome 159: `CSS.supports('container-type','scroll-state')` returns true (script: /private/tmp/claude-501/s/627514789353/scratchpad/q/work/css/t2.html). MDN, Container scroll-state queries: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_conditional_rules/Container_scroll-state_queries (not re-fetched in this run; cited from memory)."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "options",
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-css-31",
