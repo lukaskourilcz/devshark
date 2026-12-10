@@ -1005,7 +1005,7 @@ useEffect(() => {
 }, []);
 const visibleItems = items;
 
-if (loading) return /* a paragraph reading Loading… */;
+if (loading) return /* a paragraph with role="status" reading Loading… */;
 
 <ul>
   {visibleItems.map(item => (

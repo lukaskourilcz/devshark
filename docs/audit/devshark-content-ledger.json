@@ -313515,10 +313515,10 @@
    "level": 11,
    "objective": "Keep a visible Loading status until body completion and finish it for empty success and every failure.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "aeca25e3d26ecf6a",
+   "revision": 2,
+   "contentHash": "cc19e4a72a0fb7a2",
    "hashSchema": "task-hash:v2",
-   "previousHash": "49ff3817df162a8c",
+   "previousHash": "aeca25e3d26ecf6a",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -313555,7 +313555,8 @@
    "defects": [
     "Original already checked delayed pending state and an alternate authoritative four-user body;do not recount them as new.",
     "Original did not separate response headers from JSON readiness or cover empty success/failures.",
-    "Published modules lacked ok/error handling;five existing QA edit templates became stale after the reference repair."
+    "Published modules lacked ok/error handling;five existing QA edit templates became stale after the reference repair.",
+    "The skeleton's loading branch asks for 'a paragraph reading Loading…'. A bare paragraph has no status role, while the prompt and the visible suite require an element with role status, so the skeleton filled in as written fails."
    ],
    "rationale": "Require role=status Loading… element through both headers and parsed JSON,then exact literal ordered names in one UL,including duplicate/empty names and empty successful arrays. HTTP/network/JSON failures end loading,show fixed Could not load users. alert and empty UL without failed data. Ordinary parent renders do not refetch;independent/fresh lifetimes and ignored late results are explicit with a Strict Mode caveat. Preserve promise/finally reference,async/finally junior and nullable-users senior;all handle ok/errors/cleanup. Full hint/scaffold align. One visible phased-empty test plus three hidden cases exercise complete-body pending,empty/literal/order,parent counts,all failures and independent/stale-old responses. Reducer alternative passes;finish-at-headers and empty-never-finishes controls pass old and fail new. Repair all five existing QA edits while preserving their3valid/2invalid intentions and error branch;valid status may be in a heading as well as p. No complexity goal is invented.",
    "evidence": [
@@ -313572,7 +313573,7 @@
     "cases": [
      {
       "id": "react-loading-state",
-      "contentHash": "aeca25e3d26ecf6a",
+      "contentHash": "cc19e4a72a0fb7a2",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -313581,7 +313582,7 @@
      },
      {
       "id": "react-loading-state",
-      "contentHash": "aeca25e3d26ecf6a",
+      "contentHash": "cc19e4a72a0fb7a2",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -313590,7 +313591,7 @@
      },
      {
       "id": "react-loading-state",
-      "contentHash": "aeca25e3d26ecf6a",
+      "contentHash": "cc19e4a72a0fb7a2",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -313599,7 +313600,7 @@
      },
      {
       "id": "react-loading-state",
-      "contentHash": "aeca25e3d26ecf6a",
+      "contentHash": "cc19e4a72a0fb7a2",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -313608,7 +313609,7 @@
      },
      {
       "id": "react-loading-state",
-      "contentHash": "aeca25e3d26ecf6a",
+      "contentHash": "cc19e4a72a0fb7a2",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -313617,7 +313618,7 @@
      },
      {
       "id": "react-loading-state",
-      "contentHash": "aeca25e3d26ecf6a",
+      "contentHash": "cc19e4a72a0fb7a2",
       "label": "wrong-finishes-loading-at-headers",
       "expected": "failed",
       "verdict": "failed",
@@ -313626,7 +313627,7 @@
      },
      {
       "id": "react-loading-state",
-      "contentHash": "aeca25e3d26ecf6a",
+      "contentHash": "cc19e4a72a0fb7a2",
       "label": "wrong-never-finishes-an-empty-response",
       "expected": "failed",
       "verdict": "failed",
@@ -313646,27 +313647,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-16, sequential five-item batch b110; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-16",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/reference/react/useEffect",
-     "https://react.dev/learn/conditional-rendering",
-     "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
-     "repo: scripts/fixtures/skeleton-fills.ts — react-loading-state",
-     "repo: scripts/coding-react-variants.ts — five loading-state variants",
-     "run: 35/35 selected final-hash QuickJS verdicts across five items (20 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 25/35 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 20 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The skeleton's loading branch asks for 'a paragraph reading Loading…'. A bare paragraph has no status role, while the prompt and the visible suite require an element with role status, so the skeleton filled in as written fails."
     ],
-    "notes": "Read all original/final fields,three old/new modules,whole hint and five fully materialized existing QA answers. Initial canonical failure identified stale exact-reference edit templates;that failed run is excluded. Final templates preserve starter-heading/heading-status alternatives and absent/persistent-loading wrong controls;none deleted or waived. Prompt requires a status element so h2/h3 wrappers remain valid. New private export inventory exposes filledSkeleton and existing QA variants for subsequent audits without adding them to the35matrix or serving answers. Fetch/React references were read and actual installed19.2.8execution is recorded;current docs version is not claimed as the installed library. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "skeleton"
+    ]
    }
   },
   {
