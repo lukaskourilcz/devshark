@@ -240844,10 +240844,10 @@
    "level": 11,
    "objective": "Find the maximum array nesting depth without inspecting opaque non-array values.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "2e8cd2fae490c06a",
+   "revision": 2,
+   "contentHash": "09761e4897c590bb",
    "hashSchema": "task-hash:v2",
-   "previousHash": "441116666e32b336",
+   "previousHash": "2e8cd2fae490c06a",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -240883,7 +240883,8 @@
    "retireReason": null,
    "defects": [
     "Depth and size bounds, cycles and ownership were not stated.",
-    "Traversing plain-object values and popping arrays passed all old tests."
+    "Traversing plain-object values and popping arrays passed all old tests.",
+    "The prompt mentioned a 'filter/map reveal' that the learner never sees; the skeleton, hint and approach all use a for...of loop."
    ],
    "rationale": "Define an acyclic dense array nesting with at most 1000 arrays-plus-slots and height 100. Non-arrays are opaque. Add null/plain-object/string values, frozen inputs, a hundred levels and the maximal flat slot count. Preserve all reveals; explain that the senior filter/map version allocates intermediates despite linear total work. All selected valid forms pass and both over-traversal and mutation fail.",
    "evidence": [
@@ -240897,7 +240898,7 @@
     "cases": [
      {
       "id": "js-easy3-nesting-depth",
-      "contentHash": "2e8cd2fae490c06a",
+      "contentHash": "09761e4897c590bb",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -240906,7 +240907,7 @@
      },
      {
       "id": "js-easy3-nesting-depth",
-      "contentHash": "2e8cd2fae490c06a",
+      "contentHash": "09761e4897c590bb",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -240915,7 +240916,7 @@
      },
      {
       "id": "js-easy3-nesting-depth",
-      "contentHash": "2e8cd2fae490c06a",
+      "contentHash": "09761e4897c590bb",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -240924,7 +240925,7 @@
      },
      {
       "id": "js-easy3-nesting-depth",
-      "contentHash": "2e8cd2fae490c06a",
+      "contentHash": "09761e4897c590bb",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -240933,7 +240934,7 @@
      },
      {
       "id": "js-easy3-nesting-depth",
-      "contentHash": "2e8cd2fae490c06a",
+      "contentHash": "09761e4897c590bb",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -240942,7 +240943,7 @@
      },
      {
       "id": "js-easy3-nesting-depth",
-      "contentHash": "2e8cd2fae490c06a",
+      "contentHash": "09761e4897c590bb",
       "label": "wrong-objects",
       "expected": "failed",
       "verdict": "failed",
@@ -240951,7 +240952,7 @@
      },
      {
       "id": "js-easy3-nesting-depth",
-      "contentHash": "2e8cd2fae490c06a",
+      "contentHash": "09761e4897c590bb",
       "label": "wrong-mutate",
       "expected": "failed",
       "verdict": "failed",
@@ -240971,24 +240972,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-15, sequential five-item batch b016; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-15",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray",
-     "https://developer.mozilla.org/en-US/docs/Glossary/Recursion",
-     "run: 35/35 selected final-hash QuickJS verdicts across five items (20 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 25/35 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: twenty selected authored-target/base-25-XP checks pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt mentioned a 'filter/map reveal' that the learner never sees; the skeleton, hint and approach all use a for...of loop."
     ],
-    "notes": "Read prompt, skeleton, hint, approach, all cases and three reveals. An empty array still has depth one; a plain object holding arrays adds no depth. The bounded branch width also keeps the senior Math.max spread inside the exercise’s supported size. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {

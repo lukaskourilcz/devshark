@@ -858,7 +858,7 @@ console.log(countFiles({ name: "src", children: [{ name: "a.js" }, { name: "lib"
     tier: 2,
     focus: ['recursion'],
     title: 'How deep it goes',
-    prompt: "Write `depth(list)`, returning how many levels of arrays there are, by recursion. An array that holds no arrays has depth 1, and an array that holds arrays is one level deeper than the deepest of them. `depth([1, [2, [3]]])` gives 3, and `depth([])` gives 1. Domain: an acyclic nesting of ordinary dense arrays with at most 1,000 total arrays plus item slots and depth at most 100. Non-array values, including null, objects and strings, are opaque: do not inspect inside them. Inputs may be frozen and must not be modified. Target: O(n) time, where n is 1 plus the total visited arrays and item slots, using unit-cost Array.isArray and property access. Recursive depth is O(h); the filter/map reveal also allocates intermediate arrays.",
+    prompt: "Write `depth(list)`, returning how many levels of arrays there are, by recursion. An array that holds no arrays has depth 1, and an array that holds arrays is one level deeper than the deepest of them. `depth([1, [2, [3]]])` gives 3, and `depth([])` gives 1. Domain: an acyclic nesting of ordinary dense arrays with at most 1,000 total arrays plus item slots and depth at most 100. Non-array values, including null, objects and strings, are opaque: do not inspect inside them. Inputs may be frozen and must not be modified. Target: O(n) time, where n is 1 plus the total visited arrays and item slots, using unit-cost Array.isArray and property access. Recursive depth is O(h).",
     starter: `const depth = list => {
 
 };
