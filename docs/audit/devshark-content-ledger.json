@@ -94835,9 +94835,9 @@
    "levelTitle": "Forms",
    "objective": "Know what an associated label gives a control beyond a caption: an accessible name and a bigger hit target.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "a95214b449c79303",
-   "previousHash": "5320ea6d1e0a9826",
+   "revision": 3,
+   "contentHash": "0eb38af4e862f941",
+   "previousHash": "a95214b449c79303",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -94885,34 +94885,42 @@
    "retireReason": null,
    "defects": [
     "the keyed option is markedly longer than three one-word distractors",
-    "hint is the generic shape-based fallback"
+    "hint is the generic shape-based fallback",
+    "The explanation says placeholder text does neither of the two things a label does. It does not enlarge the hit target, but it does supply the accessible name when nothing else names the field, per HTML-AAM and in Chrome. The key is correct."
    ],
    "rationale": "Both halves of the key are documented and the explanation lands the placeholder contrast; the option lengths are the only real defect besides the hint.",
    "evidence": [
-    "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label : clicking or tapping a label passes focus to its control and gives \"increased hit area\"; the label \"is programmatically associated with it too\", so a screen reader reads it on focus"
+    "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label : clicking or tapping a label passes focus to its control and gives \"increased hit area\"; the label \"is programmatically associated with it too\", so a screen reader reads it on focus",
+    "https://www.w3.org/TR/html-aam-1.0/ (input type text accessible name computation): \"If the accessible name is still empty: use the value of the control's placeholder attribute.\" node work/html/run.cjs (headless Chrome 159 via playwright-core): <input placeholder=\"Placeholder only\"> with no label -> accessibility node role=textbox name=\"Placeholder only\"."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label : \"That increased hit area for focusing the input provides an advantage to anyone trying to activate it - including those using a touch-screen device\"; the label is programmatically associated with the control"
+    "pass": "independent-evidence-check",
+    "verdict": "amend",
+    "problems": [
+     "The explanation says placeholder text does neither of the two things a label does. It does not enlarge the hit target, but it does supply the accessible name when nothing else names the field, per HTML-AAM and in Chrome. The key is correct."
     ],
-    "notes": "Both halves of the key are documented; the hint points at the click behavior and leaves the accessible-name half to the learner."
+    "evidence": [
+     "https://www.w3.org/TR/html-aam-1.0/ (input type text accessible name computation): \"If the accessible name is still empty: use the value of the control's placeholder attribute.\" node work/html/run.cjs (headless Chrome 159 via playwright-core): <input placeholder=\"Placeholder only\"> with no label -> accessibility node role=textbox name=\"Placeholder only\"."
+    ],
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-html-18",
