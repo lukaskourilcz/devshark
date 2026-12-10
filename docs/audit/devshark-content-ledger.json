@@ -129218,9 +129218,9 @@
    "levelTitle": "Server Actions",
    "objective": "Choose the cache invalidation step after a Server Action mutation: revalidatePath or revalidateTag.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "20b9141892a0b2c2",
-   "previousHash": "d0d7ba80818491f7",
+   "revision": 3,
+   "contentHash": "91dfa783f410ef64",
+   "previousHash": "20b9141892a0b2c2",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 5,
@@ -129269,37 +129269,42 @@
    "defects": [
     "hint is the generic shape-based fallback",
     "explanation restates the key and gives no version boundary for the Next.js 16 revalidateTag signature and updateTag",
-    "never says why router.refresh() in server-only code is wrong"
+    "never says why router.refresh() in server-only code is wrong",
+    "The example call `revalidatePath('/posts/[id]')` is invalid as written: when the path contains a dynamic segment the `type` argument is required. The same sentence shows single-argument `revalidateTag('posts')`, which the explanation itself (and rm-next-78) says is deprecated in Next.js 16."
    ],
    "rationale": "The strongest item in this level: a real scenario, four plausible options and a key that still holds. It needs a question-specific hint and an explanation that carries the Next.js 16 signature change.",
    "evidence": [
-    "https://nextjs.org/docs/app/guides/upgrading/version-16 (16.3.4): 'revalidateTag now requires a second argument specifying a cacheLife profile. The single-argument form is deprecated' and updateTag 'provides read-your-writes semantics'"
+    "https://nextjs.org/docs/app/guides/upgrading/version-16 (16.3.4): 'revalidateTag now requires a second argument specifying a cacheLife profile. The single-argument form is deprecated' and updateTag 'provides read-your-writes semantics'",
+    "https://nextjs.org/docs/app/api-reference/functions/revalidatePath : 'type: (optional) 'page' or 'layout' ... If path contains a dynamic segment, for example /product/[slug], this parameter is required.' Example: revalidatePath('/blog/[slug]', 'page')."
    ],
    "cs": {
     "status": "rewritten",
     "notes": "Drift: served Czech asked the older question with options reload()/setState/nic; rewritten from the final English."
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
     "problems": [
-     "minor: calling `router.refresh()` 'a client hook' is loose - it is a method on the object returned by the `useRouter` hook"
+     "The example call `revalidatePath('/posts/[id]')` is invalid as written: when the path contains a dynamic segment the `type` argument is required. The same sentence shows single-argument `revalidateTag('posts')`, which the explanation itself (and rm-next-78) says is deprecated in Next.js 16."
     ],
     "evidence": [
-     "https://nextjs.org/docs/app/api-reference/functions/revalidateTag (docs version 16.3.4): 'The single-argument form revalidateTag(tag) is deprecated. It currently works if TypeScript errors are suppressed'",
-     "https://nextjs.org/docs/app/getting-started/mutating-data (16.3.4): revalidatePath/revalidateTag are called inside the Server Function after a mutation"
+     "https://nextjs.org/docs/app/api-reference/functions/revalidatePath : 'type: (optional) 'page' or 'layout' ... If path contains a dynamic segment, for example /product/[slug], this parameter is required.' Example: revalidatePath('/blog/[slug]', 'page')."
     ],
-    "notes": "Hint points at the cache entry rather than at either function name, and the Next.js 16 signature note is correct."
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-next-77",
