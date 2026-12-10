@@ -67473,9 +67473,9 @@
    "levelTitle": "Performance & Optimization",
    "objective": "Explain why JavaScript is the most expensive thing on a first load: it is downloaded, parsed, compiled and executed on the main thread.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "9cd306e6af052dd2",
-   "previousHash": "54076d9bb963e083",
+   "revision": 3,
+   "contentHash": "ab585b58a034170b",
+   "previousHash": "9cd306e6af052dd2",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -67524,29 +67524,29 @@
    "defects": [
     "\"Bigger images\", \"More frameworks\" and \"Disabling caching\" are not candidate optimizations",
     "generic fallback hint",
-    "the stem asserts a universal \"single biggest win\" with no context; on an image-led page the LCP resource, not the script, dominates"
+    "the stem asserts a universal \"single biggest win\" with no context; on an image-led page the LCP resource, not the script, dominates",
+    "The explanation says a closer edge, smaller CSS and better image encoding 'reduce transfer time only'. CSS is also parsed on the main thread and blocks rendering (inlining the critical part removes a render-blocking request), and images are decoded after arrival, so 'only' is false. The key is unaffected."
    ],
    "rationale": "The underlying point — script costs more per byte than other resources — is sound, but as written it is an unqualified slogan with three joke options. Naming the page as script-heavy and making the alternatives real optimizations turns a slogan into a decision.",
    "evidence": [
-    "https://web.dev/articles/optimize-lcp — recommended LCP breakdown is about 40% TTFB, <10% resource load delay, about 40% resource load duration, <10% render delay; JavaScript delays LCP by blocking rendering, hiding resources from the preload scanner and occupying the main thread"
+    "https://web.dev/articles/optimize-lcp — recommended LCP breakdown is about 40% TTFB, <10% resource load delay, about 40% resource load duration, <10% render delay; JavaScript delays LCP by blocking rendering, hiding resources from the preload scanner and occupying the main thread",
+    "MDN, Render-blocking / Critical rendering path (https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path): CSS is render blocking and must be parsed into the CSSOM before paint."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "hint announces that exactly one option is different, which eliminates the other three outright",
-     "explanation calls the web.dev subpart split a 'typical' LCP; the page presents it as a guideline for a well-optimized page, not a measurement of typical pages"
+     "The explanation says a closer edge, smaller CSS and better image encoding 'reduce transfer time only'. CSS is also parsed on the main thread and blocks rendering (inlining the critical part removes a render-blocking request), and images are decoded after arrival, so 'only' is false. The key is unaffected."
     ],
     "evidence": [
-     "https://web.dev/articles/optimize-lcp — LCP subpart breakdown of about 40% TTFB, under 10% resource load delay, about 40% resource load duration, under 10% render delay, with the note 'these time breakdowns are guidelines, not strict rules'"
+     "MDN, Render-blocking / Critical rendering path (https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path): CSS is render blocking and must be parsed into the CSSOM before paint."
     ],
-    "notes": "Rewritten stem (script-heavy page, mid-range phone) is what makes the key defensible against the CDN and image options; that part is sound.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint",
      "explanation"
     ]
    },
@@ -67554,11 +67554,12 @@
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-general-121",
