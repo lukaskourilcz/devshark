@@ -110,3 +110,66 @@ Not run: the Playwright and SQL suites three times each, the offline and mid-sub
 2. Check the FDE path's 197 check questions and 38 lessons the same way before the path reopens.
 3. Put `levelIntros.ts`, `glossary.ts` and `concepts.ts` under a hash check like `audit:native-reviews`, so a later edit to them is noticed.
 4. Decide the nine difficulty labels and the `mostFrequent` rename.
+
+## Second pass, 10 December 2026
+
+The first pass left five things unchecked or only partly checked: the 183 React tasks, repeat runs of the browser and SQL suites, Lighthouse and hosted cold starts, the Supabase advisors, and explanation checks that leaned on the model's memory. The second pass covered all five. As before, every review was done by a model and the ledger rows say so (`reviewer.kind: "model"`, passes `independent-evidence-check` and `independent-blind-solve`).
+
+### Content: questions checked against evidence
+
+A verifier went through 1,731 questions in 20 batches (JavaScript, TypeScript, Node.js, React, AI, General, HTML, System Design, Algorithms, Next.js, Security, DevOps, Databases). It listed the factual claims in each item and checked every claim it could by running code or quoting a primary source (MDN, nodejs.org, typescriptlang.org, react.dev, nextjs.org, RFCs, OWASP, NIST, vendor documentation). A claim the verifier merely "knew" did not count. Each item was labelled with its strongest method:
+
+| Method | Items |
+|---|---:|
+| Executed (Node 24, tsc 5.9, React 19.3, PostgreSQL 17, SQLite, git, npm, a Next.js 16 build) | 741 |
+| Executed and a primary source | 308 |
+| Primary source only | 476 |
+| Reasoned (definitions, arithmetic, trade-offs) | 202 |
+| Unchecked | 4 |
+
+No answer key was wrong. 38 fields in 36 questions were corrected (4 medium, 34 low): 27 false explanation sentences, 6 wording, 2 outdated, 2 hints that pointed the wrong way and 1 hint that named the key. Examples:
+
+- `rm-ts-199` said `ReturnType<string>` resolves to `never`; tsc reports TS2344 and the type becomes `any`.
+- Six TypeScript explanations said a type error stops the program from existing at runtime. By default `tsc` still emits JavaScript, and the emitted code runs.
+- `rm-next-41` and `rm-next-63` said `getServerSideProps` is ignored inside `app/`; a Next.js 16 build stops with `"getServerSideProps" is not supported in app/`.
+- `rm-db-44` called `orders.* = users.*` invalid SQL; PostgreSQL 17 runs it as a whole-row comparison.
+- `rm-devops-73` said an always-on queue worker needs your own compute; Vercel now documents always-on processes. The key still stands, but option 2 is now partly defensible on Vercel, so an editor may want to replace it.
+
+Not covered by this pass: CSS, Git, DSA and DSA Advanced (343 questions). The first pass already ran their code, SQL and git commands.
+
+### Content: React coding tasks
+
+All 183 React tasks were solved from the prompt, starter and visible suite alone and graded with `runReactSuite` against the visible and hidden cases. A grader built for this audit first passed the reference solutions and failed the untouched starters, which shows it grades correctly. For 88 tasks a second page followed the skeleton, hints or approach literally; 15 of those failed.
+
+31 findings (16 high, 8 medium, 7 low) were fixed in 23 commits:
+
+| Defect | Tasks |
+|---|---|
+| A hidden case requires something the prompt does not say | Full-stack stage 8 and its checkpoint (No items when the filters match nothing, 9 tasks), `react-evolving-board-3` line (repeated undo), `react-evolving-form-2` line (trimmed values after Back), `react-mh-search-as-you-type` (a non-ok answer is a failure), `react-optimistic-todo` (endpoint), `react-path-state-2` (visible button text) |
+| A prompt contradicts a hidden case | `react-path-state-5` (a blank name clears the message) |
+| A hidden case is stricter than the prompt | `react-evolving-board-2` read the Delete button's `aria-label`; the case now accepts the label or the text |
+| The task's own skeleton or approach leads to a failing page | `react-weather-style-dashboard` (the skeleton could not pass), `react-post-a-new-post`, `react-mh-autosave`, `react-get-one-user`, `react-loading-state`, `react-mh-menu-button`, `react-easy2-cancel-the-reminder`, `react-easy3-send-latest-draft`, `react-easy3-characters-left` |
+| Wording | 6 tasks |
+
+### Reliability
+
+- **Browser suite:** 372 Chromium tests passed three times in a row locally (7.5 to 7.6 min each), with no flaky test. Of the last 150 CI runs, 4 failed in the browser job and passed on rerun. Three of those were the same cause: the monitoring SDK samples one page load in ten and posts an envelope to `/api/<id>/envelope/`, and four specs counted that request as a forbidden write. They now leave it out (`isMonitoringEnvelope` in `tests/browser/console-clean.ts`). The fourth (`learning-release.spec.ts`, a `NaN` font size, run 45500797702) did not recur and is not explained.
+- **SQL suite:** the CI `sql` job on the merged main commit was rerun three times and passed each time (44 to 50 s). A local run failed in setup because it skipped the Realtime fixture CI loads as `supabase_admin`; that is a fault in the local setup, not in the app.
+- **Supabase advisors (production):** no errors or warnings. The informational notes need no change: 40 tables with RLS and no policy are reached only by the service role; `friendships` has no primary key because `blocked_by` is nullable and the unique key treats nulls as equal; 7 indexes unused so far serve low-traffic features. One owner setting: Auth uses a fixed 10 connections rather than a percentage.
+
+### Speed
+
+- **Lighthouse, production, three runs per profile** (medians): performance 100 on `/`, `/learn` and `/coding`, mobile and desktop. LCP 915 to 930 ms on mobile and 258 to 262 ms on desktop, CLS at most 0.003, TBT at most 3 ms. The local machine was running the coding suite at the same time, so these are, if anything, pessimistic.
+- **Hosted cold starts:** 60 anonymous requests and 24 with the CDN bypassed, posted on #636. The first request on a fresh instance spends about 1.4 s inside the roadmap handler (warm: 48 ms). Each Upstash call costs about 44 ms from `arn1`, and `enforceClassRateLimit` makes two in a row on every `/api/quiz/questions` and `/api/quiz/daily` request.
+
+### Work packages from this audit
+
+| Id | Work package | Owner | Blocked by |
+|---|---|---|---|
+| W1 | Take both rate-limit buckets in one Upstash round trip | ai | None |
+| W2 | Cut the first-request cost of the roadmap handler | ai | Tracked in #636 |
+| W3 | Put level intros, glossary and concepts under a hash check | ai | None |
+| W4 | Check the FDE path content before it reopens | ai | None |
+| W5 | Decide nine difficulty labels, the `mostFrequent` rename and `rm-devops-73` option 2 | owner | None |
+| W6 | Restore headroom under the initial-load budget | ai | None |
+| W7 | Split the browser CI job | ai | None |
