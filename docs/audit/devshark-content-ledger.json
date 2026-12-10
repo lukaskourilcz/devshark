@@ -50749,9 +50749,9 @@
    "levelTitle": "Infrastructure as Code",
    "objective": "Apply what declarative means in Terraform: an apply computes the difference and makes only the changes needed to reach the described end state.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "46f24f99a579b2ed",
-   "previousHash": "78f2343f62230ce3",
+   "revision": 3,
+   "contentHash": "c4547bd6692419a3",
+   "previousHash": "46f24f99a579b2ed",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 5,
@@ -50801,41 +50801,43 @@
     "'A container runtime' and 'A test framework' are unbelievable, leaving a two-way choice",
     "the item classifies the tool rather than testing what declarative behavior produces",
     "hint is the generic shape-based fallback",
-    "explanation restates the key"
+    "explanation restates the key",
+    "The stem says two servers \"already exist\" but not that Terraform manages them. Terraform compares the configuration with its state, so two servers created outside Terraform and never imported are unknown to it, and the apply would create three, leaving five (option 1). The key only holds if the two servers are in state, which the explanation assumes but the question does not say."
    ],
    "rationale": "Labeling Terraform 'declarative' is a category answer; predicting what an apply does is the understanding that label stands for. Terraform remains a valid current example (the OpenTofu fork is an alternative, not a replacement), so the objective needs no version caveat.",
    "evidence": [
     "url: https://developer.hashicorp.com/terraform/intro - 'Terraform configuration files are declarative, meaning that they describe the end state of your infrastructure'",
-    "run: terraform is not installed in this environment, so this rests on HashiCorp's documentation rather than a local plan"
+    "run: terraform is not installed in this environment, so this rests on HashiCorp's documentation rather than a local plan",
+    "https://developer.hashicorp.com/terraform/cli/commands/plan: \"Compares the current configuration to the prior state and noting any differences. Proposes a set of change actions that should, if applied, make the remote objects match the configuration.\" https://developer.hashicorp.com/terraform/language/import: \"If you have existing infrastructure resources, you can import them to your Terraform workspace so that you can begin managing the resources as code.\""
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-evidence-check",
     "verdict": "amend",
     "problems": [
-     "hint states the rule the item tests ('The configuration describes the end state rather than a list of actions') and then walks the learner to the answer"
+     "The stem says two servers \"already exist\" but not that Terraform manages them. Terraform compares the configuration with its state, so two servers created outside Terraform and never imported are unknown to it, and the apply would create three, leaving five (option 1). The key only holds if the two servers are in state, which the explanation assumes but the question does not say."
     ],
     "evidence": [
-     "url: https://developer.hashicorp.com/terraform/intro (fetched) - 'Terraform configuration files are declarative, meaning that they describe the end state of your infrastructure' and it 'keeps track of your real infrastructure in a state file'",
-     "run: terraform is not installed here, so no plan or apply was executed and the behavior rests on the cited page"
+     "https://developer.hashicorp.com/terraform/cli/commands/plan: \"Compares the current configuration to the prior state and noting any differences. Proposes a set of change actions that should, if applied, make the remote objects match the configuration.\" https://developer.hashicorp.com/terraform/language/import: \"If you have existing infrastructure resources, you can import them to your Terraform workspace so that you can begin managing the resources as code.\""
     ],
-    "notes": "New hint points at the state file instead of naming the declarative rule.",
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "question"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-devops-6",
