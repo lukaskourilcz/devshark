@@ -316794,10 +316794,10 @@
    "level": 14,
    "objective": "Read the latest raw draft at each independently scheduled deadline and dispose pending sends on removal.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "f809be7a14836d8b",
+   "revision": 2,
+   "contentHash": "c8ddc82556013281",
    "hashSchema": "task-hash:v2",
-   "previousHash": "24809057ea21b962",
+   "previousHash": "f809be7a14836d8b",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -316834,7 +316834,8 @@
    "defects": [
     "Original already checked multiple changes,emptying the first pending message and later sends.",
     "A250msdeadline and trimming draft text passed the original350ms/nospace fixtures.",
-    "Reference/junior retained unowned pending callbacks;senior already tracked and cleared every pending send."
+    "Reference/junior retained unowned pending callbacks;senior already tracked and cleared every pending send.",
+    "The three approach steps stop at reading draftRef.current and never mention the unmount cleanup the prompt requires ('Clear all pending timeouts on unmount'). A page built from the approach alone passes the visible suite and fails a hidden case."
    ],
    "rationale": "Preserve senior byte-identically and the reference/junior latest-ref update styles. Give the latter a ref-backed Set with delete-on-fire and unmount clearing;update starter hook imports and add cleanup guidance to the skeleton. Clarify one timeout per click,raw bounded single-line values,empty-draft clearing of a previous line and parent/instance independence. One visible299+1case and three hidden cases exercise overlapping deadlines,sixteen literal/Unicode/long sends,previous-line emptying,independent/removed/fresh timer ownership and pending counts. The independent component alternative passes. Both wrong controls include correct cleanup,still pass frozen original suites in a fresh recheck,and fail final deadline/raw-text checks. Their defect is not a missing-cleanup side effect.",
    "evidence": [
@@ -316849,7 +316850,7 @@
     "cases": [
      {
       "id": "react-easy3-send-latest-draft",
-      "contentHash": "f809be7a14836d8b",
+      "contentHash": "c8ddc82556013281",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -316858,7 +316859,7 @@
      },
      {
       "id": "react-easy3-send-latest-draft",
-      "contentHash": "f809be7a14836d8b",
+      "contentHash": "c8ddc82556013281",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -316867,7 +316868,7 @@
      },
      {
       "id": "react-easy3-send-latest-draft",
-      "contentHash": "f809be7a14836d8b",
+      "contentHash": "c8ddc82556013281",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -316876,7 +316877,7 @@
      },
      {
       "id": "react-easy3-send-latest-draft",
-      "contentHash": "f809be7a14836d8b",
+      "contentHash": "c8ddc82556013281",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -316885,7 +316886,7 @@
      },
      {
       "id": "react-easy3-send-latest-draft",
-      "contentHash": "f809be7a14836d8b",
+      "contentHash": "c8ddc82556013281",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -316894,7 +316895,7 @@
      },
      {
       "id": "react-easy3-send-latest-draft",
-      "contentHash": "f809be7a14836d8b",
+      "contentHash": "c8ddc82556013281",
       "label": "wrong-sends-after-250ms",
       "expected": "failed",
       "verdict": "failed",
@@ -316903,7 +316904,7 @@
      },
      {
       "id": "react-easy3-send-latest-draft",
-      "contentHash": "f809be7a14836d8b",
+      "contentHash": "c8ddc82556013281",
       "label": "wrong-trims-the-draft",
       "expected": "failed",
       "verdict": "failed",
@@ -316923,25 +316924,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-16, sequential five-item batch b114; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-16",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/reference/react/useRef",
-     "https://react.dev/reference/react/useEffect",
-     "https://developer.mozilla.org/en-US/docs/Web/API/Window/clearTimeout",
-     "run: 35/35 selected final-hash QuickJS verdicts across five items (20 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 26/35 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 20 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The three approach steps stop at reading draftRef.current and never mention the unmount cleanup the prompt requires ('Clear all pending timeouts on unmount'). A page built from the approach alone passes the visible suite and fails a hidden case."
     ],
-    "notes": "Read every original/final field and all three complete modules. Senior keeps its original Set cleanup strategy. An empty pending draft intentionally clears an existing displayed result,matching all original boards;the formerly ambiguous nothing-is-sent phrase is made precise. Parent rerenders are not treated as new clicks. Callback cleanup is a newly explicit policy,not a claim that the original tests already required it. No full hint/QA variant exists. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "approach"
+    ]
    }
   },
   {

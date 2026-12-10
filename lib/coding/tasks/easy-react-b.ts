@@ -70,7 +70,7 @@ const sendLater = () => {
     approach: [
       'Create `const draftRef = useRef("")` in App.',
       'In `change`, set `draftRef.current = event.target.value` beside the `setDraft` call.',
-      'In the timeout, call `setSent(draftRef.current)` instead of `setSent(draft)`.',
+      'In the timeout, call `setSent(draftRef.current)` instead of `setSent(draft)`. Keep the id of every pending timeout in a ref-backed Set, remove it when it fires, and clear them all in an effect cleanup, so an unmounted page leaves no timer behind.',
     ],
     verify: 'tests',
     estimatedMinutes: 7,
