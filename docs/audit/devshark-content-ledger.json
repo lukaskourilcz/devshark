@@ -214145,9 +214145,9 @@
    "levelTitle": "Literal Types",
    "objective": "Recognise that a numeric literal outside a numeric-literal union is rejected.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "519892e159b0725a",
-   "previousHash": "1dcfe88e52f8066e",
+   "revision": 3,
+   "contentHash": "95af06ae496a36c7",
+   "previousHash": "519892e159b0725a",
    "quality": {
     "topicRelevance": 4,
     "learningValue": 3,
@@ -214195,34 +214195,42 @@
    "retireReason": null,
    "defects": [
     "hint is the generic fallback",
-    "explanation restates the key"
+    "explanation restates the key",
+    "The explanation says n never becomes 4 at runtime. By default tsc still emits JavaScript when there are type errors, and the emitted code runs with n holding 4."
    ],
    "rationale": "Verified; the numeric twin of rm-ts-51, adding that literal types exist for numbers too.",
    "evidence": [
-    "tsc: errors.ts(14,5): error TS2322: Type '4' is not assignable to type '2 | 1 | 3'."
+    "tsc: errors.ts(14,5): error TS2322: Type '4' is not assignable to type '2 | 1 | 3'.",
+    "tsc 5.9.3 --strict --target es2022 --module commonjs --outDir (no --noEmit) on the snippet plus a console.log: error printed, exit code 2, but the .js file is written and `node` runs it; only --noEmitOnError (exit 1, no file) prevents emit. Output: 'n is 4'."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "tsc: i59.ts(2,5): error TS2322: Type '4' is not assignable to type '1 | 2 | 3'."
+    "pass": "independent-evidence-check",
+    "verdict": "amend",
+    "problems": [
+     "The explanation says n never becomes 4 at runtime. By default tsc still emits JavaScript when there are type errors, and the emitted code runs with n holding 4."
     ],
-    "notes": ""
+    "evidence": [
+     "tsc 5.9.3 --strict --target es2022 --module commonjs --outDir (no --noEmit) on the snippet plus a console.log: error printed, exit code 2, but the .js file is written and `node` runs it; only --noEmitOnError (exit 1, no file) prevents emit. Output: 'n is 4'."
+    ],
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-ts-6",
