@@ -318119,10 +318119,10 @@
    "level": 15,
    "objective": "Derive a UTF-16 length limit and guard both presentation and form submission while preserving exact appended posts.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "c0b73c93d6717896",
+   "revision": 2,
+   "contentHash": "2e936d4323050b03",
    "hashSchema": "task-hash:v2",
-   "previousHash": "1dfa10910810b28f",
+   "previousHash": "c0b73c93d6717896",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -318159,7 +318159,8 @@
    "defects": [
     "Original already checked0/80/81/83/90ASCIIlengths,valid posting/reset and shortening text.",
     "All boards appended invalid values when the form was submitted directly.",
-    "Counting code points instead of the intended JavaScript length passed the ASCII-only examples."
+    "Counting code points instead of the intended JavaScript length passed the ASCII-only examples.",
+    "The approach only disables the Post button and omits the submit-handler guard the prompt requires ('Guard the submit handler too'). A page built from the approach alone passes the visible suite and fails two hidden cases."
    ],
    "rationale": "Preserve all three published layouts and counting styles;add one guard after preventDefault using reference left,junior canPost or senior sendable. Clarify80UTF16units via text.length,paired emoji,newlines,raw whitespace/markup,2000unit input domain and invalid-submit no-op behavior. One visible emoji plus three hidden cases exercise direct empty/over-limit submission,24count/post cycles across79/80/81and40/41emoji boundaries,newlines,stable prior LI nodes,parent state and independent/fresh posts. The independent reducer alternative passes. No-guard and code-point controls pass originals and fail final checks. A malformed newline literal in the first private added suite caused seven suite compilation errors;it was repaired without changing answer programs or weakening semantics,and seven fresh current-hash outcomes replace those obsolete rows. Actual JavaScript syntax validation follows Sucrase transformation;transformation alone had not rejected the bad literal.",
    "evidence": [
@@ -318174,7 +318175,7 @@
     "cases": [
      {
       "id": "react-easy3-characters-left",
-      "contentHash": "c0b73c93d6717896",
+      "contentHash": "2e936d4323050b03",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -318183,7 +318184,7 @@
      },
      {
       "id": "react-easy3-characters-left",
-      "contentHash": "c0b73c93d6717896",
+      "contentHash": "2e936d4323050b03",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -318192,7 +318193,7 @@
      },
      {
       "id": "react-easy3-characters-left",
-      "contentHash": "c0b73c93d6717896",
+      "contentHash": "2e936d4323050b03",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -318201,7 +318202,7 @@
      },
      {
       "id": "react-easy3-characters-left",
-      "contentHash": "c0b73c93d6717896",
+      "contentHash": "2e936d4323050b03",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -318210,7 +318211,7 @@
      },
      {
       "id": "react-easy3-characters-left",
-      "contentHash": "c0b73c93d6717896",
+      "contentHash": "2e936d4323050b03",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -318219,7 +318220,7 @@
      },
      {
       "id": "react-easy3-characters-left",
-      "contentHash": "c0b73c93d6717896",
+      "contentHash": "2e936d4323050b03",
       "label": "wrong-trusts-only-the-disabled-button",
       "expected": "failed",
       "verdict": "failed",
@@ -318228,7 +318229,7 @@
      },
      {
       "id": "react-easy3-characters-left",
-      "contentHash": "c0b73c93d6717896",
+      "contentHash": "2e936d4323050b03",
       "label": "wrong-counts-code-points",
       "expected": "failed",
       "verdict": "failed",
@@ -318248,25 +318249,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-16, sequential five-item batch b116; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-16",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length",
-     "https://react.dev/learn/choosing-the-state-structure",
-     "https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event",
-     "run: 35/35 selected final-hash QuickJS verdicts across five items (20 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 26/35 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 20 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The approach only disables the Post button and omits the submit-handler guard the prompt requires ('Guard the submit handler too'). A page built from the approach alone passes the visible suite and fails two hidden cases."
     ],
-    "notes": "Read every original/final field,all three complete modules,original cases and the final escaped newline fixture. Counts explicitly follow UTF16units,not user-perceived grapheme clusters. Whitespace-only valid posts remain allowed,matching all original boards. The initial malformed-suite rows are excluded from the current matrix;the fresh seven cases all compile and have expected verdicts. No complete filling or QA variant exists. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "approach"
+    ]
    }
   },
   {
