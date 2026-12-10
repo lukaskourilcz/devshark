@@ -56247,9 +56247,9 @@
    "levelTitle": "Complexity in Practice",
    "objective": "Test whether one final candidate is still examined.",
    "intendedLevel": "beginner",
-   "revision": 4,
-   "contentHash": "181314697a463f5f",
-   "previousHash": "006c144e17bdc824",
+   "revision": 5,
+   "contentHash": "8c730c7c0647409f",
+   "previousHash": "181314697a463f5f",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 5,
@@ -56275,35 +56275,42 @@
    "correctnessBlocker": null,
    "decision": "rewrite",
    "retireReason": null,
-   "defects": [],
+   "defects": [
+    "The hint paraphrases the keyed option: 'one final candidate still examined' versus 'leaves a one-element interval unexamined'."
+   ],
    "rationale": "A one-element candidate interval exposes the strict loop guard; midpoint rounding and duplicate preference are unrelated.",
    "evidence": [
     "E3 source: native:d10-q5; plan section 12.2 authorises the DSA-only re-sequencing.",
     "Read current stem, all options, key, hint and explanation for rm-dsa-109; current key: The loop condition leaves a one-element interval unexamined: the loop ends as soon as `low` reaches `high`, and that index is never probed.",
     "A one-element candidate interval exposes the strict loop guard; midpoint rounding and duplicate preference are unrelated.",
-    "Final explanation shortened without changing the accepted answer or assumptions."
+    "Final explanation shortened without changing the accepted answer or assumptions.",
+    "Hint: 'Test whether one final candidate is still examined.' Key option 0: 'The loop condition leaves a one-element interval unexamined ...'. Executed: search([1],1) returns -1."
    ],
    "cs": null,
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
-    "problems": [],
-    "evidence": [
-     "A one-element candidate interval exposes the strict loop guard; midpoint rounding and duplicate preference are unrelated.",
-     "Concise final explanation reviewed: The closed interval can still contain a match when low equals high, but low < high stops before examining it. For example, search([2], 2) returns -1 immediately. Use low <= high for this interval convention. Flooring the midpoint and initializing high to length - 1 are correct here. Returning any encountered equal value satisfies the question; leftmost-match behavior cannot explain returning -1 for a present target."
+    "problems": [
+     "The hint paraphrases the keyed option: 'one final candidate still examined' versus 'leaves a one-element interval unexamined'."
     ],
-    "notes": "Second reading by the same Codex model session after shortening the explanation below 100 words. Rechecked the key and each distractor against the shown algorithm and cost model; no independent reviewer or execution proof is claimed."
+    "evidence": [
+     "Hint: 'Test whether one final candidate is still examined.' Key option 0: 'The loop condition leaves a one-element interval unexamined ...'. Executed: search([1],1) returns -1."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "hint"
+    ]
    },
    "reviewer": {
     "kind": "model",
-    "independent": false,
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "Codex root, 2026-10-22"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-22"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-dsa-11",
