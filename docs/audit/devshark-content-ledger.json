@@ -309047,10 +309047,10 @@
    "level": 18,
    "objective": "Keep a shared selection callback referentially stable for memoized children within one mounted app.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "b3c10e9f1349bb2a",
+   "revision": 2,
+   "contentHash": "c8d72c83e2bffbcf",
    "hashSchema": "task-hash:v2",
-   "previousHash": "87f5d39299535dcc",
+   "previousHash": "b3c10e9f1349bb2a",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -309086,7 +309086,8 @@
    "retireReason": null,
    "defects": [
     "Original tests observed selected labels only.",
-    "Uncached callbacks and callbacks unnecessarily depending on picked passed every original case."
+    "Uncached callbacks and callbacks unnecessarily depending on picked passed every original case.",
+    "\"useCallback with no dependencies\" can be read as leaving the dependency array out, and useCallback without an array returns a new function on every render. The prompt means an empty array."
    ],
    "rationale": "Provide the existing memoized FlavourButton in starter and optional App.Button using that default. Every mapped child receives its flavour label and one shared callback with stable identity across ordinary parent/selection updates. Preserve default output,stable flavour keys and separate mount state;use a stable state updater so reducer dispatch is also a valid alternative. Update all three App signatures/render targets and the starter/skeleton/method consistently. Explain this is an identity exercise,not a rule to memoize every callback. Original cases stay;one visible capture and three hidden cases observe exact shared function identity across updates,actual render skipping by an injected memoized component and per-mount callback/state independence. Independent reducer/array alternative passes. New function allocation and picked-dependent callbacks pass originals and fail changed identity/render-count checks. No method AST policing or Big O target is introduced.",
    "evidence": [
@@ -309101,7 +309102,7 @@
     "cases": [
      {
       "id": "react-stable-pick-handler",
-      "contentHash": "b3c10e9f1349bb2a",
+      "contentHash": "c8d72c83e2bffbcf",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -309110,7 +309111,7 @@
      },
      {
       "id": "react-stable-pick-handler",
-      "contentHash": "b3c10e9f1349bb2a",
+      "contentHash": "c8d72c83e2bffbcf",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -309119,7 +309120,7 @@
      },
      {
       "id": "react-stable-pick-handler",
-      "contentHash": "b3c10e9f1349bb2a",
+      "contentHash": "c8d72c83e2bffbcf",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -309128,7 +309129,7 @@
      },
      {
       "id": "react-stable-pick-handler",
-      "contentHash": "b3c10e9f1349bb2a",
+      "contentHash": "c8d72c83e2bffbcf",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -309137,7 +309138,7 @@
      },
      {
       "id": "react-stable-pick-handler",
-      "contentHash": "b3c10e9f1349bb2a",
+      "contentHash": "c8d72c83e2bffbcf",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -309146,7 +309147,7 @@
      },
      {
       "id": "react-stable-pick-handler",
-      "contentHash": "b3c10e9f1349bb2a",
+      "contentHash": "c8d72c83e2bffbcf",
       "label": "wrong-allocates-new-handler",
       "expected": "failed",
       "verdict": "failed",
@@ -309155,7 +309156,7 @@
      },
      {
       "id": "react-stable-pick-handler",
-      "contentHash": "b3c10e9f1349bb2a",
+      "contentHash": "c8d72c83e2bffbcf",
       "label": "wrong-handler-depends-on-picked",
       "expected": "failed",
       "verdict": "failed",
@@ -309175,25 +309176,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-16, sequential five-item batch b105; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-16",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/reference/react/useCallback",
-     "https://react.dev/reference/react/memo",
-     "https://react.dev/reference/react/useReducer",
-     "run: 35/35 selected final-hash QuickJS verdicts across five items (20 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 25/35 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 20 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "\"useCallback with no dependencies\" can be read as leaving the dependency array out, and useCallback without an array returns a new function on every render. The prompt means an empty array."
     ],
-    "notes": "Read all originals/final materials and all complete variants,including senior repeated-label state bailout. Runtime tests use existing function/component prop capabilities;the memoized injected child remains a host React component and learner code cannot reach tests or result authority. Actual reference execution confirms that bridge supports memo component props without changes. Defaults retain child declarations outside App. The final wording says stable state updater to include the independently valid reducer dispatch and is freshly rechecked across all seven variants. Official React identity/dependency/optimization caveats read;score practical utility1for this intentionally tiny example. Final English material and execution reread; same-session self-review only. Final self-review removes an unnecessary requirement that callbacks from different mounts be different objects;per-mount stability and independent state remain tested. All seven variants are freshly rechecked after this permissiveness fix and updater wording;Todo is also rechecked after its skeleton label change,forming14fresh+21unchanged current-hash outcomes.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "hints"
+    ]
    }
   },
   {
