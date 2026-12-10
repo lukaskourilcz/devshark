@@ -111586,9 +111586,9 @@
    "levelTitle": "Values & Math",
    "objective": "typeof returns a string naming a type, and every JavaScript number shares the single type \"number\".",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "f7fa1fbfe23fa3b4",
-   "previousHash": "21c00b49fc682265",
+   "revision": 3,
+   "contentHash": "6b7d7efe754635a3",
+   "previousHash": "f7fa1fbfe23fa3b4",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 3,
@@ -111638,41 +111638,43 @@
     "hint is the generic shape-based fallback",
     "\"NaN\" is a weak distractor: typeof never returns it and no misconception leads there",
     "explanation does not rule out \"integer\"",
-    "possibleDuplicates lists rm-js-19, which is a different item (3 > 2 > 1); false positive from shared question wording"
+    "possibleDuplicates lists rm-js-19, which is a different item (3 > 2 > 1); false positive from shared question wording",
+    "The explanation says JavaScript has a single numeric type. It has two, Number and BigInt, and typeof 10n is \"bigint\". The key and the conclusion about \"integer\" are still right."
    ],
    "rationale": "Correct and foundational, but the distractor set is thin and the hint is filler; the rewritten explanation carries the transferable point about a single numeric type.",
    "evidence": [
     "node: typeof 42 => \"number\" (node v22.22.2)",
-    "knowledge: typeof results are a fixed set (undefined, object, boolean, number, bigint, string, symbol, function)"
+    "knowledge: typeof results are a fixed set (undefined, object, boolean, number, bigint, string, symbol, function)",
+    "node -e 'console.log(typeof 10n)' prints bigint. MDN, JavaScript data types (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures): \"JavaScript has two numeric types: Number and BigInt.\""
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "hint states that JavaScript has one numeric type rather than integer and float, which is the rule under test and eliminates \"integer\""
+     "The explanation says JavaScript has a single numeric type. It has two, Number and BigInt, and typeof 10n is \"bigint\". The key and the conclusion about \"integer\" are still right."
     ],
     "evidence": [
-     "node: typeof 42 => \"number\" (node v22.22.2)",
-     "knowledge: typeof's results are a fixed set: undefined, object, boolean, number, bigint, string, symbol, function"
+     "node -e 'console.log(typeof 10n)' prints bigint. MDN, JavaScript data types (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures): \"JavaScript has two numeric types: Number and BigInt.\""
     ],
-    "notes": "\"NaN\" remains a weak option, which the first reviewer already scored as answerOptions 3.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-js-30",
