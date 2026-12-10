@@ -1723,7 +1723,7 @@ export const dsaAdvancedSeeds: Seed[] = [
     ],
     "a": 1,
     "e": "Randomization makes consistently poor splits unlikely, yielding an expectation over choices. It does not eliminate every bad sequence, violate comparison lower bounds or ensure equal-key stability.",
-    "intro": "Expected over random choices is not a worst-case guarantee.",
+    "intro": "Ask what the randomness averages over, and what it cannot rule out.",
     "tags": [
       "DSA Advanced",
       "14"

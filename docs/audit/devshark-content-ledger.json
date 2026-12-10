@@ -348428,8 +348428,8 @@
    "level": 14,
    "objective": "What guarantee does random-pivot quicksort usually provide for fixed input under independent uniform pivot choices?",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "d5797dd922298a4f",
+   "revision": 2,
+   "contentHash": "128d6993ed53b243",
    "quality": {
     "topicRelevance": 4,
     "learningValue": 4,
@@ -348453,31 +348453,43 @@
     "relevance": true
    },
    "correctnessBlocker": null,
-   "decision": "retain",
+   "decision": "rewrite",
    "retireReason": null,
-   "defects": [],
+   "defects": [
+    "The hint restates the keyed option: 'expected ... not a worst-case guarantee' maps one-to-one to 'Expected O(n log n) work, with quadratic worst cases still possible' and directly rules out the only tempting distractor."
+   ],
    "rationale": "The unique key is Expected O(n log n) work, with quadratic worst cases still possible. Randomization makes consistently poor splits unlikely, yielding an expectation over choices. It does not eliminate every bad sequence, violate comparison lower bounds or ensure equal-key stability.",
    "evidence": [
-    "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec3/"
+    "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec3/",
+    "Hint: 'Expected over random choices is not a worst-case guarantee.' Key option 1: 'Expected O(n log n) work, with quadratic worst cases still possible'."
    ],
    "cs": null,
    "verification": {
-    "pass": "author-self-review",
-    "verdict": "accept",
-    "problems": [],
-    "notes": "Author self-reading of this item, its complete domain and alternatives. This is not an independent review."
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "The hint restates the keyed option: 'expected ... not a worst-case guarantee' maps one-to-one to 'Expected O(n log n) work, with quadratic worst cases still possible' and directly rules out the only tempting distractor."
+    ],
+    "evidence": [
+     "Hint: 'Expected over random choices is not a worst-case guarantee.' Key option 1: 'Expected O(n log n) work, with quadratic worst cases still possible'."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "hint"
+    ]
    },
    "reviewer": {
     "kind": "model",
-    "independent": false,
     "passes": [
      "author-item-review",
-     "self-second-reading"
+     "self-second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "Codex E4, 2026-10-22"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-22",
-   "levelTitle": null
+   "reviewedAt": "2026-12-10",
+   "levelTitle": null,
+   "previousHash": "d5797dd922298a4f"
   },
   {
    "id": "rm-dsaa-109",
