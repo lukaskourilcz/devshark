@@ -178031,9 +178031,9 @@
    "levelTitle": "Passwords & Hashing",
    "objective": "Distinguish a pepper from a salt: one application-wide secret held outside the password database.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "c10159d878e4891e",
-   "previousHash": "37f34db3be52c400",
+   "revision": 3,
+   "contentHash": "5bef1003c736af2a",
+   "previousHash": "c10159d878e4891e",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -178083,39 +178083,42 @@
     "the key's example - in app config - is below current OWASP guidance, which places a pepper in a secrets vault or an HSM precisely so it does not travel with the same backup or repository as the database",
     "hint is the generic shape-based fallback",
     "key is markedly longer than the one-word distractors",
-    "explanation never states the limit of the control: a pepper adds nothing once the application host is compromised"
+    "explanation never states the limit of the control: a pepper adds nothing once the application host is compromised",
+    "The explanation says OWASP applies the pepper \"as an HMAC before or after the password hash\". OWASP describes two variants: pre-hashing, where the pepper is simply added to the password before hashing, and post-hashing, where the finished hash is run through an HMAC keyed with the pepper; only the second is an HMAC."
    ],
    "rationale": "The salt/pepper contrast is worth teaching and correctly keyed, but the storage example the option gives is weaker than the current cheat sheet's, and the item never states the control's limit.",
    "evidence": [
-    "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html (a pepper should be stored separately from the password database, in secrets vaults or HSMs; apply via HMAC)"
+    "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html (a pepper should be stored separately from the password database, in secrets vaults or HSMs; apply via HMAC)",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#peppering: \"Pre-hashing peppers: ... a pepper is added to a password before being hashed\"; \"Post-hashing peppers: ... The resulting password hash is then hashed again using an HMAC ... the pepper is acting as the HMAC key\""
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-evidence-check",
     "verdict": "amend",
     "problems": [
-     "hint names the key's discriminating property: the only option not stored in the users table is the one held outside the database"
+     "The explanation says OWASP applies the pepper \"as an HMAC before or after the password hash\". OWASP describes two variants: pre-hashing, where the pepper is simply added to the password before hashing, and post-hashing, where the finished hash is run through an HMAC keyed with the pepper; only the second is an HMAC."
     ],
     "evidence": [
-     "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html (a pepper is shared between stored passwords, should not be stored along with the generated hash, and needs separate secure storage; applied as bcrypt(base64(hmac-sha384(password, key=pepper))))"
+     "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#peppering: \"Pre-hashing peppers: ... a pepper is added to a password before being hashed\"; \"Post-hashing peppers: ... The resulting password hash is then hashed again using an HMAC ... the pepper is acting as the HMAC key\""
     ],
-    "notes": "The rewrite's move from 'app config' to a secrets vault or HSM is the fix current guidance asks for, and the added limit (useless once the host is compromised) is correct.",
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-security-32",
