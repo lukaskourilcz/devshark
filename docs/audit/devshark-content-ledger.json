@@ -350913,8 +350913,8 @@
    "level": 12,
    "objective": "Count obstacle-avoiding grid paths: Return the number of paths from the top-left to bottom-right cell, moving only one cell right or down. A 0 cell is open and a 1 cell is blocked. Empty grid or zero columns returns 0; a blocked endpoint yields0. Otherwise grid is rectangular with at most 15 rows and 15 columns. Preserve possibly frozen rows and outer array. The maximum count fits an exact JavaScript integer. Target: O(r*c) time and O(c) extra space using rolling rows, where r and c are dimensions; a full-table solution is also accepted.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "4c5603df2cb0d6fe",
+   "revision": 2,
+   "contentHash": "1e8cacdb612842e9",
    "quality": {
     "topicRelevance": 4,
     "learningValue": 4,
@@ -350938,9 +350938,11 @@
     "relevance": true
    },
    "correctnessBlocker": null,
-   "decision": "retain",
+   "decision": "rewrite",
    "retireReason": null,
-   "defects": [],
+   "defects": [
+    "The prompt read 'yields0' and said only 'a blocked endpoint' without saying it covers the start cell as well as the finish cell."
+   ],
    "rationale": "The bounded contract is explicit and equivalent results are allowed. A blocked cell resets its path count to zero rather than preserving the previous row’s count. At an open cell, combine paths from above with the current row’s left neighbor.",
    "evidence": [
     "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec16/",
@@ -350949,27 +350951,32 @@
    ],
    "cs": null,
    "verification": {
-    "pass": "author-self-review",
-    "verdict": "accept",
-    "problems": [],
-    "notes": "Author self-reading of this item, its complete domain and alternatives. This is not an independent review."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt read 'yields0' and said only 'a blocked endpoint' without saying it covers the start cell as well as the finish cell."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "reviewer": {
     "kind": "model",
-    "independent": false,
     "passes": [
      "author-item-review",
-     "self-second-reading"
+     "self-second-reading",
+     "independent-blind-solve"
     ],
-    "run": "Codex E4, 2026-10-22"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-22",
+   "reviewedAt": "2026-12-10",
    "hashSchema": "task-hash:v2",
    "graderChecks": {
     "cases": [
      {
       "id": "alg-dsaa-grid-paths",
-      "contentHash": "4c5603df2cb0d6fe",
+      "contentHash": "1e8cacdb612842e9",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -350978,7 +350985,7 @@
      },
      {
       "id": "alg-dsaa-grid-paths",
-      "contentHash": "4c5603df2cb0d6fe",
+      "contentHash": "1e8cacdb612842e9",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -350987,7 +350994,7 @@
      },
      {
       "id": "alg-dsaa-grid-paths",
-      "contentHash": "4c5603df2cb0d6fe",
+      "contentHash": "1e8cacdb612842e9",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -350998,7 +351005,9 @@
     "boundaries": "Visible and hidden fixtures cover the declared empty/boundary cases; frozen inputs or scalar word boundaries exercise ownership/domain as applicable.",
     "mutation": "All tasks preserve caller input. Bounded frozen or identity probes test the relevant promise; no claim of exhaustive program verification.",
     "complexity": "Targets are guidance under the stated model. Correct slower alternate algorithms remain accepted; no universal complexity proof is claimed by output checks."
-   }
+   },
+   "previousHash": "4c5603df2cb0d6fe",
+   "previousHashSchema": "task-hash:v2"
   },
   {
    "id": "alg-dsaa-popcount32",

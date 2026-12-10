@@ -701,7 +701,7 @@ export const DSA_ADVANCED_TASKS: CodingTaskSource[] = [
       "recursion"
     ],
     "title": "Count obstacle-avoiding grid paths",
-    "prompt": "Return the number of paths from the top-left to bottom-right cell, moving only one cell right or down. A 0 cell is open and a 1 cell is blocked. Empty grid or zero columns returns 0; a blocked endpoint yields0. Otherwise grid is rectangular with at most 15 rows and 15 columns. Preserve possibly frozen rows and outer array. The maximum count fits an exact JavaScript integer. Target: O(r*c) time and O(c) extra space using rolling rows, where r and c are dimensions; a full-table solution is also accepted.",
+    "prompt": "Return the number of paths from the top-left to bottom-right cell, moving only one cell right or down. A 0 cell is open and a 1 cell is blocked. Empty grid or zero columns returns 0; a blocked top-left or bottom-right cell yields 0. Otherwise grid is rectangular with at most 15 rows and 15 columns. Preserve possibly frozen rows and outer array. The maximum count fits an exact JavaScript integer. Target: O(r*c) time and O(c) extra space using rolling rows, where r and c are dimensions; a full-table solution is also accepted.",
     "starter": "const gridPaths = (grid) => {\n\n};\n",
     "skeleton": "const gridPaths = (grid) => {\n  // Define the state that preserves the stated invariant.\n  // Handle the empty boundary before processing the remaining input.\n};",
     "hints": [
