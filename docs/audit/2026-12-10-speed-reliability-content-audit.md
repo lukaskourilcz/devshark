@@ -173,3 +173,5 @@ All 183 React tasks were solved from the prompt, starter and visible suite alone
 | W5 | Decide nine difficulty labels, the `mostFrequent` rename and `rm-devops-73` option 2 | owner | None |
 | W6 | Restore headroom under the initial-load budget | ai | None |
 | W7 | Split the browser CI job | ai | None |
+
+Issue numbers (created 10 December 2026): W1 #718, W2 #636 (existing, measurements in a comment), W3 #719, W4 #720, W5 #721, W6 #722, W7 #723. All carry the `audit-2026-12-10` label.
