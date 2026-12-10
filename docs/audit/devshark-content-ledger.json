@@ -312026,10 +312026,10 @@
    "level": 10,
    "objective": "Derive a reversible literal substring search from an unchanged source and a controlled raw query.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "044f26bc8c546de1",
+   "revision": 2,
+   "contentHash": "5a0a0b89ea1f6b09",
    "hashSchema": "task-hash:v2",
-   "previousHash": "8d05e87214f40cdb",
+   "previousHash": "044f26bc8c546de1",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -312066,7 +312066,8 @@
    "defects": [
     "Original only exercised empty query and ANA,so prefix-only and destructive filters passed.",
     "Reference/junior did not trim while senior did,leaving whitespace behavior unspecified.",
-    "Reference/junior and complete hint input lacked a name."
+    "Reference/junior and complete hint input lacked a name.",
+    "The prompt refers to 'the existing No matches message', but the starter has no such message."
    ],
    "rationale": "Keep the fixed three-name domain and correct filter/loop/memo strategies. Explicitly define raw controlled Search names input,trim/lowercase only for literal substring matching,2000unit queries,order/exact name text,reversible empty query,zero-match presentation and surviving-visible-row identity. Empty UL or existing No matches is allowed;removed rows may mount again. Normal parent and independent/fresh lifetimes are defined. Align reference/junior/full hint trimming and naming;senior uses explicit toLowerCase rather than ambient locale. Visible an/clear example plus three hidden cases cover middle substrings,punctuation,no match,whitespace,20changed queries and independent resets. Independent reducer/visible-label alternative passes;prefix-only and destructive-source controls passed originals and fail now. No generic data API or memo performance requirement is added. Target complexity stays null.",
    "evidence": [
@@ -312082,7 +312083,7 @@
     "cases": [
      {
       "id": "react-search-a-list",
-      "contentHash": "044f26bc8c546de1",
+      "contentHash": "5a0a0b89ea1f6b09",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -312091,7 +312092,7 @@
      },
      {
       "id": "react-search-a-list",
-      "contentHash": "044f26bc8c546de1",
+      "contentHash": "5a0a0b89ea1f6b09",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -312100,7 +312101,7 @@
      },
      {
       "id": "react-search-a-list",
-      "contentHash": "044f26bc8c546de1",
+      "contentHash": "5a0a0b89ea1f6b09",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -312109,7 +312110,7 @@
      },
      {
       "id": "react-search-a-list",
-      "contentHash": "044f26bc8c546de1",
+      "contentHash": "5a0a0b89ea1f6b09",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -312118,7 +312119,7 @@
      },
      {
       "id": "react-search-a-list",
-      "contentHash": "044f26bc8c546de1",
+      "contentHash": "5a0a0b89ea1f6b09",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -312127,7 +312128,7 @@
      },
      {
       "id": "react-search-a-list",
-      "contentHash": "044f26bc8c546de1",
+      "contentHash": "5a0a0b89ea1f6b09",
       "label": "wrong-prefix-only",
       "expected": "failed",
       "verdict": "failed",
@@ -312136,7 +312137,7 @@
      },
      {
       "id": "react-search-a-list",
-      "contentHash": "044f26bc8c546de1",
+      "contentHash": "5a0a0b89ea1f6b09",
       "label": "wrong-destructively-filters-source",
       "expected": "failed",
       "verdict": "failed",
@@ -312156,26 +312157,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-16, sequential five-item batch b109; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-16",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/reference/react-dom/components/input",
-     "https://react.dev/learn/choosing-the-state-structure",
-     "https://react.dev/learn/rendering-lists",
-     "repo: scripts/fixtures/skeleton-fills.ts — react-search-a-list",
-     "run: 35/35 selected final-hash QuickJS verdicts across five items (20 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 25/35 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 20 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt refers to 'the existing No matches message', but the starter has no such message."
     ],
-    "notes": "Individually read original/final fields,all three complete boards and the full hint answer. The senior memo is optional and is not claimed faster for three names;direct loop/reducer derivation remains valid. Match/query trimming is newly explicit because boards previously differed. Keys use unique fixed names;identity applies only while a row survives the filter. Empty-result text/UL differences remain legitimate. Current React state/array/input guidance was read;no AST/source-pattern rule is introduced. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
