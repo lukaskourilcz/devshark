@@ -1080,9 +1080,9 @@
    "levelTitle": "Using AI APIs",
    "objective": "Read HTTP 429 from a model API as a rate or spend limit and respond with the documented retry behavior.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "602e46116473c42e",
-   "previousHash": "0c5a73783dc50e31",
+   "revision": 3,
+   "contentHash": "98995eecf72cef46",
+   "previousHash": "602e46116473c42e",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -1133,41 +1133,43 @@
     "the key is markedly longer than the distractors",
     "hint is the generic shape-based fallback with a 'Focus on rate-limits' tag appended",
     "the explanation's remedy list ('backoff, retries, and request batching') omits the retry-after header, which is the documented instruction, and retrying without honoring it is what turns a 429 into a retry storm",
-    "it does not mention that a 429 can also mean a spend cap has been reached, in which case retrying keeps failing until the limit is raised"
+    "it does not mention that a 429 can also mean a spend cap has been reached, in which case retrying keeps failing until the limit is raised",
+    "The explanation says a spend-cap 429 \"will keep failing until the limit is raised\". Per the vendor docs it also clears by itself when the monthly cap resets."
    ],
    "rationale": "The key is right and the skill is genuinely operational, but three options that do not answer the question make it free, and the remedy given is the one that causes retry storms. Turning the distractors into the neighboring status codes teaches the whole 4xx/5xx neighborhood at no extra cost.",
    "evidence": [
     "https://platform.claude.com/docs/en/api/rate-limits - 'If you exceed any of the rate limits you will get a 429 error describing which rate limit was exceeded, along with a retry-after header indicating how long to wait'",
-    "https://platform.claude.com/docs/en/api/rate-limits - at the spend cap 'API requests return HTTP 429' and 'the response has no retry-after header. Retrying, including the SDKs' automatic retries, fails until access resumes'"
+    "https://platform.claude.com/docs/en/api/rate-limits - at the spend cap 'API requests return HTTP 429' and 'the response has no retry-after header. Retrying, including the SDKs' automatic retries, fails until access resumes'",
+    "https://platform.claude.com/docs/en/api/rate-limits (\"Reaching your spend cap\"): \"API usage pauses until 00:00 UTC on the first day of the next month, unless you request a higher limit sooner\"; the response \"has no retry-after header\"."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-evidence-check",
     "verdict": "amend",
     "problems": [
-     "hint says 429 is the client doing too much of something, which is the key in other words"
+     "The explanation says a spend-cap 429 \"will keep failing until the limit is raised\". Per the vendor docs it also clears by itself when the monthly cap resets."
     ],
     "evidence": [
-     "fetched https://platform.claude.com/docs/en/api/rate-limits : exceeding a rate limit returns a 429 describing which limit was exceeded, with a retry-after header indicating how long to wait",
-     "fetched https://platform.claude.com/docs/en/api/rate-limits : at the spend cap requests return HTTP 429 with no retry-after header, and retrying, including the SDKs' automatic retries, fails until access resumes"
+     "https://platform.claude.com/docs/en/api/rate-limits (\"Reaching your spend cap\"): \"API usage pauses until 00:00 UTC on the first day of the next month, unless you request a higher limit sooner\"; the response \"has no retry-after header\"."
     ],
-    "notes": "Both documented claims in the explanation check out, and the neighboring status codes make the distractors teach rather than pad.",
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-ai-109",
