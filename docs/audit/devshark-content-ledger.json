@@ -300384,10 +300384,10 @@
    "level": 25,
    "objective": "Find the first literal orthogonal nonrepeating path in a letter grid.",
    "intendedLevel": "advanced",
-   "revision": 1,
-   "contentHash": "0a69f3edf0135d39",
+   "revision": 2,
+   "contentHash": "97329035eaedf328",
    "hashSchema": "task-hash:v2",
-   "previousHash": "a9d0edaf08828490",
+   "previousHash": "0a69f3edf0135d39",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -300425,7 +300425,8 @@
     "Grid, word length and string-unit assumptions were unspecified.",
     "Mutable fresh path/pair ownership and empty-grid behavior lacked checks.",
     "ASCII-only examples accepted changing Unicode representation before search.",
-    "No authored cost accounted for the senior path-copying implementation."
+    "No authored cost accounted for the senior path-copying implementation.",
+    "The complexity sentence referred to 'the senior board', an internal name for a reference solution the learner never sees."
    ],
    "rationale": "Keep all three correct boards and skeleton. Define dense readonly≤8x8equal-length primitive rows, word≤8UTF16units, literal code-unit cells/case/representation, no diagonal/reuse/input mutation, first row-major/up-right-down-left path, fresh mutable outer/pairs even for empty word and null for an impossible nonempty path. Explicitly accept equivalent implementation styles rather than enforcing some on junior/alternative boards. ConservativeO(r*c*4^L*L)time/O(r*c+L^2)space counts path copying/scanning; marked implementations improve those factors. Add visible right-before-down tie and three hidden assertions:1008binary2x2grid/word cases against independent iterative path-stack oracle,11Unicode/empty/newline/case/literal/freshness models and8x8/eight-character/empty-repeat bounds. Independent flat typed visited-array DFS passes; NFC-normalizing wrong passed originals and now fails.",
    "evidence": [
@@ -300439,7 +300440,7 @@
     "cases": [
      {
       "id": "js-mh-word-search",
-      "contentHash": "0a69f3edf0135d39",
+      "contentHash": "97329035eaedf328",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -300448,7 +300449,7 @@
      },
      {
       "id": "js-mh-word-search",
-      "contentHash": "0a69f3edf0135d39",
+      "contentHash": "97329035eaedf328",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -300457,7 +300458,7 @@
      },
      {
       "id": "js-mh-word-search",
-      "contentHash": "0a69f3edf0135d39",
+      "contentHash": "97329035eaedf328",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -300466,7 +300467,7 @@
      },
      {
       "id": "js-mh-word-search",
-      "contentHash": "0a69f3edf0135d39",
+      "contentHash": "97329035eaedf328",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -300475,7 +300476,7 @@
      },
      {
       "id": "js-mh-word-search",
-      "contentHash": "0a69f3edf0135d39",
+      "contentHash": "97329035eaedf328",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -300484,7 +300485,7 @@
      },
      {
       "id": "js-mh-word-search",
-      "contentHash": "0a69f3edf0135d39",
+      "contentHash": "97329035eaedf328",
       "label": "wrong-normalizes-grid-text",
       "expected": "failed",
       "verdict": "failed",
@@ -300504,24 +300505,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-16, sequential five-item batch b093; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-16",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some",
-     "run: 30/30 selected final-hash QuickJS verdicts across five items (20 valid, 5 starters, 5 wrong).",
-     "run: baseline matched 25/30 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 20 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The complexity sentence referred to 'the senior board', an internal name for a reference solution the learner never sees."
     ],
-    "notes": "Reread each complete reference/junior/senior, starter/skeleton, hints/method and all original6visible/6hidden cases. The tiny oracle enumerates path candidates iteratively, pushing neighbors in reverse to reproduce the published DFS choice without sharing a recursive visited-state implementation. An emoji is two UTF16cells, not a new grapheme rule; canonically equivalent text is distinct. Fresh coordinate pairs and results are checked by mutation without changing input. Complexity is a documented conservative bound, not inferred execution timing or a promise of polynomial work. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
