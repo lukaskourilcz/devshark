@@ -56806,9 +56806,9 @@
    "levelTitle": "Foundation Review",
    "objective": "Check the relationship between the input and returned array references.",
    "intendedLevel": "beginner",
-   "revision": 4,
-   "contentHash": "b057f1c374ca983a",
-   "previousHash": "52038858f49446f5",
+   "revision": 5,
+   "contentHash": "04fbbc2c576286c6",
+   "previousHash": "b057f1c374ca983a",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 5,
@@ -56834,35 +56834,42 @@
    "correctnessBlocker": null,
    "decision": "rewrite",
    "retireReason": null,
-   "defects": [],
+   "defects": [
+    "The hint points only at the input/returned reference relationship, which is the topic of the keyed option alone."
+   ],
    "rationale": "The stem explicitly contrasts fresh output with sort’s returned input alias; stability and constant-space claims are rejected.",
    "evidence": [
     "E3 source: native:d10-q8; plan section 12.2 authorises the DSA-only re-sequencing.",
     "Read current stem, all options, key, hint and explanation for rm-dsa-115; current key: `sorted` aliases `rows`; merge sort returned a separate array.",
     "The stem explicitly contrasts fresh output with sort’s returned input alias; stability and constant-space claims are rejected.",
-    "Final explanation shortened without changing the accepted answer or assumptions."
+    "Final explanation shortened without changing the accepted answer or assumptions.",
+    "Hint: 'Check the relationship between the input and returned array references.' Key option 0: '`sorted` aliases `rows`; merge sort returned a separate array.' No other option concerns references."
    ],
    "cs": null,
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
-    "problems": [],
-    "evidence": [
-     "The stem explicitly contrasts fresh output with sort’s returned input alias; stability and constant-space claims are rejected.",
-     "Concise final explanation reviewed: sort returns the same array it mutates, so sorted aliases rows. The stated merge version returns a separate array. Equal-key records remain stable under the current JavaScript sort contract. Comparators are still used, and arbitrary comparison sorting retains a worst-case Ω(n log n) lower bound despite cheaper particular inputs. The language specifies neither a particular sorting algorithm nor constant auxiliary space; mutation alone does not establish a space bound."
+    "problems": [
+     "The hint points only at the input/returned reference relationship, which is the topic of the keyed option alone."
     ],
-    "notes": "Second reading by the same Codex model session after shortening the explanation below 100 words. Rechecked the key and each distractor against the shown algorithm and cost model; no independent reviewer or execution proof is claimed."
+    "evidence": [
+     "Hint: 'Check the relationship between the input and returned array references.' Key option 0: '`sorted` aliases `rows`; merge sort returned a separate array.' No other option concerns references."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "hint"
+    ]
    },
    "reviewer": {
     "kind": "model",
-    "independent": false,
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "Codex root, 2026-10-22"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-22"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-dsa-116",
