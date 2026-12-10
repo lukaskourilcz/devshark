@@ -311532,10 +311532,10 @@
    "level": 9,
    "objective": "Delete the chosen todo identity and preserve every surviving keyed row through all removal orders.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "b5e0c639d535c500",
+   "revision": 2,
+   "contentHash": "d61f468cd05255e2",
    "hashSchema": "task-hash:v2",
-   "previousHash": "3e0875c9c1ec010e",
+   "previousHash": "b5e0c639d535c500",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -311571,7 +311571,8 @@
    "retireReason": null,
    "defects": [
     "Original only required a nonempty list and a one-row reduction after the first button.",
-    "Middle/last targets,exact surviving text/order,nodes and later removals were unchecked."
+    "Middle/last targets,exact surviving text/order,nodes and later removals were unchecked.",
+    "The prompt refers to 'the existing All done message', but the starter has no such message; the learner cannot find what it refers to."
    ],
    "rationale": "Retain reference filter,junior rebuilding loop and senior extracted-row/callback logic. Explicitly keep the three starter rows,exact text and visible Remove labels,accessible Remove <todo text> names,chosen-id deletion,stable LI identity/relative order,immutable state and independent/normal-parent/fresh mounts. Empty UL or existing All done presentation remains valid. Add names to reference/junior/skeleton/full hint;senior already had them. Visible middle-removal and three hidden cases exercise all six complete removal orders,all surviving nodes,parent renders and independent resets. Independent reducer/concat alternative passes. Always-remove-last and positional-key controls passed original count-only assertions and fail now. No method-spelling enforcement or additional generic-data API is added. Big O stays inapplicable.",
    "evidence": [
@@ -311586,7 +311587,7 @@
     "cases": [
      {
       "id": "react-remove-a-todo",
-      "contentHash": "b5e0c639d535c500",
+      "contentHash": "d61f468cd05255e2",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -311595,7 +311596,7 @@
      },
      {
       "id": "react-remove-a-todo",
-      "contentHash": "b5e0c639d535c500",
+      "contentHash": "d61f468cd05255e2",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -311604,7 +311605,7 @@
      },
      {
       "id": "react-remove-a-todo",
-      "contentHash": "b5e0c639d535c500",
+      "contentHash": "d61f468cd05255e2",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -311613,7 +311614,7 @@
      },
      {
       "id": "react-remove-a-todo",
-      "contentHash": "b5e0c639d535c500",
+      "contentHash": "d61f468cd05255e2",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -311622,7 +311623,7 @@
      },
      {
       "id": "react-remove-a-todo",
-      "contentHash": "b5e0c639d535c500",
+      "contentHash": "d61f468cd05255e2",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -311631,7 +311632,7 @@
      },
      {
       "id": "react-remove-a-todo",
-      "contentHash": "b5e0c639d535c500",
+      "contentHash": "d61f468cd05255e2",
       "label": "wrong-always-removes-last",
       "expected": "failed",
       "verdict": "failed",
@@ -311640,7 +311641,7 @@
      },
      {
       "id": "react-remove-a-todo",
-      "contentHash": "b5e0c639d535c500",
+      "contentHash": "d61f468cd05255e2",
       "label": "wrong-keys-follow-position",
       "expected": "failed",
       "verdict": "failed",
@@ -311660,25 +311661,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-16, sequential five-item batch b108; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-16",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/learn/rendering-lists",
-     "https://react.dev/learn/updating-arrays-in-state",
-     "repo: scripts/fixtures/skeleton-fills.ts — react-remove-a-todo",
-     "run: 35/35 selected final-hash QuickJS verdicts across five items (20 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 25/35 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 20 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt refers to 'the existing All done message', but the starter has no such message; the learner cannot find what it refers to."
     ],
-    "notes": "Read every original/final field,three complete modules and full hint answer. Initial source already provided distinct ids;tests use that fixed authored domain without claiming duplicate-name/generic input coverage that does not exist. Exact surviving text and native accessible names identify the requested target. Node identity is checked only for surviving LI rows,with harmless extracted components/main wrappers permitted. InitialTodo immutability is the contract;finite remount evidence is not universal mutation proof. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {

@@ -442,7 +442,7 @@ test('appends trimmed duplicate text as distinct rows',()=>{const {container}=re
     tier: 1,
     focus: ["filter", "useState"],
     title: "Remove a todo",
-    prompt: "Render the three starter initialTodos in order,each as an LI with its exact text and one button whose visible label is Remove and accessible name is `Remove <todo text>`. Clicking deletes only that id,even when removing the middle or last row or after earlier removals. Use stable ids as keys so surviving LI nodes keep their identity and relative order. Never mutate initialTodos or earlier state. After removing all three,no todo row or Remove button remains;an empty UL or the existing All done message are both fine. Ordinary parent re-renders do not restore removed rows;simultaneous and fresh mounts have independent initial lists. Use filter,a loop building a new array or an equivalent immutable operation.",
+    prompt: "Render the three starter initialTodos in order,each as an LI with its exact text and one button whose visible label is Remove and accessible name is `Remove <todo text>`. Clicking deletes only that id,even when removing the middle or last row or after earlier removals. Use stable ids as keys so surviving LI nodes keep their identity and relative order. Never mutate initialTodos or earlier state. After removing all three,no todo row or Remove button remains;an empty UL or a message of your choice are both fine. Ordinary parent re-renders do not restore removed rows;simultaneous and fresh mounts have independent initial lists. Use filter,a loop building a new array or an equivalent immutable operation.",
     starter: `import React, { useEffect, useState } from 'react';
 
 const initialTodos = [
