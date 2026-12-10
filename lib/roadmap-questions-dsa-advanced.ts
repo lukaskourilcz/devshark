@@ -1387,7 +1387,7 @@ export const dsaAdvancedSeeds: Seed[] = [
     ],
     "a": 2,
     "e": "Zero may be a legitimate result but fails the truthiness condition. Check key presence instead; numeric indices, positive values and key order are not the issue.",
-    "intro": "Distinguish absence from a stored value of zero.",
+    "intro": "Ask which legitimate results the truthiness test would treat as missing.",
     "tags": [
       "DSA Advanced",
       "11"

@@ -346883,8 +346883,8 @@
    "level": 11,
    "objective": "A memoization check uses if(cache[n]) to detect a cached numeric result. Why can this repeat work?",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "c2584f59406d3707",
+   "revision": 2,
+   "contentHash": "92032491e141d357",
    "quality": {
     "topicRelevance": 4,
     "learningValue": 3,
@@ -346908,31 +346908,43 @@
     "relevance": true
    },
    "correctnessBlocker": null,
-   "decision": "retain",
+   "decision": "rewrite",
    "retireReason": null,
-   "defects": [],
+   "defects": [
+    "The hint names 'a stored value of zero', and only one option mentions zero ('A valid cached zero is falsy'), so the hint all but states the key."
+   ],
    "rationale": "The unique key is A valid cached zero is falsy. Zero may be a legitimate result but fails the truthiness condition. Check key presence instead; numeric indices, positive values and key order are not the issue. This is a bounded concept-recognition or direct boundary item; its learning-value/options floor is 3 rather than a broader application score.",
    "evidence": [
-    "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec15/"
+    "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec15/",
+    "Hint: 'Distinguish absence from a stored value of zero.' Key option 2: 'A valid cached zero is falsy'. No other option contains 'zero'."
    ],
    "cs": null,
    "verification": {
-    "pass": "author-self-review",
-    "verdict": "accept",
-    "problems": [],
-    "notes": "Author self-reading of this item, its complete domain and alternatives. This is not an independent review."
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "The hint names 'a stored value of zero', and only one option mentions zero ('A valid cached zero is falsy'), so the hint all but states the key."
+    ],
+    "evidence": [
+     "Hint: 'Distinguish absence from a stored value of zero.' Key option 2: 'A valid cached zero is falsy'. No other option contains 'zero'."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "hint"
+    ]
    },
    "reviewer": {
     "kind": "model",
-    "independent": false,
     "passes": [
      "author-item-review",
-     "self-second-reading"
+     "self-second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "Codex E4, 2026-10-22"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-22",
-   "levelTitle": null
+   "reviewedAt": "2026-12-10",
+   "levelTitle": null,
+   "previousHash": "c2584f59406d3707"
   },
   {
    "id": "rm-dsaa-88",
