@@ -15464,9 +15464,9 @@
    "levelTitle": "Sampling & Temperature",
    "objective": "Locate temperature in the logits-to-probabilities computation: logits are divided by T, then softmax is applied.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "07ad219b06758f59",
-   "previousHash": "bc0bcf6a7c0f150f",
+   "revision": 3,
+   "contentHash": "15dc7520738961d7",
+   "previousHash": "07ad219b06758f59",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -15515,36 +15515,43 @@
    "defects": [
     "compound stem ('what does softmax do, and how does temperature interact with it') forces a two-clause key that is far longer and more detailed than the distractors",
     "'Softmax removes low logits and temperature counts the tokens' is not a misconception, it is word salad",
-    "hint is the generic shape-based fallback with a 'Focus on temperature' tag appended"
+    "hint is the generic shape-based fallback with a 'Focus on temperature' tag appended",
+    "The explanation says dividing the logits by the temperature 'changes the ratios between them'. Dividing every logit by the same number keeps their ratios; what changes is the gaps (differences), which is what softmax depends on."
    ],
    "rationale": "The mechanism under rm-ai-81 and rm-ai-82 and worth one item, but the two-part question guarantees a conspicuously detailed key. Splitting the stem down to where temperature enters lets all four options be one clause each.",
    "evidence": [
     "node: softmax([2,1,0.5,0.1]) = [0.5745,0.2114,0.1282,0.0859] and softmax([7,6,5.5,5.1]) = [0.5745,0.2114,0.1282,0.0859] - identical, so softmax is shift-invariant (node v22.22.2)",
-    "node: top probability 0.8282 at T=0.5, 0.5745 at T=1, 0.4056 at T=2 (node v22.22.2)"
+    "node: top probability 0.8282 at T=0.5, 0.5745 at T=1, 0.4056 at T=2 (node v22.22.2)",
+    "node work/ai-2/check.js -> 'logit ratio T=1 2 T=2 2' (2/1 and (2/2)/(1/2) are both 2), while the gap goes from 1 to 0.5 and the top probability from 0.5745 to 0.4056."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "node v22.22.2: softmax([2,1,0.5,0.1]) = [0.5745,0.2114,0.1282,0.0859] and softmax([7,6,5.5,5.1]) = [0.5745,0.2114,0.1282,0.0859], identical, so the shift-invariance claim holds",
-     "node v22.22.2: top probability 0.8282 at T=0.5, 0.5745 at T=1, 0.4056 at T=2, matching the explanation's 0.83 / 0.57 / 0.41"
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "The explanation says dividing the logits by the temperature 'changes the ratios between them'. Dividing every logit by the same number keeps their ratios; what changes is the gaps (differences), which is what softmax depends on."
     ],
-    "notes": "Hint hands over shift-invariance, which rules out one distractor but leaves the divide-versus-multiply choice the item is testing."
+    "evidence": [
+     "node work/ai-2/check.js -> 'logit ratio T=1 2 T=2 2' (2/1 and (2/2)/(1/2) are both 2), while the gap goes from 1 to 0.5 and the top probability from 0.5745 to 0.4056."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-ai-89",
