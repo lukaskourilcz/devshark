@@ -125560,9 +125560,9 @@
    "levelTitle": "Data Fetching",
    "objective": "Fetch data in the App Router by awaiting `fetch` directly inside an async Server Component.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "e6c0f44edb1b5ade",
-   "previousHash": "454849d91df86795",
+   "revision": 3,
+   "contentHash": "a4fcf9bb4b0b9351",
+   "previousHash": "e6c0f44edb1b5ade",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 5,
@@ -125611,41 +125611,43 @@
    "defects": [
     "'axios only' is not a misconception and wastes an option",
     "hint is the generic shape-based fallback",
-    "explanation does not say why `useEffect` or `getStaticProps` are wrong, which is the whole point of the distractors"
+    "explanation does not say why `useEffect` or `getStaticProps` are wrong, which is the whole point of the distractors",
+    "The explanation says `getStaticProps` and `getServerSideProps` are \"ignored inside `app/`\". Exporting either from an App Router page fails the build."
    ],
    "rationale": "This is the central App Router data-fetching item and the key is correct at 16.3.4. The `useEffect` and Pages Router habits are the right distractors; only the filler option, hint and thin explanation need repair.",
    "evidence": [
     "https://nextjs.org/docs/app/api-reference/functions/fetch (fetched; documents v16.3.4)",
-    "https://nextjs.org/docs/pages/building-your-application/data-fetching/get-static-props (fetched; documents v16.3.4, labelled router: Pages Router)"
+    "https://nextjs.org/docs/pages/building-your-application/data-fetching/get-static-props (fetched; documents v16.3.4, labelled router: Pages Router)",
+    "next 16.2.6 `next build --webpack` in work/nextjs/app1 with `export async function getServerSideProps()` in app/page.js: `x \"getServerSideProps\" is not supported in app/` ... \"Build failed because of webpack errors\"; same message for getStaticProps."
    ],
    "cs": {
     "status": "rewritten",
     "notes": "Served Czech had „pouze axios“ as the fourth option; the audit replaced it with getServerSideProps, so all four are retranslated."
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-evidence-check",
     "verdict": "amend",
     "problems": [
-     "hint ends with 'what that lets you `await`', and only the keyed option contains await"
+     "The explanation says `getStaticProps` and `getServerSideProps` are \"ignored inside `app/`\". Exporting either from an App Router page fails the build."
     ],
     "evidence": [
-     "https://nextjs.org/docs/app/api-reference/functions/fetch (fetched 2026-09-11; documents v16.3.4) — 'You can call fetch with async and await directly within Server Components'",
-     "https://nextjs.org/docs/app/getting-started/fetching-data (fetched 2026-09-11; documents v16.3.4)"
+     "next 16.2.6 `next build --webpack` in work/nextjs/app1 with `export async function getServerSideProps()` in app/page.js: `x \"getServerSideProps\" is not supported in app/` ... \"Build failed because of webpack errors\"; same message for getStaticProps."
     ],
-    "notes": "Both Pages Router exports are correctly labelled as ignored inside app/, so the legacy framing holds.",
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-next-42",
