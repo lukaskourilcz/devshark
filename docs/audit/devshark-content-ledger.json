@@ -215875,9 +215875,9 @@
    "levelTitle": "Type Aliases",
    "objective": "Recognise that a tuple alias fixes the number of elements.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "ded24f1e00e15e72",
-   "previousHash": "456faa9c939cb7cd",
+   "revision": 3,
+   "contentHash": "2dbdf5f3efc01681",
+   "previousHash": "ded24f1e00e15e72",
    "quality": {
     "topicRelevance": 3,
     "learningValue": 3,
@@ -215926,34 +215926,42 @@
    "defects": [
     "hint is the generic fallback",
     "explanation restates the key without contrasting tuple and array",
-    "the alias is incidental; the item tests tuple length (level 4 material) inside the Type Aliases level"
+    "the alias is incidental; the item tests tuple length (level 4 material) inside the Type Aliases level",
+    "The explanation says nothing happens at runtime because compilation fails. By default tsc still emits JavaScript when there are type errors, and the emitted code runs with all three elements in p."
    ],
    "rationale": "Verified and useful, but it belongs more naturally with Arrays & Tuples; kept as an alias-to-tuple example with the contrast spelled out.",
    "evidence": [
-    "tsc: errors.ts(30,7): error TS2322: Type '[number, number, number]' is not assignable to type 'Pair74'. Source has 3 element(s) but target allows only 2."
+    "tsc: errors.ts(30,7): error TS2322: Type '[number, number, number]' is not assignable to type 'Pair74'. Source has 3 element(s) but target allows only 2.",
+    "tsc 5.9.3 --strict --target es2022 --module commonjs --outDir (no --noEmit) on the snippet plus a console.log: error printed, exit code 2, but the .js file is written and `node` runs it; only --noEmitOnError (exit 1, no file) prevents emit. Output: '[ 1, 2, 3 ]'."
    ],
    "cs": {
     "status": "rewritten",
     "notes": "The TS2322 text is a paraphrase in the English prose, not a verbatim compiler string, so it is translated; the code TS2322 stays."
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "tsc: i74.ts(2,7): error TS2322: Type '[number, number, number]' is not assignable to type 'Pair'. Source has 3 element(s) but target allows only 2. (5.9.3, --strict)"
+    "pass": "independent-evidence-check",
+    "verdict": "amend",
+    "problems": [
+     "The explanation says nothing happens at runtime because compilation fails. By default tsc still emits JavaScript when there are type errors, and the emitted code runs with all three elements in p."
     ],
-    "notes": "Level fit is weak (tuple length inside a Type Aliases level) but quality and relevance both clear the gates."
+    "evidence": [
+     "tsc 5.9.3 --strict --target es2022 --module commonjs --outDir (no --noEmit) on the snippet plus a console.log: error printed, exit code 2, but the .js file is written and `node` runs it; only --noEmitOnError (exit 1, no file) prevents emit. Output: '[ 1, 2, 3 ]'."
+    ],
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-ts-75",
