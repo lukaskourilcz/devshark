@@ -13714,9 +13714,9 @@
    "levelTitle": "Embeddings & Vectors",
    "objective": "Define a text embedding as a fixed-length numeric vector positioned by meaning so texts can be compared numerically.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "6227934fab454fe7",
-   "previousHash": "94ab60c464dc8efb",
+   "revision": 3,
+   "contentHash": "253aa014337f450b",
+   "previousHash": "6227934fab454fe7",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -13765,42 +13765,42 @@
    "defects": [
     "distractors (a picture in a document, a font style, a zip file) are wordplay on embed, not misconceptions about embeddings",
     "hint is the generic shape-based fallback",
-    "explanation restates the key; it never rules out the two things learners really do confuse embeddings with, compression and hashing"
+    "explanation restates the key; it never rules out the two things learners really do confuse embeddings with, compression and hashing",
+    "'hashes are built so that similar inputs land far apart' is true of cryptographic hashes only; locality-sensitive hashes (SimHash, MinHash) are built for the opposite, and plain non-cryptographic hashes make no such guarantee. Key is unaffected."
    ],
    "rationale": "The definition is right and the level needs it, but every distractor is a pun and the explanation adds nothing to the key. Contrasting embeddings with compression and hashing gives the item real work to do.",
    "evidence": [
-    "knowledge: embedding models produce fixed-length vectors; the mapping is lossy and not invertible"
+    "knowledge: embedding models produce fixed-length vectors; the mapping is lossy and not invertible",
+    "Read, not executed: avalanche effect is a design property of cryptographic hash functions (https://en.wikipedia.org/wiki/Avalanche_effect); locality-sensitive hashing 'hashes similar input items into the same buckets with high probability' (https://en.wikipedia.org/wiki/Locality-sensitive_hashing)."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "one distractor was still the pun kept from the original (a picture embedded in a document)",
-     "hint asks what form text must be in to measure closeness, which paraphrases the key"
+     "'hashes are built so that similar inputs land far apart' is true of cryptographic hashes only; locality-sensitive hashes (SimHash, MinHash) are built for the opposite, and plain non-cryptographic hashes make no such guarantee. Key is unaffected."
     ],
     "evidence": [
-     "knowledge: an embedding model maps text to a fixed-length dense vector; the mapping is lossy and not invertible, and token ids are a variable-length integer sequence, not an embedding"
+     "Read, not executed: avalanche effect is a design property of cryptographic hash functions (https://en.wikipedia.org/wiki/Avalanche_effect); locality-sensitive hashing 'hashes similar input items into the same buckets with high probability' (https://en.wikipedia.org/wiki/Locality-sensitive_hashing)."
     ],
-    "notes": "Token ids replace the pun because that is the confusion learners actually bring to this term.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "options",
-     "correctAnswer",
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-ai-74",
