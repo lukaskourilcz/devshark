@@ -245,7 +245,7 @@ const cancel = () => {
     approach: [
       'Create `const timeoutRef = useRef(null)` in App.',
       'In `remind`, first call `clearTimeout(timeoutRef.current)`, then store the id of a new 300 ms timeout that sets the message.',
-      'In `cancel`, call `clearTimeout(timeoutRef.current)`.',
+      'In `cancel`, call `clearTimeout(timeoutRef.current)`. Also return a cleanup from a `useEffect` with an empty dependency array that calls `clearTimeout(timeoutRef.current)`, so a reminder still waiting is cleared when the page unmounts.',
     ],
     verify: 'tests',
     estimatedMinutes: 8,

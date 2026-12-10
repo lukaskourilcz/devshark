@@ -316956,10 +316956,10 @@
    "level": 14,
    "objective": "Own one resettable reminder timeout per component and cancel only pending work without erasing completed feedback.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "8d38014884a1cf5b",
+   "revision": 2,
+   "contentHash": "a2f66d4ff402a3fc",
    "hashSchema": "task-hash:v2",
-   "previousHash": "441eec6d960d040c",
+   "previousHash": "8d38014884a1cf5b",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -316996,7 +316996,8 @@
    "defects": [
     "Original already checked cancel,no immediate message,repeat-then-cancel and setting again after cancellation.",
     "A250mscallback and module-shared timer ownership both passed original suites.",
-    "Reference/junior did not dispose pending timeouts on unmount;senior already did."
+    "Reference/junior did not dispose pending timeouts on unmount;senior already did.",
+    "The approach ends at Cancel and omits the unmount cleanup the prompt requires ('Clear the pending timeout on unmount'). A page built from the approach alone passes the visible suite and fails a hidden case."
    ],
    "rationale": "Keep senior byte-identical and the reference/junior direct/guarded ref styles. Add only unmount cleanup and the starter useEffect import to the latter. Clarify full300mswait,preservation of already displayed feedback,parent preservation and per-instance ownership. A visible299+1case plus three hidden cases cover51modelled actions,late cancellation,twenty no-op cancels and separate/removed/fresh timer state. The independent alternative passes. Both wrong controls include correct cleanup before baseline/final grading,so early firing and shared ownership are isolated defects;both genuinely pass originals and fail now.",
    "evidence": [
@@ -317011,7 +317012,7 @@
     "cases": [
      {
       "id": "react-easy2-cancel-the-reminder",
-      "contentHash": "8d38014884a1cf5b",
+      "contentHash": "a2f66d4ff402a3fc",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -317020,7 +317021,7 @@
      },
      {
       "id": "react-easy2-cancel-the-reminder",
-      "contentHash": "8d38014884a1cf5b",
+      "contentHash": "a2f66d4ff402a3fc",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -317029,7 +317030,7 @@
      },
      {
       "id": "react-easy2-cancel-the-reminder",
-      "contentHash": "8d38014884a1cf5b",
+      "contentHash": "a2f66d4ff402a3fc",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -317038,7 +317039,7 @@
      },
      {
       "id": "react-easy2-cancel-the-reminder",
-      "contentHash": "8d38014884a1cf5b",
+      "contentHash": "a2f66d4ff402a3fc",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -317047,7 +317048,7 @@
      },
      {
       "id": "react-easy2-cancel-the-reminder",
-      "contentHash": "8d38014884a1cf5b",
+      "contentHash": "a2f66d4ff402a3fc",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -317056,7 +317057,7 @@
      },
      {
       "id": "react-easy2-cancel-the-reminder",
-      "contentHash": "8d38014884a1cf5b",
+      "contentHash": "a2f66d4ff402a3fc",
       "label": "wrong-fires-after-250ms",
       "expected": "failed",
       "verdict": "failed",
@@ -317065,7 +317066,7 @@
      },
      {
       "id": "react-easy2-cancel-the-reminder",
-      "contentHash": "8d38014884a1cf5b",
+      "contentHash": "a2f66d4ff402a3fc",
       "label": "wrong-shares-timer-between-instances",
       "expected": "failed",
       "verdict": "failed",
@@ -317085,25 +317086,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-16, sequential five-item batch b115; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-16",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/reference/react/useRef",
-     "https://react.dev/reference/react/useEffect",
-     "https://developer.mozilla.org/en-US/docs/Web/API/Window/clearTimeout",
-     "run: 35/35 selected final-hash QuickJS verdicts across five items (20 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 25/35 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 20 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The approach ends at Cancel and omits the unmount cleanup the prompt requires ('Clear the pending timeout on unmount'). A page built from the approach alone passes the visible suite and fails a hidden case."
     ],
-    "notes": "Read all original/final fields and three complete programs. Existing strong cancellation checks are preserved. Timeout handles may remain stale after firing in reference/senior,but clearing an expired handle is harmless;pending resource counts,not one sentinel spelling,are checked. New remind and Cancel intentionally retain completed feedback,matching original boards. No full hint or QA variant exists. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "approach"
+    ]
    }
   },
   {
