@@ -57128,9 +57128,9 @@
    "levelTitle": "Foundation Review",
    "objective": "A local comparison can pass while a value violates an ancestor’s bound.",
    "intendedLevel": "beginner",
-   "revision": 3,
-   "contentHash": "32155c03bdd4cd06",
-   "previousHash": "1c55133e7064fc25",
+   "revision": 4,
+   "contentHash": "940eb56cd85913c9",
+   "previousHash": "32155c03bdd4cd06",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -57156,33 +57156,41 @@
    "correctnessBlocker": null,
    "decision": "rewrite",
    "retireReason": null,
-   "defects": [],
+   "defects": [
+    "The hint names 'an ancestor's bound', and the keyed option is the only one that says 'ancestor bounds'."
+   ],
    "rationale": "Ancestor bounds expose the misplaced 10 that immediate-child comparisons accept.",
    "evidence": [
     "E3 source: new; plan section 12.2 authorises the DSA-only re-sequencing.",
     "Read current stem, all options, key, hint and explanation for rm-dsa-119; current key: Carry allowable ancestor bounds into every subtree",
-    "Ancestor bounds expose the misplaced 10 that immediate-child comparisons accept."
+    "Ancestor bounds expose the misplaced 10 that immediate-child comparisons accept.",
+    "Hint: 'A local comparison can pass while a value violates an ancestor's bound.' Key option 0: 'Carry allowable ancestor bounds into every subtree'."
    ],
    "cs": null,
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
-    "problems": [],
-    "evidence": [
-     "Ancestor bounds expose the misplaced 10 that immediate-child comparisons accept."
+    "problems": [
+     "The hint names 'an ancestor's bound', and the keyed option is the only one that says 'ancestor bounds'."
     ],
-    "notes": "Second reading by the same Codex model session; no independent reviewer or execution proof is claimed."
+    "evidence": [
+     "Hint: 'A local comparison can pass while a value violates an ancestor's bound.' Key option 0: 'Carry allowable ancestor bounds into every subtree'."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "hint"
+    ]
    },
    "reviewer": {
     "kind": "model",
-    "independent": false,
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "Codex root, 2026-10-22"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-22"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-dsa-12",
