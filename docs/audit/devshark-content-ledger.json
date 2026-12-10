@@ -62199,9 +62199,9 @@
    "levelTitle": "Recursion Foundations",
    "objective": "Count calls at each level of the branching recursion.",
    "intendedLevel": "beginner",
-   "revision": 4,
-   "contentHash": "497d535d9f85a0a8",
-   "previousHash": "b4e5e929cfa977d2",
+   "revision": 5,
+   "contentHash": "548e94719cf05189",
+   "previousHash": "497d535d9f85a0a8",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -62227,35 +62227,42 @@
    "correctnessBlocker": null,
    "decision": "rewrite",
    "retireReason": null,
-   "defects": [],
+   "defects": [
+    "The hint talks about 'calls at each level of the branching recursion', but the code is a single iterative loop with no recursion or branching. It belongs to a different question and nudges toward the exponential options."
+   ],
    "rationale": "The multiplication count grows linearly even while the result grows factorially; numeric range is excluded explicitly.",
    "evidence": [
     "E3 source: native:d06-q4; plan section 12.2 authorises the DSA-only re-sequencing.",
     "Read current stem, all options, key, hint and explanation for rm-dsa-69; current key: O(n): for n at least 2, the loop performs n - 1 multiplications, even though the returned value grows factorially.",
     "The multiplication count grows linearly even while the result grows factorially; numeric range is excluded explicitly.",
-    "Final explanation shortened without changing the accepted answer or assumptions."
+    "Final explanation shortened without changing the accepted answer or assumptions.",
+    "Question code: `for (let i = 2; i <= n; i += 1) product *= i;` contains no recursive call; keyed hint reads 'Count calls at each level of the branching recursion.'"
    ],
    "cs": null,
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
-    "problems": [],
-    "evidence": [
-     "The multiplication count grows linearly even while the result grows factorially; numeric range is excluded explicitly.",
-     "Concise final explanation reviewed: For n at least 2, the loop performs n - 1 multiplications; 0 and 1 require none. The tight growth is linear under the stated unit-cost model. O(n!) and O(2ⁿ) confuse the growing product with the number of operations. O(1) describes one multiplication, not the repeated loop. Number range limits are explicitly excluded from this operation-count question."
+    "problems": [
+     "The hint talks about 'calls at each level of the branching recursion', but the code is a single iterative loop with no recursion or branching. It belongs to a different question and nudges toward the exponential options."
     ],
-    "notes": "Second reading by the same Codex model session after shortening the explanation below 100 words. Rechecked the key and each distractor against the shown algorithm and cost model; no independent reviewer or execution proof is claimed."
+    "evidence": [
+     "Question code: `for (let i = 2; i <= n; i += 1) product *= i;` contains no recursive call; keyed hint reads 'Count calls at each level of the branching recursion.'"
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "hint"
+    ]
    },
    "reviewer": {
     "kind": "model",
-    "independent": false,
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "Codex root, 2026-10-22"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-22"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-dsa-7",
