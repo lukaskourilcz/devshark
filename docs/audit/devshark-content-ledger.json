@@ -72699,9 +72699,9 @@
    "levelTitle": "HTTP Status Codes",
    "objective": "Know that 204 No Content is the success code for a header-only response, and when to choose it.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "08cfe409f2eb8fc4",
-   "previousHash": "2c34cf10c812a971",
+   "revision": 3,
+   "contentHash": "a5f94ec51b2b1ead",
+   "previousHash": "08cfe409f2eb8fc4",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -72751,40 +72751,42 @@
     "'No-content cache' is not a real thing and reads as an invented option",
     "hint is the generic shape-based fallback",
     "explanation repeats the option text verbatim",
-    "recall framing gives the learner no decision to make"
+    "recall framing gives the learner no decision to make",
+    "The hint asks for the success code defined \"for a response with no content\", which repeats the name of the keyed option (\"204 No Content\"); no other option contains those words."
    ],
    "rationale": "The key is right but one distractor is fabricated and the explanation adds nothing; the rewrite turns it into a real choice among success codes.",
    "evidence": [
-    "rfc: https://www.rfc-editor.org/rfc/rfc9110.txt s15.3.5 - '204 indicates that the server has successfully fulfilled the request and that there is no additional content to send'; an ETag on a 204 to PUT is the new representation's validator"
+    "rfc: https://www.rfc-editor.org/rfc/rfc9110.txt s15.3.5 - '204 indicates that the server has successfully fulfilled the request and that there is no additional content to send'; an ETag on a 204 to PUT is the new representation's validator",
+    "Text comparison of hint and options in full-general-1.json; RFC 9110 s15.3.5 (https://www.rfc-editor.org/rfc/rfc9110.txt) names the status \"204 (No Content)\". The key itself is correct: executed run1.mjs, DELETE -> 204 with body length 0."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-evidence-check",
     "verdict": "amend",
     "problems": [
-     "stem and key repeated the phrase 'header-only response' verbatim, so the item could be answered by matching words rather than by knowing 204"
+     "The hint asks for the success code defined \"for a response with no content\", which repeats the name of the keyed option (\"204 No Content\"); no other option contains those words."
     ],
     "evidence": [
-     "rfc: https://www.rfc-editor.org/rfc/rfc9110.txt s15.3.5 - '204 indicates that the server has successfully fulfilled the request and that there is no additional content to send'; 'A 204 response is terminated by the end of the header section; it cannot contain content'",
-     "rfc: https://www.rfc-editor.org/rfc/rfc9110.txt s15.3.5 - if a 204 to a PUT contains an ETag, that value 'contains the entity tag for the new representation of that target resource'"
+     "Text comparison of hint and options in full-general-1.json; RFC 9110 s15.3.5 (https://www.rfc-editor.org/rfc/rfc9110.txt) names the status \"204 (No Content)\". The key itself is correct: executed run1.mjs, DELETE -> 204 with body length 0."
     ],
-    "notes": "Both explanation claims, including the ETag-on-204 detail, come straight from the RFC section.",
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
     "changed": [
-     "question"
+     "hint"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-general-28",
