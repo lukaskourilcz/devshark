@@ -206972,9 +206972,9 @@
    "levelTitle": "infer",
    "objective": "infer in the return position of a function pattern captures the declared return type - how ReturnType is built.",
    "intendedLevel": "advanced",
-   "revision": 2,
-   "contentHash": "3d43edae25a7854e",
-   "previousHash": "c34757056bd97021",
+   "revision": 3,
+   "contentHash": "bac37a7416af02e9",
+   "previousHash": "3d43edae25a7854e",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -207022,39 +207022,42 @@
    "retireReason": null,
    "defects": [
     "hint is the generic fallback",
-    "explanation does not say why void or never are wrong"
+    "explanation does not say why void or never are wrong",
+    "The explanation says the helper 'is the definition of the built-in ReturnType<T>'. The built-in constrains T to a function type, uses (...args: any) and returns any, not never, in the false branch."
    ],
    "rationale": "High-value: the learner reconstructs a standard library utility, and the distractors map to real misreadings. Hint and explanation are the only defects; the absolute-language flag is a false positive (never is a type).",
    "evidence": [
-    "tsc: h178.ts --strict TS 5.9.3 → type R = number; diagnostics: none"
+    "tsc: h178.ts --strict TS 5.9.3 → type R = number; diagnostics: none",
+    "node_modules/typescript/lib/lib.es5.d.ts:1650 (TS 5.9.3): type ReturnType<T extends (...args: any) => any> = T extends (...args: any) => infer R ? R : any;"
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "hint states the rule the item tests, that the placeholder sits in the return position, so the key follows from the hint alone"
+     "The explanation says the helper 'is the definition of the built-in ReturnType<T>'. The built-in constrains T to a function type, uses (...args: any) and returns any, not never, in the false branch."
     ],
     "evidence": [
-     "tsc: p178.ts `Expect<Equal<ReturnTypeOf<() => number>, number>>`, `Expect<Equal<ReturnTypeOf<() => void>, void>>` and `Expect<Equal<ReturnTypeOf<string>, never>>` -> no output, exit status 0 (TypeScript 5.9.3, --strict)"
+     "node_modules/typescript/lib/lib.es5.d.ts:1650 (TS 5.9.3): type ReturnType<T extends (...args: any) => any> = T extends (...args: any) => infer R ? R : any;"
     ],
-    "notes": "Key and both distractor claims in the explanation are verified; only the hint gave the position away.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-ts-179",
