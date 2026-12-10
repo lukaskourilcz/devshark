@@ -348805,8 +348805,8 @@
    "level": 15,
    "objective": "A dependency graph may contain a directed cycle. What is the appropriate topological-order outcome if one exists?",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "ec4ea272011be04f",
+   "revision": 2,
+   "contentHash": "763dcf6d2278f6fa",
    "quality": {
     "topicRelevance": 4,
     "learningValue": 3,
@@ -348830,31 +348830,43 @@
     "relevance": true
    },
    "correctnessBlocker": null,
-   "decision": "retain",
+   "decision": "rewrite",
    "retireReason": null,
-   "defects": [],
+   "defects": [
+    "'What is the appropriate topological-order outcome if one exists?' is ambiguous: 'one' reads most naturally as 'a topological order', which contradicts the keyed answer (report that none exists). The intended antecedent is the cycle."
+   ],
    "rationale": "The unique key is Report that no full topological order exists. A cycle makes all-edge forward ordering impossible. A partial list is incomplete, and silently changing edges or labels changes the problem rather than satisfying its constraints. This is a bounded concept-recognition or direct boundary item; its learning-value/options floor is 3 rather than a broader application score.",
    "evidence": [
-    "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec20/"
+    "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec20/",
+    "Stem: 'A dependency graph may contain a directed cycle. What is the appropriate topological-order outcome if one exists?' Key: 'Report that no full topological order exists'."
    ],
    "cs": null,
    "verification": {
-    "pass": "author-self-review",
-    "verdict": "accept",
-    "problems": [],
-    "notes": "Author self-reading of this item, its complete domain and alternatives. This is not an independent review."
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "'What is the appropriate topological-order outcome if one exists?' is ambiguous: 'one' reads most naturally as 'a topological order', which contradicts the keyed answer (report that none exists). The intended antecedent is the cycle."
+    ],
+    "evidence": [
+     "Stem: 'A dependency graph may contain a directed cycle. What is the appropriate topological-order outcome if one exists?' Key: 'Report that no full topological order exists'."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "question"
+    ]
    },
    "reviewer": {
     "kind": "model",
-    "independent": false,
     "passes": [
      "author-item-review",
-     "self-second-reading"
+     "self-second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "Codex E4, 2026-10-22"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-22",
-   "levelTitle": null
+   "reviewedAt": "2026-12-10",
+   "levelTitle": null,
+   "previousHash": "ec4ea272011be04f"
   },
   {
    "id": "rm-dsaa-114",

@@ -1794,7 +1794,7 @@ export const dsaAdvancedSeeds: Seed[] = [
     ]
   },
   {
-    "q": "A dependency graph may contain a directed cycle. What is the appropriate topological-order outcome if one exists?",
+    "q": "A dependency graph may contain a directed cycle. What is the appropriate topological-order outcome if a cycle exists?",
     "opts": [
       "Report that no full topological order exists",
       "Return a partial order as if complete",
