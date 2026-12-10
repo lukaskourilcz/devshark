@@ -4299,14 +4299,13 @@ export default App;
   '&longitude=' + city.longitude + '&current=temperature_2m';
 
 const [readings, setReadings] = useState([]);       // [{ name, temperature }], newest first
-const [lastCity, setLastCity] = useState(CITIES[0]); // what Retry asks for
-const [loading, setLoading] = useState(true);
+const [lastCity, setLastCity] = useState(CITIES[0]); // the city whose request failed: what Retry asks for
+const [pending, setPending] = useState(0);            // requests on their way; Loading… shows while above 0
 const [error, setError] = useState('');
 
 const loadWeather = async city => {
-  setLastCity(city);
   setError('');
-  setLoading(true);
+  setPending(count => count + 1);
   try {
     const response = await fetch(forecastUrl(city));
     if (!response.ok) throw new Error('Request failed');
@@ -4314,9 +4313,10 @@ const loadWeather = async city => {
     // the new { name: city.name, temperature: data.current.temperature_2m } first,
     // the older reading of the same city filtered out, three at most
   } catch (requestError) {
+    setLastCity(city);
     setError('Could not load the weather');
   } finally {
-    setLoading(false);
+    setPending(count => count - 1);
   }
 };
 

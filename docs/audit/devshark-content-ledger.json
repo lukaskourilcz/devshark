@@ -336033,10 +336033,10 @@
    "level": 25,
    "objective": "Load city temperatures with explicit unknown-name feedback, bounded recent readings, derived ranges and retry of the failed city.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "c86618f89c28729a",
+   "revision": 3,
+   "contentHash": "90e2cae791a46de4",
    "hashSchema": "task-hash:v2",
-   "previousHash": "0d0595d58608cfa1",
+   "previousHash": "c86618f89c28729a",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -336072,7 +336072,8 @@
    "retireReason": null,
    "defects": [
     "Reliability notes from the first pass survive in all three boards. A second-pass overlap defect remained in the code and was corrected separately.",
-    "Reference and junior previously cleared Loading at the first completion and retried the last started city. Senior aborted earlier searches. Track all pending cities, remember the city actually failing, and preserve successful arrival order. An explicit Prague/Brno failure, retry and out-of-order response fixture covers all three boards."
+    "Reference and junior previously cleared Loading at the first completion and retried the last started city. Senior aborted earlier searches. Track all pending cities, remember the city actually failing, and preserve successful arrival order. An explicit Prague/Brno failure, retry and out-of-order response fixture covers all three boards.",
+    "The skeleton cannot pass. It keeps loading as a boolean that the first settled request turns off, while the prompt says to keep Loading… until every pending request settles, and it records the Retry city when a request starts, while the prompt says Retry repeats the city whose failure is shown. Second half of the same skeleton defect: the catch must remember the failed city and the finally must lower the pending count instead of switching a boolean off."
    ],
    "rationale": "Load city temperatures with explicit unknown-name feedback, bounded recent readings, derived ranges and retry of the failed city. Revised source inspected; the regular grader covers the confirmed scope.",
    "evidence": [
@@ -336094,7 +336095,7 @@
     "cases": [
      {
       "id": "react-weather-style-dashboard",
-      "contentHash": "c86618f89c28729a",
+      "contentHash": "90e2cae791a46de4",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -336103,7 +336104,7 @@
      },
      {
       "id": "react-weather-style-dashboard",
-      "contentHash": "c86618f89c28729a",
+      "contentHash": "90e2cae791a46de4",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -336112,7 +336113,7 @@
      },
      {
       "id": "react-weather-style-dashboard",
-      "contentHash": "c86618f89c28729a",
+      "contentHash": "90e2cae791a46de4",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -336121,7 +336122,7 @@
      },
      {
       "id": "react-weather-style-dashboard",
-      "contentHash": "c86618f89c28729a",
+      "contentHash": "90e2cae791a46de4",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -336149,18 +336150,22 @@
     "kind": "model",
     "passes": [
      "individual-item-source-review",
-     "independent-agent-source-review"
+     "independent-agent-source-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex model-assisted catalog review on 2026-11-24. Each final change was read by an agent other than its author."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Independent model-assisted source reader",
-    "contentHash": "c86618f89c28729a",
-    "scope": "Published brief, starter, grading criteria, reference and available comparison boards.",
-    "problems": [],
-    "executionContentHash": "c86618f89c28729a"
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The skeleton cannot pass. It keeps loading as a boolean that the first settled request turns off, while the prompt says to keep Loading… until every pending request settles, and it records the Retry city when a request starts, while the prompt says Retry repeats the city whose failure is shown. Second half of the same skeleton defect: the catch must remember the failed city and the finally must lower the pending count instead of switching a boolean off."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "skeleton"
+    ]
    },
    "previousReview": {
     "revision": 1,
