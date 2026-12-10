@@ -351295,8 +351295,8 @@
    "level": 15,
    "objective": "Choose a maximum-reward schedule: Return the greatest total reward of nonoverlapping meetings, choosing any subset, including empty. A meeting is[start,end,reward], occupies the nonempty half-open interval[start,end), and can follow another ending exactly at its start. Endpoints are integers in[-1000,1000], start<end, rewards integers 0..1000, and at most 80 meetings are supplied. Duplicate meetings are separate alternatives but cannot overlap with themselves in the chosen schedule. Preserve possibly frozen inputs and triples. Target: O(n log n) time and O(n) extra space using sorted ends, binary predecessor search and DP, where n is intervals.length. Equivalent correct algorithms are accepted; an earliest-finish count rule does not optimize reward.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "96db2bee2a0ae915",
+   "revision": 2,
+   "contentHash": "15e24be43fe4f283",
    "quality": {
     "topicRelevance": 4,
     "learningValue": 4,
@@ -351320,9 +351320,11 @@
     "relevance": true
    },
    "correctnessBlocker": null,
-   "decision": "retain",
+   "decision": "rewrite",
    "retireReason": null,
-   "defects": [],
+   "defects": [
+    "The prompt had missing spaces before brackets: 'is[start,end,reward]', 'interval[start,end)', 'in[-1000,1000]'."
+   ],
    "rationale": "The bounded contract is explicit and equivalent results are allowed. Sort by end time and compare skipping each job with taking its reward plus the compatible prefix optimum. Binary search must include predecessors ending exactly at the current start.",
    "evidence": [
     "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec20/",
@@ -351331,27 +351333,32 @@
    ],
    "cs": null,
    "verification": {
-    "pass": "author-self-review",
-    "verdict": "accept",
-    "problems": [],
-    "notes": "Author self-reading of this item, its complete domain and alternatives. This is not an independent review."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt had missing spaces before brackets: 'is[start,end,reward]', 'interval[start,end)', 'in[-1000,1000]'."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "reviewer": {
     "kind": "model",
-    "independent": false,
     "passes": [
      "author-item-review",
-     "self-second-reading"
+     "self-second-reading",
+     "independent-blind-solve"
     ],
-    "run": "Codex E4, 2026-10-22"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-22",
+   "reviewedAt": "2026-12-10",
    "hashSchema": "task-hash:v2",
    "graderChecks": {
     "cases": [
      {
       "id": "alg-dsaa-weighted-schedule",
-      "contentHash": "96db2bee2a0ae915",
+      "contentHash": "15e24be43fe4f283",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -351360,7 +351367,7 @@
      },
      {
       "id": "alg-dsaa-weighted-schedule",
-      "contentHash": "96db2bee2a0ae915",
+      "contentHash": "15e24be43fe4f283",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -351369,7 +351376,7 @@
      },
      {
       "id": "alg-dsaa-weighted-schedule",
-      "contentHash": "96db2bee2a0ae915",
+      "contentHash": "15e24be43fe4f283",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -351380,7 +351387,9 @@
     "boundaries": "Visible and hidden fixtures cover the declared empty/boundary cases; frozen inputs or scalar word boundaries exercise ownership/domain as applicable.",
     "mutation": "All tasks preserve caller input. Bounded frozen or identity probes test the relevant promise; no claim of exhaustive program verification.",
     "complexity": "Targets are guidance under the stated model. Correct slower alternate algorithms remain accepted; no universal complexity proof is claimed by output checks."
-   }
+   },
+   "previousHash": "96db2bee2a0ae915",
+   "previousHashSchema": "task-hash:v2"
   }
  ]
 }
