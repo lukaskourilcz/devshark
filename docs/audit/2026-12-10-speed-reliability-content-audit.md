@@ -8,7 +8,7 @@ Baseline: `main` at `df1f8840` (PR #712). Every review in this audit was done by
 |---|---|
 | Question answer keys | 2,134 served questions answered without the key. No wrong key. |
 | Question text | 60 questions corrected (PR #716): 3 high, 25 medium, 32 low. |
-| Coding tasks | 586 non-React tasks solved from the description alone; all 586 pass their visible and hidden checks. 19 text corrections across 6 real defects and 13 low ones. |
+| Coding tasks | 586 non-React tasks solved from the description alone; all 586 pass their visible and hidden checks. 21 text corrections: 8 real defects and 13 low ones. |
 | Text outside the ledger | 4 level intros corrected. Glossary and concepts clean. |
 | Documentation links | 349 links requested; all resolve. 3 pointed at the wrong page and are fixed. |
 | Client tests | 2,150 tests, three runs, no flaky test. |
@@ -29,7 +29,7 @@ Each batch went to a separate model that saw only what a learner sees.
 
 - The key check is strong: 2,133 of 2,134 blind answers match, and the one mismatch (`rm-db-92`) was the verifier's slip.
 - The explanation and hint checks are weaker. Verifiers ran code for git, SQL, CSS, DSA and part of Node.js, and fetched documentation for security, Next.js and DevOps. Most conceptual items were judged from the model's own knowledge. Two early verifiers (`javascript-1`, `javascript-2`, `typescript-1`) reported executing snippets with too few tool calls to have done so; treat their explanation checks as a read-through.
-- For coding tasks, a pass proves one reasonable solution passes. A different valid solution can still meet an unstated hidden requirement. The four defects below were all found that way.
+- For coding tasks, a pass proves one reasonable solution passes. A different valid solution can still meet an unstated hidden requirement. The defects below were all found that way.
 
 ### Questions: 60 corrected
 
@@ -50,7 +50,7 @@ The three that changed what a learner is graded on or taught:
 
 Answer positions repeat in the source (HTML keys are index 1 in 45 of 48 questions, DSA Advanced cycles 0, 3, 2, 1). This is harmless: `api/quiz/questions.ts` and `lib/roadmap/payload.ts` shuffle options per request.
 
-### Coding tasks: 19 corrections
+### Coding tasks: 21 corrections
 
 Defects where a learner who followed the task's own guidance failed:
 
@@ -62,6 +62,8 @@ Defects where a learner who followed the task's own guidance failed:
 | `alg-dsa-max-gap` | The 2n read budget failed a one-pass solution that reads `values[i]` three times. | The prompt says every `values[i]` is a read. |
 | Full-stack DELETE stages (27 tasks share the sentence) | `{deleted:ID}` had no type; hidden checks need a number. | The prompt says a number and gives an example. |
 | `js-evolving-debug-5` | The prompt assumed the first attempt throws; it returns NaN. | The prompt allows for both. |
+| `js-easy3-cache-or-load` | The prompt said to store in `cache[key]`; a hidden check uses the key `__proto__`. | The prompt names `Object.defineProperty` for that key. |
+| `js-mh2-table-of-contents` | A hidden check has a title containing U+2028, which `.` does not match. | A hint says so and names `[^]*` and the `s` flag. |
 
 The other 13 are missing spaces in three DSA Advanced prompts, three references to an unseen "senior" solution, one to a "filter/map reveal", two hints with wrong values or direction, one miscounted bug list and three wrong reference links.
 
@@ -97,7 +99,7 @@ Not measured here: Lighthouse and CDP interaction timings, database plans, gradi
 
 - **Server code merged since 24 November:** the diffs of `practice-handlers.ts`, `csp-reports.ts`, `auth.ts`, `referral.ts` and `react-isolated.ts` were read and no defect found; timeouts now answer 503 consistently. Migration 090 was not reviewed.
 - **Client suite:** 219 files, 2,150 tests, passed three times in 56 to 60 s.
-- **Content gate:** worked as designed during this audit. Each of the 79 edits withheld its item until the new ledger row was written, and `test:launch` confirmed every served item has a current row.
+- **Content gate:** worked as designed during this audit. Each of the 81 edits withheld its item until the new ledger row was written, and `test:launch` confirmed every served item has a current row.
 - **Deploys:** a merge to `main` does not reach production. The Ignored Build Step cancels Git production builds, so each release needs `vercel deploy --prod` by hand. This is the main reliability risk found: a fix can be merged and believed live while production still serves the old build. The owner decision is already in `NEEDED.md`.
 
 Not run: the Playwright and SQL suites three times each, the offline and mid-submit failure walk in a browser, idempotency replays against a database, and a check for recurrence of the 503 in #689.
