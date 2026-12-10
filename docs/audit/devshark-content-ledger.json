@@ -13383,9 +13383,9 @@
    "levelTitle": "Context Windows",
    "objective": "Know the current scale of LLM context windows and that the figure is per-model.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "e48e4822ce55462d",
-   "previousHash": "e40fcf5978945afc",
+   "revision": 3,
+   "contentHash": "10e44f9d258ecc5e",
+   "previousHash": "e48e4822ce55462d",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 3,
@@ -13435,43 +13435,42 @@
     "the objective is a number that dates: the stem is stamped as of 2024-2026 and the explanation says some advertise around a million, which already understates the current lineup",
     "three distractors (exactly 100 tokens, never above 1000, windows have shrunk) are absurd, so the item tests nothing",
     "hint is the generic shape-based fallback",
-    "teaches no transferable habit: nothing tells the learner to read the figure off the model's own documentation"
+    "teaches no transferable habit: nothing tells the learner to read the figure off the model's own documentation",
+    "The explanation's dated example ('as of September 2026 ... 200K tokens on its small model to 1M on its frontier models') is stale by December 2026: Anthropic's current small model (Claude Haiku 5.5) has a 1M window; only the previous-generation Haiku 4.5 is still 200K. Key and options are unaffected."
    ],
    "rationale": "Verified against current vendor documentation and still true, but an item whose whole point is a dated number teaches almost nothing transferable and will need re-checking every release. Rewriting it around per-model variation and looking the figure up keeps the objective and stops the decay.",
    "evidence": [
-    "fetched https://platform.claude.com/docs/en/about-claude/models/overview : Claude Fable 5.1 / Opus 5 / Sonnet 5 context window 1M tokens, Haiku 4.5 200K, pricing quoted per input MTok and output MTok"
+    "fetched https://platform.claude.com/docs/en/about-claude/models/overview : Claude Fable 5.1 / Opus 5 / Sonnet 5 context window 1M tokens, Haiku 4.5 200K, pricing quoted per input MTok and output MTok",
+    "Read, not executed: claude-api skill reference table 'Current Models (cached: 2026-11-03)' lists Claude Haiku 5.5 context 1M, Claude Haiku 4.5 context 200K, all Opus/Sonnet/Fable models 1M. Not re-checked against the live models page."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "hint tells the learner to keep the option that keeps both, which selects the key outright",
-     "key was the longest option by a factor of two and the only one carrying a numeric range, which both flags it and dates it"
+     "The explanation's dated example ('as of September 2026 ... 200K tokens on its small model to 1M on its frontier models') is stale by December 2026: Anthropic's current small model (Claude Haiku 5.5) has a 1M window; only the previous-generation Haiku 4.5 is still 200K. Key and options are unaffected."
     ],
     "evidence": [
-     "fetched https://platform.claude.com/docs/en/build-with-claude/context-windows : window sizes are listed per model (1M tokens on several current models, 200k on others), so the figure is a per-model spec"
+     "Read, not executed: claude-api skill reference table 'Current Models (cached: 2026-11-03)' lists Claude Haiku 5.5 context 1M, Claude Haiku 4.5 context 200K, all Opus/Sonnet/Fable models 1M. Not re-checked against the live models page."
     ],
-    "notes": "Range moved out of the option into the explanation, which already hedges it as one vendor's published lineup as of September 2026.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "question",
-     "options",
-     "correctAnswer",
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-ai-71",
