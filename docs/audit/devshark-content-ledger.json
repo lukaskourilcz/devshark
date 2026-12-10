@@ -62682,9 +62682,9 @@
    "levelTitle": "Linear and Binary Search",
    "objective": "Count the candidate range that remains after one unsuccessful comparison.",
    "intendedLevel": "beginner",
-   "revision": 4,
-   "contentHash": "732cbc89ca7afa3b",
-   "previousHash": "1a7e21f762a2cbd3",
+   "revision": 5,
+   "contentHash": "6d9514c4413291e0",
+   "previousHash": "732cbc89ca7afa3b",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 5,
@@ -62710,35 +62710,42 @@
    "correctnessBlocker": null,
    "decision": "rewrite",
    "retireReason": null,
-   "defects": [],
+   "defects": [
+    "The question asks for the loop invariant, but the hint tells the learner to count the remaining range, which points at the wrong option about the count halving exactly."
+   ],
    "rationale": "The invariant is existence of a remaining match, not exact halving or endpoint bracketing for an absent target.",
    "evidence": [
     "E3 source: native:d07-q2; plan section 12.2 authorises the DSA-only re-sequencing.",
     "Read current stem, all options, key, hint and explanation for rm-dsa-74; current key: If the target occurs, at least one matching index remains in the live interval from low through high.",
     "The invariant is existence of a remaining match, not exact halving or endpoint bracketing for an absent target.",
-    "Final explanation shortened without changing the accepted answer or assumptions."
+    "Final explanation shortened without changing the accepted answer or assumptions.",
+    "Hint: 'Count the candidate range that remains after one unsuccessful comparison.' Wrong option 2: 'The count of elements between low and high halves exactly on every iteration.' Key is option 0 (a match remains in the live interval)."
    ],
    "cs": null,
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
-    "problems": [],
-    "evidence": [
-     "The invariant is existence of a remaining match, not exact halving or endpoint bracketing for an absent target.",
-     "Concise final explanation reviewed: Each branch preserves a possible match inside [low, high]; an empty interval therefore proves absence. Endpoint values need not bracket an absent target. Rounding and midpoint exclusion prevent exact halving, though the remaining count is at most half. Monotonic bounds alone do not preserve the correct candidates: a search could move the bounds inward while discarding the match."
+    "problems": [
+     "The question asks for the loop invariant, but the hint tells the learner to count the remaining range, which points at the wrong option about the count halving exactly."
     ],
-    "notes": "Second reading by the same Codex model session after shortening the explanation below 100 words. Rechecked the key and each distractor against the shown algorithm and cost model; no independent reviewer or execution proof is claimed."
+    "evidence": [
+     "Hint: 'Count the candidate range that remains after one unsuccessful comparison.' Wrong option 2: 'The count of elements between low and high halves exactly on every iteration.' Key is option 0 (a match remains in the live interval)."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "hint"
+    ]
    },
    "reviewer": {
     "kind": "model",
-    "independent": false,
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "Codex root, 2026-10-22"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-22"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-dsa-75",
