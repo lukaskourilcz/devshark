@@ -8,7 +8,7 @@ type Link = [string,string];
 const links:Record<string,Link[]> = {
  'js-evolving-calculator': [
   ['Addition and numeric operators',mdn+'Guide/Expressions_and_operators#arithmetic_operators'],
-  ['Operator precedence',mdn+'Guide/Expressions_and_operators#operator_precedence'],
+  ['Operator precedence',mdn+'Reference/Operators/Operator_precedence'],
   ['Grouping and expression evaluation',mdn+'Guide/Expressions_and_operators#grouping_operator'],
   ['Own-property lookup',mdn+'Reference/Global_Objects/Object/hasOwn'],
   ['Assignment semantics',mdn+'Guide/Expressions_and_operators#assignment_operators'],

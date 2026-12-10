@@ -293030,10 +293030,10 @@
    "level": 25,
    "objective": "Evaluate decimal addition and subtraction left to right with Number rounding.",
    "intendedLevel": "foundation",
-   "revision": 2,
-   "contentHash": "c2facf1af2c9d558",
+   "revision": 3,
+   "contentHash": "7b277458b23278df",
    "hashSchema": "task-hash:v2",
-   "previousHash": "818ea0627a5692a1",
+   "previousHash": "c2facf1af2c9d558",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -293068,7 +293068,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Remove 1 inherited visible copies whose call, expected output and display metadata matched an existing row."
+    "Remove 1 inherited visible copies whose call, expected output and display metadata matched an existing row.",
+    "The reference used the anchor #operator_precedence, which does not exist on the MDN Expressions and operators guide, so it opened the top of that page."
    ],
    "rationale": "Evaluate decimal addition and subtraction left to right with Number rounding. The repeated expressions take literal inputs and no external environment; each retained calculation starts fresh. Decimal/variable/rule fixtures remain at their intended stage. Counted the complete check object, including label, displayed expression, expected value and edge metadata.",
    "evidence": [
@@ -293085,7 +293086,7 @@
     "cases": [
      {
       "id": "js-evolving-calculator-2-start",
-      "contentHash": "c2facf1af2c9d558",
+      "contentHash": "7b277458b23278df",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -293094,7 +293095,7 @@
      },
      {
       "id": "js-evolving-calculator-2-start",
-      "contentHash": "c2facf1af2c9d558",
+      "contentHash": "7b277458b23278df",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -293119,18 +293120,22 @@
     "kind": "model",
     "passes": [
      "individual-item-source-review",
-     "independent-agent-source-review"
+     "independent-agent-source-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex model-assisted catalog review on 2026-11-24. Each final change was read by an agent other than its author."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Independent model-assisted source reader",
-    "contentHash": "c2facf1af2c9d558",
-    "scope": "Published brief, starter, grading criteria, reference and available comparison boards.",
-    "problems": [],
-    "executionContentHash": "c2facf1af2c9d558"
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The reference used the anchor #operator_precedence, which does not exist on the MDN Expressions and operators guide, so it opened the top of that page."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "references"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -293155,10 +293160,10 @@
    "level": 25,
    "objective": "Apply multiplication/division precedence with left associativity.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "fa7cce6e14a93535",
+   "revision": 3,
+   "contentHash": "5be0777f046131ec",
    "hashSchema": "task-hash:v2",
-   "previousHash": "f779232366eb6371",
+   "previousHash": "fa7cce6e14a93535",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -293193,7 +293198,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Remove 1 inherited visible copies whose call, expected output and display metadata matched an existing row."
+    "Remove 1 inherited visible copies whose call, expected output and display metadata matched an existing row.",
+    "The reference used the anchor #operator_precedence, which does not exist on the MDN Expressions and operators guide, so it opened the top of that page."
    ],
    "rationale": "Apply multiplication/division precedence with left associativity. The repeated expressions take literal inputs and no external environment; each retained calculation starts fresh. Decimal/variable/rule fixtures remain at their intended stage. Counted the complete check object, including label, displayed expression, expected value and edge metadata.",
    "evidence": [
@@ -293211,7 +293217,7 @@
     "cases": [
      {
       "id": "js-evolving-calculator-2",
-      "contentHash": "fa7cce6e14a93535",
+      "contentHash": "5be0777f046131ec",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -293220,7 +293226,7 @@
      },
      {
       "id": "js-evolving-calculator-2",
-      "contentHash": "fa7cce6e14a93535",
+      "contentHash": "5be0777f046131ec",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -293229,7 +293235,7 @@
      },
      {
       "id": "js-evolving-calculator-2",
-      "contentHash": "fa7cce6e14a93535",
+      "contentHash": "5be0777f046131ec",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -293238,7 +293244,7 @@
      },
      {
       "id": "js-evolving-calculator-2",
-      "contentHash": "fa7cce6e14a93535",
+      "contentHash": "5be0777f046131ec",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -293263,18 +293269,22 @@
     "kind": "model",
     "passes": [
      "individual-item-source-review",
-     "independent-agent-source-review"
+     "independent-agent-source-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex model-assisted catalog review on 2026-11-24. Each final change was read by an agent other than its author."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Independent model-assisted source reader",
-    "contentHash": "fa7cce6e14a93535",
-    "scope": "Published brief, starter, grading criteria, reference and available comparison boards.",
-    "problems": [],
-    "executionContentHash": "fa7cce6e14a93535"
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The reference used the anchor #operator_precedence, which does not exist on the MDN Expressions and operators guide, so it opened the top of that page."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "references"
+    ]
    },
    "previousReview": {
     "revision": 1,
