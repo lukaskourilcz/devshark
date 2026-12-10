@@ -127996,9 +127996,9 @@
    "levelTitle": "Rendering Strategies",
    "objective": "Identify what opts an App Router route out of prerendering into per-request (dynamic) rendering.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "608eea6a2e697807",
-   "previousHash": "a7f3d89b5fdf140c",
+   "revision": 3,
+   "contentHash": "4ed595296e6b04bc",
+   "previousHash": "608eea6a2e697807",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 5,
@@ -128048,30 +128048,30 @@
     "the key teaches a caching rule that changed: an uncached fetch has not opted a route into dynamic rendering since Next.js 15",
     "key is markedly longer than the 'always'/'never' stub distractors",
     "hint is the generic shape-based fallback",
-    "explanation is a single restatement of the key"
+    "explanation is a single restatement of the key",
+    "The explanation says `getServerSideProps` \"is ignored under `app/`\". Next.js rejects it at build time instead."
    ],
    "rationale": "The key is still the only defensible option, but half of it states a Next.js 14 rule that Next.js 15 removed, which is exactly the misconception this level should be correcting. Worth keeping and repairing because the objective drives real caching and cost decisions.",
    "evidence": [
     "https://nextjs.org/docs/app/glossary (16.3.4): 'A component becomes dynamic when it uses Request-time APIs' - cookies, headers, searchParams, draftMode",
     "https://nextjs.org/docs/app/api-reference/functions/fetch (16.3.4): default 'auto no cache' will 'fetch once during next build because the route will be statically prerendered'",
-    "https://nextjs.org/docs/app/guides/upgrading/version-15 (16.3.4): 'fetch requests are no longer cached by default'"
+    "https://nextjs.org/docs/app/guides/upgrading/version-15 (16.3.4): 'fetch requests are no longer cached by default'",
+    "next 16.2.6 `next build --webpack` in work/nextjs/app1: app/page.js exporting getServerSideProps -> `x \"getServerSideProps\" is not supported in app/` and the build fails."
    ],
    "cs": {
     "status": "rewritten",
     "notes": "Served Czech still listed the stale \"nekešovaný fetch\" trigger; replaced by the corrected English."
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-evidence-check",
     "verdict": "amend",
     "problems": [
-     "explanation overreaches: an explicit `cache: 'no-store'` fetch still makes the route dynamically rendered, so the blanket 'an uncached fetch does not' is false"
+     "The explanation says `getServerSideProps` \"is ignored under `app/`\". Next.js rejects it at build time instead."
     ],
     "evidence": [
-     "https://nextjs.org/docs/app/api-reference/functions/fetch (docs version 16.3.4): default \"'auto no cache' ... will fetch once during next build because the route will be statically prerendered\"",
-     "https://nextjs.org/docs/app/guides/caching-without-cache-components (16.3.4): \"It is still possible for individual fetch requests to use cache: 'no-store' ... and make the route dynamically rendered\"",
-     "https://nextjs.org/docs/app/guides/upgrading/version-15 (16.3.4): 'fetch requests are no longer cached by default'"
+     "next 16.2.6 `next build --webpack` in work/nextjs/app1: app/page.js exporting getServerSideProps -> `x \"getServerSideProps\" is not supported in app/` and the build fails."
     ],
-    "notes": "Rewrite correctly retires the Next.js 14 rule from the key; the narrowing to the default fetch setting keeps the explanation true.",
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
     "changed": [
      "explanation"
     ]
@@ -128080,11 +128080,12 @@
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-next-64",
