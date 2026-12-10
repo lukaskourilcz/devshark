@@ -962,7 +962,7 @@ export const dsaAdvancedSeeds: Seed[] = [
     ]
   },
   {
-    "q": "Why does the same density rule not generally solve zero-one knapsack?",
+    "q": "Why does the greedy value-per-weight rule that solves fractional knapsack not generally solve zero-one knapsack?",
     "opts": [
       "Items cannot be split, so a local choice can block a better combination",
       "All zero-one items have equal weight",

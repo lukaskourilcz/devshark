@@ -344985,8 +344985,8 @@
    "level": 8,
    "objective": "Why does the same density rule not generally solve zero-one knapsack?",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "4de2b6009d833e10",
+   "revision": 2,
+   "contentHash": "0d02e1c531c6de86",
    "quality": {
     "topicRelevance": 4,
     "learningValue": 4,
@@ -345010,31 +345010,43 @@
     "relevance": true
    },
    "correctnessBlocker": null,
-   "decision": "retain",
+   "decision": "rewrite",
    "retireReason": null,
-   "defects": [],
+   "defects": [
+    "'The same density rule' has no antecedent inside the item; it only makes sense if the learner has just seen the fractional-knapsack question (rm-dsaa-60, outside this batch). Shown alone or shuffled, the stem is unclear."
+   ],
    "rationale": "The unique key is Items cannot be split, so a local choice can block a better combination. Indivisibility prevents the fractional exchange and can leave unused capacity or exclude a better bundle. Equal weights and forbidden sorting are not assumptions, and capacity can forbid taking all items.",
    "evidence": [
-    "https://cs.uwaterloo.ca/~mdtpetri/cs341/CS341_Greedy_w26.pdf"
+    "https://cs.uwaterloo.ca/~mdtpetri/cs341/CS341_Greedy_w26.pdf",
+    "Stem: 'Why does the same density rule not generally solve zero-one knapsack?' The hint and explanation refer to 'the fractional proof', confirming the dependency on a previous item."
    ],
    "cs": null,
    "verification": {
-    "pass": "author-self-review",
-    "verdict": "accept",
-    "problems": [],
-    "notes": "Author self-reading of this item, its complete domain and alternatives. This is not an independent review."
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "'The same density rule' has no antecedent inside the item; it only makes sense if the learner has just seen the fractional-knapsack question (rm-dsaa-60, outside this batch). Shown alone or shuffled, the stem is unclear."
+    ],
+    "evidence": [
+     "Stem: 'Why does the same density rule not generally solve zero-one knapsack?' The hint and explanation refer to 'the fractional proof', confirming the dependency on a previous item."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "question"
+    ]
    },
    "reviewer": {
     "kind": "model",
-    "independent": false,
     "passes": [
      "author-item-review",
-     "self-second-reading"
+     "self-second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "Codex E4, 2026-10-22"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-22",
-   "levelTitle": null
+   "reviewedAt": "2026-12-10",
+   "levelTitle": null,
+   "previousHash": "4de2b6009d833e10"
   },
   {
    "id": "rm-dsaa-62",
