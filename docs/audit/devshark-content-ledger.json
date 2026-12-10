@@ -9227,9 +9227,9 @@
    "levelTitle": "Tokens & Tokenization",
    "objective": "Hold a working ratio between tokens and English text so prompt cost and context use can be estimated.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "0778a7a26239ee87",
-   "previousHash": "187b25afbccb6701",
+   "revision": 3,
+   "contentHash": "4204a3e4c8784874",
+   "previousHash": "0778a7a26239ee87",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -9278,38 +9278,44 @@
    "defects": [
     "the '4 characters / 0.75 words' figure is presented as a general fact but is tokenizer-specific: measured 4.27 chars and 0.72 words per token on cl100k_base and o200k_base, while Anthropic's own docs give about 3.5 characters per token and roughly 555k words per 1M tokens (0.55 words/token) on their current tokenizer",
     "distractors (100 words, one paragraph, one letter) are absurd and the key is the only hedged option, so hedging alone identifies it",
-    "hint is the generic shape-based fallback with a tag echo"
+    "hint is the generic shape-based fallback with a tag echo",
+    "The explanation cites Anthropic's glossary for about 3.5 characters per token without the qualifier the glossary attaches: that figure is for models before the current tokenizer, which produces about 30 percent more tokens."
    ],
    "rationale": "The estimate is genuinely useful for sizing prompts, and the keyed range survives measurement, but the explanation states one tokenizer's number as if it were universal and my measurements plus vendor docs span 0.55 to 0.9 words per token. Numeric neighbours make far better distractors than a paragraph and a letter.",
    "evidence": [
     "node: gpt-tokenizer, 465-char/78-word English sample -> 109 tokens on both cl100k_base and o200k_base (4.27 chars/token, 0.72 words/token)",
     "fetched: https://platform.claude.com/docs/en/about-claude/glossary - 'For Claude, a token approximately represents 3.5 English characters'",
-    "fetched: https://platform.claude.com/docs/en/about-claude/models/overview - '1M tokens is roughly 555k words or 2.5M Unicode characters on the current tokenizer ... models before it fit about 750k words in 1M tokens'"
+    "fetched: https://platform.claude.com/docs/en/about-claude/models/overview - '1M tokens is roughly 555k words or 2.5M Unicode characters on the current tokenizer ... models before it fit about 750k words in 1M tokens'",
+    "https://platform.claude.com/docs/en/about-claude/glossary (Tokens): \"Claude 4.7 and later models ... use a newer tokenizer that produces approximately 30 percent more tokens for the same text than earlier models, on which a token represents approximately 3.5 English characters.\" Models overview: \"1M tokens is roughly 555k words or 2.5M Unicode characters on the current tokenizer\"."
    ],
    "cs": {
     "status": "rewritten",
     "notes": "Ratios 4.3, 0.72, 3.5 and the 555k / 1M figures are carried byte-identical, with the English decimal point, matching the other finished batches."
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "fetched https://platform.claude.com/docs/en/about-claude/glossary: 'For Claude, a token approximately represents 3.5 English characters, though the exact number can vary depending on the language used'",
-     "fetched https://platform.claude.com/docs/en/models/overview: '1M tokens is roughly 555k words or 2.5M Unicode characters on the current tokenizer ... models before it fit about 750k words in 1M tokens'",
-     "node: gpt-tokenizer over five mixed English samples -> 110 words / 670 chars / 129 tokens on both cl100k_base and o200k_base = 0.85 words and 5.19 chars per token, per-sample range 0.58 to 0.96 words per token"
+    "pass": "independent-evidence-check",
+    "verdict": "amend",
+    "problems": [
+     "The explanation cites Anthropic's glossary for about 3.5 characters per token without the qualifier the glossary attaches: that figure is for models before the current tokenizer, which produces about 30 percent more tokens."
     ],
-    "notes": "The rewrite hedges properly rather than swapping absolutes: the stem says 'roughly ... on average for many modern tokenizers', the key drops the four-characters figure for 'a few characters', and the explanation states it is a rule of thumb and cites Anthropic's 3.5 characters and 555k-words-per-1M figures, which bracket the key on the low side while my prose measurements bracket it on the high side."
+    "evidence": [
+     "https://platform.claude.com/docs/en/about-claude/glossary (Tokens): \"Claude 4.7 and later models ... use a newer tokenizer that produces approximately 30 percent more tokens for the same text than earlier models, on which a token represents approximately 3.5 English characters.\" Models overview: \"1M tokens is roughly 555k words or 2.5M Unicode characters on the current tokenizer\"."
+    ],
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-ai-36",
