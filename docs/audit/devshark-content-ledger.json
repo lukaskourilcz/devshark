@@ -351157,8 +351157,8 @@
    "level": 14,
    "objective": "Preserve ties while sorting records: Return a fresh mutable array of the original record objects sorted by ascending numeric key. Equal-key records keep their input order. Each record is {id:string,key:number}; ids are distinct and nonempty and keys are finite integers in[-1000,1000]. There are at most128 records. Never change the input array or objects, which may be frozen; preserve object identity and multiplicity rather than cloning records. Empty input returns[]. A stable merge sort illustrates the proof, and an equivalent stable sort is valid. Target: O(n log n) time and O(n) auxiliary space, where n is records.length.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "6679cf4b44d5e61f",
+   "revision": 3,
+   "contentHash": "65a89e3e990631f1",
    "quality": {
     "topicRelevance": 4,
     "learningValue": 4,
@@ -351185,7 +351185,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "The added case sorts a nonempty frozen list twice, mutates the first array, and checks unaffected second output, stable equal-key references, and unchanged input."
+    "The added case sorts a nonempty frozen list twice, mutates the first array, and checks unaffected second output, stable equal-key references, and unchanged input.",
+    "The prompt had missing spaces: 'in[-1000,1000]', 'at most128 records', 'returns[]'."
    ],
    "rationale": "Preserve ties while sorting records: Return a fresh mutable array of the original record objects sorted by ascending numeric key. Equal-key records keep their input order. Each record is {id:string,key:number}; ids are distinct and nonempty and keys are finite integers in[-1000,1000]. There are at most128 records. Never change the input array or objects, which may be frozen; preserve object identity and multiplicity rather than cloning records. Empty input returns[]. A stable merge sort illustrates the proof, and an equivalent stable sort is valid. Target: O(n log n) time and O(n) auxiliary space, where n is records.length. Prompt, boards, edge inputs and protected expected values inspected. Alternate correct implementations can have different complexity.",
    "evidence": [
@@ -351197,22 +351198,26 @@
    ],
    "cs": null,
    "verification": {
-    "verdict": "accept",
-    "reader": "Independent model-assisted source reader",
-    "contentHash": "6679cf4b44d5e61f",
-    "scope": "Published brief, starter, grading criteria, reference and available comparison boards.",
-    "problems": [],
-    "executionContentHash": "6679cf4b44d5e61f"
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt had missing spaces: 'in[-1000,1000]', 'at most128 records', 'returns[]'."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "individual-item-source-review",
-     "independent-agent-source-review"
+     "independent-agent-source-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex model-assisted catalog review on 2026-11-24. Each final change was read by an agent other than its author."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "hashSchema": "task-hash:v2",
    "graderChecks": {
     "contentHash": "6679cf4b44d5e61f",
@@ -351221,7 +351226,7 @@
     "cases": [
      {
       "id": "alg-dsaa-stable-record-sort",
-      "contentHash": "6679cf4b44d5e61f",
+      "contentHash": "65a89e3e990631f1",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -351230,7 +351235,7 @@
      },
      {
       "id": "alg-dsaa-stable-record-sort",
-      "contentHash": "6679cf4b44d5e61f",
+      "contentHash": "65a89e3e990631f1",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -351239,7 +351244,7 @@
      },
      {
       "id": "alg-dsaa-stable-record-sort",
-      "contentHash": "6679cf4b44d5e61f",
+      "contentHash": "65a89e3e990631f1",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -351248,7 +351253,7 @@
      },
      {
       "id": "alg-dsaa-stable-record-sort",
-      "contentHash": "6679cf4b44d5e61f",
+      "contentHash": "65a89e3e990631f1",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -351264,7 +351269,7 @@
     },
     "sourceRevision": "e223dfe5993cd049853e17dc53f0ce5fb3439129"
    },
-   "previousHash": "443a50c8ec0c0627",
+   "previousHash": "6679cf4b44d5e61f",
    "previousHashSchema": "task-hash:v2",
    "previousReview": {
     "revision": 1,

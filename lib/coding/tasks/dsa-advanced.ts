@@ -800,7 +800,7 @@ export const DSA_ADVANCED_TASKS: CodingTaskSource[] = [
       "sort"
     ],
     "title": "Preserve ties while sorting records",
-    "prompt": "Return a fresh mutable array of the original record objects sorted by ascending numeric key. Equal-key records keep their input order. Each record is {id:string,key:number}; ids are distinct and nonempty and keys are finite integers in[-1000,1000]. There are at most128 records. Never change the input array or objects, which may be frozen; preserve object identity and multiplicity rather than cloning records. Empty input returns[]. A stable merge sort illustrates the proof, and an equivalent stable sort is valid. Target: O(n log n) time and O(n) auxiliary space, where n is records.length.",
+    "prompt": "Return a fresh mutable array of the original record objects sorted by ascending numeric key. Equal-key records keep their input order. Each record is {id:string,key:number}; ids are distinct and nonempty and keys are finite integers in [-1000, 1000]. There are at most 128 records. Never change the input array or objects, which may be frozen; preserve object identity and multiplicity rather than cloning records. Empty input returns []. A stable merge sort illustrates the proof, and an equivalent stable sort is valid. Target: O(n log n) time and O(n) auxiliary space, where n is records.length.",
     "starter": "const stableRecords = (records) => {\n\n};\n",
     "skeleton": "const stableRecords = (records) => {\n  // Define the state that preserves the stated invariant.\n  // Handle the empty boundary before processing the remaining input.\n};",
     "hints": [
