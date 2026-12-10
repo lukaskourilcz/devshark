@@ -122207,9 +122207,9 @@
    "levelTitle": "Routing (App Router)",
    "objective": "Identify `error.tsx` as the error boundary for its route segment.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "dececed870c5e6cd",
-   "previousHash": "842b548022a44cf5",
+   "revision": 3,
+   "contentHash": "b08aa4fee9d58284",
+   "previousHash": "dececed870c5e6cd",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -122257,28 +122257,29 @@
    "retireReason": null,
    "defects": [
     "hint is the generic shape-based fallback",
-    "explanation is a restatement of the key and says nothing about the failure it prevents"
+    "explanation is a restatement of the key and says nothing about the failure it prevents",
+    "'(Next.js 16; earlier releases passed `reset`)' implies `retry` replaced `reset`. `retry` became stable in 16.3 (it was `unstable_retry` in 16.2) and `reset` is still passed; rm-next-107 says so itself."
    ],
    "rationale": "A segment-scoped error boundary is exactly the reliability lesson worth teaching, and the key is correct. Hint and explanation are thin.",
    "evidence": [
     "https://nextjs.org/docs/app/getting-started/project-structure (fetched; documents v16.3.4)",
-    "https://nextjs.org/docs/app/glossary (fetched; documents v16.3.4)"
+    "https://nextjs.org/docs/app/glossary (fetched; documents v16.3.4)",
+    "https://nextjs.org/docs/app/api-reference/file-conventions/error : version history 'v16.3.0 retry prop became stable. v16.2.0 unstable_retry prop added.'; Props section still documents `reset`: 'In most cases, you should use retry() instead. However ... re-render the error boundary's children without re-fetching the contents, you can use the reset() function.'"
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "explanation named `reset()` as the retry function; the current prop is `retry`"
+     "'(Next.js 16; earlier releases passed `reset`)' implies `retry` replaced `reset`. `retry` became stable in 16.3 (it was `unstable_retry` in 16.2) and `reset` is still passed; rm-next-107 says so itself."
     ],
     "evidence": [
-     "https://nextjs.org/docs/app/api-reference/file-conventions/error (fetched 2026-09-11; documents v16.3.4) — props are `error` and `retry`; version history: retry stable in v16.3.0, unstable_retry in v16.2.0",
-     "https://nextjs.org/docs/app/api-reference/file-conventions/error (same page) — `reset` still exists but 'In most cases, you should use retry() instead'"
+     "https://nextjs.org/docs/app/api-reference/file-conventions/error : version history 'v16.3.0 retry prop became stable. v16.2.0 unstable_retry prop added.'; Props section still documents `reset`: 'In most cases, you should use retry() instead. However ... re-render the error boundary's children without re-fetching the contents, you can use the reset() function.'"
     ],
-    "notes": "Key is right; the drift was the reset/retry rename introduced in v16.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
      "explanation"
     ]
@@ -122287,11 +122288,12 @@
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-next-14",
