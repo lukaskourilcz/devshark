@@ -127,7 +127,7 @@ A verifier went through 1,731 questions in 20 batches (JavaScript, TypeScript, N
 | Reasoned (definitions, arithmetic, trade-offs) | 202 |
 | Unchecked | 4 |
 
-No answer key was wrong. 38 fields in 36 questions were corrected (4 medium, 34 low): 27 false explanation sentences, 6 wording, 2 outdated, 2 hints that pointed the wrong way and 1 hint that named the key. Examples:
+No answer key was wrong. 38 fields in 37 questions were corrected (4 medium, 34 low): 27 false explanation sentences, 6 wording, 2 outdated, 2 hints that pointed the wrong way and 1 hint that named the key. Examples:
 
 - `rm-ts-199` said `ReturnType<string>` resolves to `never`; tsc reports TS2344 and the type becomes `any`.
 - Six TypeScript explanations said a type error stops the program from existing at runtime. By default `tsc` still emits JavaScript, and the emitted code runs.
