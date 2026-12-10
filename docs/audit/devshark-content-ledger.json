@@ -209509,9 +209509,9 @@
    "levelTitle": "Mixed Mastery",
    "objective": "ReturnType gives the return type exactly as declared; it does not await a Promise.",
    "intendedLevel": "advanced",
-   "revision": 2,
-   "contentHash": "433414e6f1004a08",
-   "previousHash": "5020be1e1057aefa",
+   "revision": 3,
+   "contentHash": "81783fa509439367",
+   "previousHash": "433414e6f1004a08",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -209559,40 +209559,43 @@
    "retireReason": null,
    "defects": [
     "hint is the generic fallback",
-    "explanation does not name Awaited as the way to get number, which is the whole point of the number distractor"
+    "explanation does not name Awaited as the way to get number, which is the whole point of the number distractor",
+    "The explanation says never would result from 'an argument that is not a function type'. ReturnType constrains T to a function type, so a non-function argument is a compile error, and the type then resolves to any (the false branch), never to never."
    ],
    "rationale": "Kept over rm-ts-195 because the number distractor tests the belief that ReturnType awaits, which is the misconception worth correcting. Verified that Awaited<ReturnType<() => Promise<number>>> is number before citing it.",
    "evidence": [
     "tsc: h199.ts --strict TS 5.9.3 → type R = Promise<number>; diagnostics: none",
-    "tsc: x1.ts → Awaited<ReturnType<() => Promise<number>>> = number"
+    "tsc: x1.ts → Awaited<ReturnType<() => Promise<number>>> = number",
+    "tsc 5.9.3 --strict: `type e199 = ReturnType<string>;` -> error TS2344: Type 'string' does not satisfy the constraint '(...args: any) => any'. `const x: never = null! as ReturnType<string>` -> TS2322: Type 'any' is not assignable to type 'never'. Checker prints the alias as `any`. lib.es5.d.ts line 1650: `type ReturnType<T extends (...args: any) => any> = T extends (...args: any) => infer R ? R : any;`. ReturnType<() => void> == void and ReturnType<() => never> == never compile as equalities."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-evidence-check",
     "verdict": "amend",
     "problems": [
-     "hint says ReturnType copies what the signature declares, which is the rule the item tests; with only one Promise-shaped option, the key follows from the hint alone"
+     "The explanation says never would result from 'an argument that is not a function type'. ReturnType constrains T to a function type, so a non-function argument is a compile error, and the type then resolves to any (the false branch), never to never."
     ],
     "evidence": [
-     "tsc: p199.ts `Expect<Equal<ReturnType<() => Promise<number>>, Promise<number>>>`, `Expect<Equal<Awaited<ReturnType<() => Promise<number>>>, number>>` and `Expect<Equal<ReturnType<() => void>, void>>` -> no output, exit status 0 (TypeScript 5.9.3, --strict)"
+     "tsc 5.9.3 --strict: `type e199 = ReturnType<string>;` -> error TS2344: Type 'string' does not satisfy the constraint '(...args: any) => any'. `const x: never = null! as ReturnType<string>` -> TS2322: Type 'any' is not assignable to type 'never'. Checker prints the alias as `any`. lib.es5.d.ts line 1650: `type ReturnType<T extends (...args: any) => any> = T extends (...args: any) => infer R ? R : any;`. ReturnType<() => void> == void and ReturnType<() => never> == never compile as equalities."
     ],
-    "notes": "Explanation is accurate, including that Awaited is the way to reach number; the amend only stops the hint from settling the awaiting question.",
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-ts-2",
