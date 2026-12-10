@@ -9873,9 +9873,9 @@
    "levelTitle": "Tokens & Tokenization",
    "objective": "Expect non-English text, emoji and unusual symbols to consume more tokens than equivalent English.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "c8b4f66337bfe5a5",
-   "previousHash": "b65ae1d7c29d0032",
+   "revision": 3,
+   "contentHash": "601a838c2c8f25c2",
+   "previousHash": "c8b4f66337bfe5a5",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -9924,28 +9924,28 @@
    "defects": [
     "'Cannot be tokenized at all' and 'Uses zero tokens' are impossible options, and 'Always uses exactly the same number' is an absolute, leaving a one-way choice",
     "hint is the generic shape-based fallback with a tag echo",
-    "explanation gives no figures, so the size of the effect is left vague"
+    "explanation gives no figures, so the size of the effect is left vague",
+    "The explanation says that under o200k_base \"a run of emoji still costs several tokens apiece\". Measured, common emoji cost 1 to 2 tokens each under o200k_base; only skin-tone and joined sequences cost several."
    ],
    "rationale": "For a bilingual product this is the item with the most direct operational consequence, and the measured gap (9 English tokens against 24 Czech) is larger than most learners expect. The impossible distractors and the missing numbers are what need fixing, not the objective.",
    "evidence": [
-    "node: gpt-tokenizer cl100k_base - EN 56 chars/9 tokens, CS 54 chars/24 tokens, JA 21 chars/23 tokens, 5 emoji 19 tokens; o200k_base - 8, 16, 17, 14"
+    "node: gpt-tokenizer cl100k_base - EN 56 chars/9 tokens, CS 54 chars/24 tokens, JA 21 chars/23 tokens, 5 emoji 19 tokens; o200k_base - 8, 16, 17, 14",
+    "work/ai-1/t2.py with tiktoken 0.14.0: 20 common emoji = 52 tokens under cl100k_base and 30 under o200k_base (1.5 apiece); 😀 = 1 token, 🚀 = 2, 👍🏽 = 3, family emoji = 11 under o200k_base."
    ],
    "cs": {
     "status": "rewritten",
     "notes": "The measured English sentence stays in English; all six counts carried unchanged."
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-evidence-check",
     "verdict": "amend",
     "problems": [
-     "the five-emoji figure of 19 cannot be reproduced or checked by anyone, including the learner, because the emoji themselves are not quoted; my own five-emoji sets measured 13, 15, 29 and 46 under cl100k_base",
-     "the Czech figure of 24 holds only for the accented sentence, which the sibling item rm-ai-38 serves without diacritics, so the word 'accented' has to carry it here"
+     "The explanation says that under o200k_base \"a run of emoji still costs several tokens apiece\". Measured, common emoji cost 1 to 2 tokens each under o200k_base; only skin-tone and joined sequences cost several."
     ],
     "evidence": [
-     "node: gpt-tokenizer 'Artificial intelligence changes how software is written.' -> cl100k_base 9, o200k_base 8; accented Czech equivalent -> 24 and 16; Japanese equivalent -> 23 and 17",
-     "node: gpt-tokenizer five-emoji strings -> cl100k_base 13 (common), 15 (rare), 29 (skin-tone), 46 (ZWJ sequences); every set exceeds one token per emoji"
+     "work/ai-1/t2.py with tiktoken 0.14.0: 20 common emoji = 52 tokens under cl100k_base and 30 under o200k_base (1.5 apiece); 😀 = 1 token, 🚀 = 2, 👍🏽 = 3, family emoji = 11 under o200k_base."
     ],
-    "notes": "Replacing the unreproducible emoji count with the measured direction keeps the point and removes a number neither I nor a learner can verify.",
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
     "changed": [
      "explanation"
     ]
@@ -9954,11 +9954,12 @@
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-ai-41",
