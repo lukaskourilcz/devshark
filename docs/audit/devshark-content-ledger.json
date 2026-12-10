@@ -335215,10 +335215,10 @@
    "level": 25,
    "objective": "Serialize mounted note saves without losing the newest value when it returns to an earlier saved text.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "78921009da0a3de1",
+   "revision": 3,
+   "contentHash": "14097a194514514c",
    "hashSchema": "task-hash:v2",
-   "previousHash": "bf828bf057dbff26",
+   "previousHash": "78921009da0a3de1",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -335253,7 +335253,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Unmount cleanup reads the latest and saved refs, detects an already-running write and suppresses a queued duplicate. The keepalive write can send restored text while another value is in flight."
+    "Unmount cleanup reads the latest and saved refs, detects an already-running write and suppresses a queued duplicate. The keepalive write can send restored text while another value is in flight.",
+    "Approach step 4 says to PUT on close only when the newest text differs from the text last saved. A hidden case closes the page while a different text is being saved and the note is back at the last saved text; the step as written sends nothing and fails. The prompt's closing sentence (\"read the newest text, and the text last saved, from refs\") points the same way. The skeleton's closing comment gives no sign that a save on its way changes what counts as unsaved, and the skeleton has no ref for the text being saved, so the filled-in skeleton fails the same hidden case."
    ],
    "rationale": "Serialize mounted note saves without losing the newest value when it returns to an earlier saved text. Revised source inspected; the regular grader covers the confirmed scope.",
    "evidence": [
@@ -335273,7 +335274,7 @@
     "cases": [
      {
       "id": "react-mh-autosave",
-      "contentHash": "78921009da0a3de1",
+      "contentHash": "14097a194514514c",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -335282,7 +335283,7 @@
      },
      {
       "id": "react-mh-autosave",
-      "contentHash": "78921009da0a3de1",
+      "contentHash": "14097a194514514c",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -335291,7 +335292,7 @@
      },
      {
       "id": "react-mh-autosave",
-      "contentHash": "78921009da0a3de1",
+      "contentHash": "14097a194514514c",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -335300,7 +335301,7 @@
      },
      {
       "id": "react-mh-autosave",
-      "contentHash": "78921009da0a3de1",
+      "contentHash": "14097a194514514c",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -335325,18 +335326,23 @@
     "kind": "model",
     "passes": [
      "individual-item-source-review",
-     "independent-agent-source-review"
+     "independent-agent-source-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex model-assisted catalog review on 2026-11-24. Each final change was read by an agent other than its author."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Independent model-assisted source reader",
-    "contentHash": "78921009da0a3de1",
-    "scope": "Published brief, starter, grading criteria, reference and available comparison boards.",
-    "problems": [],
-    "executionContentHash": "78921009da0a3de1"
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "Approach step 4 says to PUT on close only when the newest text differs from the text last saved. A hidden case closes the page while a different text is being saved and the note is back at the last saved text; the step as written sends nothing and fails. The prompt's closing sentence (\"read the newest text, and the text last saved, from refs\") points the same way. The skeleton's closing comment gives no sign that a save on its way changes what counts as unsaved, and the skeleton has no ref for the text being saved, so the filled-in skeleton fails the same hidden case."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "approach",
+     "skeleton"
+    ]
    },
    "previousReview": {
     "revision": 1,

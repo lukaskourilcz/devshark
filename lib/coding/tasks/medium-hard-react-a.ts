@@ -2006,7 +2006,8 @@ useEffect(() => {
 }, [text]);
 
 useEffect(() => () => {
-  // closing: unsaved text goes out at once
+  // closing: PUT the newest text at once when it differs from what the server will hold:
+  // the text of the save on its way (keep it in a ref) if there is one, else the text last saved
 }, []);`,
     hints: [
       'Callbacks and the initial-render cleanup read the newest and last saved text from refs. While a write is pending, returning to the previously saved text still needs a debounce timer: that pending write may store a different value. Queue the newest value, save it after success, and let Retry use the latest text after failure.',
@@ -2016,7 +2017,7 @@ useEffect(() => () => {
       'Keep the text, the text last saved and the saving and failed flags in state, and mirror the newest and the saved text in refs.',
       'Write `save()`: while busy, only note that another save is wanted. Otherwise PUT the newest text, treat a rejection or an answer that is not `ok` as a failure, and when done, save again if one was wanted.',
       'An effect on the text waits 150 ms and calls `save`, clearing the timeout in its cleanup; Retry calls `save` straight away. Keep that timer when a different value is being saved, even if the newest text matches the previous saved value.',
-      'An effect with `[]` returns a cleanup that PUTs the newest text when it differs from the text last saved.',
+      'An effect with `[]` returns a cleanup that PUTs the newest text when it differs from what the server will hold: the text of the save on its way if there is one (keep it in a ref), otherwise the text last saved.',
     ],
     verify: 'tests',
     estimatedMinutes: 45,
