@@ -135821,9 +135821,9 @@
    "levelTitle": "Error Handling",
    "objective": "Identify process \"uncaughtException\" as the last-resort hook for a synchronous throw that no try/catch caught.",
    "intendedLevel": "intermediate",
-   "revision": 3,
-   "contentHash": "8759aa5bf4377739",
-   "previousHash": "2562758cc65eb4b5",
+   "revision": 4,
+   "contentHash": "cbc4bd6b2890c21a",
+   "previousHash": "8759aa5bf4377739",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 3,
@@ -135873,27 +135873,29 @@
     "hint is the generic shape-based fallback",
     "explanation pre-empts rm-node-135 by giving away its answer (\"typically log and exit\") instead of explaining why the other three names are wrong",
     "the stem tests only which API name is real",
-    "The question asks which event fires on a synchronous uncaught exception, but option A (process \"exit\") also fires when the process dies from one; the item's own explanation says \"exit also fires\". A learner who picks A has chosen a literally true answer and is marked wrong."
+    "The question asks which event fires on a synchronous uncaught exception, but option A (process \"exit\") also fires when the process dies from one; the item's own explanation says \"exit also fires\". A learner who picks A has chosen a literally true answer and is marked wrong.",
+    "The question says \"uncaughtException\" is emitted only because a synchronous exception was never caught. Node also emits it for a promise rejection nobody handled, with origin \"unhandledRejection\", so \"only ... synchronous\" is false. The key stands."
    ],
    "rationale": "Knowing the last-resort hook is worth keeping for logging and graceful shutdown, and the key verified; it is a naming question though, and its explanation currently answers rm-node-135 for the learner.",
    "evidence": [
     "node (Node 22.22.2): a setTimeout that throws fired process.on(\"uncaughtException\") (handler ran, exit code 7); the registered process.on(\"error\") handler never fired",
-    "node v24.24.0: `process.on(\"exit\",c=>console.log(\"exit fired\",c)); setTimeout(()=>{throw new Error(\"boom\")},10)` prints `exit fired 1` before the stack trace. Node docs (https://nodejs.org/api/process.html#event-exit): 'exit' is emitted when the process is about to exit, including as a result of an uncaught exception."
+    "node v24.24.0: `process.on(\"exit\",c=>console.log(\"exit fired\",c)); setTimeout(()=>{throw new Error(\"boom\")},10)` prints `exit fired 1` before the stack trace. Node docs (https://nodejs.org/api/process.html#event-exit): 'exit' is emitted when the process is about to exit, including as a result of an uncaught exception.",
+    "node 24.24.0: node -e 'process.on(\"uncaughtException\",(err,origin)=>console.log(err.message,\"origin:\",origin)); Promise.reject(new Error(\"rejected-promise\"))' printed \"rejected-promise origin: unhandledRejection\". https://nodejs.org/docs/latest-v24.x/api/process.html: origin \"Can either be 'uncaughtException' or 'unhandledRejection'\"."
    ],
    "cs": {
     "status": "rewritten",
     "notes": "Question and options kept from the served Czech (English unchanged)."
    },
    "verification": {
-    "pass": "independent-blind-recheck",
+    "pass": "independent-evidence-check",
     "verdict": "amend",
     "problems": [
-     "The question asks which event fires on a synchronous uncaught exception, but option A (process \"exit\") also fires when the process dies from one; the item's own explanation says \"exit also fires\". A learner who picks A has chosen a literally true answer and is marked wrong."
+     "The question says \"uncaughtException\" is emitted only because a synchronous exception was never caught. Node also emits it for a promise rejection nobody handled, with origin \"unhandledRejection\", so \"only ... synchronous\" is false. The key stands."
     ],
     "evidence": [
-     "node v24.24.0: `process.on(\"exit\",c=>console.log(\"exit fired\",c)); setTimeout(()=>{throw new Error(\"boom\")},10)` prints `exit fired 1` before the stack trace. Node docs (https://nodejs.org/api/process.html#event-exit): 'exit' is emitted when the process is about to exit, including as a result of an uncaught exception."
+     "node 24.24.0: node -e 'process.on(\"uncaughtException\",(err,origin)=>console.log(err.message,\"origin:\",origin)); Promise.reject(new Error(\"rejected-promise\"))' printed \"rejected-promise origin: unhandledRejection\". https://nodejs.org/docs/latest-v24.x/api/process.html: origin \"Can either be 'uncaughtException' or 'unhandledRejection'\"."
     ],
-    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
     "changed": [
      "question"
     ]
@@ -135903,7 +135905,8 @@
     "passes": [
      "item-review",
      "second-reading",
-     "independent-blind-recheck"
+     "independent-blind-recheck",
+     "independent-evidence-check"
     ],
     "run": "claude-code audit session, 2026-12-10"
    },
