@@ -25438,9 +25438,9 @@
    "levelTitle": "Box Model, Flow & Overflow",
    "objective": "Explain why a percentage min-height needs a containing block with a definite height.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "6e135b955c893f17",
-   "previousHash": "8213295aa43d2ac2",
+   "revision": 3,
+   "contentHash": "c2d5d7b32c5122f9",
+   "previousHash": "6e135b955c893f17",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -25489,34 +25489,42 @@
    "defects": [
     "hint is the generic fallback",
     "distractor \"The `display` value\" is partly defensible (min-height does not apply to non-replaced inline elements)",
-    "explanation's \"or with the parent made a flex or grid container\" is loose — flex/grid make the child stretch; they do not make the percentage resolve"
+    "explanation's \"or with the parent made a flex or grid container\" is loose — flex/grid make the child stretch; they do not make the percentage resolve",
+    "The explanation says \"A percentage height ... is treated as 0\" when the containing block's height is auto. That is true for a percentage `min-height` (the property the question asks about) but false for a percentage `height`, which behaves as `auto`. The sentence as written teaches the wrong rule for `height`."
    ],
    "rationale": "Key verified: MDN states the percentage is treated as 0 when the containing block's height is not specified. The display distractor is replaced and the flex/grid remark tightened.",
    "evidence": [
-    "https://developer.mozilla.org/en-US/docs/Web/CSS/min-height — \"The percentage is calculated with respect to the height of the generated box's containing block. If the height of the containing block is not specified explicitly (i.e., it depends on content height), and this element is not absolutely positioned, the percentage value is treated as 0\"; \"Applies to: all elements but non-replaced inline elements, table columns, and column groups\""
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/min-height — \"The percentage is calculated with respect to the height of the generated box's containing block. If the height of the containing block is not specified explicitly (i.e., it depends on content height), and this element is not absolutely positioned, the percentage value is treated as 0\"; \"Applies to: all elements but non-replaced inline elements, table columns, and column groups\"",
+    "Headless Chrome 159, child inside an auto-height parent: `min-height:100%` on an empty child gives height 0; `height:100%` on a child holding one line of text gives height 18 (auto, not 0). Script: /private/tmp/claude-501/s/627514789353/scratchpad/q/work/css/t.html. CSS 2.1 section 10.5 (height percentage computes to auto) and 10.7 (min-height percentage is treated as 0): https://www.w3.org/TR/CSS21/visudet.html#the-height-property"
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "https://developer.mozilla.org/en-US/docs/Web/CSS/min-height — 'The percentage is calculated with respect to the height of the generated box's containing block. If the height of the containing block is not specified explicitly (i.e., it depends on content height), and this element is not absolutely positioned, the percentage value is treated as 0'"
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "The explanation says \"A percentage height ... is treated as 0\" when the containing block's height is auto. That is true for a percentage `min-height` (the property the question asks about) but false for a percentage `height`, which behaves as `auto`. The sentence as written teaches the wrong rule for `height`."
     ],
-    "notes": "The old display distractor is gone and the flex/grid remark now says stretching rather than resolving, which is the accurate mechanism."
+    "evidence": [
+     "Headless Chrome 159, child inside an auto-height parent: `min-height:100%` on an empty child gives height 0; `height:100%` on a child holding one line of text gives height 18 (auto, not 0). Script: /private/tmp/claude-501/s/627514789353/scratchpad/q/work/css/t.html. CSS 2.1 section 10.5 (height percentage computes to auto) and 10.7 (min-height percentage is treated as 0): https://www.w3.org/TR/CSS21/visudet.html#the-height-property"
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-css-13",
