@@ -223,11 +223,11 @@ Stripe resources, prices and every gate before sales open are in `STRIPE_INTEGRA
 
 ## Agent tasks
 
+An agent can do these without you.
+
 - [ ] **Blind-solve the 183 React coding tasks** — the 10 December audit solved the 586 JavaScript, TypeScript and algorithm tasks from their descriptions and graded them against the hidden checks, but its grader does not run the React suite. Extend it with `runReactSuite` (`lib/coding/react-runner.ts`) and repeat the pass. [imp:3] [owner:ai] [time:3h] [kind:content]
 - [ ] **Check the FDE path content before it reopens** — give its 197 check questions and 38 lessons the same independent pass the question bank got on 10 December. [imp:3] [owner:ai] [time:2h] [kind:content]
 - [ ] **Put the level intros, glossary and concepts under a hash check** — `client/src/lib/levelIntros.ts`, `shared/glossary.ts` and `shared/concepts.ts` are outside the content ledger; four intros were wrong on 10 December. A check like `audit:native-reviews` would flag a later edit. [imp:2] [owner:ai] [time:1h] [kind:content]
-An agent can do these without you.
-
 - [x] **Apply migration 090 before the repeat-XP deploy** — `supabase/supabase-schema-090.sql` restates `record_coding_verdict` so every verified pass pays the task's XP again. Applied on 2 December 2026 before PR #707, after the `sql` job passed; the previous definition is 062's. [imp:4] [owner:ai] [time:done] [kind:deploy]
 - [x] **Apply migration 070 before releasing learning-path drafts** — `supabase/supabase-schema-070.sql` serializes the draft limit per enrollment. Apply after 069. Existing callers keep their current routine while the updated app uses the guarded version. Applied before PR #622 on 10 November 2026. [imp:3] [owner:me] [time:done] [kind:deploy]
 - [x] **Apply migration 071 before releasing the friendship fixes** — `supabase/supabase-schema-071.sql` serializes request, response and block changes and enforces friendship limits. Apply after 070. Existing callers keep the same routine signatures. Applied before PR #622 on 10 November 2026. [imp:3] [owner:me] [time:done] [kind:deploy]
