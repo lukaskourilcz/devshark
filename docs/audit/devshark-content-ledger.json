@@ -33271,9 +33271,9 @@
    "levelTitle": "SQL SELECT Basics",
    "objective": "Write the statement that returns every column of a table, and know when not to.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "15215bc5cba71df2",
-   "previousHash": "328c4db3dd75aada",
+   "revision": 3,
+   "contentHash": "22932c3d97c52512",
+   "previousHash": "15215bc5cba71df2",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 3,
@@ -33321,39 +33321,43 @@
    "retireReason": null,
    "defects": [
     "hint is the generic 'Name the requirement or behavior first' fallback",
-    "explanation states the production preference for explicit columns without giving a reason"
+    "explanation states the production preference for explicit columns without giving a reason",
+    "The hint says only one of the four options is valid SQL and the explanation says the other three are not SQL, but PostgreSQL accepts `SELECT all FROM users` (ALL modifier with an empty select list) and returns the rows with zero columns. The key is unaffected: that option does not select every column."
    ],
    "rationale": "First real syntax item of the level and correct, with a useful production caveat already present; the fallback hint fails the gate.",
    "evidence": [
-    "node: SELECT * FROM users WHERE id=5 -> [{\"id\":5,\"name\":\"Ada\",\"age\":25,\"manager_id\":2}] (all four columns)"
+    "node: SELECT * FROM users WHERE id=5 -> [{\"id\":5,\"name\":\"Ada\",\"age\":25,\"manager_id\":2}] (all four columns)",
+    "PostgreSQL 17.11 (temporary local cluster): `SELECT all FROM u;` prints `--` and `(3 rows)` with no error. sqlite3 3.51.0 rejects the same statement with `near \"FROM\": syntax error`. PostgreSQL SELECT synopsis: https://www.postgresql.org/docs/current/sql-select.html (the select list is optional)."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "hint paraphrases the key: 'the wildcard that means every column' is a paraphrase of *, and only option 1 pairs * with FROM"
+     "The hint says only one of the four options is valid SQL and the explanation says the other three are not SQL, but PostgreSQL accepts `SELECT all FROM users` (ALL modifier with an empty select list) and returns the rows with zero columns. The key is unaffected: that option does not select every column."
     ],
     "evidence": [
-     "node:sqlite SELECT * FROM users WHERE id=5 -> [{\"id\":5,\"name\":\"Bob\",\"age\":25,\"manager_id\":1}] (all four columns)"
+     "PostgreSQL 17.11 (temporary local cluster): `SELECT all FROM u;` prints `--` and `(3 rows)` with no error. sqlite3 3.51.0 rejects the same statement with `near \"FROM\": syntax error`. PostgreSQL SELECT synopsis: https://www.postgresql.org/docs/current/sql-select.html (the select list is optional)."
     ],
-    "notes": "Explanation is sound and now gives an actual reason for preferring an explicit column list.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "hint",
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-db-19",
