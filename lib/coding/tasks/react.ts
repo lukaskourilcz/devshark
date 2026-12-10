@@ -1463,7 +1463,7 @@ const App = () => {
 export default App;
 `,
     skeleton: `const API_URL = 'https://jsonplaceholder.typicode.com/posts';
-const [items, setItems] = useState([]);
+const [created, setCreated] = useState(null);
 
 const createItem = async newItem => {
   const response = await fetch(API_URL, {
@@ -1473,7 +1473,7 @@ const createItem = async newItem => {
   });
   if (!response.ok) throw new Error('Request failed');
   const createdItem = await response.json();
-  setItems(currentItems => [...currentItems, createdItem]);
+  setCreated(createdItem);
 };`,
     hints: ["Use method POST, a JSON content-type header, and JSON.stringify for the body."],
     approach: [

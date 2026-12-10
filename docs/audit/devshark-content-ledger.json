@@ -318613,10 +318613,10 @@
    "level": 15,
    "objective": "Send exact title snapshots as JSON and render the server-assigned object after its body resolves.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "15f2f11a0b817d86",
+   "revision": 2,
+   "contentHash": "f2ec3772a90fa7c7",
    "hashSchema": "task-hash:v2",
-   "previousHash": "1d6e9f963c758742",
+   "previousHash": "15f2f11a0b817d86",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -318653,7 +318653,8 @@
    "defects": [
     "Original only checked one fixed title and fixture id101.",
     "Omitting the content-type header or inventing {id:101,title} passed originals.",
-    "Reference/junior lacked programmatic labels and senior silently trimmed a title that the other boards preserved."
+    "Reference/junior lacked programmatic labels and senior silently trimmed a title that the other boards preserved.",
+    "The skeleton keeps an items array and appends every created post, so a page that fills it in and renders the list keeps showing earlier results. The prompt asks for only the latest returned title and id, and the approach says to keep one created object that starts as null."
    ],
    "rationale": "Add Title labels to reference/junior and preserve the raw title in senior while retaining its existing blank guard,loading,error and reset behavior. Clarify nonblank successful sequential submissions;blank/failure/concurrent ordering are outside scope,so do not force a policy inconsistent with the existing boards. One visible controlled deferred response plus three hidden cases inspect method,exact endpoint,case-insensitive JSON header and parsed string body;separate response/body resolution rejects optimistic or invented results. Sixteen raw/Unicode/quoted/2000unit request snapshots,later unsent drafts,parents,two independently resolved forms and fresh state reject both original false passes. Reducer-free draft/result alternative uses a definition list;JSON,paragraph or DL presentations remain valid.",
    "evidence": [
@@ -318668,7 +318669,7 @@
     "cases": [
      {
       "id": "react-post-a-new-post",
-      "contentHash": "15f2f11a0b817d86",
+      "contentHash": "f2ec3772a90fa7c7",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -318677,7 +318678,7 @@
      },
      {
       "id": "react-post-a-new-post",
-      "contentHash": "15f2f11a0b817d86",
+      "contentHash": "f2ec3772a90fa7c7",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -318686,7 +318687,7 @@
      },
      {
       "id": "react-post-a-new-post",
-      "contentHash": "15f2f11a0b817d86",
+      "contentHash": "f2ec3772a90fa7c7",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -318695,7 +318696,7 @@
      },
      {
       "id": "react-post-a-new-post",
-      "contentHash": "15f2f11a0b817d86",
+      "contentHash": "f2ec3772a90fa7c7",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -318704,7 +318705,7 @@
      },
      {
       "id": "react-post-a-new-post",
-      "contentHash": "15f2f11a0b817d86",
+      "contentHash": "f2ec3772a90fa7c7",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -318713,7 +318714,7 @@
      },
      {
       "id": "react-post-a-new-post",
-      "contentHash": "15f2f11a0b817d86",
+      "contentHash": "f2ec3772a90fa7c7",
       "label": "wrong-omits-the-json-content-type",
       "expected": "failed",
       "verdict": "failed",
@@ -318722,7 +318723,7 @@
      },
      {
       "id": "react-post-a-new-post",
-      "contentHash": "15f2f11a0b817d86",
+      "contentHash": "f2ec3772a90fa7c7",
       "label": "wrong-invents-the-created-object",
       "expected": "failed",
       "verdict": "failed",
@@ -318742,25 +318743,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-16, sequential five-item batch b117; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-16",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/reference/react-dom/components/input",
-     "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
-     "https://jsonplaceholder.typicode.com/guide/",
-     "run: 35/35 selected final-hash QuickJS verdicts across five items (20 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 25/35 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 20 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The skeleton keeps an items array and appends every created post, so a page that fills it in and renders the list keeps showing earlier results. The prompt asks for only the latest returned title and id, and the approach says to keep one created object that starts as null."
     ],
-    "notes": "Read all old/final English fields,all three whole modules,API note and helper. JSONPlaceholder practice writes do not persist;no real writes are used in this finite grader. Response titles in deferred checks are distinct from sent titles and ids vary rather than stay101. Input clearing after success is optional. Existing success case remains. No complete skeleton filling or QA variant exists. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "skeleton"
+    ]
    }
   },
   {
