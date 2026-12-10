@@ -982,9 +982,9 @@ console.log(countBy(["apple", "avocado", "banana"], word => word[0]));
     // read the key, then store its previous count plus one
     return counts;
   }, /* initial value */);`,
-    hints: ["Reduce into an object that starts empty, and for each item read the current count for its key — treating a missing key as zero — before storing one more."],
+    hints: ["Reduce into `Object.create(null)`, an object with no inherited keys, and for each item read the current count for its key — treating a missing key as zero — before storing one more."],
     approach: [
-      "Reduce with an empty object as the initial value.",
+      "Reduce with `Object.create(null)` as the initial value. A plain `{}` inherits keys such as `constructor` and `__proto__`, so counting those names in it goes wrong.",
       "For each item ask the key function which key it belongs to.",
       "Store the previous count for that key plus one, falling back to zero when the key is new, and return the object so the next step gets it.",
     ],

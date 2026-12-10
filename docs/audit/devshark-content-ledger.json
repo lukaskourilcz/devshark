@@ -253006,10 +253006,10 @@
    "level": 8,
    "objective": "Reduce opaque items into safe own string-key counts with exact callback semantics.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "b2ae769374bb2378",
+   "revision": 2,
+   "contentHash": "dbc605365ad177ca",
    "hashSchema": "task-hash:v2",
-   "previousHash": "6d90ae856e7c05aa",
+   "previousHash": "b2ae769374bb2378",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -253046,7 +253046,8 @@
    "defects": [
     "Reference and junior inherited object names as counts, including __proto__/constructor.",
     "Senior Map counted numeric and string keys separately before fromEntries collapsed them.",
-    "Junior/senior skipped reduce and the text overgeneralized that object keys are always strings."
+    "Junior/senior skipped reduce and the text overgeneralized that object keys are always strings.",
+    "The hint and approach said to reduce from an empty object; a plain {} passes the visible checks and fails two hidden checks on the keys __proto__, constructor and toString, and nothing the learner saw named Object.create(null)."
    ],
    "rationale": "Use null-prototype reduce dictionaries on reference/junior and a reduce-built Map on senior, normalizing String(keyFn(item)) before counting on every board. Define string/finite-Number callback keys, exact one-argument original-item calls in order, immutable inputs and original thrown values. Scope the string-key statement rather than denying symbol properties generally; dictionary prototype is not graded. Add reserved/empty keys,1 versus string1,zero key normalization, callback arity/order/errors and10000same-name items. Align hint/approach with the safe empty accumulator and expected bounded-key cost model.",
    "evidence": [
@@ -253063,7 +253064,7 @@
     "cases": [
      {
       "id": "js-count-by-key",
-      "contentHash": "b2ae769374bb2378",
+      "contentHash": "dbc605365ad177ca",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -253072,7 +253073,7 @@
      },
      {
       "id": "js-count-by-key",
-      "contentHash": "b2ae769374bb2378",
+      "contentHash": "dbc605365ad177ca",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -253081,7 +253082,7 @@
      },
      {
       "id": "js-count-by-key",
-      "contentHash": "b2ae769374bb2378",
+      "contentHash": "dbc605365ad177ca",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -253090,7 +253091,7 @@
      },
      {
       "id": "js-count-by-key",
-      "contentHash": "b2ae769374bb2378",
+      "contentHash": "dbc605365ad177ca",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -253099,7 +253100,7 @@
      },
      {
       "id": "js-count-by-key",
-      "contentHash": "b2ae769374bb2378",
+      "contentHash": "dbc605365ad177ca",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -253108,7 +253109,7 @@
      },
      {
       "id": "js-count-by-key",
-      "contentHash": "b2ae769374bb2378",
+      "contentHash": "dbc605365ad177ca",
       "label": "wrong-old-reference",
       "expected": "failed",
       "verdict": "failed",
@@ -253117,7 +253118,7 @@
      },
      {
       "id": "js-count-by-key",
-      "contentHash": "b2ae769374bb2378",
+      "contentHash": "dbc605365ad177ca",
       "label": "wrong-old-senior",
       "expected": "failed",
       "verdict": "failed",
@@ -253137,27 +253138,23 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-15, sequential five-item batch b031; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-15",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/create",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/fromEntries",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring",
-     "run: 35/35 selected final-hash QuickJS verdicts across five items (20 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 25/35 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: twenty selected authored-target/base-25-XP checks pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The hint and approach said to reduce from an empty object; a plain {} passes the visible checks and fails two hidden checks on the keys __proto__, constructor and toString, and nothing the learner saw named Object.create(null)."
     ],
-    "notes": "Read every English field, all old/final boards and all probes. Each key is normalized before lookup and no inherited property participates. The callback is called once per original item, and both plain/null-prototype output dictionaries satisfy the explicit own-key contract. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "hints",
+     "approach"
+    ]
    }
   },
   {
