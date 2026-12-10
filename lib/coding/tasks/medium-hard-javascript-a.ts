@@ -1127,7 +1127,7 @@ const diffSettings = (before, after) => {
       'Two helpers keep this short. One reports every leaf under a value with a single kind of change; the other walks two objects side by side and calls the first one wherever only one side has something.',
     ],
     approach: [
-      'For each key of `before`: if `after` does not have it as its own property, report every leaf under it as removed.',
+      'For each key of `before`: if `after` does not list it in `Object.keys(after)`, report every leaf under it as removed.',
       'If both values are plain objects, recurse with the longer path. If exactly one is, report its leaves as removed or added and the other side’s leaf as added or removed.',
       'If both are leaves and differ, arrays compared item by item, report `"changed"`.',
       'Then report every leaf under a key only `after` has as added. Sort the list by `path` and return it.',

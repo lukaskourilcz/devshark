@@ -292603,10 +292603,10 @@
    "level": 24,
    "objective": "Report dotted leaf changes using own properties and strict leaf equality.",
    "intendedLevel": "advanced",
-   "revision": 2,
-   "contentHash": "e33524985c6249b9",
+   "revision": 3,
+   "contentHash": "212e5d0f192efbb3",
    "hashSchema": "task-hash:v2",
-   "previousHash": "89487aa2ef847aa2",
+   "previousHash": "e33524985c6249b9",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -292641,7 +292641,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "A key made non-enumerable between two versions is removed, while the reverse transition adds it. The reference and junior checked ownership alone. The senior maps leaves via enumeration and already distinguished these cases. Regression traverses nested frozen records in both directions."
+    "A key made non-enumerable between two versions is removed, while the reverse transition adds it. The reference and junior checked ownership alone. The senior maps leaves via enumeration and already distinguished these cases. Regression traverses nested frozen records in both directions.",
+    "The approach said to test whether after has the key as its own property, which leads to Object.hasOwn; the prompt ignores non-enumerable properties and a hidden check uses one, so following the approach failed."
    ],
    "rationale": "Report dotted leaf changes using own properties and strict leaf equality. A key made non-enumerable between two versions is removed, while the reverse transition adds it. The reference and junior checked ownership alone. The senior maps leaves via enumeration and already distinguished these cases. Regression traverses nested frozen records in both directions.",
    "evidence": [
@@ -292659,7 +292660,7 @@
     "cases": [
      {
       "id": "js-mh-settings-diff",
-      "contentHash": "e33524985c6249b9",
+      "contentHash": "212e5d0f192efbb3",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -292668,7 +292669,7 @@
      },
      {
       "id": "js-mh-settings-diff",
-      "contentHash": "e33524985c6249b9",
+      "contentHash": "212e5d0f192efbb3",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -292677,7 +292678,7 @@
      },
      {
       "id": "js-mh-settings-diff",
-      "contentHash": "e33524985c6249b9",
+      "contentHash": "212e5d0f192efbb3",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -292686,7 +292687,7 @@
      },
      {
       "id": "js-mh-settings-diff",
-      "contentHash": "e33524985c6249b9",
+      "contentHash": "212e5d0f192efbb3",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -292711,18 +292712,22 @@
     "kind": "model",
     "passes": [
      "individual-item-source-review",
-     "independent-agent-source-review"
+     "independent-agent-source-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex model-assisted catalog review on 2026-11-24. Each final change was read by an agent other than its author."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Independent model-assisted source reader",
-    "contentHash": "e33524985c6249b9",
-    "scope": "Published brief, starter, grading criteria, reference and available comparison boards.",
-    "problems": [],
-    "executionContentHash": "e33524985c6249b9"
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The approach said to test whether after has the key as its own property, which leads to Object.hasOwn; the prompt ignores non-enumerable properties and a hidden check uses one, so following the approach failed."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "approach"
+    ]
    },
    "previousReview": {
     "revision": 1,
