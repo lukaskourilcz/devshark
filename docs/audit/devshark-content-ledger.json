@@ -154708,9 +154708,9 @@
    "levelTitle": "Forms & Inputs",
    "objective": "Identify a controlled input: value comes from state and onChange writes back to it.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "e057806dc089d082",
-   "previousHash": "7e826726c2b34b2b",
+   "revision": 3,
+   "contentHash": "b90e6941d0ab5259",
+   "previousHash": "e057806dc089d082",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -154759,34 +154759,42 @@
    "defects": [
     "hint is the generic shape-based fallback",
     "'Ref input' is not a real category, so the option is inert",
-    "options are bare labels; the explanation restates the key without saying what the uncontrolled alternative looks like"
+    "options are bare labels; the explanation restates the key without saying what the uncontrolled alternative looks like",
+    "The explanation says an uncontrolled input's text is read \"with defaultValue plus a ref\". defaultValue only sets the initial text; the current text is read through a ref (or the event/FormData)."
    ],
    "rationale": "Correct and central to level 15, but the options are bare labels with one invented category. Giving each option its reason turns it into a real discrimination task.",
    "evidence": [
-    "node (React 19.2.8, jsdom): typing into the controlled input left state === 'abc', DOM value 'abc', and zero console warnings"
+    "node (React 19.2.8, jsdom): typing into the controlled input left state === 'abc', DOM value 'abc', and zero console warnings",
+    "https://react.dev/reference/react-dom/components/input : defaultValue \"Specifies the initial value for a text input\"; reading an uncontrolled input is done via a ref or FormData."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "node (React 19.2.8, jsdom): typing into the controlled input left state 'abc', DOM value 'abc', and zero console warnings"
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "The explanation says an uncontrolled input's text is read \"with defaultValue plus a ref\". defaultValue only sets the initial text; the current text is read through a ref (or the event/FormData)."
     ],
-    "notes": "Hint asks where the text lives without saying which side wins, so the learner still has to read the snippet."
+    "evidence": [
+     "https://react.dev/reference/react-dom/components/input : defaultValue \"Specifies the initial value for a text input\"; reading an uncontrolled input is done via a ref or FormData."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-react-114",
