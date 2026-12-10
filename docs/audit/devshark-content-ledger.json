@@ -122032,9 +122032,9 @@
    "levelTitle": "Routing (App Router)",
    "objective": "Identify `loading.tsx` as the Suspense fallback for its route segment.",
    "intendedLevel": "beginner",
-   "revision": 3,
-   "contentHash": "ed5acc20c7cfa1a4",
-   "previousHash": "fa0f7b16da75b4e0",
+   "revision": 4,
+   "contentHash": "9940b9ab82aa0359",
+   "previousHash": "ed5acc20c7cfa1a4",
    "quality": {
     "topicRelevance": 4,
     "learningValue": 4,
@@ -122073,38 +122073,44 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Correct option was conspicuously longer or more detailed than the alternatives."
+    "Correct option was conspicuously longer or more detailed than the alternatives.",
+    "Typo: missing space in 'states,while'."
    ],
    "rationale": "Make all options parallel fallback/wrapper roles without promising that loading always visibly flashes immediately. Preserve the loading-vs-error-vs-not-found-vs-layout objective.",
    "evidence": [
     "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
-    "run: exact five-item field/scope check;all other2163question hashes remain current."
+    "run: exact five-item field/scope check;all other2163question hashes remain current.",
+    "keyed-nextjs.json rm-next-12 explanation: '...handle different states,while layout.tsx supplies...'"
    ],
    "cs": {
     "status": "not-served",
     "notes": "English-only product; archived Czech unchanged and not approved for this English revision."
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "reader": "same model/session,separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
-     "run: exact five-item field/scope check;all other2163question hashes remain current."
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "Typo: missing space in 'states,while'."
     ],
-    "notes": "Read every final option,hint,key,question and explanation individually;preserve all existing IDs,level membership and overrides. This is a revision of an existing identity."
+    "evidence": [
+     "keyed-nextjs.json rm-next-12 explanation: '...handle different states,while layout.tsx supplies...'"
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "individual-item-review",
      "primary-source-or-executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-recheck"
     ],
-    "run": "Codex session2026-10-17,sequential five-question q001;no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "previousReviewCheckpoint": {
     "revision": 2,
     "contentHash": "fa0f7b16da75b4e0",
