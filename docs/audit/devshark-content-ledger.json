@@ -33804,9 +33804,9 @@
    "levelTitle": "SQL SELECT Basics",
    "objective": "Use AS to alias a column or table inside one query, distinct from renaming the schema.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "96fdaee9e587bb48",
-   "previousHash": "a20f49b707b06a3f",
+   "revision": 3,
+   "contentHash": "7878e1e3275b0ed1",
+   "previousHash": "96fdaee9e587bb48",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 3,
@@ -33855,36 +33855,43 @@
    "defects": [
     "AS is a keyword, not a clause, as the stem calls it",
     "'The AS keyword is often optional' is stated without the condition Postgres attaches to it",
-    "hint is the generic 'Identify the requirement or failure mode' fallback"
+    "hint is the generic 'Identify the requirement or failure mode' fallback",
+    "The explanation says Postgres lets you drop AS before a column alias only when the alias is not a keyword. Since PostgreSQL 14 most keywords are accepted as bare column labels; only a small set still requires AS."
    ],
    "rationale": "Small but real syntax knowledge; the stem miscalls AS a clause and the optional-AS claim needs its condition.",
    "evidence": [
     "node: SELECT price AS cost, price total FROM orders WHERE id=1 -> [{\"cost\":100,\"total\":100}]",
-    "run: https://www.postgresql.org/docs/current/sql-select.html - 'You can omit AS, but only if the desired output name does not match any PostgreSQL keyword'"
+    "run: https://www.postgresql.org/docs/current/sql-select.html - 'You can omit AS, but only if the desired output name does not match any PostgreSQL keyword'",
+    "PostgreSQL 17.11 (temporary local cluster): `select price select from (select 1 price) s;` runs and returns a column named `select`. Docs: https://www.postgresql.org/docs/current/sql-select.html#SQL-SELECT-LIST (\"AS is optional unless the alias matches one of a few keywords that cannot be bare labels\") and Appendix C key-word table, column \"requires AS\"."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "node:sqlite SELECT price AS cost, price total FROM orders WHERE id=1 -> [{\"cost\":100,\"total\":100}]",
-     "run: https://www.postgresql.org/docs/current/sql-select.html - 'PostgreSQL is slightly more restrictive: AS is required if the new column name matches any keyword at all, reserved or not'"
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "The explanation says Postgres lets you drop AS before a column alias only when the alias is not a keyword. Since PostgreSQL 14 most keywords are accepted as bare column labels; only a small set still requires AS."
     ],
-    "notes": "The optional-AS claim is now conditioned and correctly scoped to Postgres."
+    "evidence": [
+     "PostgreSQL 17.11 (temporary local cluster): `select price select from (select 1 price) s;` runs and returns a column named `select`. Docs: https://www.postgresql.org/docs/current/sql-select.html#SQL-SELECT-LIST (\"AS is optional unless the alias matches one of a few keywords that cannot be bare labels\") and Appendix C key-word table, column \"requires AS\"."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-db-23",
