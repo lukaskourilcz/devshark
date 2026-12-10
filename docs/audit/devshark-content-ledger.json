@@ -204689,9 +204689,9 @@
    "levelTitle": "Record",
    "objective": "Count the properties a Record over a literal union produces: exactly one per union member.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "41801a754bf9185a",
-   "previousHash": "f7374dfdef3a9028",
+   "revision": 3,
+   "contentHash": "8456ab40205d4ac8",
+   "previousHash": "41801a754bf9185a",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 3,
@@ -204740,27 +204740,28 @@
    "defects": [
     "hint is the generic fallback",
     "explanation does not address the 'infinite' (index signature) misconception",
-    "distractor '0' is implausible"
+    "distractor '0' is implausible",
+    "The explanation says an open-ended key set 'only arises' when the key type is a whole primitive key type such as string, number or symbol. A template literal pattern key type also produces an index signature with an open-ended key set."
    ],
    "rationale": "Simple but sound; it separates literal-union keys from index signatures, which the rest of the level relies on. Hint and explanation are the defects.",
    "evidence": [
-    "tsc: keyof Roles → \"user\" | \"admin\"; Expand<Roles> → { user: boolean; admin: boolean; }"
+    "tsc: keyof Roles → \"user\" | \"admin\"; Expand<Roles> → { user: boolean; admin: boolean; }",
+    "tsc 5.9.3 --strict, exit 0: `Record<`id-${string}`, boolean>` is identical to `{ [x: `id-${string}`]: boolean }`, and `const o: Record<`id-${string}`, boolean> = { \"id-1\": true, \"id-2\": false, \"id-anything\": true }` compiles."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-evidence-check",
     "verdict": "amend",
     "problems": [
-     "explanation claims an open-ended key set 'only arises when the key type is string or number', but Record<symbol, boolean> expands to an index signature too, and rm-ts-158 in the same level gives the constraint as keyof any (string | number | symbol)"
+     "The explanation says an open-ended key set 'only arises' when the key type is a whole primitive key type such as string, number or symbol. A template literal pattern key type also produces an index signature with an open-ended key set."
     ],
     "evidence": [
-     "tsc (--strict): Expand<Record<symbol, boolean>> prints { [x: symbol]: boolean; } and keyof any prints string | number | symbol",
-     "tsc: rm-ts-155 → { admin: true, user: false } compiles and { admin: true } fails (@ts-expect-error satisfied), so exactly two required properties"
+     "tsc 5.9.3 --strict, exit 0: `Record<`id-${string}`, boolean>` is identical to `{ [x: `id-${string}`]: boolean }`, and `const o: Record<`id-${string}`, boolean> = { \"id-1\": true, \"id-2\": false, \"id-anything\": true }` compiles."
     ],
-    "notes": "",
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
     "changed": [
      "explanation"
     ]
@@ -204769,11 +204770,12 @@
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-ts-156",
