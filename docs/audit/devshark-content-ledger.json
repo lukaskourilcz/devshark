@@ -125850,9 +125850,9 @@
    "levelTitle": "Data Fetching",
    "objective": "Choose `cache: \"no-store\"` so a request for fresh private data is never served from the data cache.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "fe7c35c8fdee066f",
-   "previousHash": "88ca859158dd3d93",
+   "revision": 3,
+   "contentHash": "381f08d2343cd517",
+   "previousHash": "fe7c35c8fdee066f",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -125901,26 +125901,28 @@
    "defects": [
     "'opts that request out of the data cache' reads as if caching were the default; since Next.js 15 it is not, and what `no-store` actually adds is a guaranteed per-request fetch even on a route that would otherwise be prerendered",
     "hint is the generic shape-based fallback",
-    "explanation does not connect the choice to the privacy failure the scenario implies"
+    "explanation does not connect the choice to the privacy failure the scenario implies",
+    "The hint says only two of the four options are Next.js server-cache values, but `next: { revalidate: 3600 }` is also a documented Next.js server-cache option (it sets the cached resource lifetime). Only `only-if-cached` is foreign to the Next.js cache."
    ],
    "rationale": "The key is correct, but the 'opts out' framing assumes the pre-15 default and undersells what `no-store` guarantees. Serving cached private data is a real security failure, so the explanation should say so.",
    "evidence": [
-    "https://nextjs.org/docs/app/api-reference/functions/fetch (fetched; documents v16.3.4)"
+    "https://nextjs.org/docs/app/api-reference/functions/fetch (fetched; documents v16.3.4)",
+    "nextjs.org/docs/app/api-reference/functions/fetch: \"options.next.revalidate ... Set the cache lifetime of a resource (in seconds)\", listed beside `cache: 'force-cache' | 'no-store'`."
    ],
    "cs": {
     "status": "rewritten",
     "notes": "Served Czech was the older opt-out item with { revalidate: true } and „nic“ as options; discarded and retranslated from the English."
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-evidence-check",
     "verdict": "amend",
     "problems": [
-     "hint ('with nothing kept in between') paraphrases the keyed value's name"
+     "The hint says only two of the four options are Next.js server-cache values, but `next: { revalidate: 3600 }` is also a documented Next.js server-cache option (it sets the cached resource lifetime). Only `only-if-cached` is foreign to the Next.js cache."
     ],
     "evidence": [
-     "https://nextjs.org/docs/app/api-reference/functions/fetch (fetched 2026-09-11; documents v16.3.4) — 'no-store: Next.js fetches the resource from the remote server on every request, even if Request-time APIs are not detected on the route'; default is 'auto no cache', which fetches once during next build on a prerendered route"
+     "nextjs.org/docs/app/api-reference/functions/fetch: \"options.next.revalidate ... Set the cache lifetime of a resource (in seconds)\", listed beside `cache: 'force-cache' | 'no-store'`."
     ],
-    "notes": "Rewritten stem correctly stops describing no-store as opting out of a default that no longer exists.",
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
     "changed": [
      "hint"
     ]
@@ -125929,11 +125931,12 @@
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-next-45",
