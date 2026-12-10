@@ -180444,9 +180444,9 @@
    "levelTitle": "Injection (SQLi)",
    "objective": "Explain how an ORM reduces SQL injection risk, and where its escape hatch reintroduces it.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "ea8b9a4c466a87fa",
-   "previousHash": "8fad814ba56d71dd",
+   "revision": 3,
+   "contentHash": "264d7273b4df8a47",
+   "previousHash": "ea8b9a4c466a87fa",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -180495,39 +180495,42 @@
    "defects": [
     "Encrypting the database, Disabling SQL and Hashing inputs are not mechanisms an ORM has",
     "hint is the generic shape-based fallback",
-    "the plausible wrong mechanisms - escaping, schema validation, a restricted role - never appear as options"
+    "the plausible wrong mechanisms - escaping, schema validation, a restricted role - never appear as options",
+    "The explanation states flatly that an ORM does not work by escaping characters. That is true of most ORMs but not all: Sequelize escapes values and inlines them into the SQL text in some paths, so the sentence overgeneralizes and makes option 2 look more wrong than it is. The key (option 0) is still the best answer."
    ],
    "rationale": "The explanation already carries the important caveat about raw queries; the options are what prevent the item from testing whether the learner knows the mechanism.",
    "evidence": [
-    "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html (prepared statements define all SQL code first and pass parameters later)"
+    "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html (prepared statements define all SQL code first and pass parameters later)",
+    "https://sequelize.org/docs/v6/core-concepts/raw-queries/ : 'Replacements are escaped and inserted into the query by sequelize before the query is sent to the database, while bind parameters are sent to the database outside the SQL query text.' (fetched). That Sequelize v6 also inlines escaped values in generated WHERE clauses is from memory, not verified."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "stem and options no longer agree: 'helps reduce SQLi risk by:' followed by 'It parameterizes the queries it generates' does not parse"
+     "The explanation states flatly that an ORM does not work by escaping characters. That is true of most ORMs but not all: Sequelize escapes values and inlines them into the SQL text in some paths, so the sentence overgeneralizes and makes option 2 look more wrong than it is. The key (option 0) is still the best answer."
     ],
     "evidence": [
-     "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html (prepared statements define all SQL code first and pass parameters later)"
+     "https://sequelize.org/docs/v6/core-concepts/raw-queries/ : 'Replacements are escaped and inserted into the query by sequelize before the query is sent to the database, while bind parameters are sent to the database outside the SQL query text.' (fetched). That Sequelize v6 also inlines escaped values in generated WHERE clauses is from memory, not verified."
     ],
-    "notes": "Hint narrows to the two value-handling options (parameterize versus escape) without settling between them, and the raw-query escape hatch is correctly named in the explanation.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "question"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-security-54",
