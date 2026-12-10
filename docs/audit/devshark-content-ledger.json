@@ -141295,9 +141295,9 @@
    "levelTitle": "ES Modules",
    "objective": "Configure a package so .js files load as ES Modules by setting \"type\": \"module\" in package.json.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "d0b0818c2fa8a46f",
-   "previousHash": "1b4292cf586efeb4",
+   "revision": 3,
+   "contentHash": "e2ba688e15dbaa83",
+   "previousHash": "d0b0818c2fa8a46f",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -141345,41 +141345,44 @@
    "retireReason": null,
    "defects": [
     "hint is the generic fallback",
-    "explanation restates the key and does not say what happens without the field, nor that .cjs is the opposite opt-out"
+    "explanation restates the key and does not say what happens without the field, nor that .cjs is the opposite opt-out",
+    "The explanation says that without \"type\": \"module\" a .js file with an import statement fails with \"Cannot use import statement outside a module\". Since Node 22.7 (syntax detection on by default) such a file is re-parsed and runs as an ES module, which also makes option D \"Nothing is needed\" defensible."
    ],
    "rationale": "A real configuration decision with correct key and plausible distractors; only the filler hint and the circular explanation fall short.",
    "evidence": [
     "node (v22.22.2): a .js file with `import fs from \"node:fs\"` inside a \"type\":\"commonjs\" package -> \"Cannot use import statement outside a module\"; the same file in a \"type\":\"module\" package ran",
-    "node: c.cjs inside a \"type\":\"module\" package -> typeof require === \"function\""
+    "node: c.cjs inside a \"type\":\"module\" package -> typeof require === \"function\"",
+    "Node v24.24.0, package.json without \"type\", app.js containing `import {a} from \"./m.js\"`: `node app.js` prints `esm ok 1` plus warning MODULE_TYPELESS_PACKAGE_JSON: \"Reparsing as ES module because module syntax was detected ... To eliminate this warning, add \\\"type\\\": \\\"module\\\"\". Docs: https://nodejs.org/api/packages.html#syntax-detection"
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "hint names the answer: it says one field in package.json decides the module system, which is option 0 in paraphrase"
+     "The explanation says that without \"type\": \"module\" a .js file with an import statement fails with \"Cannot use import statement outside a module\". Since Node 22.7 (syntax detection on by default) such a file is re-parsed and runs as an ES module, which also makes option D \"Nothing is needed\" defensible."
     ],
     "evidence": [
-     "node v22.22.2: `import fs from \"node:fs\"` in a .js file of a type:commonjs package -> SyntaxError: Cannot use import statement outside a module",
-     "node v22.22.2: the same file under {\"type\":\"module\"} ran"
+     "Node v24.24.0, package.json without \"type\", app.js containing `import {a} from \"./m.js\"`: `node app.js` prints `esm ok 1` plus warning MODULE_TYPELESS_PACKAGE_JSON: \"Reparsing as ES module because module syntax was detected ... To eliminate this warning, add \\\"type\\\": \\\"module\\\"\". Docs: https://nodejs.org/api/packages.html#syntax-detection"
     ],
-    "notes": "Explanation is accurate, including the exact error text and the .cjs opt-out; only the hint gave the key away.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "options",
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-node-180",
