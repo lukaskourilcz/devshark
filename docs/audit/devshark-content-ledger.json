@@ -170586,9 +170586,9 @@
    "levelTitle": "Derived State",
    "objective": "Recognise a reduce over items in the component body as a value recomputed on every render rather than stored state.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "0fa3a9d8284bfc49",
-   "previousHash": "6af80fbc12f7bee0",
+   "revision": 3,
+   "contentHash": "404ea1f776689d83",
+   "previousHash": "0fa3a9d8284bfc49",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -170638,27 +170638,28 @@
     "hint is the generic fallback",
     "the stem asks \"What is total?\" but the options are categories, not values",
     "\"a ref\" and \"asynchronous\" are throwaways from unrelated categories",
-    "explanation restates the key"
+    "explanation restates the key",
+    "The explanation says React never caches a plain const between renders and that only useMemo does. With the React Compiler (stable since October 2025, opt-in) such a value is memoized automatically, which makes the distractor \"A cached value React reuses until something invalidates it\" arguable for projects that enable it. The key is correct for React without the compiler."
    ],
    "rationale": "A useful classification item whose stem and options disagree about what is being asked; rm-react-75 is flagged as its near-duplicate but asks for a numeric value instead, so this one is the version worth keeping.",
    "evidence": [
-    "node: [{price:1.5},{price:2}].reduce((s,i)=>s+i.price,0) -> 3.5"
+    "node: [{price:1.5},{price:2}].reduce((s,i)=>s+i.price,0) -> 3.5",
+    "https://react.dev/learn/react-compiler/introduction : the compiler \"automatically optimizes your React application\" by memoizing values and components, so manual useMemo is no longer needed for cases like this."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "British spelling \"optimisation\" in a bank that uses American spelling"
+     "The explanation says React never caches a plain const between renders and that only useMemo does. With the React Compiler (stable since October 2025, opt-in) such a value is memoized automatically, which makes the distractor \"A cached value React reuses until something invalidates it\" arguable for projects that enable it. The key is correct for React without the compiler."
     ],
     "evidence": [
-     "node: [{price:1.5},{price:2}].reduce((s,i) => s + i.price, 0) -> 3.5",
-     "knowledge: a plain const in the component body is recomputed on every render; only useMemo caches a value between renders"
+     "https://react.dev/learn/react-compiler/introduction : the compiler \"automatically optimizes your React application\" by memoizing values and components, so manual useMemo is no longer needed for cases like this."
     ],
-    "notes": "Shares the derived-state rule with rm-react-76 and rm-react-77 but the \"cached value React reuses\" distractor keeps it distinct.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
      "explanation"
     ]
@@ -170667,11 +170668,12 @@
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-react-79",
