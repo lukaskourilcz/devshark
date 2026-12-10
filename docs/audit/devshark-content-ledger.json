@@ -68211,9 +68211,9 @@
    "levelTitle": "What Tests Can Prove",
    "objective": "Read a coverage number correctly: it counts executed lines, not verified behavior.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "bd22d491ca89bacd",
-   "previousHash": "94e9c9849098edcf",
+   "revision": 3,
+   "contentHash": "ed3cfbf49287fc47",
+   "previousHash": "bd22d491ca89bacd",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 5,
@@ -68260,34 +68260,42 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "generic fallback hint (a different fallback from the rest of the level, but still a fallback)"
+    "generic fallback hint (a different fallback from the rest of the level, but still a fallback)",
+    "Option 3 ('The module has no branches') is also entirely possible when line coverage is 100%: a straight-line module with no if/loop can be fully covered. A learner who picks it is logically right but graded wrong."
    ],
    "rationale": "The distinction between execution and verification is the single most useful thing to know about coverage, and the three distractors are impossible states that make the key unambiguous. Only the hint fails.",
    "evidence": [
-    "run: node --test --experimental-test-coverage on a test that calls classify(-1) and classify(1) with no assertion at all reports \"lib.js | 100.00 | 100.00 | 100.00\" and \"# pass 1 / # fail 0\" (Node 22.22.2)"
+    "run: node --test --experimental-test-coverage on a test that calls classify(-1) and classify(1) with no assertion at all reports \"lib.js | 100.00 | 100.00 | 100.00\" and \"# pass 1 / # fail 0\" (Node 22.22.2)",
+    "Logic: line coverage says nothing about whether branches exist; e.g. `export const add=(a,b)=>a+b` has no branches and reaches 100% line coverage from one call. Options 0 and 2 are genuinely impossible, option 3 is not."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "run: node --test --experimental-test-coverage lib.test.js (Node v22.22.2) on a test that calls classify(-1) and classify(1) with no assertion at all reports '# pass 1 / # fail 0' and 'lib.js | 100.00 | 100.00 | 100.00'"
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "Option 3 ('The module has no branches') is also entirely possible when line coverage is 100%: a straight-line module with no if/loop can be fully covered. A learner who picks it is logically right but graded wrong."
     ],
-    "notes": "Ran it: an assertion-free test really does report 100% line, branch and function coverage, so the key and the explanation hold."
+    "evidence": [
+     "Logic: line coverage says nothing about whether branches exist; e.g. `export const add=(a,b)=>a+b` has no branches and reaches 100% line coverage from one call. Options 0 and 2 are genuinely impossible, option 3 is not."
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "options"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-general-128",
