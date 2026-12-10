@@ -178652,9 +178652,9 @@
    "levelTitle": "Sessions & Tokens (JWT)",
    "objective": "Explain what short access-token lifetimes plus refresh tokens buy: a bounded window of misuse after theft.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "d5f0e0602ee6f3b8",
-   "previousHash": "c1e2216311061230",
+   "revision": 3,
+   "contentHash": "5d31c7a65e40e328",
+   "previousHash": "d5f0e0602ee6f3b8",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -178704,39 +178704,43 @@
     "Never expiring, Removing authentication and Disabling logout are not benefits anyone would claim",
     "key is markedly longer than the distractors",
     "hint is the generic shape-based fallback",
-    "no option tempts the learner with the common overstatement that short expiry equals revocation"
+    "no option tempts the learner with the common overstatement that short expiry equals revocation",
+    "Option 0 ('Removing the need to authenticate the user again') describes what a refresh token is actually for: getting new access tokens without sending the user through sign-in again. A learner who picks it is defensibly right, and the explanation never says why it is wrong. The explanation also says the refresh token 'lives at the authorization server'; it is held by the client and only presented to the authorization server."
    ],
    "rationale": "Flagged as time-sensitive and it holds up: the current OAuth security BCP still builds on short-lived access tokens, adding rotation and sender-constraining. The defects are presentational.",
    "evidence": [
-    "https://www.rfc-editor.org/rfc/rfc9700.html (January 2025: refresh tokens for public clients MUST be sender-constrained or use refresh token rotation; servers SHOULD sender-constrain access tokens via mTLS or DPoP)"
+    "https://www.rfc-editor.org/rfc/rfc9700.html (January 2025: refresh tokens for public clients MUST be sender-constrained or use refresh token rotation; servers SHOULD sender-constrain access tokens via mTLS or DPoP)",
+    "RFC 6749 section 1.5: refresh tokens are 'issued to the client by the authorization server and are used to obtain a new access token when the current access token becomes invalid or expires' (read from memory of the RFC, not fetched). RFC 9700 claims in the explanation (January 2025, section 2.2.2 MUST for public clients, section 2.2.1 mTLS/DPoP) were fetched from https://www.rfc-editor.org/rfc/rfc9700.html and are correct."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "hint negates a distractor word for word ('does not stop a token being stolen' against 'impossible to steal in the first place') and then points at what expiry changes"
+     "Option 0 ('Removing the need to authenticate the user again') describes what a refresh token is actually for: getting new access tokens without sending the user through sign-in again. A learner who picks it is defensibly right, and the explanation never says why it is wrong. The explanation also says the refresh token 'lives at the authorization server'; it is held by the client and only presented to the authorization server."
     ],
     "evidence": [
-     "https://www.rfc-editor.org/info/rfc9700 (BCP 240, Best Current Practice for OAuth 2.0 Security, January 2025: refresh tokens for public clients MUST be sender-constrained or rotated; servers SHOULD sender-constrain access tokens with mTLS or DPoP)"
+     "RFC 6749 section 1.5: refresh tokens are 'issued to the client by the authorization server and are used to obtain a new access token when the current access token becomes invalid or expires' (read from memory of the RFC, not fetched). RFC 9700 claims in the explanation (January 2025, section 2.2.2 MUST for public clients, section 2.2.1 mTLS/DPoP) were fetched from https://www.rfc-editor.org/rfc/rfc9700.html and are correct."
     ],
-    "notes": "The currency claim checks out exactly, and the new instant-revocation distractor is the overstatement worth testing.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "options",
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-security-39",
