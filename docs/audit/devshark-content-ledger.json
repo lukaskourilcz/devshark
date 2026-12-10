@@ -214783,9 +214783,9 @@
    "levelTitle": "Literal Types",
    "objective": "Recognise that a variable annotated with a single literal type cannot be reassigned to another value.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "11d8aa3a696f1ddf",
-   "previousHash": "55fcc7f3a492faa3",
+   "revision": 3,
+   "contentHash": "05c61b4950e26c7a",
+   "previousHash": "11d8aa3a696f1ddf",
    "quality": {
     "topicRelevance": 4,
     "learningValue": 3,
@@ -214833,34 +214833,42 @@
    "retireReason": null,
    "defects": [
     "hint is the generic fallback",
-    "explanation restates the key and ignores the let-widening misconception"
+    "explanation restates the key and ignores the let-widening misconception",
+    "The explanation says x never holds \"b\". By default tsc still emits JavaScript when there are type errors, and the emitted code runs with x holding \"b\"."
    ],
    "rationale": "Verified; adds the reassignment case to the literal-type lessons of rm-ts-51 and rm-ts-59.",
    "evidence": [
-    "tsc: errors.ts(20,1): error TS2322: Type '\"b\"' is not assignable to type '\"a\"'."
+    "tsc: errors.ts(20,1): error TS2322: Type '\"b\"' is not assignable to type '\"a\"'.",
+    "tsc 5.9.3 --strict --target es2022 --module commonjs --outDir (no --noEmit) on the snippet plus a console.log: error printed, exit code 2, but the .js file is written and `node` runs it; only --noEmitOnError (exit 1, no file) prevents emit. Output: 'x is b'."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "tsc: i64.ts(2,1): error TS2322: Type '\"b\"' is not assignable to type '\"a\"'. (5.9.3, --strict)"
+    "pass": "independent-evidence-check",
+    "verdict": "amend",
+    "problems": [
+     "The explanation says x never holds \"b\". By default tsc still emits JavaScript when there are type errors, and the emitted code runs with x holding \"b\"."
     ],
-    "notes": "Explanation's closing clause defuses the 'x is \"b\"' distractor, which the twin item rm-ts-61 leaves implicit."
+    "evidence": [
+     "tsc 5.9.3 --strict --target es2022 --module commonjs --outDir (no --noEmit) on the snippet plus a console.log: error printed, exit code 2, but the .js file is written and `node` runs it; only --noEmitOnError (exit 1, no file) prevents emit. Output: 'x is b'."
+    ],
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-ts-65",
