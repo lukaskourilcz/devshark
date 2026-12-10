@@ -122419,9 +122419,9 @@
    "levelTitle": "Routing (App Router)",
    "objective": "Identify `not-found.tsx` as the 404 UI for its segment, reached by `notFound()` or an unmatched route.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "098e01ac5c068c44",
-   "previousHash": "0a5e6e95dd8f5e4d",
+   "revision": 3,
+   "contentHash": "2c40b11cb3a36b8f",
+   "previousHash": "098e01ac5c068c44",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -122469,31 +122469,30 @@
    "retireReason": null,
    "defects": [
     "the keyed option is longer and more specific than the two-word distractors (automated flag confirmed)",
-    "hint is the generic shape-based fallback"
+    "hint is the generic shape-based fallback",
+    "The explanation says not-found.tsx renders 'when no route matches under that segment'. Only the root app/not-found.tsx (or global-not-found) handles unmatched URLs; a nested not-found.tsx renders only on notFound(). It also contradicts rm-next-112, which says a nested one never does."
    ],
    "rationale": "Correct, and the `notFound()` link is the part worth teaching. Length imbalance in the options and the filler hint are the repairs.",
    "evidence": [
     "https://nextjs.org/docs/app/getting-started/project-structure (fetched; documents v16.3.4)",
-    "https://nextjs.org/docs/app/glossary (fetched; documents v16.3.4)"
+    "https://nextjs.org/docs/app/glossary (fetched; documents v16.3.4)",
+    "https://nextjs.org/docs/app/api-reference/file-conventions/not-found : 'The not-found file renders UI when the notFound function is thrown within a route segment.' and 'In addition to catching expected notFound() errors, the root app/not-found.js and app/global-not-found.js files handle any unmatched URLs for your whole application.'"
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "keyed option repeated the stem's file name ('not-found.tsx' -> 'the not-found UI'), pickable with no knowledge",
-     "explanation claimed a flat 404 status"
+     "The explanation says not-found.tsx renders 'when no route matches under that segment'. Only the root app/not-found.tsx (or global-not-found) handles unmatched URLs; a nested not-found.tsx renders only on notFound(). It also contradicts rm-next-112, which says a nested one never does."
     ],
     "evidence": [
-     "https://nextjs.org/docs/app/api-reference/file-conventions/not-found (fetched 2026-09-11; documents v16.3.4) — 'Next.js will return a 200 HTTP status code for streamed responses, and 404 for non-streamed responses'"
+     "https://nextjs.org/docs/app/api-reference/file-conventions/not-found : 'The not-found file renders UI when the notFound function is thrown within a route segment.' and 'In addition to catching expected notFound() errors, the root app/not-found.js and app/global-not-found.js files handle any unmatched URLs for your whole application.'"
     ],
-    "notes": "Key index unchanged; the option was reworded to remove the word match and the status claim was corrected.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "options",
-     "correctAnswer",
      "explanation"
     ]
    },
@@ -122501,11 +122500,12 @@
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-next-16",
