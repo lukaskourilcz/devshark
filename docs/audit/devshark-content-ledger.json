@@ -298888,10 +298888,10 @@
    "level": 25,
    "objective": "Apply an inclusive threshold and the explicitly grouped Number cent-rounding rule.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "c1def6f8c94d46ae",
+   "revision": 2,
+   "contentHash": "2e0d7310b2c4f3e4",
    "hashSchema": "task-hash:v2",
-   "previousHash": "50c4c5f503062fcd",
+   "previousHash": "c1def6f8c94d46ae",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -298928,7 +298928,8 @@
    "defects": [
     "Senior multiplication grouping could disagree with reference/junior at binary half-cent values.",
     "Original below-threshold values already had two decimals, accepting rounding that branch.",
-    "Arithmetic domain/order and constant per-call target were unstated."
+    "Arithmetic domain/order and constant per-call target were unstated.",
+    "The prompt said two things are wrong, but the starter needs three changes to pass: the comparison, the percent arithmetic and the two-decimal rounding."
    ],
    "rationale": "Keep correct reference/junior subtraction grouping; change senior to money(total-total*(percent/100)) before cent rounding. Explicitly author ordinary Number operation order, inclusive threshold, Math.round(discounted*100)/100 on discountedbranch and unchangedbelow including >2decimal inputs; total/threshold0..1e9, percentinteger0..100, equivalentzeros. TargetO(1)time/space per call. Keep console/boundary lesson, update own methods/hint, add visible19.999below20 and three cumulative hidden assertions:264boundary combinations, binaryhalf-cent/threshold/extremepercentage controls and10000finite inputs. Variable-based subtraction/Math.round alternative passes; rounding undiscounted totals passed originals and now fails. Actual original controls show0.05/30% yields0.04reference/junior but0.03senior; all three final boards return the authored0.04.",
    "evidence": [
@@ -298942,7 +298943,7 @@
     "cases": [
      {
       "id": "js-evolving-debug-3",
-      "contentHash": "c1def6f8c94d46ae",
+      "contentHash": "2e0d7310b2c4f3e4",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -298951,7 +298952,7 @@
      },
      {
       "id": "js-evolving-debug-3",
-      "contentHash": "c1def6f8c94d46ae",
+      "contentHash": "2e0d7310b2c4f3e4",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -298960,7 +298961,7 @@
      },
      {
       "id": "js-evolving-debug-3",
-      "contentHash": "c1def6f8c94d46ae",
+      "contentHash": "2e0d7310b2c4f3e4",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -298969,7 +298970,7 @@
      },
      {
       "id": "js-evolving-debug-3",
-      "contentHash": "c1def6f8c94d46ae",
+      "contentHash": "2e0d7310b2c4f3e4",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -298978,7 +298979,7 @@
      },
      {
       "id": "js-evolving-debug-3",
-      "contentHash": "c1def6f8c94d46ae",
+      "contentHash": "2e0d7310b2c4f3e4",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -298987,7 +298988,7 @@
      },
      {
       "id": "js-evolving-debug-3",
-      "contentHash": "c1def6f8c94d46ae",
+      "contentHash": "2e0d7310b2c4f3e4",
       "label": "wrong-rounds-undiscounted-total",
       "expected": "failed",
       "verdict": "failed",
@@ -299007,24 +299008,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-16, sequential five-item batch b091; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-16",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/round",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/create",
-     "run: 26/26 selected final-hash QuickJS verdicts across five items (16 valid, 5 starters, 5 wrong).",
-     "run: baseline matched 21/26 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 16 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said two things are wrong, but the starter needs three changes to pass: the comparison, the percent arithmetic and the two-decimal rounding."
     ],
-    "notes": "Read every complete board and fixture. Algebraically equivalent formulas are not guaranteed identical under binary floating Number arithmetic; the chosen subtraction sequence is now explicit rather than silently rejecting a plausible mathematical alternative. This is a JavaScript arithmetic/debugging contract, not a decimal-money algorithm or timing claim. The old senior result difference is measured by actual sandbox controls with two original positive controls; final seven prototype/rounding controls all pass. Below-threshold totals must bypass rounding entirely, while exact threshold discounts and rounds. Original Czech method strings stay unchanged; future stages inherit repaired helpers and new compatible visible cases. Type suites do not apply. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -299041,10 +299040,10 @@
    "level": 25,
    "objective": "Return the exact trace value after the console-first debugging step.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "4c9dba14db918453",
+   "revision": 2,
+   "contentHash": "e47e036e03bb667a",
    "hashSchema": "task-hash:v2",
-   "previousHash": "d27d451ee999e417",
+   "previousHash": "4c9dba14db918453",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -299081,7 +299080,8 @@
    "defects": [
     "Serialized examples accepted replacing returned arrays with copies.",
     "Opaque identity, synchronous return and provider cost scope were implicit.",
-    "Logging must not be tested by replacing a logger after a valid learner may have cached it."
+    "Logging must not be tested by replacing a logger after a valid learner may have cached it.",
+    "The prompt said two things are wrong, but the starter needs three changes to pass: the comparison, the percent arithmetic and the two-decimal rounding."
    ],
    "rationale": "Keep the correct sole console.log/return board and scratch-pad lesson. Define opaque original label/value forwarding, one synchronous two-argument log then exact value, no clone/coercion/inspection, ignored logger return and O(1)time/space excluding provider formatting/transport. Be explicit: Run/manual inspection checks console emission; Submit asserts returned value/identity. Add visible array identity and three hidden assertions across undefined/falsy/NaN/signedzero/BigInt/symbol/function/cyclic/frozen/mutable values, repeated calls and a20000unit string. Independent argument-array forwarding passes; array-copy wrong passed original serialized cases and now fails. Thirteen direct real-VM console-capture controls cover all12supported debugging boards/alternatives plus a cached-logger positive control; the cached variant also passes35visible/3hidden current identity cases.",
    "evidence": [
@@ -299094,7 +299094,7 @@
     "cases": [
      {
       "id": "js-evolving-debug-4-start",
-      "contentHash": "4c9dba14db918453",
+      "contentHash": "e47e036e03bb667a",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -299103,7 +299103,7 @@
      },
      {
       "id": "js-evolving-debug-4-start",
-      "contentHash": "4c9dba14db918453",
+      "contentHash": "e47e036e03bb667a",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -299112,7 +299112,7 @@
      },
      {
       "id": "js-evolving-debug-4-start",
-      "contentHash": "4c9dba14db918453",
+      "contentHash": "e47e036e03bb667a",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -299121,7 +299121,7 @@
      },
      {
       "id": "js-evolving-debug-4-start",
-      "contentHash": "4c9dba14db918453",
+      "contentHash": "e47e036e03bb667a",
       "label": "wrong-copies-returned-arrays",
       "expected": "failed",
       "verdict": "failed",
@@ -299141,23 +299141,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-16, sequential five-item batch b092; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-16",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return",
-     "run: 26/26 selected final-hash QuickJS verdicts across five items (16 valid, 5 starters, 5 wrong).",
-     "run: baseline matched 21/26 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 16 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said two things are wrong, but the starter needs three changes to pass: the comparison, the percent arithmetic and the two-decimal rounding."
     ],
-    "notes": "Read sole module and all final fields/cases. No post-definition console spy is used: caching a valid logger must not cause an identity failure. Initial no-log candidate/baseline is retained separately and excluded after clarifying the manual logging scope; original baseline was rerun with the meaningful array-copy wrong before new fixture export. Do not claim Submit enforces every learner logging side effect. Console capture proves canonical/alternative output, while returned object identity is graded without inspecting payloads or imposing receiver binding. Type suites do not apply. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -299174,10 +299173,10 @@
    "level": 25,
    "objective": "Build fresh exact-name report rows in literal UTF-16 order.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "5328bfe39c3e9db4",
+   "revision": 2,
+   "contentHash": "3a25564d96ba5606",
    "hashSchema": "task-hash:v2",
-   "previousHash": "246b70b6903e7219",
+   "previousHash": "5328bfe39c3e9db4",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -299214,7 +299213,8 @@
    "defects": [
     "Sorted-by-name wording did not specify code-unit versus case/language normalization.",
     "Readonly/fresh row/array/zero-group ownership and sort comparison costs were implicit.",
-    "ASCII examples accepted case-insensitive ordering."
+    "ASCII examples accepted case-insensitive ordering.",
+    "The prompt said two things are wrong, but the starter needs three changes to pass: the comparison, the percent arithmetic and the two-decimal rounding."
    ],
    "rationale": "Keep correct three report boards and earlier repaired helpers. Define bounded readonly2000line/20000unit input, exact names and safe totals, existing Number discount rules, fresh mutable rows/array and inclusion of zero groups. Report group totals stay in the declared discount domain by input guarantee; this is not a new rejection rule for signed numeric fields. Sort by literal UTF16 code units, without folding/normalization/collation. Author honestO(n+u*w*log(u))time/O(n+u*w)space with total input n, distinct items u and max name width w. Add method/hint, visible A-before-a and three cumulative hidden assertions:64mixed exact-name/Number report models, combined opaque trace/readonly/fresh mutable rows and2000sorted items. Independent entry/comparator alternative passes; lowercase comparison passed originals and now fails.",
    "evidence": [
@@ -299228,7 +299228,7 @@
     "cases": [
      {
       "id": "js-evolving-debug-4",
-      "contentHash": "5328bfe39c3e9db4",
+      "contentHash": "3a25564d96ba5606",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -299237,7 +299237,7 @@
      },
      {
       "id": "js-evolving-debug-4",
-      "contentHash": "5328bfe39c3e9db4",
+      "contentHash": "3a25564d96ba5606",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -299246,7 +299246,7 @@
      },
      {
       "id": "js-evolving-debug-4",
-      "contentHash": "5328bfe39c3e9db4",
+      "contentHash": "3a25564d96ba5606",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -299255,7 +299255,7 @@
      },
      {
       "id": "js-evolving-debug-4",
-      "contentHash": "5328bfe39c3e9db4",
+      "contentHash": "3a25564d96ba5606",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -299264,7 +299264,7 @@
      },
      {
       "id": "js-evolving-debug-4",
-      "contentHash": "5328bfe39c3e9db4",
+      "contentHash": "3a25564d96ba5606",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -299273,7 +299273,7 @@
      },
      {
       "id": "js-evolving-debug-4",
-      "contentHash": "5328bfe39c3e9db4",
+      "contentHash": "3a25564d96ba5606",
       "label": "wrong-sorts-case-insensitively",
       "expected": "failed",
       "verdict": "failed",
@@ -299293,24 +299293,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-16, sequential five-item batch b092; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-16",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return",
-     "run: 26/26 selected final-hash QuickJS verdicts across five items (16 valid, 5 starters, 5 wrong).",
-     "run: baseline matched 21/26 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 16 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said two things are wrong, but the starter needs three changes to pass: the comparison, the percent arithmetic and the two-decimal rounding."
     ],
-    "notes": "Read all complete modules, own/inherited cases and sorted-row metadata. Property-key enumeration can initially put numeric names first, but report then sorts literal names lexically:10comes before2. No row property-order requirement is invented; tests check named own values and sorted item order. Distinct rows/calls own their mutable data. Console emission remains the prior explicit Run/manual check; direct VM controls cover every supported trace board. Type suites do not apply. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -299327,10 +299325,10 @@
    "level": 25,
    "objective": "Wrap valid report output in independent mutable rows/problems state.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "af79bd5c3c4330dd",
+   "revision": 2,
+   "contentHash": "9f3eb0bbba0d569a",
    "hashSchema": "task-hash:v2",
-   "previousHash": "9d9ffa10706b5bb3",
+   "previousHash": "af79bd5c3c4330dd",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -299367,7 +299365,8 @@
    "defects": [
     "All-good output ownership was implicit.",
     "Original deep-equal empty problems arrays accepted frozen arrays.",
-    "No author sort/input-size target distinguished this wrapper from constant-time arithmetic."
+    "No author sort/input-size target distinguished this wrapper from constant-time arithmetic.",
+    "The prompt said two things are wrong, but the starter needs three changes to pass: the comparison, the percent arithmetic and the two-decimal rounding."
    ],
    "rationale": "Keep correct sole wrapper and good-input-only scope. Inherit report parsing/sorting/Number bounds and n/u/w definitions. Require fresh mutable outer record, row/problem arrays and rows per call; problems is empty but mutable. TargetO(n+u*w*log(u))time/O(n+u*w)space. Add own hint/method, visible retained zero group and three scoped assertions:64independent good-data models, mutable/fresh/empty-state ownership and2000unique sorted items. Independent full validator is an allowed private alternative on the good-input domain; published checkpoint still does no bad-line handling and fails its next milestone. Frozen problems passed originals and now fail.",
    "evidence": [
@@ -299380,7 +299379,7 @@
     "cases": [
      {
       "id": "js-evolving-debug-5-start",
-      "contentHash": "af79bd5c3c4330dd",
+      "contentHash": "9f3eb0bbba0d569a",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -299389,7 +299388,7 @@
      },
      {
       "id": "js-evolving-debug-5-start",
-      "contentHash": "af79bd5c3c4330dd",
+      "contentHash": "9f3eb0bbba0d569a",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -299398,7 +299397,7 @@
      },
      {
       "id": "js-evolving-debug-5-start",
-      "contentHash": "af79bd5c3c4330dd",
+      "contentHash": "9f3eb0bbba0d569a",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -299407,7 +299406,7 @@
      },
      {
       "id": "js-evolving-debug-5-start",
-      "contentHash": "af79bd5c3c4330dd",
+      "contentHash": "9f3eb0bbba0d569a",
       "label": "wrong-freezes-problems",
       "expected": "failed",
       "verdict": "failed",
@@ -299427,23 +299426,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-16, sequential five-item batch b092; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-16",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isFinite",
-     "run: 26/26 selected final-hash QuickJS verdicts across five items (16 valid, 5 starters, 5 wrong).",
-     "run: baseline matched 21/26 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 16 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said two things are wrong, but the starter needs three changes to pass: the comparison, the percent arithmetic and the two-decimal rounding."
     ],
-    "notes": "Read sole full module, output shape and all fixtures. Do not feed invalid lines to this checkpoint; wrong-input handling is introduced next. The oracle computes expected rows independently instead of merely comparing safeReport to the same learner report. Repeated empty calls must return different mutable arrays, not shared constants. The existing Number.isFinite reading points ahead to the immediately following validator, while own hints stay on the all-good wrapper. Type suites do not apply. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -299460,10 +299458,10 @@
    "level": 25,
    "objective": "Classify each raw bad-line occurrence in order and report only retained good lines.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "3266036000603fbc",
+   "revision": 3,
+   "contentHash": "37a7dcaa8918d053",
    "hashSchema": "task-hash:v2",
-   "previousHash": "f7bdf84289a0001e",
+   "previousHash": "3266036000603fbc",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -299501,7 +299499,8 @@
     "Primitive/string/input/numeric grammar and validation precedence needed explicit bounds.",
     "Duplicate identical bad lines were not covered.",
     "Fresh mutable problem records and arrays were unstated.",
-    "The prompt assumed the first attempt throws; with the parseOrder the earlier stages ask for, report returns NaN totals without throwing."
+    "The prompt assumed the first attempt throws; with the parseOrder the earlier stages ask for, report returns NaN totals without throwing.",
+    "The prompt said two things are wrong, but the starter needs three changes to pass: the comparison, the percent arithmetic and the two-decimal rounding."
    ],
    "rationale": "Keep correct three validators and earlier report helpers. Define dense readonly2000primitive lines/20000units; ECMAScript trimmed empty precedes exact-three-field count, then blank/nonfinite whole-field Number checks. Signed/exponent/prefixed finite fields and empty item names are valid. Do not invent sign validation; retained good groups are guaranteed in report domain. Preserve every raw bad-line occurrence, duplicates included, with empty/fields/number precedence and fresh mutable output/problem records. Inherit literal sorting and costO(n+u*w*log(u))/O(n+u*w). Add own hints/method, visible duplicate bad lines and three hidden assertions:32explicit mixed validation models with raw/Unicode/prototype/negative-pair data, duplicate/fresh mutable ownership and2000mixed occurrences/20000unit valid line. Single-pass alternative passes; deduplication passed originals and now fails.",
    "evidence": [
@@ -299514,7 +299513,7 @@
     "cases": [
      {
       "id": "js-evolving-debug-5",
-      "contentHash": "3266036000603fbc",
+      "contentHash": "37a7dcaa8918d053",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -299523,7 +299522,7 @@
      },
      {
       "id": "js-evolving-debug-5",
-      "contentHash": "3266036000603fbc",
+      "contentHash": "37a7dcaa8918d053",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -299532,7 +299531,7 @@
      },
      {
       "id": "js-evolving-debug-5",
-      "contentHash": "3266036000603fbc",
+      "contentHash": "37a7dcaa8918d053",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -299541,7 +299540,7 @@
      },
      {
       "id": "js-evolving-debug-5",
-      "contentHash": "3266036000603fbc",
+      "contentHash": "37a7dcaa8918d053",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -299550,7 +299549,7 @@
      },
      {
       "id": "js-evolving-debug-5",
-      "contentHash": "3266036000603fbc",
+      "contentHash": "37a7dcaa8918d053",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -299559,7 +299558,7 @@
      },
      {
       "id": "js-evolving-debug-5",
-      "contentHash": "3266036000603fbc",
+      "contentHash": "37a7dcaa8918d053",
       "label": "wrong-deduplicates-bad-lines",
       "expected": "failed",
       "verdict": "failed",
@@ -299589,7 +299588,7 @@
     "pass": "independent-blind-solve",
     "verdict": "amend",
     "problems": [
-     "The prompt assumed the first attempt throws; with the parseOrder the earlier stages ask for, report returns NaN totals without throwing."
+     "The prompt said two things are wrong, but the starter needs three changes to pass: the comparison, the percent arithmetic and the two-decimal rounding."
     ],
     "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
     "changed": [
