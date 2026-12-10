@@ -19499,9 +19499,9 @@
    "levelTitle": "Probability",
    "objective": "Compute an at-least-one probability through its complement.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "35ccf82912a63212",
-   "previousHash": "df5f4a327a1114b8",
+   "revision": 3,
+   "contentHash": "20d056d1689b2f56",
+   "previousHash": "35ccf82912a63212",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -19549,40 +19549,42 @@
    "retireReason": null,
    "defects": [
     "hint is the generic shape-based fallback",
-    "explanation applies the complement rule without listing the outcomes or saying why 1/2 attracts a learner who thinks only about the first coin"
+    "explanation applies the complement rule without listing the outcomes or saying why 1/2 attracts a learner who thinks only about the first coin",
+    "The explanation says counting only the first coin \"misses HT and TH, where the second flip supplies the head\". In HT the head is on the first flip, so a first-coin count already includes it; only TH is missed (HH and HT give the 1/2). The key 3/4 is correct."
    ],
    "rationale": "Verified by enumeration; 'at least one' via the complement is the pattern behind retry-success and availability math, which makes it the most useful item in this level alongside rm-algorithms-25. Only the hint and the thin explanation fall short.",
    "evidence": [
-    "node: two-coin space; outcomes with >=1 head -> 3 of 4 = 0.75"
+    "node: two-coin space; outcomes with >=1 head -> 3 of 4 = 0.75",
+    "node check.mjs: outcomes with a head on the first coin = HH,HT; outcomes with at least one head but not on the first coin = TH (claimed \"HT,TH\" => FAIL)."
    ],
    "cs": {
     "status": "rewritten",
     "notes": "P(TT) rendered as P(rub–rub) to stay consistent with the spelled-out outcomes."
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-evidence-check",
     "verdict": "amend",
     "problems": [
-     "hint states that exactly one of the four outcomes has no head, which hands over 1 - 1/4 = 3/4 without any reasoning about the coins"
+     "The explanation says counting only the first coin \"misses HT and TH, where the second flip supplies the head\". In HT the head is on the first flip, so a first-coin count already includes it; only TH is missed (HH and HT give the 1/2). The key 3/4 is correct."
     ],
     "evidence": [
-     "node: P(at least one head with two fair coins) -> 0.75",
-     "knowledge: the space HH, HT, TH, TT contains three outcomes with a head"
+     "node check.mjs: outcomes with a head on the first coin = HH,HT; outcomes with at least one head but not on the first coin = TH (claimed \"HT,TH\" => FAIL)."
     ],
-    "notes": "Amended hint points at the at-least-one versus exactly-one confusion that produces the 1/2 distractor instead of giving the complement away.",
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-algorithms-33",
