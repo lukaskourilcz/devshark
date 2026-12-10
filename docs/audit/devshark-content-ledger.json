@@ -207399,9 +207399,9 @@
    "levelTitle": "infer",
    "objective": "A leading rest element in a tuple pattern lets infer capture the last element.",
    "intendedLevel": "advanced",
-   "revision": 2,
-   "contentHash": "23e34866907e722c",
-   "previousHash": "41df1982ef3f8573",
+   "revision": 3,
+   "contentHash": "7e318bec9642b5e0",
+   "previousHash": "23e34866907e722c",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -207449,40 +207449,42 @@
    "retireReason": null,
    "defects": [
     "hint is the generic fallback",
-    "explanation does not say why 1 or never are wrong"
+    "explanation does not say why 1 or never are wrong",
+    "The explanation says never is 'taken only when T is not a tuple', but the empty tuple [] is a tuple and also gives never. The sibling item rm-ts-180 words this correctly ('not a tuple with at least one element')."
    ],
    "rationale": "Distinct from rm-ts-180: inferring after a rest element is a separate capability of variadic tuple types. Only the hint and explanation fail; the absolute-language flag is a false positive (never is a type).",
    "evidence": [
-    "tsc: h181.ts --strict TS 5.9.3 → type R = 3; diagnostics: none"
+    "tsc: h181.ts --strict TS 5.9.3 → type R = 3; diagnostics: none",
+    "tsc 5.9.3 --strict: type Last<T> = T extends [...any[], infer L] ? L : never; Eq<Last<[]>, never> is true (assertion compiles in work/typescript-2/u.ts line 15)."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "hint tells the learner to count from the end, which is the conclusion the item tests and rules out the competing element",
-     "hint says \"this time\", which only makes sense if rm-ts-180 was served immediately before it"
+     "The explanation says never is 'taken only when T is not a tuple', but the empty tuple [] is a tuple and also gives never. The sibling item rm-ts-180 words this correctly ('not a tuple with at least one element')."
     ],
     "evidence": [
-     "tsc: p181.ts `type A = Expect<Equal<Last<[1, 2, 3]>, 3>>` -> no output, exit status 0 (TypeScript 5.9.3, --strict)"
+     "tsc 5.9.3 --strict: type Last<T> = T extends [...any[], infer L] ? L : never; Eq<Last<[]>, never> is true (assertion compiles in work/typescript-2/u.ts line 15)."
     ],
-    "notes": "Key and explanation are correct; the amended hint points at the pattern's shape and drops the cross-item reference.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-ts-182",
