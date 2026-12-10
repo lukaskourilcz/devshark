@@ -76825,9 +76825,9 @@
    "levelTitle": "How Frameworks Work",
    "objective": "Describe middleware: code in the request pipeline that applies cross-cutting concerns and passes control on.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "f27297fbb8ce9622",
-   "previousHash": "4e870972bacc55d7",
+   "revision": 3,
+   "contentHash": "3536decb975537f6",
+   "previousHash": "f27297fbb8ce9622",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -76877,42 +76877,42 @@
     "hint is the generic fallback",
     "'Compiles JS', 'Boots the database' and 'Replaces the OS' are category errors",
     "the key names next(), an Express-specific signature, without the stem stating that assumption",
-    "explanation names Express only after the fact"
+    "explanation names Express only after the fact",
+    "The explanation names 'Next.js middleware'. Since Next.js 16 the file convention is called Proxy (proxy.ts); middleware.ts is the deprecated name. The behaviour described (returns a Response) is still right."
    ],
    "rationale": "A useful pattern, but the stated assumption (Express) was missing from the stem and the distractors are unrelated. The rewrite states the framework and contrasts middleware with a route handler.",
    "evidence": [
-    "knowledge: Express middleware signature (req, res, next); Koa and Next.js use different middleware contracts"
+    "knowledge: Express middleware signature (req, res, next); Koa and Next.js use different middleware contracts",
+    "`npm view next version` -> 16.5.1. Rename is from the Next.js 16 release notes / https://nextjs.org/docs/app/api-reference/file-conventions/proxy (recalled, not fetched in this run)."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "hint states the key ('sits between the request arriving and the handler answering, and it decides whether the request continues')",
-     "key was 2.1x the mean distractor length"
+     "The explanation names 'Next.js middleware'. Since Next.js 16 the file convention is called Proxy (proxy.ts); middleware.ts is the deprecated name. The behaviour described (returns a Response) is still right."
     ],
     "evidence": [
-     "knowledge: Express middleware has the signature (req, res, next) and runs per request across many routes; Koa awaits next() and Next.js middleware returns a Response"
+     "`npm view next version` -> 16.5.1. Rename is from the Next.js 16 release notes / https://nextjs.org/docs/app/api-reference/file-conventions/proxy (recalled, not fetched in this run)."
     ],
-    "notes": "Naming Express in the stem correctly supplies the assumption the next() detail needs; examples moved from the key into the explanation.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "options",
-     "correctAnswer",
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-general-63",
