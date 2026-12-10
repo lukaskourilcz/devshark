@@ -36384,9 +36384,9 @@
    "levelTitle": "Joins",
    "objective": "Pick the join condition that follows the foreign key: orders.user_id = users.id.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "ac353cb9789e9e52",
-   "previousHash": "93671e5ca1c3f0fb",
+   "revision": 3,
+   "contentHash": "8a8f360ac7bcca1a",
+   "previousHash": "ac353cb9789e9e52",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -36435,29 +36435,29 @@
    "defects": [
     "the stem asks 'Which column' but every option is an equality condition between two columns",
     "hint is the generic 'Identify the requirement or failure mode' fallback",
-    "explanation does not say what the orders.id = users.id distractor would actually return"
+    "explanation does not say what the orders.id = users.id distractor would actually return",
+    "The explanation calls orders.* = users.* invalid SQL, but PostgreSQL accepts it as a whole-row comparison and runs it. It is a wrong option because it compares whole rows, not because it fails to parse."
    ],
    "rationale": "Good distractor set - matching id to id is exactly the beginner error - but the stem calls a condition a column and the hint is filler.",
    "evidence": [
-    "node: SELECT o.id, u.name FROM orders o JOIN users u ON o.user_id = u.id returned the expected 5 matched rows"
+    "node: SELECT o.id, u.name FROM orders o JOIN users u ON o.user_id = u.id returned the expected 5 matched rows",
+    "PostgreSQL 17.11: select count(*) from orders join users on orders.* = users.* -> count 0, no error; for two tables of the same shape, a1.* = b1.* -> 1 match."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-evidence-check",
     "verdict": "amend",
     "problems": [
-     "hint points straight at the key: only one option uses the column that holds the other table's identifier",
-     "explanation calls a name column 'unindexed', which depends on the schema rather than on SQL"
+     "The explanation calls orders.* = users.* invalid SQL, but PostgreSQL accepts it as a whole-row comparison and runs it. It is a wrong option because it compares whole rows, not because it fails to parse."
     ],
     "evidence": [
-     "node:sqlite ON o.user_id = u.id -> 5 meaningful pairs; ON o.id = u.id -> 4 coincidental pairs (order 1/Anderson, 2/Jackson, 3/Sonia, 5/Ada)"
+     "PostgreSQL 17.11: select count(*) from orders join users on orders.* = users.* -> count 0, no error; for two tables of the same shape, a1.* = b1.* -> 1 match."
     ],
-    "notes": "Reworded stem correctly asks for a join condition rather than a column.",
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint",
      "explanation"
     ]
    },
@@ -36465,11 +36465,12 @@
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-db-45",
