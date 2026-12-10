@@ -111061,9 +111061,9 @@
    "levelTitle": "Arrays: Basics",
    "objective": "Array length is one more than the highest assigned index, so assigning index 2 gives length 3 and creates holes.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "ce532cfc4ac28f22",
-   "previousHash": "8c894954248ff48d",
+   "revision": 3,
+   "contentHash": "de4ff62ef4e59a56",
+   "previousHash": "ce532cfc4ac28f22",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -111111,36 +111111,43 @@
    "retireReason": null,
    "defects": [
     "hint is the generic shape-based fallback",
-    "explanation names sparse arrays without saying what a hole is or why option 1 (one stored value) is tempting"
+    "explanation names sparse arrays without saying what a hole is or why option 1 (one stored value) is tempting",
+    "The explanation says length is always one more than the highest index in use. That is false in general: length can exceed it (new Array(3), or after setting a.length = 5). It is only guaranteed to be greater than every index in use."
    ],
    "rationale": "length as an index-derived property rather than a count is worth teaching early, and the options capture the two competing beliefs; hint and explanation are the gaps.",
    "evidence": [
     "node: const items=[]; items[2]=\"x\"; items.length => 3 (node v22.22.2)",
-    "node: 0 in items => false; forEach visits index 2 only"
+    "node: 0 in items => false; forEach visits index 2 only",
+    "node -e 'console.log(new Array(3).length, Object.keys(new Array(3)).length); const a=[1]; a.length=5; console.log(a.length, Object.keys(a))' prints 3 0 and 5 [ '0' ]"
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "node: const items=[]; items[2]=\"x\"; items.length => 3; 0 in items => false (node v22.22.2)",
-     "node: items.forEach visits 1 index; items.map(x=>x) => [ <2 empty items>, 'x' ]"
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "The explanation says length is always one more than the highest index in use. That is false in general: length can exceed it (new Array(3), or after setting a.length = 5). It is only guaranteed to be greater than every index in use."
     ],
-    "notes": "The hole claims in the explanation are verified, including that forEach and map skip holes."
+    "evidence": [
+     "node -e 'console.log(new Array(3).length, Object.keys(new Array(3)).length); const a=[1]; a.length=5; console.log(a.length, Object.keys(a))' prints 3 0 and 5 [ '0' ]"
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-js-26",
