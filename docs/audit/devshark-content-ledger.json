@@ -264138,10 +264138,10 @@
    "level": 22,
    "objective": "Return a promise for an own-key cache hit or load and safely store a missing dictionary value.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "e7b72f90eed990d2",
+   "revision": 2,
+   "contentHash": "9be45e73ce08939b",
    "hashSchema": "task-hash:v2",
-   "previousHash": "6cc548eac54d1fb4",
+   "previousHash": "e7b72f90eed990d2",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -264178,7 +264178,8 @@
    "defects": [
     "Reference/junior and hint used in, while senior used Object.hasOwn: inherited-key semantics disagreed.",
     "Ordinary assignment could invoke the inherited __proto__ setter on a miss under an own-key policy.",
-    "Cached undefined/opaque identity, exact loader arguments and failed-entry handling were underspecified."
+    "Cached undefined/opaque identity, exact loader arguments and failed-entry handling were underspecified.",
+    "The prompt said to store the result in cache[key]; a hidden check uses the key __proto__, where that plain assignment does not create an own property, and only the last approach step named Object.defineProperty."
    ],
    "rationale": "Choose and state own-key cache semantics, aligning all boards and hints; this is an explicit clarification of an originally conflicting contract. Use Object.defineProperty with ordinary data flags to store fulfilled values safely, including a literal __proto__ key, without changing prototypes. State extensible plain/null-prototype data records, bounded string keys, opaque nonthenable values, one load(key), exact synchronous/asynchronous failure propagation and no store on failure. Explain average constant-time wrapper/property work and exclusion of loading/waiting. Cases cover inherited-looking/empty names, own undefined and false-like values, functions/Symbols/NaN/-0, null-prototype caches, original failed reasons, preserved other entries/descriptors and a 1000-unit key. Do not claim concurrent miss coalescing.",
    "evidence": [
@@ -264193,7 +264194,7 @@
     "cases": [
      {
       "id": "js-easy3-cache-or-load",
-      "contentHash": "e7b72f90eed990d2",
+      "contentHash": "9be45e73ce08939b",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -264202,7 +264203,7 @@
      },
      {
       "id": "js-easy3-cache-or-load",
-      "contentHash": "e7b72f90eed990d2",
+      "contentHash": "9be45e73ce08939b",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -264211,7 +264212,7 @@
      },
      {
       "id": "js-easy3-cache-or-load",
-      "contentHash": "e7b72f90eed990d2",
+      "contentHash": "9be45e73ce08939b",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -264220,7 +264221,7 @@
      },
      {
       "id": "js-easy3-cache-or-load",
-      "contentHash": "e7b72f90eed990d2",
+      "contentHash": "9be45e73ce08939b",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -264229,7 +264230,7 @@
      },
      {
       "id": "js-easy3-cache-or-load",
-      "contentHash": "e7b72f90eed990d2",
+      "contentHash": "9be45e73ce08939b",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -264238,7 +264239,7 @@
      },
      {
       "id": "js-easy3-cache-or-load",
-      "contentHash": "e7b72f90eed990d2",
+      "contentHash": "9be45e73ce08939b",
       "label": "wrong-gap",
       "expected": "failed",
       "verdict": "failed",
@@ -264258,25 +264259,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-15, sequential five-item batch b045; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-15",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwn",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function",
-     "run: 30/30 selected final-hash QuickJS verdicts across five items (20 valid, 5 starters, 5 wrong).",
-     "run: baseline matched 25/30 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: twenty selected authored-target/base-25-XP checks pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said to store the result in cache[key]; a hidden check uses the key __proto__, where that plain assignment does not create an own property, and only the last approach step named Object.defineProperty."
     ],
-    "notes": "Read all English fields, three corrected boards and old/new cases. An own key exists even when its value is undefined; a miss only stores after await fulfills. Defining a data property avoids the inherited setter, and exact-value probes do not infer correctness merely from rendered JSON. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
