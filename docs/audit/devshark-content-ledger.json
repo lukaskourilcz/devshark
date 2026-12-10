@@ -75715,9 +75715,9 @@
    "levelTitle": "How Code Runs",
    "objective": "Say what a bundler does: resolve the import graph and transform source modules into optimized browser assets.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "130611b6a0dc9f32",
-   "previousHash": "7eadc2e21c67bf7b",
+   "revision": 3,
+   "contentHash": "ad5f057a18df4f3a",
+   "previousHash": "130611b6a0dc9f32",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -75767,40 +75767,42 @@
     "hint is the generic fallback",
     "distractors 'Runs on the server only' and 'Sends notifications' are category errors, not misconceptions",
     "key is markedly longer than the distractors",
-    "naming Vite without noting that its dev server does not bundle leaves the premise loose"
+    "naming Vite without noting that its dev server does not bundle leaves the premise loose",
+    "The explanation says Vite builds with Rollup for production. Current Vite (8.x) bundles production builds with Rolldown; Rollup is no longer a dependency."
    ],
    "rationale": "Correct and squarely on the level's objective, but two distractors are nonsense and the hint is filler. Adding 'in a production build' fixes the loose premise about Vite's dev server.",
    "evidence": [
-    "knowledge: Vite serves native ES modules in dev and bundles with Rollup for production builds"
+    "knowledge: Vite serves native ES modules in dev and bundles with Rollup for production builds",
+    "`npm view vite version dependencies` -> version 8.4.2, dependencies: postcss, rolldown ~1.4.0, picomatch, tinyglobby, lightningcss (no rollup)."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "hint describes the bundler's job (hundreds of modules in, a few downloaded files out), so the key can be chosen without knowing what a bundler is"
+     "The explanation says Vite builds with Rollup for production. Current Vite (8.x) bundles production builds with Rolldown; Rollup is no longer a dependency."
     ],
     "evidence": [
-     "run: /home/user/react-express-app/client/node_modules/vite/package.json is vite 6.4.3 and lists rollup among its dependencies, so the explanation's 'builds with Rollup for production' holds for the version this product ships",
-     "https://vite.dev/guide/why.html — dev serves source 'on-demand over native ESM'; 'bundling is still necessary for optimized production builds'"
+     "`npm view vite version dependencies` -> version 8.4.2, dependencies: postcss, rolldown ~1.4.0, picomatch, tinyglobby, lightningcss (no rollup)."
     ],
-    "notes": "Adding 'in a production build' to the stem correctly fixes the Vite dev-server premise.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-general-54",
