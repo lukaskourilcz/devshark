@@ -98,7 +98,7 @@ export const LEVEL_INTROS: Partial<Record<RoadmapTopic, string[]>> = {
     "A page file defines a route's unique content, while a layout wraps pages to share UI like headers across many routes without repeating it.",
     "Use the Link component to navigate between pages without a full reload. It enables fast, client-side transitions and prefetches pages.",
     "Server Components render on the server by default for speed. Add 'use client' to make a component interactive in the browser with hooks.",
-    "Fetch data right inside Server Components using async functions and await. Next.js handles caching and runs the code on the server.",
+    "Fetch data right inside Server Components using async functions and await. Next.js runs the code on the server and caches the result only when you opt in.",
     "Dynamic routes use folders in square brackets to match variable paths. The value becomes a param you can read to render the right content.",
     "Choose how pages render: statically at build time, dynamically per request, or revalidated on a schedule, balancing speed and freshness.",
     "Route handlers define API endpoints in your app using route files. Export functions named for HTTP methods like GET and POST to respond.",
