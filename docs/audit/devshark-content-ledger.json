@@ -13727,9 +13727,9 @@
    "levelTitle": "Embeddings & Vectors",
    "objective": "Define a text embedding as a fixed-length numeric vector positioned by meaning so texts can be compared numerically.",
    "intendedLevel": "beginner",
-   "revision": 3,
-   "contentHash": "253aa014337f450b",
-   "previousHash": "6227934fab454fe7",
+   "revision": 4,
+   "contentHash": "6fd4f4a3dee32a94",
+   "previousHash": "253aa014337f450b",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -13779,27 +13779,29 @@
     "distractors (a picture in a document, a font style, a zip file) are wordplay on embed, not misconceptions about embeddings",
     "hint is the generic shape-based fallback",
     "explanation restates the key; it never rules out the two things learners really do confuse embeddings with, compression and hashing",
-    "'hashes are built so that similar inputs land far apart' is true of cryptographic hashes only; locality-sensitive hashes (SimHash, MinHash) are built for the opposite, and plain non-cryptographic hashes make no such guarantee. Key is unaffected."
+    "'hashes are built so that similar inputs land far apart' is true of cryptographic hashes only; locality-sensitive hashes (SimHash, MinHash) are built for the opposite, and plain non-cryptographic hashes make no such guarantee. Key is unaffected.",
+    "The explanation states flatly that the original text cannot be recovered from an embedding vector. Published inversion work recovers short inputs exactly, so the absolute claim is false; the correct point is that an embedding is not designed as a decodable copy."
    ],
    "rationale": "The definition is right and the level needs it, but every distractor is a pun and the explanation adds nothing to the key. Contrasting embeddings with compression and hashing gives the item real work to do.",
    "evidence": [
     "knowledge: embedding models produce fixed-length vectors; the mapping is lossy and not invertible",
-    "Read, not executed: avalanche effect is a design property of cryptographic hash functions (https://en.wikipedia.org/wiki/Avalanche_effect); locality-sensitive hashing 'hashes similar input items into the same buckets with high probability' (https://en.wikipedia.org/wiki/Locality-sensitive_hashing)."
+    "Read, not executed: avalanche effect is a design property of cryptographic hash functions (https://en.wikipedia.org/wiki/Avalanche_effect); locality-sensitive hashing 'hashes similar input items into the same buckets with high probability' (https://en.wikipedia.org/wiki/Locality-sensitive_hashing).",
+    "https://arxiv.org/abs/2310.06816 (Morris et al., \"Text Embeddings Reveal (Almost) As Much As Text\", 2023), abstract: the method \"is able to recover 92% of 32-token text inputs exactly\"."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "independent-blind-recheck",
+    "pass": "independent-evidence-check",
     "verdict": "amend",
     "problems": [
-     "'hashes are built so that similar inputs land far apart' is true of cryptographic hashes only; locality-sensitive hashes (SimHash, MinHash) are built for the opposite, and plain non-cryptographic hashes make no such guarantee. Key is unaffected."
+     "The explanation states flatly that the original text cannot be recovered from an embedding vector. Published inversion work recovers short inputs exactly, so the absolute claim is false; the correct point is that an embedding is not designed as a decodable copy."
     ],
     "evidence": [
-     "Read, not executed: avalanche effect is a design property of cryptographic hash functions (https://en.wikipedia.org/wiki/Avalanche_effect); locality-sensitive hashing 'hashes similar input items into the same buckets with high probability' (https://en.wikipedia.org/wiki/Locality-sensitive_hashing)."
+     "https://arxiv.org/abs/2310.06816 (Morris et al., \"Text Embeddings Reveal (Almost) As Much As Text\", 2023), abstract: the method \"is able to recover 92% of 32-token text inputs exactly\"."
     ],
-    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
     "changed": [
      "explanation"
     ]
@@ -13809,7 +13811,8 @@
     "passes": [
      "item-review",
      "second-reading",
-     "independent-blind-recheck"
+     "independent-blind-recheck",
+     "independent-evidence-check"
     ],
     "run": "claude-code audit session, 2026-12-10"
    },
