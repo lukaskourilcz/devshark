@@ -117279,9 +117279,9 @@
    "levelTitle": "Values & Math",
    "objective": "typeof NaN is \"number\" because NaN is a value inside JavaScript's numeric type.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "84e428380bf41e24",
-   "previousHash": "5631ed71710d222d",
+   "revision": 3,
+   "contentHash": "96b24ae53779e4bb",
+   "previousHash": "84e428380bf41e24",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 4,
@@ -117329,41 +117329,43 @@
    "retireReason": null,
    "defects": [
     "hint is the generic shape-based fallback",
-    "explanation restates the key and calls it a paradox instead of explaining it, and leaves \"object\" unaddressed"
+    "explanation restates the key and calls it a paradox instead of explaining it, and leaves \"object\" unaddressed",
+    "The explanation calls Number \"JavaScript's single numeric type\". JavaScript also has BigInt, so the phrase is false, although the key is right."
    ],
    "rationale": "Correct and worth knowing because it leads to Number.isNaN; the bare explanation is the weakest part and the hint is filler.",
    "evidence": [
     "node: typeof NaN => \"number\"; typeof null => \"object\" (node v22.22.2)",
-    "node: NaN !== NaN => true"
+    "node: NaN !== NaN => true",
+    "node -e 'console.log(typeof 10n)' prints bigint. MDN, JavaScript data types (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures): \"JavaScript has two numeric types: Number and BigInt.\""
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "hint says NaN is what arithmetic on numbers produces when it fails, which together with \"typeof reports how a value is stored\" hands over the key"
+     "The explanation calls Number \"JavaScript's single numeric type\". JavaScript also has BigInt, so the phrase is false, although the key is right."
     ],
     "evidence": [
-     "node: typeof NaN => \"number\"; typeof null => \"object\" (node v22.22.2)",
-     "node: NaN !== NaN => true"
+     "node -e 'console.log(typeof 10n)' prints bigint. MDN, JavaScript data types (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures): \"JavaScript has two numeric types: Number and BigInt.\""
     ],
-    "notes": "Explanation is accurate, including the Number.isNaN advice.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-js-80",
