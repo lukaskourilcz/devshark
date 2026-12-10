@@ -326061,10 +326061,10 @@
    "level": 25,
    "objective": "Restore the complete prior task snapshot for every Undo, retaining duplicate identities and completion state.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "93fca8f272c786d2",
+   "revision": 2,
+   "contentHash": "0d7fa200404cd50e",
    "hashSchema": "task-hash:v2",
-   "previousHash": "56a50cea5d9b7aae",
+   "previousHash": "93fca8f272c786d2",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -326099,7 +326099,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "The original checkpoint tests only Undo after one add; a two-snapshot cap and an Undo that erases completion both pass."
+    "The original checkpoint tests only Undo after one add; a two-snapshot cap and an Undo that erases completion both pass.",
+    "The prompt described a single undo step; four hidden cases require repeated undos to walk back through every earlier mutation, which only the hint mentioned."
    ],
    "rationale": "Keep the reference-only checkpoint and its public prerequisite contract unchanged. Exercise six additions, toggled duplicate deletion/restoration, repeated Undo to empty, disabled boundaries, filtered/draft state, independent roots and a bounded mixed-operation model. Preserve all earlier snapshots and never infer identity from visible position or text.",
    "evidence": [
@@ -326115,7 +326116,7 @@
     "cases": [
      {
       "id": "react-evolving-board-3-start",
-      "contentHash": "93fca8f272c786d2",
+      "contentHash": "0d7fa200404cd50e",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -326124,7 +326125,7 @@
      },
      {
       "id": "react-evolving-board-3-start",
-      "contentHash": "93fca8f272c786d2",
+      "contentHash": "0d7fa200404cd50e",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -326133,7 +326134,7 @@
      },
      {
       "id": "react-evolving-board-3-start",
-      "contentHash": "93fca8f272c786d2",
+      "contentHash": "0d7fa200404cd50e",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -326142,7 +326143,7 @@
      },
      {
       "id": "react-evolving-board-3-start",
-      "contentHash": "93fca8f272c786d2",
+      "contentHash": "0d7fa200404cd50e",
       "label": "wrong-keeps-only-two-undo-snapshots",
       "expected": "failed",
       "verdict": "failed",
@@ -326151,7 +326152,7 @@
      },
      {
       "id": "react-evolving-board-3-start",
-      "contentHash": "93fca8f272c786d2",
+      "contentHash": "0d7fa200404cd50e",
       "label": "wrong-undo-discards-completion",
       "expected": "failed",
       "verdict": "failed",
@@ -326171,26 +326172,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-17, sequential five-item batch b126; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/learn/updating-arrays-in-state",
-     "https://react.dev/learn/rendering-lists",
-     "https://react.dev/learn/queueing-a-series-of-state-updates",
-     "https://testing-library.com/docs/queries/byrole/",
-     "run: 29/29 selected final-hash QuickJS verdicts across five items (14 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 19/29 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 14 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt described a single undo step; four hidden cases require repeated undos to walk back through every earlier mutation, which only the hint mentioned."
     ],
-    "notes": "Read original English prompt, every previous requirement, starter, hints, public/hidden suites, partial/complete hint availability and all published whole programs. Three checkpoints publish only a reference; the two milestones retain all three existing styles. Final hints,20 ID-specific hidden checks and unchanged nine whole programs are separately reread. Same-session finite review, not an independent reader. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -326207,10 +326204,10 @@
    "level": 25,
    "objective": "Implement reversible add/delete/toggle history with complete immutable snapshots, unchanged filters and divergent-edit Redo invalidation.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "7fb541cbffa76f55",
+   "revision": 2,
+   "contentHash": "d1f6d8dbcddab2a6",
    "hashSchema": "task-hash:v2",
-   "previousHash": "cdd51bfe5efc3355",
+   "previousHash": "7fb541cbffa76f55",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -326245,7 +326242,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Original Redo only restores a completed singleton; forcing every restored row complete passes. A two-snapshot history cap also passes original suites."
+    "Original Redo only restores a completed singleton; forcing every restored row complete passes. A two-snapshot history cap also passes original suites.",
+    "The prompt described a single undo step; four hidden cases require repeated undos to walk back through every earlier mutation, which only the hint mentioned."
    ],
    "rationale": "Preserve compact snapshot reference, explicit junior arrays and senior reducer styles byte-for-byte. Repeated Undo/Redo through mixed duplicate rows verifies completion and list membership separately; filter/draft changes and blank Add leave history alone, while a real divergent mutation clears future snapshots. Existing history test hides a restored unchecked row under Completed and does not prove full snapshot fidelity.",
    "evidence": [
@@ -326261,7 +326259,7 @@
     "cases": [
      {
       "id": "react-evolving-board-3",
-      "contentHash": "7fb541cbffa76f55",
+      "contentHash": "d1f6d8dbcddab2a6",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -326270,7 +326268,7 @@
      },
      {
       "id": "react-evolving-board-3",
-      "contentHash": "7fb541cbffa76f55",
+      "contentHash": "d1f6d8dbcddab2a6",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -326279,7 +326277,7 @@
      },
      {
       "id": "react-evolving-board-3",
-      "contentHash": "7fb541cbffa76f55",
+      "contentHash": "d1f6d8dbcddab2a6",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -326288,7 +326286,7 @@
      },
      {
       "id": "react-evolving-board-3",
-      "contentHash": "7fb541cbffa76f55",
+      "contentHash": "d1f6d8dbcddab2a6",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -326297,7 +326295,7 @@
      },
      {
       "id": "react-evolving-board-3",
-      "contentHash": "7fb541cbffa76f55",
+      "contentHash": "d1f6d8dbcddab2a6",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -326306,7 +326304,7 @@
      },
      {
       "id": "react-evolving-board-3",
-      "contentHash": "7fb541cbffa76f55",
+      "contentHash": "d1f6d8dbcddab2a6",
       "label": "wrong-keeps-only-two-history-snapshots",
       "expected": "failed",
       "verdict": "failed",
@@ -326315,7 +326313,7 @@
      },
      {
       "id": "react-evolving-board-3",
-      "contentHash": "7fb541cbffa76f55",
+      "contentHash": "d1f6d8dbcddab2a6",
       "label": "wrong-redo-completes-every-restored-row",
       "expected": "failed",
       "verdict": "failed",
@@ -326335,26 +326333,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-17, sequential five-item batch b126; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/learn/updating-arrays-in-state",
-     "https://react.dev/learn/rendering-lists",
-     "https://react.dev/learn/queueing-a-series-of-state-updates",
-     "https://testing-library.com/docs/queries/byrole/",
-     "run: 29/29 selected final-hash QuickJS verdicts across five items (14 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 19/29 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 14 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt described a single undo step; four hidden cases require repeated undos to walk back through every earlier mutation, which only the hint mentioned."
     ],
-    "notes": "Read original English prompt, every previous requirement, starter, hints, public/hidden suites, partial/complete hint availability and all published whole programs. Three checkpoints publish only a reference; the two milestones retain all three existing styles. Final hints,20 ID-specific hidden checks and unchanged nine whole programs are separately reread. Same-session finite review, not an independent reader. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -326371,10 +326365,10 @@
    "level": 25,
    "objective": "Complete every task across filters as one undoable mutation while retaining identities and prior mixed completion.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "bc3d2d4be7244db0",
+   "revision": 2,
+   "contentHash": "4bedb95b403e40cc",
    "hashSchema": "task-hash:v2",
-   "previousHash": "bf0a89f3d0a288bd",
+   "previousHash": "bc3d2d4be7244db0",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -326409,7 +326403,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "The checkpoint completes only two rows under All; a first-three cap and completing only visible rows both pass."
+    "The checkpoint completes only two rows under All; a first-three cap and completing only visible rows both pass.",
+    "The prompt described a single undo step; four hidden cases require repeated undos to walk back through every earlier mutation, which only the hint mentioned."
    ],
    "rationale": "Keep the reference-only checkpoint and inherited public suites intact. Six rows with duplicates, a mixed completed state and Completed/Active filters force Complete all to reach hidden active identities. One Undo restores the entire mixed list; Redo reapplies it. Disabled boundaries and the shared operation model preserve task history independently of filter and draft.",
    "evidence": [
@@ -326425,7 +326420,7 @@
     "cases": [
      {
       "id": "react-evolving-board-4-start",
-      "contentHash": "bc3d2d4be7244db0",
+      "contentHash": "4bedb95b403e40cc",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -326434,7 +326429,7 @@
      },
      {
       "id": "react-evolving-board-4-start",
-      "contentHash": "bc3d2d4be7244db0",
+      "contentHash": "4bedb95b403e40cc",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -326443,7 +326438,7 @@
      },
      {
       "id": "react-evolving-board-4-start",
-      "contentHash": "bc3d2d4be7244db0",
+      "contentHash": "4bedb95b403e40cc",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -326452,7 +326447,7 @@
      },
      {
       "id": "react-evolving-board-4-start",
-      "contentHash": "bc3d2d4be7244db0",
+      "contentHash": "4bedb95b403e40cc",
       "label": "wrong-completes-only-first-three",
       "expected": "failed",
       "verdict": "failed",
@@ -326461,7 +326456,7 @@
      },
      {
       "id": "react-evolving-board-4-start",
-      "contentHash": "bc3d2d4be7244db0",
+      "contentHash": "4bedb95b403e40cc",
       "label": "wrong-completes-only-visible-rows",
       "expected": "failed",
       "verdict": "failed",
@@ -326481,26 +326476,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-17, sequential five-item batch b126; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/learn/updating-arrays-in-state",
-     "https://react.dev/learn/rendering-lists",
-     "https://react.dev/learn/queueing-a-series-of-state-updates",
-     "https://testing-library.com/docs/queries/byrole/",
-     "run: 29/29 selected final-hash QuickJS verdicts across five items (14 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 19/29 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 14 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt described a single undo step; four hidden cases require repeated undos to walk back through every earlier mutation, which only the hint mentioned."
     ],
-    "notes": "Read original English prompt, every previous requirement, starter, hints, public/hidden suites, partial/complete hint availability and all published whole programs. Three checkpoints publish only a reference; the two milestones retain all three existing styles. Final hints,20 ID-specific hidden checks and unchanged nine whole programs are separately reread. Same-session finite review, not an independent reader. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -326517,10 +326508,10 @@
    "level": 25,
    "objective": "Apply Complete all and Clear completed to full-list task state, maintaining stable IDs, no-op boundaries and one snapshot per action.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "14b22801950a217b",
+   "revision": 2,
+   "contentHash": "7551804f07ba2e2b",
    "hashSchema": "task-hash:v2",
-   "previousHash": "2757446d7651a545",
+   "previousHash": "14b22801950a217b",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -326556,7 +326547,8 @@
    "retireReason": null,
    "defects": [
     "The original bulk test never observes the cleared state before Undo, allowing Clear completed to skip hidden completed rows under Active.",
-    "Replacing stable IDs with duplicate text during Complete all also passes the original small fixture."
+    "Replacing stable IDs with duplicate text during Complete all also passes the original small fixture.",
+    "The prompt described a single undo step; four hidden cases require repeated undos to walk back through every earlier mutation, which only the hint mentioned."
    ],
    "rationale": "Preserve reference snapshots, junior loops and senior reducer byte-for-byte. Inspect the actual list immediately after clearing hidden completed rows, Undo mixed states, toggle one duplicate after bulk completion and verify Remaining across filters. Disabled no-op actions do not create history or clear Redo. The finite mixed-operation model and separate mounted roots reject cross-board state.",
    "evidence": [
@@ -326572,7 +326564,7 @@
     "cases": [
      {
       "id": "react-evolving-board-4",
-      "contentHash": "14b22801950a217b",
+      "contentHash": "7551804f07ba2e2b",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -326581,7 +326573,7 @@
      },
      {
       "id": "react-evolving-board-4",
-      "contentHash": "14b22801950a217b",
+      "contentHash": "7551804f07ba2e2b",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -326590,7 +326582,7 @@
      },
      {
       "id": "react-evolving-board-4",
-      "contentHash": "14b22801950a217b",
+      "contentHash": "7551804f07ba2e2b",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -326599,7 +326591,7 @@
      },
      {
       "id": "react-evolving-board-4",
-      "contentHash": "14b22801950a217b",
+      "contentHash": "7551804f07ba2e2b",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -326608,7 +326600,7 @@
      },
      {
       "id": "react-evolving-board-4",
-      "contentHash": "14b22801950a217b",
+      "contentHash": "7551804f07ba2e2b",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -326617,7 +326609,7 @@
      },
      {
       "id": "react-evolving-board-4",
-      "contentHash": "14b22801950a217b",
+      "contentHash": "7551804f07ba2e2b",
       "label": "wrong-clears-only-visible-completed",
       "expected": "failed",
       "verdict": "failed",
@@ -326626,7 +326618,7 @@
      },
      {
       "id": "react-evolving-board-4",
-      "contentHash": "14b22801950a217b",
+      "contentHash": "7551804f07ba2e2b",
       "label": "wrong-bulk-replaces-stable-ids-with-text",
       "expected": "failed",
       "verdict": "failed",
@@ -326646,26 +326638,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-17, sequential five-item batch b126; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/learn/updating-arrays-in-state",
-     "https://react.dev/learn/rendering-lists",
-     "https://react.dev/learn/queueing-a-series-of-state-updates",
-     "https://testing-library.com/docs/queries/byrole/",
-     "run: 29/29 selected final-hash QuickJS verdicts across five items (14 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 19/29 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 14 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt described a single undo step; four hidden cases require repeated undos to walk back through every earlier mutation, which only the hint mentioned."
     ],
-    "notes": "Read original English prompt, every previous requirement, starter, hints, public/hidden suites, partial/complete hint availability and all published whole programs. Three checkpoints publish only a reference; the two milestones retain all three existing styles. Final hints,20 ID-specific hidden checks and unchanged nine whole programs are separately reread. Same-session finite review, not an independent reader. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -326682,10 +326670,10 @@
    "level": 25,
    "objective": "Move a clicked task exactly one position up in the full underlying list, retaining IDs, completion and undoable history across filters.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "5e426a265a9587a7",
+   "revision": 3,
+   "contentHash": "da126f98183288f2",
    "hashSchema": "task-hash:v2",
-   "previousHash": "1387d186ace92fb1",
+   "previousHash": "5e426a265a9587a7",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -326721,7 +326709,8 @@
    "retireReason": null,
    "defects": [
     "Original checkpoint moves only the second of two visible rows; swapping with the first row instead of the predecessor passes.",
-    "Disabling the first visible row rather than the first full-list row also passes."
+    "Disabling the first visible row rather than the first full-list row also passes.",
+    "The prompt described a single undo step; four hidden cases require repeated undos to walk back through every earlier mutation, which only the hint mentioned."
    ],
    "rationale": "Keep the reference-only checkpoint, nine public prerequisites and all published programs unchanged. Five mixed/duplicate rows distinguish adjacent movement from moving to the front. An Active view hides the first completed row, yet its visible successor can move above it. Full-list boundary controls, Undo/Redo and further duplicate operations verify stable identity and completion without reading implementation state.",
    "evidence": [
@@ -326739,7 +326728,7 @@
     "cases": [
      {
       "id": "react-evolving-board-5-start",
-      "contentHash": "5e426a265a9587a7",
+      "contentHash": "da126f98183288f2",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -326748,7 +326737,7 @@
      },
      {
       "id": "react-evolving-board-5-start",
-      "contentHash": "5e426a265a9587a7",
+      "contentHash": "da126f98183288f2",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -326757,7 +326746,7 @@
      },
      {
       "id": "react-evolving-board-5-start",
-      "contentHash": "5e426a265a9587a7",
+      "contentHash": "da126f98183288f2",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -326766,7 +326755,7 @@
      },
      {
       "id": "react-evolving-board-5-start",
-      "contentHash": "5e426a265a9587a7",
+      "contentHash": "da126f98183288f2",
       "label": "wrong-swaps-with-first-instead-of-neighbor",
       "expected": "failed",
       "verdict": "failed",
@@ -326775,7 +326764,7 @@
      },
      {
       "id": "react-evolving-board-5-start",
-      "contentHash": "5e426a265a9587a7",
+      "contentHash": "da126f98183288f2",
       "label": "wrong-disables-first-visible-row",
       "expected": "failed",
       "verdict": "failed",
@@ -326784,7 +326773,7 @@
      },
      {
       "id": "react-evolving-board-5-start",
-      "contentHash": "5e426a265a9587a7",
+      "contentHash": "da126f98183288f2",
       "label": "accessible-labelledby-alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -326804,27 +326793,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-17, sequential five-item batch b126; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/learn/updating-arrays-in-state",
-     "https://react.dev/learn/rendering-lists",
-     "https://react.dev/learn/queueing-a-series-of-state-updates",
-     "https://testing-library.com/docs/queries/byrole/",
-     "run: 29/29 selected final-hash QuickJS verdicts across five items (14 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 19/29 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 14 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized.",
-     "Inherited Move up accessible-name revision in B127: original aria-label-or-wrapping-label fallback falsely rejects a valid per-root useId/aria-labelledby implementation (five of six expected baseline outcomes). Scoped Testing Library role/name lookup accepts labels,aria-label and aria-labelledby. Six of six current-hash worker outcomes,three valid/two wrong native programs plus28protocol assertions,andthree unknown-safe base25checks pass. Prompt,starter,requirements,hints and reference program remain unchanged. No additional review identity."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt described a single undo step; four hidden cases require repeated undos to walk back through every earlier mutation, which only the hint mentioned."
     ],
-    "notes": "Read original English prompt, every previous requirement, starter, hints, public/hidden suites, partial/complete hint availability and all published whole programs. Three checkpoints publish only a reference; the two milestones retain all three existing styles. Final hints,20 ID-specific hidden checks and unchanged nine whole programs are separately reread. Same-session finite review, not an independent reader. Final English material and execution reread; same-session self-review only. Inherited Move up accessible-name revision in B127: original aria-label-or-wrapping-label fallback falsely rejects a valid per-root useId/aria-labelledby implementation (five of six expected baseline outcomes). Scoped Testing Library role/name lookup accepts labels,aria-label and aria-labelledby. Six of six current-hash worker outcomes,three valid/two wrong native programs plus28protocol assertions,andthree unknown-safe base25checks pass. Prompt,starter,requirements,hints and reference program remain unchanged. No additional review identity.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -326841,10 +326825,10 @@
    "level": 25,
    "objective": "Move tasks exactly one full-list neighbor in either direction with preserved stable identity, completion and reversible history.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "ee577da033884e5a",
+   "revision": 2,
+   "contentHash": "e7736cd4700c6c89",
    "hashSchema": "task-hash:v2",
-   "previousHash": "5a2b4bdec12cbc3f",
+   "previousHash": "ee577da033884e5a",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -326880,7 +326864,8 @@
    "retireReason": null,
    "defects": [
     "Original public and hidden order checks require wrapping labels, falsely rejecting valid aria-label and aria-labelledby checkboxes.",
-    "A three-task cap and retaining only two history snapshots pass all original checks."
+    "A three-task cap and retaining only two history snapshots pass all original checks.",
+    "The prompt described a single undo step; four hidden cases require repeated undos to walk back through every earlier mutation, which only the hint mentioned."
    ],
    "rationale": "Keep all three published programs unchanged. Replace order checks with scoped computed accessible names; repair the inherited Move up checkpoint and revise its existing record separately. Six duplicate/mixed tasks, both move directions across hidden neighbors, disabled boundary no-ops preserving Redo, repeated Undo/Redo, a bounded mixed-operation model and independent roots test complete state rather than a three-row example. Two correct alternatives use aria-label and per-root useId/aria-labelledby.",
    "evidence": [
@@ -326896,7 +326881,7 @@
     "cases": [
      {
       "id": "react-evolving-board-5",
-      "contentHash": "ee577da033884e5a",
+      "contentHash": "e7736cd4700c6c89",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -326905,7 +326890,7 @@
      },
      {
       "id": "react-evolving-board-5",
-      "contentHash": "ee577da033884e5a",
+      "contentHash": "e7736cd4700c6c89",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -326914,7 +326899,7 @@
      },
      {
       "id": "react-evolving-board-5",
-      "contentHash": "ee577da033884e5a",
+      "contentHash": "e7736cd4700c6c89",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -326923,7 +326908,7 @@
      },
      {
       "id": "react-evolving-board-5",
-      "contentHash": "ee577da033884e5a",
+      "contentHash": "e7736cd4700c6c89",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -326932,7 +326917,7 @@
      },
      {
       "id": "react-evolving-board-5",
-      "contentHash": "ee577da033884e5a",
+      "contentHash": "e7736cd4700c6c89",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -326941,7 +326926,7 @@
      },
      {
       "id": "react-evolving-board-5",
-      "contentHash": "ee577da033884e5a",
+      "contentHash": "e7736cd4700c6c89",
       "label": "wrong-keeps-only-two-history-snapshots",
       "expected": "failed",
       "verdict": "failed",
@@ -326950,7 +326935,7 @@
      },
      {
       "id": "react-evolving-board-5",
-      "contentHash": "ee577da033884e5a",
+      "contentHash": "e7736cd4700c6c89",
       "label": "wrong-caps-board-at-three-tasks",
       "expected": "failed",
       "verdict": "failed",
@@ -326959,7 +326944,7 @@
      },
      {
       "id": "react-evolving-board-5",
-      "contentHash": "ee577da033884e5a",
+      "contentHash": "e7736cd4700c6c89",
       "label": "accessible-labelledby-alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -326979,26 +326964,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-17, sequential five-item batch b127; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/learn/updating-arrays-in-state",
-     "https://react.dev/learn/rendering-lists",
-     "https://react.dev/reference/react/useId",
-     "https://testing-library.com/docs/queries/byrole/",
-     "run: 32/32 selected final-hash QuickJS verdicts across five items (17 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 20/32 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 17 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt described a single undo step; four hidden cases require repeated undos to walk back through every earlier mutation, which only the hint mentioned."
     ],
-    "notes": "Read original English, every prior requirement, starter, hints, public/hidden suites and all eleven whole published programs. Two checkpoints intentionally have reference only; no partial or complete hint fill and no QA variant are present. Separately reread final hints,20 new hidden cases, accessible-name public/hidden repairs and unchanged published programs. Same-session finite model review, not independent reading. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {

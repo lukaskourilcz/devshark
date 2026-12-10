@@ -418,7 +418,7 @@ const CHECKPOINTS: Record<string, Checkpoint[]> = {
       `render(<App/>);add('A');add('B');fireEvent.click(screen.getByRole('checkbox',{name:'A'}));fireEvent.click(screen.getByRole('button',{name:'Active',exact:true}));expect(screen.queryByRole('checkbox',{name:'A'})).toBeNull();expect(screen.getByRole('checkbox',{name:'B'})).toBeTruthy();fireEvent.click(screen.getByRole('button',{name:'All',exact:true}));expect(screen.getAllByRole('checkbox').length).toBe(2);`,
     ),
     ui(
-      'Add "Undo" for task mutations. Disable it initially; one undo restores the complete task list before the latest add, delete or toggle.',
+      'Add "Undo" for task mutations. Disable it initially; each undo restores the complete task list before the latest add, delete or toggle that is not yet undone, so repeated undos step back through every earlier change until Undo is disabled again.',
       `render(<App/>);expect(screen.getByRole('button',{name:'Undo',exact:true}).disabled).toBe(true);add('A');fireEvent.click(screen.getByRole('button',{name:'Undo',exact:true}));expect(screen.queryByRole('checkbox',{name:'A'})).toBeNull();`,
     ),
     ui(
