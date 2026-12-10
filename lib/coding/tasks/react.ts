@@ -801,7 +801,7 @@ test('shows the message once the timeout fires', async () => {
     tier: 2,
     focus: ["fetch", "useEffect"],
     title: "GET one user",
-    prompt: "GET https://jsonplaceholder.typicode.com/users/1 once per normal mounted instance and display that response's exact name and email as literal text. A single paragraph,separate paragraphs or the existing email link are all fine. A successful JSON body is an ordinary record with id:1 and plain string name/email values up to 2000 UTF16 units. While the request or JSON body is pending,show an element with role status reading `Loading\u2026`;do not show user data yet. Check response.ok before awaiting response.json(). On HTTP,network or JSON failure,finish loading,show `Could not load user.` as an alert,and render no failed response data. No retry control is required. Ordinary parent re-renders do not fetch again. Clean up so a removed instance ignores late responses;independent/fresh mounts own their request and initial state. Development Strict Mode may deliberately repeat effect setup/cleanup. The API stub is local;no key or production user data is needed.",
+    prompt: "GET https://jsonplaceholder.typicode.com/users/1 once per normal mounted instance and display that response's exact name and email as literal text. A single paragraph,separate paragraphs or an email link are all fine. A successful JSON body is an ordinary record with id:1 and plain string name/email values up to 2000 UTF16 units. While the request or JSON body is pending,show an element with role status reading `Loading\u2026`;do not show user data yet. Check response.ok before awaiting response.json(). On HTTP,network or JSON failure,finish loading,show `Could not load user.` as an alert,and render no failed response data. No retry control is required. Ordinary parent re-renders do not fetch again. Clean up so a removed instance ignores late responses;independent/fresh mounts own their request and initial state. Development Strict Mode may deliberately repeat effect setup/cleanup. The API stub is local;no key or production user data is needed.",
     starter: `import React, { useEffect, useState } from 'react';
 
 const App = () => {
@@ -842,7 +842,7 @@ useEffect(() => {
       "Start the user state as null so the component can tell a not-yet-loaded record from a loaded one.",
       "Fetch the single user inside a useEffect with an empty dependency array for the normal mounted lifetime,with cleanup and HTTP/JSON failure handling.",
       "Await the parsed JSON body and store the whole object in state, then read the name and email fields off it.",
-      "Guard the render so a fallback shows while the user state is still null.",
+      "Show the Loading… status only while the loading flag is true, the alert when the request failed, and the name and email once the user state is no longer null.",
     ],
     verify: "tests",
     estimatedMinutes: 10,

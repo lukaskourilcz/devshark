@@ -313186,10 +313186,10 @@
    "level": 11,
    "objective": "Render an authoritative user only after successful response-body parsing and handle each request failure/lifetime.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "ba72683fb8cc0bae",
+   "revision": 2,
+   "contentHash": "359251be44282035",
    "hashSchema": "task-hash:v2",
-   "previousHash": "fe64060a78e99770",
+   "previousHash": "ba72683fb8cc0bae",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -313226,7 +313226,8 @@
    "defects": [
     "Original already checked the users/1 path and alternate Ada record;do not claim authoritative-record coverage was absent.",
     "All boards lacked HTTP/network/JSON failure handling;reference/junior lacked cleanup.",
-    "Headers-versus-body pending state,normal parent request counts and independent lifetimes were unchecked."
+    "Headers-versus-body pending state,normal parent request counts and independent lifetimes were unchecked.",
+    "Approach step 4 tells the learner to show the fallback while the user state is null. After a failed request the user is still null, so a page that follows the step keeps the Loading… status next to the alert, and the hidden failure case rejects it. The prompt and the skeleton's separate loading flag say the opposite. The prompt refers to 'the existing email link', but the starter has no email link."
    ],
    "rationale": "Specify a successful id1 ordinary record with literal name/email up to2000UTF16units,one request per ordinary mount,role=status Loading… through headers and JSON,ok before parsing,and fixed alert Could not load user. for HTTP/network/JSON failure without failed body data. Preserve combined paragraph,separate paragraphs and senior mailto card/custom hook. Add guarded promise-chain reference,async junior and guarded senior hook;their state/structure remain distinct. Scaffold catches/finally/cleanup. One visible phased-response test and three hidden cases check literal response data,no parent refetch,three error kinds,concurrent results and stale-old-versus-fresh state. Reducer alternative passes;ignore-ok and finish-at-headers controls pass originals and fail now. No retry UX,real service availability,extra hook id API guarantee or complexity goal is required.",
    "evidence": [
@@ -313241,7 +313242,7 @@
     "cases": [
      {
       "id": "react-get-one-user",
-      "contentHash": "ba72683fb8cc0bae",
+      "contentHash": "359251be44282035",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -313250,7 +313251,7 @@
      },
      {
       "id": "react-get-one-user",
-      "contentHash": "ba72683fb8cc0bae",
+      "contentHash": "359251be44282035",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -313259,7 +313260,7 @@
      },
      {
       "id": "react-get-one-user",
-      "contentHash": "ba72683fb8cc0bae",
+      "contentHash": "359251be44282035",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -313268,7 +313269,7 @@
      },
      {
       "id": "react-get-one-user",
-      "contentHash": "ba72683fb8cc0bae",
+      "contentHash": "359251be44282035",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -313277,7 +313278,7 @@
      },
      {
       "id": "react-get-one-user",
-      "contentHash": "ba72683fb8cc0bae",
+      "contentHash": "359251be44282035",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -313286,7 +313287,7 @@
      },
      {
       "id": "react-get-one-user",
-      "contentHash": "ba72683fb8cc0bae",
+      "contentHash": "359251be44282035",
       "label": "wrong-renders-http-error-body",
       "expected": "failed",
       "verdict": "failed",
@@ -313295,7 +313296,7 @@
      },
      {
       "id": "react-get-one-user",
-      "contentHash": "ba72683fb8cc0bae",
+      "contentHash": "359251be44282035",
       "label": "wrong-finishes-loading-at-headers",
       "expected": "failed",
       "verdict": "failed",
@@ -313315,25 +313316,23 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-16, sequential five-item batch b110; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-16",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/reference/react/useEffect",
-     "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
-     "https://jsonplaceholder.typicode.com/",
-     "run: 35/35 selected final-hash QuickJS verdicts across five items (20 valid, 5 starters, 10 wrong).",
-     "run: baseline matched 25/35 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 20 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "Approach step 4 tells the learner to show the fallback while the user state is null. After a failed request the user is still null, so a page that follows the step keeps the Loading… status next to the alert, and the hidden failure case rejects it. The prompt and the skeleton's separate loading flag say the opposite. The prompt refers to 'the existing email link', but the starter has no email link."
     ],
-    "notes": "Read every original/final field and all three complete old/new modules. A loading status element is required without constraining p versus other semantic wrappers;name/email may be combined,separate or linked. Fetch and React cleanup guidance was read. Senior useUser retains its id parameter but public App remains fixed at1;no hidden requirement for arbitrary mid-request id changes is introduced. Trusted separately deferred headers/body fixtures restore fetch in finally;no real account/network/production state is used. Development Strict Mode may repeat setup/cleanup. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "approach",
+     "prompt"
+    ]
    }
   },
   {
