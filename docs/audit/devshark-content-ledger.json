@@ -83094,9 +83094,9 @@
    "levelTitle": "Advanced Git",
    "objective": "Know git reflog records HEAD's previous positions, including commits no branch points at.",
    "intendedLevel": "advanced",
-   "revision": 2,
-   "contentHash": "9a9a57f22d9aa76b",
-   "previousHash": "484381bfa39faed3",
+   "revision": 3,
+   "contentHash": "ac3a213b05d953e3",
+   "previousHash": "9a9a57f22d9aa76b",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 5,
@@ -83146,41 +83146,43 @@
     "hint is the generic shape-based fallback",
     "'Remote refs' and 'Tags' are stubs beside a long key",
     "explanation does not say why git log cannot do the same job, nor that reflogs are local and expire",
-    "overlaps rm-git-119, which applies the same tool to a recovery scenario"
+    "overlaps rm-git-119, which applies the same tool to a recovery scenario",
+    "The explanation gives one reflog lifetime of 90 days. That default applies only to entries still reachable from the branch tip; entries for commits no branch points at, which are the ones this item is about, expire after 30 days by default."
    ],
    "rationale": "The single most useful recovery tool in the topic and the key is right; the stub options and the missing contrast with git log are the defects.",
    "evidence": [
     "run: git 2.43.0 — after `git reset --hard HEAD~1`, `git reflog` showed `9f15649 HEAD@{0}: reset: moving to HEAD~1` and `ce112de HEAD@{1}: commit: important work`, a commit no branch pointed at any more",
-    "knowledge: gc.reflogExpire defaults to 90 days (30 for unreachable entries)"
+    "knowledge: gc.reflogExpire defaults to 90 days (30 for unreachable entries)",
+    "git 2.45.2 `git help config`: 'gc.reflogExpireUnreachable ... removes reflog entries older than this time and are not reachable from the current tip; defaults to 30 days' (gc.reflogExpire defaults to 90 days). https://git-scm.com/docs/git-config#Documentation/git-config.txt-gcreflogExpireUnreachable"
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
+    "pass": "independent-blind-recheck",
     "verdict": "amend",
     "problems": [
-     "hint ('what would have recorded where you used to be') restates the key almost word for word"
+     "The explanation gives one reflog lifetime of 90 days. That default applies only to entries still reachable from the branch tip; entries for commits no branch points at, which are the ones this item is about, expire after 30 days by default."
     ],
     "evidence": [
-     "run: git 2.43.0 — after `git reset --hard HEAD~1`, `git reflog` showed `176fcce HEAD@{0}: reset: moving to HEAD~1` and `6fe233f HEAD@{1}: commit: important work`, a commit no branch pointed at any more",
-     "https://git-scm.com/docs/git-reflog — gc.reflogExpire 'defaults to 90 days' and gc.reflogExpireUnreachable to 30 days"
+     "git 2.45.2 `git help config`: 'gc.reflogExpireUnreachable ... removes reflog entries older than this time and are not reachable from the current tip; defaults to 30 days' (gc.reflogExpire defaults to 90 days). https://git-scm.com/docs/git-config#Documentation/git-config.txt-gcreflogExpireUnreachable"
     ],
-    "notes": "New hint points at the command's name and its contrast with git log without saying what the entries hold.",
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
     "changed": [
-     "hint"
+     "explanation"
     ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-blind-recheck"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-git-115",
