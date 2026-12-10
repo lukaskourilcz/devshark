@@ -332877,110 +332877,10 @@
    "level": 25,
    "objective": "Derive combined name and availability filters without changing the planner collection.",
    "intendedLevel": "intermediate",
-   "revision": 3,
-   "contentHash": "4aa9d088cf9a245a",
-   "hashSchema": "task-hash:v2",
-   "previousHash": "566ebe3484950844",
-   "previousHashSchema": "task-hash:v2",
-   "quality": {
-    "topicRelevance": 4,
-    "learningValue": 4,
-    "technicalCorrectness": 4,
-    "wording": 4,
-    "answerOptions": 4,
-    "hint": 4,
-    "explanation": 4
-   },
-   "qualityScore": 4,
-   "relevance": {
-    "presentDay": 1,
-    "practicalUtility": 1,
-    "transferable": 1,
-    "audienceFit": 1,
-    "riskOutcome": 1
-   },
-   "relevanceScore": 5,
-   "relevanceRationale": {
-    "presentDay": "Current React controlled forms, effects, derived state and async request handling.",
-    "practicalUtility": "Directly useful for inventory, scheduling and administrative clients.",
-    "transferable": "Transfers to optimistic concurrency and reliable CRUD interfaces.",
-    "audienceFit": "Fits this cumulative typed API to React client progression.",
-    "riskOutcome": "Prevents lost drafts, stale writes, incorrect filtering and accidental record loss."
-   },
-   "gates": {
-    "quality": true,
-    "relevance": true
-   },
-   "correctnessBlocker": null,
-   "decision": "rewrite",
-   "retireReason": null,
-   "defects": [
-    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
-    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
-   ],
-   "rationale": "Derive combined name and availability filters without changing the planner collection. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
-   "evidence": [
-    "Source review: compared both effective task definitions and all supplied solution boards. Only the synchronization of this one inherited click differs. The prompt, starter, displayed checks, grading assertions, hidden cases and authored solutions retain their previous behavior.",
-    "Prior version 5110ec2d701b0121 passed the full test:coding job at e223dfe5993cd049853e17dc53f0ce5fb3439129; the historical ledger row and its original evidence remain retrievable through previousReview."
-   ],
-   "graderChecks": {
-    "status": "pending-final-batch",
-    "contentHash": "566ebe3484950844",
-    "cases": []
-   },
-   "cs": {
-    "hash": null,
-    "status": "not-served",
-    "notes": "English-only product; archived Czech unchanged and not approved for this revision."
-   },
-   "reviewer": {
-    "kind": "model",
-    "passes": [
-     "effective-source-comparison",
-     "focused-fixture-review",
-     "independent-blind-solve"
-    ],
-    "run": "claude-code audit session, 2026-12-10"
-   },
-   "reviewedAt": "2026-12-10",
-   "verification": {
-    "pass": "independent-blind-solve",
-    "verdict": "amend",
-    "problems": [
-     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
-    ],
-    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
-    "changed": [
-     "prompt"
-    ]
-   },
-   "previousReview": {
-    "revision": 1,
-    "contentHash": "5110ec2d701b0121",
-    "reviewedAt": "2026-10-17",
-    "gitCommit": "e223dfe5993cd049853e17dc53f0ce5fb3439129",
-    "ledgerPath": "docs/audit/devshark-content-ledger.json",
-    "itemId": "react-fullstack-planner-8-start"
-   }
-  },
-  {
-   "id": "react-fullstack-planner-8",
-   "kind": "coding-task",
-   "locale": "en",
-   "delivery": "active",
-   "surfaces": [
-    "coding",
-    "challenge-run"
-   ],
-   "category": "react",
-   "topic": "react",
-   "level": 25,
-   "objective": "Paginate filtered planner records and delete by identity without losing off-page data.",
-   "intendedLevel": "intermediate",
    "revision": 4,
-   "contentHash": "b7dc45d39d593639",
+   "contentHash": "6ba1de7cb804f980",
    "hashSchema": "task-hash:v2",
-   "previousHash": "0a44e8998fd4b4b2",
+   "previousHash": "4aa9d088cf9a245a",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -333017,7 +332917,109 @@
    "defects": [
     "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed.",
-    "Stage 8 said to show No items only for an empty response; a hidden case requires it when Search and Available only hide every loaded row, so a page built from the prompt failed."
+    "The filter checkpoint never said what to show when the filters match nothing; a hidden case requires No items, as for an empty response."
+   ],
+   "rationale": "Derive combined name and availability filters without changing the planner collection. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
+   "evidence": [
+    "Source review: compared both effective task definitions and all supplied solution boards. Only the synchronization of this one inherited click differs. The prompt, starter, displayed checks, grading assertions, hidden cases and authored solutions retain their previous behavior.",
+    "Prior version 5110ec2d701b0121 passed the full test:coding job at e223dfe5993cd049853e17dc53f0ce5fb3439129; the historical ledger row and its original evidence remain retrievable through previousReview."
+   ],
+   "graderChecks": {
+    "status": "pending-final-batch",
+    "contentHash": "566ebe3484950844",
+    "cases": []
+   },
+   "cs": {
+    "hash": null,
+    "status": "not-served",
+    "notes": "English-only product; archived Czech unchanged and not approved for this revision."
+   },
+   "reviewer": {
+    "kind": "model",
+    "passes": [
+     "effective-source-comparison",
+     "focused-fixture-review",
+     "independent-blind-solve"
+    ],
+    "run": "claude-code audit session, 2026-12-10"
+   },
+   "reviewedAt": "2026-12-10",
+   "verification": {
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The filter checkpoint never said what to show when the filters match nothing; a hidden case requires No items, as for an empty response."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
+   },
+   "previousReview": {
+    "revision": 1,
+    "contentHash": "5110ec2d701b0121",
+    "reviewedAt": "2026-10-17",
+    "gitCommit": "e223dfe5993cd049853e17dc53f0ce5fb3439129",
+    "ledgerPath": "docs/audit/devshark-content-ledger.json",
+    "itemId": "react-fullstack-planner-8-start"
+   }
+  },
+  {
+   "id": "react-fullstack-planner-8",
+   "kind": "coding-task",
+   "locale": "en",
+   "delivery": "active",
+   "surfaces": [
+    "coding",
+    "challenge-run"
+   ],
+   "category": "react",
+   "topic": "react",
+   "level": 25,
+   "objective": "Paginate filtered planner records and delete by identity without losing off-page data.",
+   "intendedLevel": "intermediate",
+   "revision": 5,
+   "contentHash": "4ae5e7827ee48c0d",
+   "hashSchema": "task-hash:v2",
+   "previousHash": "b7dc45d39d593639",
+   "previousHashSchema": "task-hash:v2",
+   "quality": {
+    "topicRelevance": 4,
+    "learningValue": 4,
+    "technicalCorrectness": 4,
+    "wording": 4,
+    "answerOptions": 4,
+    "hint": 4,
+    "explanation": 4
+   },
+   "qualityScore": 4,
+   "relevance": {
+    "presentDay": 1,
+    "practicalUtility": 1,
+    "transferable": 1,
+    "audienceFit": 1,
+    "riskOutcome": 1
+   },
+   "relevanceScore": 5,
+   "relevanceRationale": {
+    "presentDay": "Current React controlled forms, effects, derived state and async request handling.",
+    "practicalUtility": "Directly useful for inventory, scheduling and administrative clients.",
+    "transferable": "Transfers to optimistic concurrency and reliable CRUD interfaces.",
+    "audienceFit": "Fits this cumulative typed API to React client progression.",
+    "riskOutcome": "Prevents lost drafts, stale writes, incorrect filtering and accidental record loss."
+   },
+   "gates": {
+    "quality": true,
+    "relevance": true
+   },
+   "correctnessBlocker": null,
+   "decision": "rewrite",
+   "retireReason": null,
+   "defects": [
+    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed.",
+    "Stage 8 said to show No items only for an empty response; a hidden case requires it when Search and Available only hide every loaded row, so a page built from the prompt failed.",
+    "The filter checkpoint never said what to show when the filters match nothing; a hidden case requires No items, as for an empty response."
    ],
    "rationale": "Paginate filtered planner records and delete by identity without losing off-page data. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
    "evidence": [
@@ -333048,7 +333050,7 @@
     "pass": "independent-blind-solve",
     "verdict": "amend",
     "problems": [
-     "Stage 8 said to show No items only for an empty response; a hidden case requires it when Search and Available only hide every loaded row, so a page built from the prompt failed."
+     "The filter checkpoint never said what to show when the filters match nothing; a hidden case requires No items, as for an empty response."
     ],
     "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
     "changed": [
@@ -333709,110 +333711,10 @@
    "level": 25,
    "objective": "Combine substring and availability filters without mutating records.",
    "intendedLevel": "intermediate",
-   "revision": 3,
-   "contentHash": "a621ff7b7f4d45cf",
-   "hashSchema": "task-hash:v2",
-   "previousHash": "da29bb8a9aa061b1",
-   "previousHashSchema": "task-hash:v2",
-   "quality": {
-    "topicRelevance": 4,
-    "learningValue": 4,
-    "technicalCorrectness": 4,
-    "wording": 4,
-    "answerOptions": 4,
-    "hint": 4,
-    "explanation": 4
-   },
-   "qualityScore": 4,
-   "relevance": {
-    "presentDay": 1,
-    "practicalUtility": 1,
-    "transferable": 1,
-    "audienceFit": 1,
-    "riskOutcome": 1
-   },
-   "relevanceScore": 5,
-   "relevanceRationale": {
-    "presentDay": "Current React effects, controlled forms and derived rendering.",
-    "practicalUtility": "Applies to inventory and scheduling clients.",
-    "transferable": "Transfers to reliable asynchronous CRUD and optimistic concurrency.",
-    "audienceFit": "Fits this cumulative typed API to React UI progression.",
-    "riskOutcome": "Prevents lost input, stale writes and missing or incorrect records."
-   },
-   "gates": {
-    "quality": true,
-    "relevance": true
-   },
-   "correctnessBlocker": null,
-   "decision": "rewrite",
-   "retireReason": null,
-   "defects": [
-    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
-    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
-   ],
-   "rationale": "Combine substring and availability filters without mutating records. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
-   "evidence": [
-    "Source review: compared both effective task definitions and all supplied solution boards. Only the synchronization of this one inherited click differs. The prompt, starter, displayed checks, grading assertions, hidden cases and authored solutions retain their previous behavior.",
-    "Prior version 059eb41372b81ea0 passed the full test:coding job at e223dfe5993cd049853e17dc53f0ce5fb3439129; the historical ledger row and its original evidence remain retrievable through previousReview."
-   ],
-   "graderChecks": {
-    "status": "pending-final-batch",
-    "contentHash": "da29bb8a9aa061b1",
-    "cases": []
-   },
-   "cs": {
-    "hash": null,
-    "status": "not-served",
-    "notes": "English-only product; archived Czech unchanged and not approved for this revision."
-   },
-   "reviewer": {
-    "kind": "model",
-    "passes": [
-     "effective-source-comparison",
-     "focused-fixture-review",
-     "independent-blind-solve"
-    ],
-    "run": "claude-code audit session, 2026-12-10"
-   },
-   "reviewedAt": "2026-12-10",
-   "verification": {
-    "pass": "independent-blind-solve",
-    "verdict": "amend",
-    "problems": [
-     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
-    ],
-    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
-    "changed": [
-     "prompt"
-    ]
-   },
-   "previousReview": {
-    "revision": 1,
-    "contentHash": "059eb41372b81ea0",
-    "reviewedAt": "2026-10-17",
-    "gitCommit": "e223dfe5993cd049853e17dc53f0ce5fb3439129",
-    "ledgerPath": "docs/audit/devshark-content-ledger.json",
-    "itemId": "react-fullstack-stockroom-8-start"
-   }
-  },
-  {
-   "id": "react-fullstack-stockroom-8",
-   "kind": "coding-task",
-   "locale": "en",
-   "delivery": "active",
-   "surfaces": [
-    "coding",
-    "challenge-run"
-   ],
-   "category": "react",
-   "topic": "react",
-   "level": 25,
-   "objective": "Paginate filtered collections and preserve records on failed deletion.",
-   "intendedLevel": "intermediate",
    "revision": 4,
-   "contentHash": "c5a966f215d31ecd",
+   "contentHash": "35c772442346da8d",
    "hashSchema": "task-hash:v2",
-   "previousHash": "1ff9ac35089c0581",
+   "previousHash": "a621ff7b7f4d45cf",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -333849,7 +333751,109 @@
    "defects": [
     "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed.",
-    "Stage 8 said to show No items only for an empty response; a hidden case requires it when Search and Available only hide every loaded row, so a page built from the prompt failed."
+    "The filter checkpoint never said what to show when the filters match nothing; a hidden case requires No items, as for an empty response."
+   ],
+   "rationale": "Combine substring and availability filters without mutating records. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
+   "evidence": [
+    "Source review: compared both effective task definitions and all supplied solution boards. Only the synchronization of this one inherited click differs. The prompt, starter, displayed checks, grading assertions, hidden cases and authored solutions retain their previous behavior.",
+    "Prior version 059eb41372b81ea0 passed the full test:coding job at e223dfe5993cd049853e17dc53f0ce5fb3439129; the historical ledger row and its original evidence remain retrievable through previousReview."
+   ],
+   "graderChecks": {
+    "status": "pending-final-batch",
+    "contentHash": "da29bb8a9aa061b1",
+    "cases": []
+   },
+   "cs": {
+    "hash": null,
+    "status": "not-served",
+    "notes": "English-only product; archived Czech unchanged and not approved for this revision."
+   },
+   "reviewer": {
+    "kind": "model",
+    "passes": [
+     "effective-source-comparison",
+     "focused-fixture-review",
+     "independent-blind-solve"
+    ],
+    "run": "claude-code audit session, 2026-12-10"
+   },
+   "reviewedAt": "2026-12-10",
+   "verification": {
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The filter checkpoint never said what to show when the filters match nothing; a hidden case requires No items, as for an empty response."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
+   },
+   "previousReview": {
+    "revision": 1,
+    "contentHash": "059eb41372b81ea0",
+    "reviewedAt": "2026-10-17",
+    "gitCommit": "e223dfe5993cd049853e17dc53f0ce5fb3439129",
+    "ledgerPath": "docs/audit/devshark-content-ledger.json",
+    "itemId": "react-fullstack-stockroom-8-start"
+   }
+  },
+  {
+   "id": "react-fullstack-stockroom-8",
+   "kind": "coding-task",
+   "locale": "en",
+   "delivery": "active",
+   "surfaces": [
+    "coding",
+    "challenge-run"
+   ],
+   "category": "react",
+   "topic": "react",
+   "level": 25,
+   "objective": "Paginate filtered collections and preserve records on failed deletion.",
+   "intendedLevel": "intermediate",
+   "revision": 5,
+   "contentHash": "e561dcd69181bab1",
+   "hashSchema": "task-hash:v2",
+   "previousHash": "c5a966f215d31ecd",
+   "previousHashSchema": "task-hash:v2",
+   "quality": {
+    "topicRelevance": 4,
+    "learningValue": 4,
+    "technicalCorrectness": 4,
+    "wording": 4,
+    "answerOptions": 4,
+    "hint": 4,
+    "explanation": 4
+   },
+   "qualityScore": 4,
+   "relevance": {
+    "presentDay": 1,
+    "practicalUtility": 1,
+    "transferable": 1,
+    "audienceFit": 1,
+    "riskOutcome": 1
+   },
+   "relevanceScore": 5,
+   "relevanceRationale": {
+    "presentDay": "Current React effects, controlled forms and derived rendering.",
+    "practicalUtility": "Applies to inventory and scheduling clients.",
+    "transferable": "Transfers to reliable asynchronous CRUD and optimistic concurrency.",
+    "audienceFit": "Fits this cumulative typed API to React UI progression.",
+    "riskOutcome": "Prevents lost input, stale writes and missing or incorrect records."
+   },
+   "gates": {
+    "quality": true,
+    "relevance": true
+   },
+   "correctnessBlocker": null,
+   "decision": "rewrite",
+   "retireReason": null,
+   "defects": [
+    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed.",
+    "Stage 8 said to show No items only for an empty response; a hidden case requires it when Search and Available only hide every loaded row, so a page built from the prompt failed.",
+    "The filter checkpoint never said what to show when the filters match nothing; a hidden case requires No items, as for an empty response."
    ],
    "rationale": "Paginate filtered collections and preserve records on failed deletion. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
    "evidence": [
@@ -333880,7 +333884,7 @@
     "pass": "independent-blind-solve",
     "verdict": "amend",
     "problems": [
-     "Stage 8 said to show No items only for an empty response; a hidden case requires it when Search and Available only hide every loaded row, so a page built from the prompt failed."
+     "The filter checkpoint never said what to show when the filters match nothing; a hidden case requires No items, as for an empty response."
     ],
     "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
     "changed": [
@@ -334541,110 +334545,10 @@
    "level": 25,
    "objective": "Combine substring and availability filters without mutating records.",
    "intendedLevel": "intermediate",
-   "revision": 3,
-   "contentHash": "68e56323ffd5a267",
-   "hashSchema": "task-hash:v2",
-   "previousHash": "5a3a4995f868f0b2",
-   "previousHashSchema": "task-hash:v2",
-   "quality": {
-    "topicRelevance": 4,
-    "learningValue": 4,
-    "technicalCorrectness": 4,
-    "wording": 4,
-    "answerOptions": 4,
-    "hint": 4,
-    "explanation": 4
-   },
-   "qualityScore": 4,
-   "relevance": {
-    "presentDay": 1,
-    "practicalUtility": 1,
-    "transferable": 1,
-    "audienceFit": 1,
-    "riskOutcome": 1
-   },
-   "relevanceScore": 5,
-   "relevanceRationale": {
-    "presentDay": "Current React effects, controlled forms and derived rendering.",
-    "practicalUtility": "Applies to inventory and scheduling clients.",
-    "transferable": "Transfers to reliable asynchronous CRUD and optimistic concurrency.",
-    "audienceFit": "Fits this cumulative typed API to React UI progression.",
-    "riskOutcome": "Prevents lost input, stale writes and missing or incorrect records."
-   },
-   "gates": {
-    "quality": true,
-    "relevance": true
-   },
-   "correctnessBlocker": null,
-   "decision": "rewrite",
-   "retireReason": null,
-   "defects": [
-    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
-    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
-   ],
-   "rationale": "Combine substring and availability filters without mutating records. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
-   "evidence": [
-    "Source review: compared both effective task definitions and all supplied solution boards. Only the synchronization of this one inherited click differs. The prompt, starter, displayed checks, grading assertions, hidden cases and authored solutions retain their previous behavior.",
-    "Prior version b15662b90633c3b3 passed the full test:coding job at e223dfe5993cd049853e17dc53f0ce5fb3439129; the historical ledger row and its original evidence remain retrievable through previousReview."
-   ],
-   "graderChecks": {
-    "status": "pending-final-batch",
-    "contentHash": "5a3a4995f868f0b2",
-    "cases": []
-   },
-   "cs": {
-    "hash": null,
-    "status": "not-served",
-    "notes": "English-only product; archived Czech unchanged and not approved for this revision."
-   },
-   "reviewer": {
-    "kind": "model",
-    "passes": [
-     "effective-source-comparison",
-     "focused-fixture-review",
-     "independent-blind-solve"
-    ],
-    "run": "claude-code audit session, 2026-12-10"
-   },
-   "reviewedAt": "2026-12-10",
-   "verification": {
-    "pass": "independent-blind-solve",
-    "verdict": "amend",
-    "problems": [
-     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
-    ],
-    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
-    "changed": [
-     "prompt"
-    ]
-   },
-   "previousReview": {
-    "revision": 1,
-    "contentHash": "b15662b90633c3b3",
-    "reviewedAt": "2026-10-17",
-    "gitCommit": "e223dfe5993cd049853e17dc53f0ce5fb3439129",
-    "ledgerPath": "docs/audit/devshark-content-ledger.json",
-    "itemId": "react-fullstack-workshops-8-start"
-   }
-  },
-  {
-   "id": "react-fullstack-workshops-8",
-   "kind": "coding-task",
-   "locale": "en",
-   "delivery": "active",
-   "surfaces": [
-    "coding",
-    "challenge-run"
-   ],
-   "category": "react",
-   "topic": "react",
-   "level": 25,
-   "objective": "Paginate filtered collections and preserve records on failed deletion.",
-   "intendedLevel": "intermediate",
    "revision": 4,
-   "contentHash": "7966f76195e45ff6",
+   "contentHash": "41fa562ff1990c08",
    "hashSchema": "task-hash:v2",
-   "previousHash": "8bd97f824fefd081",
+   "previousHash": "68e56323ffd5a267",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -334681,7 +334585,109 @@
    "defects": [
     "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed.",
-    "Stage 8 said to show No items only for an empty response; a hidden case requires it when Search and Available only hide every loaded row, so a page built from the prompt failed."
+    "The filter checkpoint never said what to show when the filters match nothing; a hidden case requires No items, as for an empty response."
+   ],
+   "rationale": "Combine substring and availability filters without mutating records. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
+   "evidence": [
+    "Source review: compared both effective task definitions and all supplied solution boards. Only the synchronization of this one inherited click differs. The prompt, starter, displayed checks, grading assertions, hidden cases and authored solutions retain their previous behavior.",
+    "Prior version b15662b90633c3b3 passed the full test:coding job at e223dfe5993cd049853e17dc53f0ce5fb3439129; the historical ledger row and its original evidence remain retrievable through previousReview."
+   ],
+   "graderChecks": {
+    "status": "pending-final-batch",
+    "contentHash": "5a3a4995f868f0b2",
+    "cases": []
+   },
+   "cs": {
+    "hash": null,
+    "status": "not-served",
+    "notes": "English-only product; archived Czech unchanged and not approved for this revision."
+   },
+   "reviewer": {
+    "kind": "model",
+    "passes": [
+     "effective-source-comparison",
+     "focused-fixture-review",
+     "independent-blind-solve"
+    ],
+    "run": "claude-code audit session, 2026-12-10"
+   },
+   "reviewedAt": "2026-12-10",
+   "verification": {
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The filter checkpoint never said what to show when the filters match nothing; a hidden case requires No items, as for an empty response."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
+   },
+   "previousReview": {
+    "revision": 1,
+    "contentHash": "b15662b90633c3b3",
+    "reviewedAt": "2026-10-17",
+    "gitCommit": "e223dfe5993cd049853e17dc53f0ce5fb3439129",
+    "ledgerPath": "docs/audit/devshark-content-ledger.json",
+    "itemId": "react-fullstack-workshops-8-start"
+   }
+  },
+  {
+   "id": "react-fullstack-workshops-8",
+   "kind": "coding-task",
+   "locale": "en",
+   "delivery": "active",
+   "surfaces": [
+    "coding",
+    "challenge-run"
+   ],
+   "category": "react",
+   "topic": "react",
+   "level": 25,
+   "objective": "Paginate filtered collections and preserve records on failed deletion.",
+   "intendedLevel": "intermediate",
+   "revision": 5,
+   "contentHash": "bac9e804e70c04e8",
+   "hashSchema": "task-hash:v2",
+   "previousHash": "7966f76195e45ff6",
+   "previousHashSchema": "task-hash:v2",
+   "quality": {
+    "topicRelevance": 4,
+    "learningValue": 4,
+    "technicalCorrectness": 4,
+    "wording": 4,
+    "answerOptions": 4,
+    "hint": 4,
+    "explanation": 4
+   },
+   "qualityScore": 4,
+   "relevance": {
+    "presentDay": 1,
+    "practicalUtility": 1,
+    "transferable": 1,
+    "audienceFit": 1,
+    "riskOutcome": 1
+   },
+   "relevanceScore": 5,
+   "relevanceRationale": {
+    "presentDay": "Current React effects, controlled forms and derived rendering.",
+    "practicalUtility": "Applies to inventory and scheduling clients.",
+    "transferable": "Transfers to reliable asynchronous CRUD and optimistic concurrency.",
+    "audienceFit": "Fits this cumulative typed API to React UI progression.",
+    "riskOutcome": "Prevents lost input, stale writes and missing or incorrect records."
+   },
+   "gates": {
+    "quality": true,
+    "relevance": true
+   },
+   "correctnessBlocker": null,
+   "decision": "rewrite",
+   "retireReason": null,
+   "defects": [
+    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed.",
+    "Stage 8 said to show No items only for an empty response; a hidden case requires it when Search and Available only hide every loaded row, so a page built from the prompt failed.",
+    "The filter checkpoint never said what to show when the filters match nothing; a hidden case requires No items, as for an empty response."
    ],
    "rationale": "Paginate filtered collections and preserve records on failed deletion. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
    "evidence": [
@@ -334712,7 +334718,7 @@
     "pass": "independent-blind-solve",
     "verdict": "amend",
     "problems": [
-     "Stage 8 said to show No items only for an empty response; a hidden case requires it when Search and Available only hide every loaded row, so a page built from the prompt failed."
+     "The filter checkpoint never said what to show when the filters match nothing; a hidden case requires No items, as for an empty response."
     ],
     "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
     "changed": [

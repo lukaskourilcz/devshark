@@ -513,7 +513,7 @@ function fullstackCheckpoints(slug: string): Record<string, Checkpoint> {
       `render(<App/>);await settle();fireEvent.change(screen.getByLabelText('Name'),{target:{value:'New'}});fireEvent.change(screen.getByLabelText('${amount}',{exact:true}),{target:{value:'3'}});expect(screen.getByLabelText('Name').value).toBe('New');expect(screen.getByLabelText('${amount}',{exact:true}).value).toBe('3');await require('@testing-library/react').act(async()=>{fireEvent.click(screen.getByRole('button',{name:'Create',exact:true}));});`,
     ),
     '8': ui(
-      `Add client-side 'Search' and 'Available only' filters. Search uses trimmed case-insensitive name substrings; available means ${amount}>0. Combine filters without changing API records.`,
+      `Add client-side 'Search' and 'Available only' filters. Search uses trimmed case-insensitive name substrings; available means ${amount}>0. Combine filters without changing API records. When the filters match no record, show 'No items', as for an empty response.`,
       `const api=createApi(seed);render(<App fetcher={createLocalFetch(api)}/>);await settle();fireEvent.change(screen.getByLabelText('Search'),{target:{value:' ${app.first.toUpperCase()} '}});expect(screen.getAllByRole('listitem').length).toBe(1);expect(screen.getByRole('listitem').textContent).toContain('${app.first}');expect(api({method:'GET',path:endpoint}).body.length).toBe(3);`,
     ),
   };
