@@ -257180,10 +257180,10 @@
    "level": 9,
    "objective": "Traverse each rectangular-grid cell exactly once using four shrinking bounds and side loops while preserving opaque values.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "3188ac41a5c9bf80",
+   "revision": 2,
+   "contentHash": "366bb9e14094cc83",
    "hashSchema": "task-hash:v2",
-   "previousHash": "1f2418cc29553a21",
+   "previousHash": "3188ac41a5c9bf80",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -257220,7 +257220,8 @@
    "defects": [
     "Senior used destructive peeling on a copy instead of four bounds and side loops.",
     "Dimensions, zero-width rows, opaque elements and fresh outputs were implicit.",
-    "Deep-cloned output elements passed value-only cases."
+    "Deep-cloned output elements passed value-only cases.",
+    "The hint said the unguarded bottom row would add 3, 2, 1 again for [[1, 2, 3]]; the right bound has already moved in by one, so it adds 2, 1."
    ],
    "rationale": "Replace senior peeling with the specified shrinking-bound loops while retaining correct reference/junior. Define 0..100 rectangular dimensions and read-only frozen ownership, opaque value identity, fresh empty/nonempty outputs and linear total-cell bound. Add mixed references/undefined/NaN/signed-zero observations, zero-width rows, repeated freshness, and 100×100 cardinality/uniqueness/corner/center checks. All cell references are read, not cloned.",
    "evidence": [
@@ -257235,7 +257236,7 @@
     "cases": [
      {
       "id": "js-mh-spiral",
-      "contentHash": "3188ac41a5c9bf80",
+      "contentHash": "366bb9e14094cc83",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -257244,7 +257245,7 @@
      },
      {
       "id": "js-mh-spiral",
-      "contentHash": "3188ac41a5c9bf80",
+      "contentHash": "366bb9e14094cc83",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -257253,7 +257254,7 @@
      },
      {
       "id": "js-mh-spiral",
-      "contentHash": "3188ac41a5c9bf80",
+      "contentHash": "366bb9e14094cc83",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -257262,7 +257263,7 @@
      },
      {
       "id": "js-mh-spiral",
-      "contentHash": "3188ac41a5c9bf80",
+      "contentHash": "366bb9e14094cc83",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -257271,7 +257272,7 @@
      },
      {
       "id": "js-mh-spiral",
-      "contentHash": "3188ac41a5c9bf80",
+      "contentHash": "366bb9e14094cc83",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -257280,7 +257281,7 @@
      },
      {
       "id": "js-mh-spiral",
-      "contentHash": "3188ac41a5c9bf80",
+      "contentHash": "366bb9e14094cc83",
       "label": "wrong-clone",
       "expected": "failed",
       "verdict": "failed",
@@ -257300,25 +257301,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-15, sequential five-item batch b036; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-15",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://www.rfc-editor.org/rfc/rfc4180",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/create",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
-     "run: 30/30 selected final-hash QuickJS verdicts across five items (20 valid, 5 starters, 5 wrong).",
-     "run: baseline matched 25/30 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: twenty selected authored-target/base-25-XP checks pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The hint said the unguarded bottom row would add 3, 2, 1 again for [[1, 2, 3]]; the right bound has already moved in by one, so it adds 2, 1."
     ],
-    "notes": "Reread every English field, three boards and all checks. Top and right bounds advance before opposite sides; remaining-row/column guards stop a thin middle ring being read twice. The 100×100 final cell is row 50, column 49. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "hints"
+    ]
    }
   },
   {
