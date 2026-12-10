@@ -305910,10 +305910,10 @@
    "level": 25,
    "objective": "Enforce existence/version/amount precedence and monotonic identity in planner mutations.",
    "intendedLevel": "advanced",
-   "revision": 2,
-   "contentHash": "041ca937ef2221dd",
+   "revision": 3,
+   "contentHash": "d1bd47b4f8c5b327",
    "hashSchema": "task-hash:v2",
-   "previousHash": "0ce99cb05368ee36",
+   "previousHash": "041ca937ef2221dd",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -305948,7 +305948,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 13 to 18 assertions and preserves metadata and order."
+    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 13 to 18 assertions and preserves metadata and order.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Enforce existence/version/amount precedence and monotonic identity in planner mutations. Carried missing type assertions into subsequent stages.",
    "evidence": [
@@ -305968,7 +305969,7 @@
     "cases": [
      {
       "id": "ts-fullstack-planner-4",
-      "contentHash": "041ca937ef2221dd",
+      "contentHash": "d1bd47b4f8c5b327",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -305977,7 +305978,7 @@
      },
      {
       "id": "ts-fullstack-planner-4",
-      "contentHash": "041ca937ef2221dd",
+      "contentHash": "d1bd47b4f8c5b327",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -305986,7 +305987,7 @@
      },
      {
       "id": "ts-fullstack-planner-4",
-      "contentHash": "041ca937ef2221dd",
+      "contentHash": "d1bd47b4f8c5b327",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -305995,7 +305996,7 @@
      },
      {
       "id": "ts-fullstack-planner-4",
-      "contentHash": "041ca937ef2221dd",
+      "contentHash": "d1bd47b4f8c5b327",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -306020,18 +306021,22 @@
     "kind": "model",
     "passes": [
      "individual-item-source-review",
-     "independent-agent-source-review"
+     "independent-agent-source-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex model-assisted catalog review on 2026-11-24. Each final change was read by an agent other than its author."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Independent model-assisted source reader",
-    "contentHash": "041ca937ef2221dd",
-    "scope": "Published brief, starter, grading criteria, reference and available comparison boards.",
-    "problems": [],
-    "executionContentHash": "041ca937ef2221dd"
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -306494,10 +306499,10 @@
    "level": 25,
    "objective": "Apply stock mutations with existence/version/amount precedence and nonreused IDs.",
    "intendedLevel": "advanced",
-   "revision": 2,
-   "contentHash": "54167f26302da286",
+   "revision": 3,
+   "contentHash": "91d89061d0f0335e",
    "hashSchema": "task-hash:v2",
-   "previousHash": "54ae01fa0293c624",
+   "previousHash": "54167f26302da286",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -306532,7 +306537,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 13 to 18 assertions and preserves metadata and order."
+    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 13 to 18 assertions and preserves metadata and order.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Apply stock mutations with existence/version/amount precedence and nonreused IDs. Carried missing type assertions into subsequent stages.",
    "evidence": [
@@ -306552,7 +306558,7 @@
     "cases": [
      {
       "id": "ts-fullstack-stockroom-4",
-      "contentHash": "54167f26302da286",
+      "contentHash": "91d89061d0f0335e",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -306561,7 +306567,7 @@
      },
      {
       "id": "ts-fullstack-stockroom-4",
-      "contentHash": "54167f26302da286",
+      "contentHash": "91d89061d0f0335e",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -306570,7 +306576,7 @@
      },
      {
       "id": "ts-fullstack-stockroom-4",
-      "contentHash": "54167f26302da286",
+      "contentHash": "91d89061d0f0335e",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -306579,7 +306585,7 @@
      },
      {
       "id": "ts-fullstack-stockroom-4",
-      "contentHash": "54167f26302da286",
+      "contentHash": "91d89061d0f0335e",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -306604,18 +306610,22 @@
     "kind": "model",
     "passes": [
      "individual-item-source-review",
-     "independent-agent-source-review"
+     "independent-agent-source-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex model-assisted catalog review on 2026-11-24. Each final change was read by an agent other than its author."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Independent model-assisted source reader",
-    "contentHash": "54167f26302da286",
-    "scope": "Published brief, starter, grading criteria, reference and available comparison boards.",
-    "problems": [],
-    "executionContentHash": "54167f26302da286"
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -307078,10 +307088,10 @@
    "level": 25,
    "objective": "Apply booking API mutations with missing/version/amount precedence and nonreused identity.",
    "intendedLevel": "advanced",
-   "revision": 2,
-   "contentHash": "0c25ff960ad0f195",
+   "revision": 3,
+   "contentHash": "d3ea34c134810e47",
    "hashSchema": "task-hash:v2",
-   "previousHash": "fec63f89302cb4d3",
+   "previousHash": "0c25ff960ad0f195",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 5,
@@ -307116,7 +307126,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 13 to 21 assertions and preserves metadata and order."
+    "Restore inherited compile-time assertions from earlier stages. The visible suite increases from 13 to 21 assertions and preserves metadata and order.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Apply booking API mutations with missing/version/amount precedence and nonreused identity. Carried missing type assertions into subsequent stages.",
    "evidence": [
@@ -307136,7 +307147,7 @@
     "cases": [
      {
       "id": "ts-fullstack-workshops-4",
-      "contentHash": "0c25ff960ad0f195",
+      "contentHash": "d3ea34c134810e47",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -307145,7 +307156,7 @@
      },
      {
       "id": "ts-fullstack-workshops-4",
-      "contentHash": "0c25ff960ad0f195",
+      "contentHash": "d3ea34c134810e47",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -307154,7 +307165,7 @@
      },
      {
       "id": "ts-fullstack-workshops-4",
-      "contentHash": "0c25ff960ad0f195",
+      "contentHash": "d3ea34c134810e47",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -307163,7 +307174,7 @@
      },
      {
       "id": "ts-fullstack-workshops-4",
-      "contentHash": "0c25ff960ad0f195",
+      "contentHash": "d3ea34c134810e47",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -307188,18 +307199,22 @@
     "kind": "model",
     "passes": [
      "individual-item-source-review",
-     "independent-agent-source-review"
+     "independent-agent-source-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex model-assisted catalog review on 2026-11-24. Each final change was read by an agent other than its author."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Independent model-assisted source reader",
-    "contentHash": "0c25ff960ad0f195",
-    "scope": "Published brief, starter, grading criteria, reference and available comparison boards.",
-    "problems": [],
-    "executionContentHash": "0c25ff960ad0f195"
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -332080,10 +332095,10 @@
    "level": 25,
    "objective": "Render all successful supplied planner rows and actual hours through a stable local transport.",
    "intendedLevel": "foundation",
-   "revision": 1,
-   "contentHash": "7bdaa384e41a511f",
+   "revision": 2,
+   "contentHash": "65dfd292ea97402b",
    "hashSchema": "task-hash:v2",
-   "previousHash": "c0fc5e69c9903526",
+   "previousHash": "7bdaa384e41a511f",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -332118,7 +332133,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "The checkpoint public case only observes the initial Build login amount. Capping the list at three or hours at nine passes."
+    "The checkpoint public case only observes the initial Build login amount. Capping the list at three or hours at nine passes.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Keep the reference-only checkpoint and all typed API prerequisites. Test four arbitrary records,1000/zero/other amounts,literal names,stable parent renders,independent answers and fresh default seed. Retain normalization,immutable updates,conflict precedence,exact routes and monotonic IDs through direct API checks. Loading,empty,error,Retry and unmount handling are not imposed before their milestone. Construct inherited inputs by mutating two fresh mutable API replies in the learner realm,not by passing a host custom-prototype record through the unsupported #466 boundary. Preserve the API store and require own-only normalizers to fail. No runtime isolation or task contract is weakened;#466 remains open.",
    "evidence": [
@@ -332134,7 +332150,7 @@
     "cases": [
      {
       "id": "react-fullstack-planner-5-start",
-      "contentHash": "7bdaa384e41a511f",
+      "contentHash": "65dfd292ea97402b",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -332143,7 +332159,7 @@
      },
      {
       "id": "react-fullstack-planner-5-start",
-      "contentHash": "7bdaa384e41a511f",
+      "contentHash": "65dfd292ea97402b",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -332152,7 +332168,7 @@
      },
      {
       "id": "react-fullstack-planner-5-start",
-      "contentHash": "7bdaa384e41a511f",
+      "contentHash": "65dfd292ea97402b",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -332161,7 +332177,7 @@
      },
      {
       "id": "react-fullstack-planner-5-start",
-      "contentHash": "7bdaa384e41a511f",
+      "contentHash": "65dfd292ea97402b",
       "label": "wrong-list-caps-at-three",
       "expected": "failed",
       "verdict": "failed",
@@ -332170,7 +332186,7 @@
      },
      {
       "id": "react-fullstack-planner-5-start",
-      "contentHash": "7bdaa384e41a511f",
+      "contentHash": "65dfd292ea97402b",
       "label": "wrong-hours-capped-at-nine",
       "expected": "failed",
       "verdict": "failed",
@@ -332179,7 +332195,7 @@
      },
      {
       "id": "react-fullstack-planner-5-start",
-      "contentHash": "7bdaa384e41a511f",
+      "contentHash": "65dfd292ea97402b",
       "label": "wrong-normalizer-requires-own-fields",
       "expected": "failed",
       "verdict": "failed",
@@ -332199,26 +332215,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-17, sequential five-item batch b133; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/reference/react/useEffect",
-     "https://react.dev/learn/choosing-the-state-structure",
-     "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
-     "https://testing-library.com/docs/queries/byrole/",
-     "run: 42/42 selected final-hash QuickJS verdicts across five items (22 valid, 5 starters, 15 wrong).",
-     "run: baseline matched 28/42 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 22 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
     ],
-    "notes": "Read all English prompts,prior requirements,hints,approaches,starters,public/hidden suites and thirteen published programs. Three links5 API prefixes are byte-identical to the fully read links4 programs;each new UI body is read in full. All five existing QA programs are verified as exact declared edits of the read references. One checkpoint publishes only a reference;no skeletons or supplementary approaches. Current native draft31 ID-specific tests passes37expected verdicts/60protocol assertions. Four API cases build inherited records from fresh mutable learner-owned replies,retaining actual prototype semantics. Four own-only negative controls verify this does not flatten inherited fields. Final suites/programs byte-equal the current native captures. Eight unchanged title outcomes are retained at the same current hash;34 changed-task outcomes are rerun. The42-case baseline extends38 frozen original outcomes with four new controls. The earlier host-created prototype phase fails17supported programs in the server and is not acceptance evidence;#466 tracks that still-unfixed bridge limitation. Final English and execution are separately reread before acceptance. Same-session finite model evidence only. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -332235,10 +332247,10 @@
    "level": 25,
    "objective": "Load and retry planner lists while retaining scoped API behavior and mounted-state ownership.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "1d252e6731f36710",
+   "revision": 2,
+   "contentHash": "c638e68ccfffea37",
    "hashSchema": "task-hash:v2",
-   "previousHash": "fe256aff4304e9ed",
+   "previousHash": "1d252e6731f36710",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -332274,7 +332286,8 @@
    "retireReason": null,
    "defects": [
     "Old UI cases cover amounts no higher than nine and only one failed request. Capping hours or allowing only one Retry passes.",
-    "The reference contains unused state/helpers for later mutation UI;this is explanation noise rather than a correctness blocker."
+    "The reference contains unused state/helpers for later mutation UI;this is explanation noise rather than a correctness blocker.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Preserve reference,junior and senior plus both existing QA variants. Test all records and true hour values,stable calls,separate/fresh/default mounts and multiple rejected/non-successful retries before an empty success. Keep status-region semantics while accepting nested text and Retry. Read published cleanup guards;finite UI tests do not prove every arbitrary program ignores all unmounted updates. Rate explanation3/5 for unused future-stage reference code;the other authored styles are more narrowly scoped. Construct inherited inputs by mutating two fresh mutable API replies in the learner realm,not by passing a host custom-prototype record through the unsupported #466 boundary. Preserve the API store and require own-only normalizers to fail. No runtime isolation or task contract is weakened;#466 remains open.",
    "evidence": [
@@ -332290,7 +332303,7 @@
     "cases": [
      {
       "id": "react-fullstack-planner-5",
-      "contentHash": "1d252e6731f36710",
+      "contentHash": "c638e68ccfffea37",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -332299,7 +332312,7 @@
      },
      {
       "id": "react-fullstack-planner-5",
-      "contentHash": "1d252e6731f36710",
+      "contentHash": "c638e68ccfffea37",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -332308,7 +332321,7 @@
      },
      {
       "id": "react-fullstack-planner-5",
-      "contentHash": "1d252e6731f36710",
+      "contentHash": "c638e68ccfffea37",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -332317,7 +332330,7 @@
      },
      {
       "id": "react-fullstack-planner-5",
-      "contentHash": "1d252e6731f36710",
+      "contentHash": "c638e68ccfffea37",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -332326,7 +332339,7 @@
      },
      {
       "id": "react-fullstack-planner-5",
-      "contentHash": "1d252e6731f36710",
+      "contentHash": "c638e68ccfffea37",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -332335,7 +332348,7 @@
      },
      {
       "id": "react-fullstack-planner-5",
-      "contentHash": "1d252e6731f36710",
+      "contentHash": "c638e68ccfffea37",
       "label": "wrong-hours-capped-at-nine",
       "expected": "failed",
       "verdict": "failed",
@@ -332344,7 +332357,7 @@
      },
      {
       "id": "react-fullstack-planner-5",
-      "contentHash": "1d252e6731f36710",
+      "contentHash": "c638e68ccfffea37",
       "label": "wrong-only-one-retry",
       "expected": "failed",
       "verdict": "failed",
@@ -332353,7 +332366,7 @@
      },
      {
       "id": "react-fullstack-planner-5",
-      "contentHash": "1d252e6731f36710",
+      "contentHash": "c638e68ccfffea37",
       "label": "existing-qa-1",
       "expected": "passed",
       "verdict": "passed",
@@ -332362,7 +332375,7 @@
      },
      {
       "id": "react-fullstack-planner-5",
-      "contentHash": "1d252e6731f36710",
+      "contentHash": "c638e68ccfffea37",
       "label": "wrong-existing-qa-2",
       "expected": "failed",
       "verdict": "failed",
@@ -332371,7 +332384,7 @@
      },
      {
       "id": "react-fullstack-planner-5",
-      "contentHash": "1d252e6731f36710",
+      "contentHash": "c638e68ccfffea37",
       "label": "wrong-normalizer-requires-own-fields",
       "expected": "failed",
       "verdict": "failed",
@@ -332391,26 +332404,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-17, sequential five-item batch b133; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/reference/react/useEffect",
-     "https://react.dev/learn/choosing-the-state-structure",
-     "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
-     "https://testing-library.com/docs/queries/byrole/",
-     "run: 42/42 selected final-hash QuickJS verdicts across five items (22 valid, 5 starters, 15 wrong).",
-     "run: baseline matched 28/42 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 22 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
     ],
-    "notes": "Read all English prompts,prior requirements,hints,approaches,starters,public/hidden suites and thirteen published programs. Three links5 API prefixes are byte-identical to the fully read links4 programs;each new UI body is read in full. All five existing QA programs are verified as exact declared edits of the read references. One checkpoint publishes only a reference;no skeletons or supplementary approaches. Current native draft31 ID-specific tests passes37expected verdicts/60protocol assertions. Four API cases build inherited records from fresh mutable learner-owned replies,retaining actual prototype semantics. Four own-only negative controls verify this does not flatten inherited fields. Final suites/programs byte-equal the current native captures. Eight unchanged title outcomes are retained at the same current hash;34 changed-task outcomes are rerun. The42-case baseline extends38 frozen original outcomes with four new controls. The earlier host-created prototype phase fails17supported programs in the server and is not acceptance evidence;#466 tracks that still-unfixed bridge limitation. Final English and execution are separately reread before acceptance. Same-session finite model evidence only. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -332427,10 +332436,10 @@
    "level": 25,
    "objective": "Keep a controlled planner draft without submitting it before the creation milestone.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "bc49e69ef34fa577",
+   "revision": 3,
+   "contentHash": "95da826c9a8b01ea",
    "hashSchema": "task-hash:v2",
-   "previousHash": "bd62506fe25a2131",
+   "previousHash": "bc49e69ef34fa577",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -332465,7 +332474,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished."
+    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Keep a controlled planner draft without submitting it before the creation milestone. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
    "evidence": [
@@ -332486,17 +332496,22 @@
     "kind": "model",
     "passes": [
      "effective-source-comparison",
-     "focused-fixture-review"
+     "focused-fixture-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex audit on 2026-11-24. The preceding review and its grader observations remain tied to the previous content hash."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Model-assisted source comparison",
-    "contentHash": "bc49e69ef34fa577",
-    "scope": "Only the final Create click in the inherited form checkpoint now waits for React updates; previous-version runtime evidence is recorded separately.",
-    "problems": []
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -332521,10 +332536,10 @@
    "level": 25,
    "objective": "Create valid planner items through JSON requests while preserving pending and failed drafts.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "5ad754184513f702",
+   "revision": 3,
+   "contentHash": "752607e3bee16ef6",
    "hashSchema": "task-hash:v2",
-   "previousHash": "92105bce3bf20587",
+   "previousHash": "5ad754184513f702",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -332559,7 +332574,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished."
+    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Create valid planner items through JSON requests while preserving pending and failed drafts. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
    "evidence": [
@@ -332581,17 +332597,22 @@
     "kind": "model",
     "passes": [
      "effective-source-comparison",
-     "focused-fixture-review"
+     "focused-fixture-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex audit on 2026-11-24. The preceding review and its grader observations remain tied to the previous content hash."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Model-assisted source comparison",
-    "contentHash": "5ad754184513f702",
-    "scope": "Only the final Create click in the inherited form checkpoint now waits for React updates; previous-version runtime evidence is recorded separately.",
-    "problems": []
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -332616,10 +332637,10 @@
    "level": 25,
    "objective": "Apply versioned hour changes and recover from conflicts using authoritative records.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "35fd518c32e294d5",
+   "revision": 3,
+   "contentHash": "108c8704e581ae1e",
    "hashSchema": "task-hash:v2",
-   "previousHash": "4c18327e0d4873aa",
+   "previousHash": "35fd518c32e294d5",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -332654,7 +332675,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished."
+    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Apply versioned hour changes and recover from conflicts using authoritative records. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
    "evidence": [
@@ -332675,17 +332697,22 @@
     "kind": "model",
     "passes": [
      "effective-source-comparison",
-     "focused-fixture-review"
+     "focused-fixture-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex audit on 2026-11-24. The preceding review and its grader observations remain tied to the previous content hash."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Model-assisted source comparison",
-    "contentHash": "35fd518c32e294d5",
-    "scope": "Only the final Create click in the inherited form checkpoint now waits for React updates; previous-version runtime evidence is recorded separately.",
-    "problems": []
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -332710,10 +332737,10 @@
    "level": 25,
    "objective": "Derive combined name and availability filters without changing the planner collection.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "566ebe3484950844",
+   "revision": 3,
+   "contentHash": "4aa9d088cf9a245a",
    "hashSchema": "task-hash:v2",
-   "previousHash": "5110ec2d701b0121",
+   "previousHash": "566ebe3484950844",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -332748,7 +332775,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished."
+    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Derive combined name and availability filters without changing the planner collection. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
    "evidence": [
@@ -332769,17 +332797,22 @@
     "kind": "model",
     "passes": [
      "effective-source-comparison",
-     "focused-fixture-review"
+     "focused-fixture-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex audit on 2026-11-24. The preceding review and its grader observations remain tied to the previous content hash."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Model-assisted source comparison",
-    "contentHash": "566ebe3484950844",
-    "scope": "Only the final Create click in the inherited form checkpoint now waits for React updates; previous-version runtime evidence is recorded separately.",
-    "problems": []
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -332804,10 +332837,10 @@
    "level": 25,
    "objective": "Paginate filtered planner records and delete by identity without losing off-page data.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "35196c88bfbfec73",
+   "revision": 3,
+   "contentHash": "0a44e8998fd4b4b2",
    "hashSchema": "task-hash:v2",
-   "previousHash": "6bae1a2da236d647",
+   "previousHash": "35196c88bfbfec73",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -332842,7 +332875,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished."
+    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Paginate filtered planner records and delete by identity without losing off-page data. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
    "evidence": [
@@ -332863,17 +332897,22 @@
     "kind": "model",
     "passes": [
      "effective-source-comparison",
-     "focused-fixture-review"
+     "focused-fixture-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex audit on 2026-11-24. The preceding review and its grader observations remain tied to the previous content hash."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Model-assisted source comparison",
-    "contentHash": "35196c88bfbfec73",
-    "scope": "Only the final Create click in the inherited form checkpoint now waits for React updates; previous-version runtime evidence is recorded separately.",
-    "problems": []
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -332898,10 +332937,10 @@
    "level": 25,
    "objective": "Render all records through one stable per-mount API transport.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "488731aaeb0e51e1",
+   "revision": 2,
+   "contentHash": "9eafb6589f72f6ba",
    "hashSchema": "task-hash:v2",
-   "previousHash": "4789f569edfce6ac",
+   "previousHash": "488731aaeb0e51e1",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -332936,7 +332975,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Existing tests did not distinguish the additional boundary, ownership and semantic negative controls recorded for this exact milestone."
+    "Existing tests did not distinguish the additional boundary, ownership and semantic negative controls recorded for this exact milestone.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "The checkpoint receives complete arbitrary successful lists and real amounts above nine. It checks stable parent renders and separate/fresh default APIs without requiring future loading/error behavior. All published programs/public suites remain unchanged in this batch. Alternative UIs reuse authored API prefixes and are not independent whole APIs. Inherited API checks use learner-owned records without fixing the general bridge limitation#466.",
    "evidence": [
@@ -332952,7 +332992,7 @@
     "cases": [
      {
       "id": "react-fullstack-stockroom-5-start",
-      "contentHash": "488731aaeb0e51e1",
+      "contentHash": "9eafb6589f72f6ba",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -332961,7 +333001,7 @@
      },
      {
       "id": "react-fullstack-stockroom-5-start",
-      "contentHash": "488731aaeb0e51e1",
+      "contentHash": "9eafb6589f72f6ba",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -332970,7 +333010,7 @@
      },
      {
       "id": "react-fullstack-stockroom-5-start",
-      "contentHash": "488731aaeb0e51e1",
+      "contentHash": "9eafb6589f72f6ba",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -332979,7 +333019,7 @@
      },
      {
       "id": "react-fullstack-stockroom-5-start",
-      "contentHash": "488731aaeb0e51e1",
+      "contentHash": "9eafb6589f72f6ba",
       "label": "wrong-list-caps-at-three",
       "expected": "failed",
       "verdict": "failed",
@@ -332988,7 +333028,7 @@
      },
      {
       "id": "react-fullstack-stockroom-5-start",
-      "contentHash": "488731aaeb0e51e1",
+      "contentHash": "9eafb6589f72f6ba",
       "label": "wrong-hours-capped-at-nine",
       "expected": "failed",
       "verdict": "failed",
@@ -332997,7 +333037,7 @@
      },
      {
       "id": "react-fullstack-stockroom-5-start",
-      "contentHash": "488731aaeb0e51e1",
+      "contentHash": "9eafb6589f72f6ba",
       "label": "wrong-normalizer-requires-own-fields",
       "expected": "failed",
       "verdict": "failed",
@@ -333017,26 +333057,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-17, sequential five-item batch b135; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/reference/react/useEffect#fetching-data-with-effects",
-     "https://react.dev/learn/you-might-not-need-an-effect",
-     "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch#setting_a_body",
-     "run: original-to-final task scope, final combined suites, published programs and positive QA bytes are checked against the native captures.",
-     "run: 36/36 selected final-hash QuickJS verdicts across five items (19 valid, 5 starters, 12 wrong).",
-     "run: baseline matched 25/36 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 19 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
     ],
-    "notes": "Read the English prompt, previous requirements, hints, starter, public/hidden tests, complete published programs and exact QA edits. Whole programs/public suites/starters were byte-compared after amount, endpoint and fixture-name substitutions to the fully read planner counterparts. Different domain wording and API bounds were read separately. Final English/tests/hints are reread separately in the same model session; no independent-human, authenticated, physical-device or real-network claim. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -333053,10 +333089,10 @@
    "level": 25,
    "objective": "Load and retry authoritative collections without hardcoded amounts.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "031e1befa35d836b",
+   "revision": 2,
+   "contentHash": "e37de8aa7c2413ba",
    "hashSchema": "task-hash:v2",
-   "previousHash": "041765c7c8dda5e6",
+   "previousHash": "031e1befa35d836b",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -333091,7 +333127,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Existing tests did not distinguish the additional boundary, ownership and semantic negative controls recorded for this exact milestone."
+    "Existing tests did not distinguish the additional boundary, ownership and semantic negative controls recorded for this exact milestone.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Multiple rejected and non-successful loads can retry to an empty success. Arbitrary amounts, complete lists and independent roots expose capped values and hardcoded seeds. The reference carries unused future mutation state/helpers, scored3/5 for explanation; the narrower other styles and all runtime behavior remain valid. All published programs/public suites remain unchanged in this batch. Alternative UIs reuse authored API prefixes and are not independent whole APIs. Inherited API checks use learner-owned records without fixing the general bridge limitation#466.",
    "evidence": [
@@ -333107,7 +333144,7 @@
     "cases": [
      {
       "id": "react-fullstack-stockroom-5",
-      "contentHash": "031e1befa35d836b",
+      "contentHash": "e37de8aa7c2413ba",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -333116,7 +333153,7 @@
      },
      {
       "id": "react-fullstack-stockroom-5",
-      "contentHash": "031e1befa35d836b",
+      "contentHash": "e37de8aa7c2413ba",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -333125,7 +333162,7 @@
      },
      {
       "id": "react-fullstack-stockroom-5",
-      "contentHash": "031e1befa35d836b",
+      "contentHash": "e37de8aa7c2413ba",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -333134,7 +333171,7 @@
      },
      {
       "id": "react-fullstack-stockroom-5",
-      "contentHash": "031e1befa35d836b",
+      "contentHash": "e37de8aa7c2413ba",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -333143,7 +333180,7 @@
      },
      {
       "id": "react-fullstack-stockroom-5",
-      "contentHash": "031e1befa35d836b",
+      "contentHash": "e37de8aa7c2413ba",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -333152,7 +333189,7 @@
      },
      {
       "id": "react-fullstack-stockroom-5",
-      "contentHash": "031e1befa35d836b",
+      "contentHash": "e37de8aa7c2413ba",
       "label": "wrong-hours-capped-at-nine",
       "expected": "failed",
       "verdict": "failed",
@@ -333161,7 +333198,7 @@
      },
      {
       "id": "react-fullstack-stockroom-5",
-      "contentHash": "031e1befa35d836b",
+      "contentHash": "e37de8aa7c2413ba",
       "label": "wrong-only-one-retry",
       "expected": "failed",
       "verdict": "failed",
@@ -333170,7 +333207,7 @@
      },
      {
       "id": "react-fullstack-stockroom-5",
-      "contentHash": "031e1befa35d836b",
+      "contentHash": "e37de8aa7c2413ba",
       "label": "wrong-normalizer-requires-own-fields",
       "expected": "failed",
       "verdict": "failed",
@@ -333179,7 +333216,7 @@
      },
      {
       "id": "react-fullstack-stockroom-5",
-      "contentHash": "031e1befa35d836b",
+      "contentHash": "e37de8aa7c2413ba",
       "label": "existing-qa-1",
       "expected": "passed",
       "verdict": "passed",
@@ -333199,26 +333236,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-17, sequential five-item batch b135; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/reference/react/useEffect#fetching-data-with-effects",
-     "https://react.dev/learn/you-might-not-need-an-effect",
-     "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch#setting_a_body",
-     "run: original-to-final task scope, final combined suites, published programs and positive QA bytes are checked against the native captures.",
-     "run: 36/36 selected final-hash QuickJS verdicts across five items (19 valid, 5 starters, 12 wrong).",
-     "run: baseline matched 25/36 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 19 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
     ],
-    "notes": "Read the English prompt, previous requirements, hints, starter, public/hidden tests, complete published programs and exact QA edits. Whole programs/public suites/starters were byte-compared after amount, endpoint and fixture-name substitutions to the fully read planner counterparts. Different domain wording and API bounds were read separately. Final English/tests/hints are reread separately in the same model session; no independent-human, authenticated, physical-device or real-network claim. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -333235,10 +333268,10 @@
    "level": 25,
    "objective": "Keep the controlled draft without premature creation.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "e4da714baaf9a603",
+   "revision": 3,
+   "contentHash": "b8e79a6aae8b2596",
    "hashSchema": "task-hash:v2",
-   "previousHash": "e8ab98ebee904a82",
+   "previousHash": "e4da714baaf9a603",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -333273,7 +333306,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished."
+    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Keep the controlled draft without premature creation. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
    "evidence": [
@@ -333294,17 +333328,22 @@
     "kind": "model",
     "passes": [
      "effective-source-comparison",
-     "focused-fixture-review"
+     "focused-fixture-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex audit on 2026-11-24. The preceding review and its grader observations remain tied to the previous content hash."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Model-assisted source comparison",
-    "contentHash": "e4da714baaf9a603",
-    "scope": "Only the final Create click in the inherited form checkpoint now waits for React updates; previous-version runtime evidence is recorded separately.",
-    "problems": []
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -333329,10 +333368,10 @@
    "level": 25,
    "objective": "Create valid records while preserving failed drafts and pending guards.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "7036df07eadf1cf1",
+   "revision": 3,
+   "contentHash": "57a27a3df8aba5f5",
    "hashSchema": "task-hash:v2",
-   "previousHash": "07cf4e54c188315d",
+   "previousHash": "7036df07eadf1cf1",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -333367,7 +333406,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished."
+    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Create valid records while preserving failed drafts and pending guards. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
    "evidence": [
@@ -333388,17 +333428,22 @@
     "kind": "model",
     "passes": [
      "effective-source-comparison",
-     "focused-fixture-review"
+     "focused-fixture-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex audit on 2026-11-24. The preceding review and its grader observations remain tied to the previous content hash."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Model-assisted source comparison",
-    "contentHash": "7036df07eadf1cf1",
-    "scope": "Only the final Create click in the inherited form checkpoint now waits for React updates; previous-version runtime evidence is recorded separately.",
-    "problems": []
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -333423,10 +333468,10 @@
    "level": 25,
    "objective": "Apply current-version updates and recover safely from conflicts.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "a9c068bedeaaf97b",
+   "revision": 3,
+   "contentHash": "fc358d9340c24f40",
    "hashSchema": "task-hash:v2",
-   "previousHash": "68a98cbfc4235ccd",
+   "previousHash": "a9c068bedeaaf97b",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -333461,7 +333506,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished."
+    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Apply current-version updates and recover safely from conflicts. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
    "evidence": [
@@ -333482,17 +333528,22 @@
     "kind": "model",
     "passes": [
      "effective-source-comparison",
-     "focused-fixture-review"
+     "focused-fixture-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex audit on 2026-11-24. The preceding review and its grader observations remain tied to the previous content hash."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Model-assisted source comparison",
-    "contentHash": "a9c068bedeaaf97b",
-    "scope": "Only the final Create click in the inherited form checkpoint now waits for React updates; previous-version runtime evidence is recorded separately.",
-    "problems": []
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -333517,10 +333568,10 @@
    "level": 25,
    "objective": "Combine substring and availability filters without mutating records.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "da29bb8a9aa061b1",
+   "revision": 3,
+   "contentHash": "a621ff7b7f4d45cf",
    "hashSchema": "task-hash:v2",
-   "previousHash": "059eb41372b81ea0",
+   "previousHash": "da29bb8a9aa061b1",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -333555,7 +333606,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished."
+    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Combine substring and availability filters without mutating records. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
    "evidence": [
@@ -333576,17 +333628,22 @@
     "kind": "model",
     "passes": [
      "effective-source-comparison",
-     "focused-fixture-review"
+     "focused-fixture-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex audit on 2026-11-24. The preceding review and its grader observations remain tied to the previous content hash."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Model-assisted source comparison",
-    "contentHash": "da29bb8a9aa061b1",
-    "scope": "Only the final Create click in the inherited form checkpoint now waits for React updates; previous-version runtime evidence is recorded separately.",
-    "problems": []
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -333611,10 +333668,10 @@
    "level": 25,
    "objective": "Paginate filtered collections and preserve records on failed deletion.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "6952b12b18134ad5",
+   "revision": 3,
+   "contentHash": "1ff9ac35089c0581",
    "hashSchema": "task-hash:v2",
-   "previousHash": "eccedd942aeb4f17",
+   "previousHash": "6952b12b18134ad5",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -333649,7 +333706,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished."
+    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Paginate filtered collections and preserve records on failed deletion. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
    "evidence": [
@@ -333670,17 +333728,22 @@
     "kind": "model",
     "passes": [
      "effective-source-comparison",
-     "focused-fixture-review"
+     "focused-fixture-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex audit on 2026-11-24. The preceding review and its grader observations remain tied to the previous content hash."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Model-assisted source comparison",
-    "contentHash": "6952b12b18134ad5",
-    "scope": "Only the final Create click in the inherited form checkpoint now waits for React updates; previous-version runtime evidence is recorded separately.",
-    "problems": []
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -333705,10 +333768,10 @@
    "level": 25,
    "objective": "Render all records through one stable per-mount API transport.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "2fd7c5bcb77b4d90",
+   "revision": 2,
+   "contentHash": "f1ea067fe4c91dd4",
    "hashSchema": "task-hash:v2",
-   "previousHash": "3869330564dc2e12",
+   "previousHash": "2fd7c5bcb77b4d90",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -333743,7 +333806,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Existing tests did not distinguish the additional boundary, ownership and semantic negative controls recorded for this exact milestone."
+    "Existing tests did not distinguish the additional boundary, ownership and semantic negative controls recorded for this exact milestone.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "The checkpoint receives complete arbitrary successful lists and real amounts above nine. It checks stable parent renders and separate/fresh default APIs without requiring future loading/error behavior. All published programs/public suites remain unchanged in this batch. Alternative UIs reuse authored API prefixes and are not independent whole APIs. Inherited API checks use learner-owned records without fixing the general bridge limitation#466.",
    "evidence": [
@@ -333759,7 +333823,7 @@
     "cases": [
      {
       "id": "react-fullstack-workshops-5-start",
-      "contentHash": "2fd7c5bcb77b4d90",
+      "contentHash": "f1ea067fe4c91dd4",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -333768,7 +333832,7 @@
      },
      {
       "id": "react-fullstack-workshops-5-start",
-      "contentHash": "2fd7c5bcb77b4d90",
+      "contentHash": "f1ea067fe4c91dd4",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -333777,7 +333841,7 @@
      },
      {
       "id": "react-fullstack-workshops-5-start",
-      "contentHash": "2fd7c5bcb77b4d90",
+      "contentHash": "f1ea067fe4c91dd4",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -333786,7 +333850,7 @@
      },
      {
       "id": "react-fullstack-workshops-5-start",
-      "contentHash": "2fd7c5bcb77b4d90",
+      "contentHash": "f1ea067fe4c91dd4",
       "label": "wrong-list-caps-at-three",
       "expected": "failed",
       "verdict": "failed",
@@ -333795,7 +333859,7 @@
      },
      {
       "id": "react-fullstack-workshops-5-start",
-      "contentHash": "2fd7c5bcb77b4d90",
+      "contentHash": "f1ea067fe4c91dd4",
       "label": "wrong-hours-capped-at-nine",
       "expected": "failed",
       "verdict": "failed",
@@ -333804,7 +333868,7 @@
      },
      {
       "id": "react-fullstack-workshops-5-start",
-      "contentHash": "2fd7c5bcb77b4d90",
+      "contentHash": "f1ea067fe4c91dd4",
       "label": "wrong-normalizer-requires-own-fields",
       "expected": "failed",
       "verdict": "failed",
@@ -333824,26 +333888,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-17, sequential five-item batch b136; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/reference/react/useEffect#fetching-data-with-effects",
-     "https://react.dev/learn/you-might-not-need-an-effect",
-     "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch#setting_a_body",
-     "run: original-to-final task scope, final combined suites, published programs and positive QA bytes are checked against the native captures.",
-     "run: 33/33 selected final-hash QuickJS verdicts across five items (16 valid, 5 starters, 12 wrong).",
-     "run: baseline matched 22/33 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 16 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
     ],
-    "notes": "Read the English prompt, previous requirements, hints, starter, public/hidden tests, complete published programs and exact QA edits. Whole programs/public suites/starters were byte-compared after amount, endpoint and fixture-name substitutions to the fully read planner counterparts. Different domain wording and API bounds were read separately. Final English/tests/hints are reread separately in the same model session; no independent-human, authenticated, physical-device or real-network claim. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -333860,10 +333920,10 @@
    "level": 25,
    "objective": "Load and retry authoritative collections without hardcoded amounts.",
    "intendedLevel": "intermediate",
-   "revision": 1,
-   "contentHash": "9c70f8022aad267e",
+   "revision": 2,
+   "contentHash": "149c51015496b2f2",
    "hashSchema": "task-hash:v2",
-   "previousHash": "e7b9b8e42cd5335a",
+   "previousHash": "9c70f8022aad267e",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -333898,7 +333958,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Existing tests did not distinguish the additional boundary, ownership and semantic negative controls recorded for this exact milestone."
+    "Existing tests did not distinguish the additional boundary, ownership and semantic negative controls recorded for this exact milestone.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Multiple rejected and non-successful loads can retry to an empty success. Arbitrary amounts, complete lists and independent roots expose capped values and hardcoded seeds. The reference carries unused future mutation state/helpers, scored3/5 for explanation; the narrower other styles and all runtime behavior remain valid. All published programs/public suites remain unchanged in this batch. Alternative UIs reuse authored API prefixes and are not independent whole APIs. Inherited API checks use learner-owned records without fixing the general bridge limitation#466.",
    "evidence": [
@@ -333914,7 +333975,7 @@
     "cases": [
      {
       "id": "react-fullstack-workshops-5",
-      "contentHash": "9c70f8022aad267e",
+      "contentHash": "149c51015496b2f2",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -333923,7 +333984,7 @@
      },
      {
       "id": "react-fullstack-workshops-5",
-      "contentHash": "9c70f8022aad267e",
+      "contentHash": "149c51015496b2f2",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -333932,7 +333993,7 @@
      },
      {
       "id": "react-fullstack-workshops-5",
-      "contentHash": "9c70f8022aad267e",
+      "contentHash": "149c51015496b2f2",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -333941,7 +334002,7 @@
      },
      {
       "id": "react-fullstack-workshops-5",
-      "contentHash": "9c70f8022aad267e",
+      "contentHash": "149c51015496b2f2",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -333950,7 +334011,7 @@
      },
      {
       "id": "react-fullstack-workshops-5",
-      "contentHash": "9c70f8022aad267e",
+      "contentHash": "149c51015496b2f2",
       "label": "alternative",
       "expected": "passed",
       "verdict": "passed",
@@ -333959,7 +334020,7 @@
      },
      {
       "id": "react-fullstack-workshops-5",
-      "contentHash": "9c70f8022aad267e",
+      "contentHash": "149c51015496b2f2",
       "label": "wrong-hours-capped-at-nine",
       "expected": "failed",
       "verdict": "failed",
@@ -333968,7 +334029,7 @@
      },
      {
       "id": "react-fullstack-workshops-5",
-      "contentHash": "9c70f8022aad267e",
+      "contentHash": "149c51015496b2f2",
       "label": "wrong-only-one-retry",
       "expected": "failed",
       "verdict": "failed",
@@ -333977,7 +334038,7 @@
      },
      {
       "id": "react-fullstack-workshops-5",
-      "contentHash": "9c70f8022aad267e",
+      "contentHash": "149c51015496b2f2",
       "label": "wrong-normalizer-requires-own-fields",
       "expected": "failed",
       "verdict": "failed",
@@ -333986,7 +334047,7 @@
      },
      {
       "id": "react-fullstack-workshops-5",
-      "contentHash": "9c70f8022aad267e",
+      "contentHash": "149c51015496b2f2",
       "label": "existing-qa-1",
       "expected": "passed",
       "verdict": "passed",
@@ -334006,26 +334067,22 @@
     "passes": [
      "individual-item-review",
      "executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-solve"
     ],
-    "run": "Codex session 2026-10-17, sequential five-item batch b136; no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "same model/session, separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://react.dev/reference/react/useEffect#fetching-data-with-effects",
-     "https://react.dev/learn/you-might-not-need-an-effect",
-     "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch#setting_a_body",
-     "run: original-to-final task scope, final combined suites, published programs and positive QA bytes are checked against the native captures.",
-     "run: 33/33 selected final-hash QuickJS verdicts across five items (16 valid, 5 starters, 12 wrong).",
-     "run: baseline matched 22/33 expectations; newly explicit policies are distinguished in the item rationale.",
-     "run: 16 selected authored-target/base-25-XP checks over supported boards pass; uncertain complexity stays unknown and is not penalized."
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
     ],
-    "notes": "Read the English prompt, previous requirements, hints, starter, public/hidden tests, complete published programs and exact QA edits. Whole programs/public suites/starters were byte-compared after amount, endpoint and fixture-name substitutions to the fully read planner counterparts. Different domain wording and API bounds were read separately. Final English/tests/hints are reread separately in the same model session; no independent-human, authenticated, physical-device or real-network claim. Final English material and execution reread; same-session self-review only.",
-    "pass": "second-reading"
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    }
   },
   {
@@ -334042,10 +334099,10 @@
    "level": 25,
    "objective": "Keep the controlled draft without premature creation.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "4f629574ef129cae",
+   "revision": 3,
+   "contentHash": "02febfdd613f54a4",
    "hashSchema": "task-hash:v2",
-   "previousHash": "2caf0ceec1c6ce36",
+   "previousHash": "4f629574ef129cae",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -334080,7 +334137,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished."
+    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Keep the controlled draft without premature creation. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
    "evidence": [
@@ -334101,17 +334159,22 @@
     "kind": "model",
     "passes": [
      "effective-source-comparison",
-     "focused-fixture-review"
+     "focused-fixture-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex audit on 2026-11-24. The preceding review and its grader observations remain tied to the previous content hash."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Model-assisted source comparison",
-    "contentHash": "4f629574ef129cae",
-    "scope": "Only the final Create click in the inherited form checkpoint now waits for React updates; previous-version runtime evidence is recorded separately.",
-    "problems": []
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -334136,10 +334199,10 @@
    "level": 25,
    "objective": "Create valid records while preserving failed drafts and pending guards.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "3b0a88ca1a7abac7",
+   "revision": 3,
+   "contentHash": "fdfda986cc830b4a",
    "hashSchema": "task-hash:v2",
-   "previousHash": "414070cf1dae8977",
+   "previousHash": "3b0a88ca1a7abac7",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -334174,7 +334237,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished."
+    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Create valid records while preserving failed drafts and pending guards. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
    "evidence": [
@@ -334195,17 +334259,22 @@
     "kind": "model",
     "passes": [
      "effective-source-comparison",
-     "focused-fixture-review"
+     "focused-fixture-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex audit on 2026-11-24. The preceding review and its grader observations remain tied to the previous content hash."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Model-assisted source comparison",
-    "contentHash": "3b0a88ca1a7abac7",
-    "scope": "Only the final Create click in the inherited form checkpoint now waits for React updates; previous-version runtime evidence is recorded separately.",
-    "problems": []
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -334230,10 +334299,10 @@
    "level": 25,
    "objective": "Apply current-version updates and recover safely from conflicts.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "3c8820286faf6107",
+   "revision": 3,
+   "contentHash": "5bbb0394346ab722",
    "hashSchema": "task-hash:v2",
-   "previousHash": "e130b672aabbc9e0",
+   "previousHash": "3c8820286faf6107",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -334268,7 +334337,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished."
+    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Apply current-version updates and recover safely from conflicts. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
    "evidence": [
@@ -334289,17 +334359,22 @@
     "kind": "model",
     "passes": [
      "effective-source-comparison",
-     "focused-fixture-review"
+     "focused-fixture-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex audit on 2026-11-24. The preceding review and its grader observations remain tied to the previous content hash."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Model-assisted source comparison",
-    "contentHash": "3c8820286faf6107",
-    "scope": "Only the final Create click in the inherited form checkpoint now waits for React updates; previous-version runtime evidence is recorded separately.",
-    "problems": []
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -334324,10 +334399,10 @@
    "level": 25,
    "objective": "Combine substring and availability filters without mutating records.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "5a3a4995f868f0b2",
+   "revision": 3,
+   "contentHash": "68e56323ffd5a267",
    "hashSchema": "task-hash:v2",
-   "previousHash": "b15662b90633c3b3",
+   "previousHash": "5a3a4995f868f0b2",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -334362,7 +334437,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished."
+    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Combine substring and availability filters without mutating records. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
    "evidence": [
@@ -334383,17 +334459,22 @@
     "kind": "model",
     "passes": [
      "effective-source-comparison",
-     "focused-fixture-review"
+     "focused-fixture-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex audit on 2026-11-24. The preceding review and its grader observations remain tied to the previous content hash."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Model-assisted source comparison",
-    "contentHash": "5a3a4995f868f0b2",
-    "scope": "Only the final Create click in the inherited form checkpoint now waits for React updates; previous-version runtime evidence is recorded separately.",
-    "problems": []
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
@@ -334418,10 +334499,10 @@
    "level": 25,
    "objective": "Paginate filtered collections and preserve records on failed deletion.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "a0eaf7ade5f67c7c",
+   "revision": 3,
+   "contentHash": "8bd97f824fefd081",
    "hashSchema": "task-hash:v2",
-   "previousHash": "00a3d6ccb247b014",
+   "previousHash": "a0eaf7ade5f67c7c",
    "previousHashSchema": "task-hash:v2",
    "quality": {
     "topicRelevance": 4,
@@ -334456,7 +334537,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished."
+    "The inherited Create-form checkpoint ended immediately after clicking Create. Implementations that submit at later stages could still be updating React state as the case finished.",
+    "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
    ],
    "rationale": "Paginate filtered collections and preserve records on failed deletion. The fixture now awaits React updates caused by its final Create click. The checkpoint still accepts a controlled form without a POST and later milestones retain their own submit and response requirements.",
    "evidence": [
@@ -334477,17 +334559,22 @@
     "kind": "model",
     "passes": [
      "effective-source-comparison",
-     "focused-fixture-review"
+     "focused-fixture-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex audit on 2026-11-24. The preceding review and its grader observations remain tied to the previous content hash."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "verification": {
-    "verdict": "accept",
-    "reader": "Model-assisted source comparison",
-    "contentHash": "a0eaf7ade5f67c7c",
-    "scope": "Only the final Create click in the inherited form checkpoint now waits for React updates; previous-version runtime evidence is recorded separately.",
-    "problems": []
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The prompt said DELETE returns {deleted:ID} without a type and no visible check covers it; hidden checks require a number, so returning the path segment as text failed."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "prompt"
+    ]
    },
    "previousReview": {
     "revision": 1,
