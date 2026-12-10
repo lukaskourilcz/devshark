@@ -107,7 +107,7 @@ export const LEVEL_INTROS: Partial<Record<RoadmapTopic, string[]>> = {
     "Style your app with CSS Modules, global stylesheets, or utility frameworks. Next.js supports several approaches out of the box.",
     "The Image and Font components optimize assets automatically, resizing images and loading fonts efficiently to improve page performance.",
     "Special loading and error files show fallback UI while a route loads or when it fails, giving users feedback during async work.",
-    "Middleware runs code before a request completes, useful for auth or redirects. Config files let you adjust how Next.js builds and runs.",
+    "Proxy (called Middleware before Next.js 16) runs code before a request completes, useful for auth or redirects. Config files let you adjust how Next.js builds and runs.",
   ],
   nodejs: [
     "Node.js runs JavaScript outside the browser, on a server or your machine. It uses the V8 engine and adds tools for building backend programs.",
