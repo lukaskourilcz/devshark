@@ -148264,9 +148264,9 @@
    "levelTitle": "File System",
    "objective": "Know that fs.existsSync returns a boolean synchronously.",
    "intendedLevel": "beginner",
-   "revision": 2,
-   "contentHash": "bd19f42a7060763d",
-   "previousHash": "c0fe754cb35a10f2",
+   "revision": 3,
+   "contentHash": "6c44b5f9a4414f47",
+   "previousHash": "bd19f42a7060763d",
    "quality": {
     "topicRelevance": 5,
     "learningValue": 3,
@@ -148314,34 +148314,42 @@
    "retireReason": null,
    "defects": [
     "hint is the generic fallback",
-    "explanation restates the key and misses the check-then-act caveat that makes the API worth knowing about"
+    "explanation restates the key and misses the check-then-act caveat that makes the API worth knowing about",
+    "The explanation says existsSync \"stats the path\". On POSIX it makes an access check and never stats; only the Windows build adds a stat. The key and the rest of the explanation are correct."
    ],
    "rationale": "Simple, correct recall of a non-deprecated API; the rewrite adds the caveat that gives it engineering value.",
    "evidence": [
-    "node: existsSync(existingFile) → true; existsSync(missingPath) → false; typeof → \"boolean\"; instanceof Promise → false"
+    "node: existsSync(existingFile) → true; existsSync(missingPath) → false; typeof → \"boolean\"; instanceof Promise → false",
+    "nodejs/node v24.x src/node_file.cc, ExistsSync: `int err = uv_fs_access(nullptr, &req, path.out(), 0, nullptr);` and, only inside `#ifdef _WIN32`, \"Double check with `uv_fs_stat()`\". lib/fs.js existsSync just returns binding.existsSync(path)."
    ],
    "cs": {
     "status": "rewritten",
     "notes": ""
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "problems": [],
-    "evidence": [
-     "node: existsSync(existing) → boolean true; existsSync(missing) → false; instanceof Promise → false; typeof fs.promises.exists → undefined (Node v22.22.2)"
+    "pass": "independent-evidence-check",
+    "verdict": "amend",
+    "problems": [
+     "The explanation says existsSync \"stats the path\". On POSIX it makes an access check and never stats; only the Windows build adds a stat. The key and the rest of the explanation are correct."
     ],
-    "notes": "Hint rules out the Promise distractor but leaves contents and size live, so it is not a giveaway."
+    "evidence": [
+     "nodejs/node v24.x src/node_file.cc, ExistsSync: `int err = uv_fs_access(nullptr, &req, path.out(), 0, nullptr);` and, only inside `#ifdef _WIN32`, \"Double check with `uv_fs_stat()`\". lib/fs.js existsSync just returns binding.existsSync(path)."
+    ],
+    "notes": "A second model checked each factual claim of the item by running the code or reading the primary source. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "item-review",
-     "second-reading"
+     "second-reading",
+     "independent-evidence-check"
     ],
-    "run": "claude-code session, 2026-09-09"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-09-11"
+   "reviewedAt": "2026-12-10"
   },
   {
    "id": "rm-node-57",
