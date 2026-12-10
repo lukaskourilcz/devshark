@@ -349670,8 +349670,8 @@
    "level": 1,
    "objective": "Drain a min-heap: Return all values in the valid binary min-heap `heap` in ascending numeric order, preserving duplicates. The heap is a dense array of at most 128 finite integers in [-1000000,1000000], satisfying parent <= child with zero-based children 2i+1 and 2i+2. Empty input returns []. Return a fresh mutable array and leave the possibly frozen input unchanged. A reference solution repeatedly removes the root and repairs a private heap; equivalent correct algorithms are accepted. Target: O(n log n) time and O(n) extra space, where n is heap.length.",
    "intendedLevel": "intermediate",
-   "revision": 2,
-   "contentHash": "cfcf69d837887e5b",
+   "revision": 3,
+   "contentHash": "f204e9c4ccb79722",
    "quality": {
     "topicRelevance": 4,
     "learningValue": 3,
@@ -349698,7 +349698,8 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "The new hidden case passes one frozen heap to two calls, mutates the first returned array, and checks the second size plus the original input. Read all three reference/board outputs for fresh storage."
+    "The new hidden case passes one frozen heap to two calls, mutates the first returned array, and checks the second size plus the original input. Read all three reference/board outputs for fresh storage.",
+    "The hint and the first approach step read 'index0'."
    ],
    "rationale": "Drain a min-heap: Return all values in the valid binary min-heap `heap` in ascending numeric order, preserving duplicates. The heap is a dense array of at most 128 finite integers in [-1000000,1000000], satisfying parent <= child with zero-based children 2i+1 and 2i+2. Empty input returns []. Return a fresh mutable array and leave the possibly frozen input unchanged. A reference solution repeatedly removes the root and repairs a private heap; equivalent correct algorithms are accepted. Target: O(n log n) time and O(n) extra space, where n is heap.length. Prompt, boards, edge inputs and protected expected values inspected. Alternate correct implementations can have different complexity.",
    "evidence": [
@@ -349710,22 +349711,27 @@
    ],
    "cs": null,
    "verification": {
-    "verdict": "accept",
-    "reader": "Independent model-assisted source reader",
-    "contentHash": "cfcf69d837887e5b",
-    "scope": "Published brief, starter, grading criteria, reference and available comparison boards.",
-    "problems": [],
-    "executionContentHash": "cfcf69d837887e5b"
+    "pass": "independent-blind-solve",
+    "verdict": "amend",
+    "problems": [
+     "The hint and the first approach step read 'index0'."
+    ],
+    "notes": "A second model solved the task from the prompt, starter and visible checks alone and ran the solution against the visible and hidden checks. Checks, starter signature and reference solution are unchanged; only the listed learner-facing text was corrected.",
+    "changed": [
+     "hints",
+     "approach"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "individual-item-source-review",
-     "independent-agent-source-review"
+     "independent-agent-source-review",
+     "independent-blind-solve"
     ],
-    "run": "Codex model-assisted catalog review on 2026-11-24. Each final change was read by an agent other than its author."
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-11-24",
+   "reviewedAt": "2026-12-10",
    "hashSchema": "task-hash:v2",
    "graderChecks": {
     "contentHash": "cfcf69d837887e5b",
@@ -349734,7 +349740,7 @@
     "cases": [
      {
       "id": "alg-dsaa-heap-drain",
-      "contentHash": "cfcf69d837887e5b",
+      "contentHash": "f204e9c4ccb79722",
       "label": "reference",
       "expected": "passed",
       "verdict": "passed",
@@ -349743,7 +349749,7 @@
      },
      {
       "id": "alg-dsaa-heap-drain",
-      "contentHash": "cfcf69d837887e5b",
+      "contentHash": "f204e9c4ccb79722",
       "label": "junior",
       "expected": "passed",
       "verdict": "passed",
@@ -349752,7 +349758,7 @@
      },
      {
       "id": "alg-dsaa-heap-drain",
-      "contentHash": "cfcf69d837887e5b",
+      "contentHash": "f204e9c4ccb79722",
       "label": "senior",
       "expected": "passed",
       "verdict": "passed",
@@ -349761,7 +349767,7 @@
      },
      {
       "id": "alg-dsaa-heap-drain",
-      "contentHash": "cfcf69d837887e5b",
+      "contentHash": "f204e9c4ccb79722",
       "label": "starter",
       "expected": "failed",
       "verdict": "failed",
@@ -349777,7 +349783,7 @@
     },
     "sourceRevision": "e223dfe5993cd049853e17dc53f0ce5fb3439129"
    },
-   "previousHash": "3921cc0b2cf4f13d",
+   "previousHash": "cfcf69d837887e5b",
    "previousHashSchema": "task-hash:v2",
    "previousReview": {
     "revision": 1,

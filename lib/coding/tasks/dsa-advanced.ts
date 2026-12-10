@@ -16,11 +16,11 @@ export const DSA_ADVANCED_TASKS: CodingTaskSource[] = [
     "starter": "const drainHeap = (heap) => {\n\n};\n",
     "skeleton": "const drainHeap = (heap) => {\n  // Define the state that preserves the stated invariant.\n  // Handle the empty boundary before processing the remaining input.\n};",
     "hints": [
-      "After removing the root, move the last element to index0 and compare both children before exchanging.",
+      "After removing the root, move the last element to index 0 and compare both children before exchanging.",
       "The output keeps repeated priorities. Work on a copy so the caller still owns the original heap."
     ],
     "approach": [
-      "After removing the root, move the last element to index0 and compare both children before exchanging.",
+      "After removing the root, move the last element to index 0 and compare both children before exchanging.",
       "The output keeps repeated priorities. Work on a copy so the caller still owns the original heap.",
       "Verify the stated empty boundary and preserve all caller-owned input."
     ],
