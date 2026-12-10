@@ -32984,9 +32984,9 @@
    "levelTitle": "Relational Basics",
    "objective": "State what referential integrity guarantees: no foreign-key value without a matching row.",
    "intendedLevel": "beginner",
-   "revision": 3,
-   "contentHash": "93b83d367c3e7e0d",
-   "previousHash": "24da707a378f2304",
+   "revision": 4,
+   "contentHash": "6affbf541a8602bd",
+   "previousHash": "93b83d367c3e7e0d",
    "quality": {
     "topicRelevance": 4,
     "learningValue": 4,
@@ -33025,40 +33025,45 @@
    "decision": "rewrite",
    "retireReason": null,
    "defects": [
-    "Correct option was conspicuously longer or more detailed than the alternatives."
+    "Correct option was conspicuously longer or more detailed than the alternatives.",
+    "Typo in the explanation: missing space after the semicolon in \"NULL;indexing\"."
    ],
    "rationale": "Correct the every-value statement for nullable keys and acknowledge referential actions beyond blocking/cascading. Specify a single-column key to avoid composite MATCH semantics.",
    "evidence": [
     "https://www.postgresql.org/docs/17/ddl-constraints.html#DDL-CONSTRAINTS-FK",
     "run: read-only PostgreSQL17 VALUES/self-join CTE returns employee2→manager1 and employee3→manager1;LEFT JOIN retains3rows including theNULLmanager. No tables,user/Auth data or schema changed. Nullable-FK/1NF and model/context claims were checked in the cited primary documentation;no new constraint or model-generation experiment is claimed.",
-    "run: exact five-item field/scope check;all other2163question hashes remain current."
+    "run: exact five-item field/scope check;all other2163question hashes remain current.",
+    "Keyed file text: \"...setting the referencing value to NULL;indexing and encryption are separate concerns.\""
    ],
    "cs": {
     "status": "not-served",
     "notes": "English-only product; archived Czech unchanged and not approved for this English revision."
    },
    "verification": {
-    "pass": "second-reading",
-    "verdict": "accept",
-    "reader": "same model/session,separate final reading",
-    "problems": [],
-    "evidence": [
-     "https://www.postgresql.org/docs/17/ddl-constraints.html#DDL-CONSTRAINTS-FK",
-     "run: read-only PostgreSQL17 VALUES/self-join CTE returns employee2→manager1 and employee3→manager1;LEFT JOIN retains3rows including theNULLmanager. No tables,user/Auth data or schema changed. Nullable-FK/1NF and model/context claims were checked in the cited primary documentation;no new constraint or model-generation experiment is claimed.",
-     "run: exact five-item field/scope check;all other2163question hashes remain current."
+    "pass": "independent-blind-recheck",
+    "verdict": "amend",
+    "problems": [
+     "Typo in the explanation: missing space after the semicolon in \"NULL;indexing\"."
     ],
-    "notes": "Read every final option,hint,key,question and explanation individually;preserve all existing IDs,level membership and overrides. This is a revision of an existing identity."
+    "evidence": [
+     "Keyed file text: \"...setting the referencing value to NULL;indexing and encryption are separate concerns.\""
+    ],
+    "notes": "A second model answered the question without the key, then read the key, explanation and hint against it. The key stands; the listed fields were corrected.",
+    "changed": [
+     "explanation"
+    ]
    },
    "reviewer": {
     "kind": "model",
     "passes": [
      "individual-item-review",
      "primary-source-or-executable-recheck",
-     "self-review-of-final-English"
+     "self-review-of-final-English",
+     "independent-blind-recheck"
     ],
-    "run": "Codex session2026-10-17,sequential five-question q011;no independent/human reader claim"
+    "run": "claude-code audit session, 2026-12-10"
    },
-   "reviewedAt": "2026-10-17",
+   "reviewedAt": "2026-12-10",
    "previousReviewCheckpoint": {
     "revision": 2,
     "contentHash": "24da707a378f2304",
